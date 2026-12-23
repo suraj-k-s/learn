@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Containers and Docker · TechPath</title>
-<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners pick a planet on an interactive star map, follow its steps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
 <meta name="description" content="End &quot;it works on my machine&quot; for good. Pack an app once and run it anywhere.">
 <link rel="canonical" href="https://learn.surajks.com/lessons/devops-containers/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=14">
 </head>
 <body>
 <header class="top">
@@ -37,11 +37,12 @@
     <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
     <div id="results" class="results" hidden></div>
   </div>
+  <a class="gauge" id="gauge" href="/paths/" aria-label="Lessons done. See all paths"><b>0</b></a>
 </header>
-<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--ops)"><div class="wrap"><p class="crumb"><a href="/paths/devops/">DevOps</a> / Step 3: Containers</p><h1>Containers and Docker</h1><p class="lede">End &quot;it works on my machine&quot; for good. Pack an app once and run it anywhere.</p><p class="meta">17 min · Lesson 3 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--ops)"><section><h2>The idea</h2><p>A <b>container</b> holds your app and everything it needs: the right language version, libraries and settings. It runs the same on your laptop and on a server.</p>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--ops)"><div class="wrap"><p class="crumb"><a href="/paths/devops/">DevOps</a> / Step 3: Containers</p><h1>Containers and Docker</h1><p class="lede">End &quot;it works on my machine&quot; for good. Pack an app once and run it anywhere.</p><p class="meta">17 min · Lesson 3 of 11 on this path</p></div></section><div class="stages" style="--c:var(--ops)"><div class="scroll" role="group" aria-label="Parts of this lesson"><button type="button" data-part="idea">Idea</button><button type="button" data-part="real">Real life</button><button type="button" data-part="keys">Remember</button><button type="button" data-part="code">Code</button><button type="button" data-part="try">Try it</button><button type="button" data-part="quiz">Quiz</button></div></div><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--ops)"><section id="idea"><h2>The idea</h2><p>A <b>container</b> holds your app and everything it needs: the right language version, libraries and settings. It runs the same on your laptop and on a server.</p>
 <ul><li>A <b>Dockerfile</b> is the recipe.</li><li>An <b>image</b> is the packed result. It never changes.</li><li>A <b>container</b> is a running copy of an image. You can start many from one image.</li><li>A <b>registry</b>, such as Docker Hub, stores images.</li></ul>
 <p>A container is not a virtual machine. It shares the kernel of the host, so it is small and starts in seconds.</p>
-<p>An image is built in <b>layers</b>, one for each step. If a step and everything before it did not change, Docker uses the saved layer. So copy the things that rarely change first.</p></section><section class="analogy"><h2>Real-life example: Shipping containers</h2><p>Before 1956, ships were loaded by hand, box by box. Then came one standard steel container. Cranes, trains and ships do not care what is inside. Software containers did the same for servers.</p></section><section><h2>Remember</h2><ul class="keys"><li>Image = recipe result that never changes. Container = one running copy.</li><li>Files inside a container disappear with it. Keep data in a volume or a database.</li><li>Copy the list of libraries and install them before you copy your code. Builds become much faster.</li><li>Use small base images, run as a normal user, and never put secrets in an image.</li><li>Do not rely on the tag "latest". Name an exact version.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Why the order in a Dockerfile matters</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> hashlib
+<p>An image is built in <b>layers</b>, one for each step. If a step and everything before it did not change, Docker uses the saved layer. So copy the things that rarely change first.</p></section><section class="analogy" id="real"><h2>Real-life example: Shipping containers</h2><p>Before 1956, ships were loaded by hand, box by box. Then came one standard steel container. Cranes, trains and ships do not care what is inside. Software containers did the same for servers.</p></section><section id="keys"><h2>Remember</h2><ul class="keys"><li>Image = recipe result that never changes. Container = one running copy.</li><li>Files inside a container disappear with it. Keep data in a volume or a database.</li><li>Copy the list of libraries and install them before you copy your code. Builds become much faster.</li><li>Use small base images, run as a normal user, and never put secrets in an image.</li><li>Do not rely on the tag "latest". Name an exact version.</li></ul></section><section id="code"><h2>The code</h2><div class="code"><div class="codebar"><span>Why the order in a Dockerfile matters</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> hashlib
 
 <i class="k">def</i> build(steps, files, saved):
     <i class="s">&quot;&quot;</i><i class="s">&quot;Each layer&#39;s key depends on the step, its files and the layer before it.&quot;</i><i class="s">&quot;&quot;</i>
@@ -66,7 +67,7 @@ fast = [(<i class="s">&quot;COPY libraries.txt&quot;</i>, [<i class="s">&quot;li
     <i class="k">print</i>(name + <i class="s">&quot;, first build&quot;</i>)
     build(steps, {<i class="s">&quot;libraries.txt&quot;</i>: <i class="s">&quot;flask&quot;</i>, <i class="s">&quot;app.py&quot;</i>: <i class="s">&quot;v1&quot;</i>}, saved)
     <i class="k">print</i>(name + <i class="s">&quot;, after a small change in app.py&quot;</i>)
-    build(steps, {<i class="s">&quot;libraries.txt&quot;</i>: <i class="s">&quot;flask&quot;</i>, <i class="s">&quot;app.py&quot;</i>: <i class="s">&quot;v2&quot;</i>}, saved)</code></pre></div><div class="out"><span>Output</span><pre><code>Slow order, first build
+    build(steps, {<i class="s">&quot;libraries.txt&quot;</i>: <i class="s">&quot;flask&quot;</i>, <i class="s">&quot;app.py&quot;</i>: <i class="s">&quot;v2&quot;</i>}, saved)</code></pre></div><details class="out guess"><summary><b>What will it print?</b> Guess, then open the answer.</summary><pre><code>Slow order, first build
    COPY everything              built in 1s
    RUN install libraries        built in 60s
    total: 61 seconds
@@ -83,7 +84,7 @@ Fast order, after a small change in app.py
    COPY libraries.txt           saved
    RUN install libraries        saved
    COPY app.py                  built in 1s
-   total: 1 seconds</code></pre></div><div class="code"><div class="codebar"><span>A good Dockerfile for a small Python app</span><button class="copy" type="button">Copy</button></div><pre><code>FROM python:3.13-slim
+   total: 1 seconds</code></pre></details><div class="code"><div class="codebar"><span>A good Dockerfile for a small Python app</span><button class="copy" type="button">Copy</button></div><pre><code>FROM python:3.13-slim
 WORKDIR /app
 
 # The list of libraries changes rarely, so it comes first
@@ -103,46 +104,47 @@ docker <i class="k">ps</i>
 docker logs shop
 docker <i class="k">rm</i> -f shop</code></pre></div><div class="out"><span>Example output (yours will differ)</span><pre><code>CONTAINER ID   IMAGE         COMMAND           STATUS         PORTS                    NAMES
 3f1c9a7be210   my-shop:1.0   &quot;python app.py&quot;   Up 3 seconds   0.0.0.0:8000-&gt;8000/tcp   shop
-Listening on port 8000</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Add a step &quot;RUN tests&quot; (20 seconds) at the end of the fast order. Does it run again after a change in app.py? Docker is free to install on your own computer for personal use, and &lt;a href=&quot;https://docs.docker.com/get-started/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;its official guide&lt;/a&gt; is a good next step.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What is the difference between an image and a container?</legend><div class="opts"><button type="button" data-j="0">None</button><button type="button" data-j="1">An image is the packed app, a container is a running copy</button><button type="button" data-j="2">A container is bigger</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Your container is removed. What happens to files saved inside it?</legend><div class="opts"><button type="button" data-j="0">They are gone</button><button type="button" data-j="1">They move to the image</button><button type="button" data-j="2">They are emailed to you</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Why install libraries before copying your code?</legend><div class="opts"><button type="button" data-j="0">It is a law</button><button type="button" data-j="1">The slow step can then be reused when only the code changes</button><button type="button" data-j="2">Code does not work otherwise</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Many containers together: Docker Compose</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/devops-git-teamwork/"><small>Previous</small>Git for teams: branches, reviews and conflicts</a><a class="nx" href="/lessons/devops-compose/"><small>Next</small>Many containers together: Docker Compose</a></nav></article><aside style="--c:var(--ops)"><div class="box"><h3>DevOps</h3><ol class="toc"><li class=""><a href="/lessons/devops-basics/">What DevOps really means</a></li><li class=""><a href="/lessons/devops-git-teamwork/">Git for teams: branches, reviews and conflicts</a></li><li class="cur"><a href="/lessons/devops-containers/" aria-current="page">Containers and Docker</a></li><li class=""><a href="/lessons/devops-compose/">Many containers together: Docker Compose</a></li><li class=""><a href="/lessons/devops-ci-cd/">CI/CD: test and publish automatically</a></li><li class=""><a href="/lessons/devops-iac/">Infrastructure as code: Terraform and Ansible</a></li><li class=""><a href="/lessons/devops-kubernetes/">Kubernetes: a manager for containers</a></li><li class=""><a href="/lessons/devops-release-strategies/">Releasing without fear</a></li><li class=""><a href="/lessons/devops-monitoring/">Monitoring, SLOs and error budgets</a></li><li class=""><a href="/lessons/devops-security/">DevSecOps: secrets and the supply chain</a></li><li class=""><a href="/lessons/devops-project-pipeline/">Master project: a complete delivery pipeline</a></li></ol></div></aside></div></div></main>
+Listening on port 8000</code></pre></div></section><section id="try"><section class="try"><h2>Try it yourself</h2><p class="task">Add a step &quot;RUN tests&quot; (20 seconds) at the end of the fast order. Does it run again after a change in app.py? Docker is free to install on your own computer for personal use, and &lt;a href=&quot;https://docs.docker.com/get-started/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;its official guide&lt;/a&gt; is a good next step.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What is the difference between an image and a container?</legend><div class="opts"><button type="button" data-j="0">None</button><button type="button" data-j="1">An image is the packed app, a container is a running copy</button><button type="button" data-j="2">A container is bigger</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Your container is removed. What happens to files saved inside it?</legend><div class="opts"><button type="button" data-j="0">They are gone</button><button type="button" data-j="1">They move to the image</button><button type="button" data-j="2">They are emailed to you</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Why install libraries before copying your code?</legend><div class="opts"><button type="button" data-j="0">It is a law</button><button type="button" data-j="1">The slow step can then be reused when only the code changes</button><button type="button" data-j="2">Code does not work otherwise</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><a class="btn next" href="/lessons/devops-compose/" hidden>Next lesson</a><span class="muted">Next up: Many containers together: Docker Compose</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/devops-git-teamwork/"><small>Previous</small>Git for teams: branches, reviews and conflicts</a><a class="nx" href="/lessons/devops-compose/"><small>Next</small>Many containers together: Docker Compose</a></nav></article><aside style="--c:var(--ops)"><div class="box"><h3>DevOps</h3><ol class="toc"><li class=""><a href="/lessons/devops-basics/">What DevOps really means</a></li><li class=""><a href="/lessons/devops-git-teamwork/">Git for teams: branches, reviews and conflicts</a></li><li class="cur"><a href="/lessons/devops-containers/" aria-current="page">Containers and Docker</a></li><li class=""><a href="/lessons/devops-compose/">Many containers together: Docker Compose</a></li><li class=""><a href="/lessons/devops-ci-cd/">CI/CD: test and publish automatically</a></li><li class=""><a href="/lessons/devops-iac/">Infrastructure as code: Terraform and Ansible</a></li><li class=""><a href="/lessons/devops-kubernetes/">Kubernetes: a manager for containers</a></li><li class=""><a href="/lessons/devops-release-strategies/">Releasing without fear</a></li><li class=""><a href="/lessons/devops-monitoring/">Monitoring, SLOs and error budgets</a></li><li class=""><a href="/lessons/devops-security/">DevSecOps: secrets and the supply chain</a></li><li class=""><a href="/lessons/devops-project-pipeline/">Master project: a complete delivery pipeline</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
   <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
   <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=13"></script>
-<script src="/js/content/languages.js?v=13"></script>
-<script src="/js/content/lessons-start.js?v=13"></script>
-<script src="/js/content/lessons-html.js?v=13"></script>
-<script src="/js/content/lessons-css.js?v=13"></script>
-<script src="/js/content/lessons-js.js?v=13"></script>
-<script src="/js/content/lessons-python.js?v=13"></script>
-<script src="/js/content/lessons-sql.js?v=13"></script>
-<script src="/js/content/lessons-mobile.js?v=13"></script>
-<script src="/js/content/lessons-ai.js?v=13"></script>
-<script src="/js/content/lessons-web-tools.js?v=13"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
-<script src="/js/content/lessons-ai-tools.js?v=13"></script>
-<script src="/js/content/lessons-systems.js?v=13"></script>
-<script src="/js/content/lessons-cs.js?v=13"></script>
-<script src="/js/content/lessons-net.js?v=13"></script>
-<script src="/js/content/lessons-linux.js?v=13"></script>
-<script src="/js/content/lessons-sec.js?v=13"></script>
-<script src="/js/content/lessons-cloud.js?v=13"></script>
-<script src="/js/content/lessons-devops.js?v=13"></script>
-<script src="/js/content/lessons-db.js?v=13"></script>
-<script src="/js/content/lessons-data.js?v=13"></script>
-<script src="/js/content/lessons-test.js?v=13"></script>
-<script src="/js/content/lessons-ux.js?v=13"></script>
-<script src="/js/content/lessons-game.js?v=13"></script>
-<script src="/js/content/lessons-iot.js?v=13"></script>
-<script src="/js/content/lessons-chain.js?v=13"></script>
-<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
-<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
-<script src="/js/content/lessons-pro-ai.js?v=13"></script>
-<script src="/js/content/lessons-pro-systems.js?v=13"></script>
-<script src="/js/content/az.js?v=13"></script>
-<script src="/js/core.js?v=13"></script>
-<script src="/js/runner.js?v=13"></script>
-<script src="/js/app.js?v=13"></script>
+<script src="/js/content/tracks.js?v=14"></script>
+<script src="/js/content/languages.js?v=14"></script>
+<script src="/js/content/lessons-start.js?v=14"></script>
+<script src="/js/content/lessons-html.js?v=14"></script>
+<script src="/js/content/lessons-css.js?v=14"></script>
+<script src="/js/content/lessons-js.js?v=14"></script>
+<script src="/js/content/lessons-python.js?v=14"></script>
+<script src="/js/content/lessons-sql.js?v=14"></script>
+<script src="/js/content/lessons-mobile.js?v=14"></script>
+<script src="/js/content/lessons-ai.js?v=14"></script>
+<script src="/js/content/lessons-web-tools.js?v=14"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=14"></script>
+<script src="/js/content/lessons-ai-tools.js?v=14"></script>
+<script src="/js/content/lessons-systems.js?v=14"></script>
+<script src="/js/content/lessons-cs.js?v=14"></script>
+<script src="/js/content/lessons-net.js?v=14"></script>
+<script src="/js/content/lessons-linux.js?v=14"></script>
+<script src="/js/content/lessons-sec.js?v=14"></script>
+<script src="/js/content/lessons-cloud.js?v=14"></script>
+<script src="/js/content/lessons-devops.js?v=14"></script>
+<script src="/js/content/lessons-db.js?v=14"></script>
+<script src="/js/content/lessons-data.js?v=14"></script>
+<script src="/js/content/lessons-test.js?v=14"></script>
+<script src="/js/content/lessons-ux.js?v=14"></script>
+<script src="/js/content/lessons-game.js?v=14"></script>
+<script src="/js/content/lessons-iot.js?v=14"></script>
+<script src="/js/content/lessons-chain.js?v=14"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=14"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=14"></script>
+<script src="/js/content/lessons-pro-ai.js?v=14"></script>
+<script src="/js/content/lessons-pro-systems.js?v=14"></script>
+<script src="/js/content/az.js?v=14"></script>
+<script src="/js/core.js?v=14"></script>
+<script src="/js/runner.js?v=14"></script>
+<script src="/js/space.js?v=14"></script>
+<script src="/js/app.js?v=14"></script>
 </body>
 </html>

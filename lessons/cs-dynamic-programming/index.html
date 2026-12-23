@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dynamic programming: never solve it twice · TechPath</title>
-<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners pick a planet on an interactive star map, follow its steps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
 <meta name="description" content="Save the answers to small problems, and problems that would take years finish in a blink.">
 <link rel="canonical" href="https://learn.surajks.com/lessons/cs-dynamic-programming/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=14">
 </head>
 <body>
 <header class="top">
@@ -37,11 +37,12 @@
     <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
     <div id="results" class="results" hidden></div>
   </div>
+  <a class="gauge" id="gauge" href="/paths/" aria-label="Lessons done. See all paths"><b>0</b></a>
 </header>
-<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--cs)"><div class="wrap"><p class="crumb"><a href="/paths/cs/">Computer science basics</a> / Step 7: Dynamic programming</p><h1>Dynamic programming: never solve it twice</h1><p class="lede">Save the answers to small problems, and problems that would take years finish in a blink.</p><p class="meta">16 min · Lesson 10 of 12 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--cs)"><section><h2>The idea</h2><p>Some recursive solutions solve the same small problem thousands of times. <b>Dynamic programming</b> (DP) solves each one once and saves the answer.</p>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--cs)"><div class="wrap"><p class="crumb"><a href="/paths/cs/">Computer science basics</a> / Step 7: Dynamic programming</p><h1>Dynamic programming: never solve it twice</h1><p class="lede">Save the answers to small problems, and problems that would take years finish in a blink.</p><p class="meta">16 min · Lesson 10 of 12 on this path</p></div></section><div class="stages" style="--c:var(--cs)"><div class="scroll" role="group" aria-label="Parts of this lesson"><button type="button" data-part="idea">Idea</button><button type="button" data-part="real">Real life</button><button type="button" data-part="keys">Remember</button><button type="button" data-part="code">Code</button><button type="button" data-part="try">Try it</button><button type="button" data-part="quiz">Quiz</button></div></div><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--cs)"><section id="idea"><h2>The idea</h2><p>Some recursive solutions solve the same small problem thousands of times. <b>Dynamic programming</b> (DP) solves each one once and saves the answer.</p>
 <ul><li><b>Memoization</b>: keep the recursion, but remember every answer in a cache.</li>
 <li><b>Tabulation</b>: fill a table from the smallest problem up.</li></ul>
-<p>To find a DP solution, ask three questions: What is the smaller problem? How do I combine the smaller answers? What are the simplest cases?</p></section><section class="analogy"><h2>Real-life example: Adding one more</h2><p>Someone asks you 1+1+1+1+1. You count 5. They add "+1" and you say 6 at once. You did not start again, because you remembered the last answer. That is dynamic programming.</p></section><section><h2>Remember</h2><ul class="keys"><li>DP works when small problems repeat and the big answer is built from their answers.</li><li>Memoization is top-down with a cache. Tabulation is bottom-up with a table.</li><li>In Python, @lru_cache adds memoization in one line.</li><li>Choosing the biggest coin first can be wrong. DP checks every option.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Fibonacci calls and the fewest coins</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">from</i> functools <i class="k">import</i> lru_cache
+<p>To find a DP solution, ask three questions: What is the smaller problem? How do I combine the smaller answers? What are the simplest cases?</p></section><section class="analogy" id="real"><h2>Real-life example: Adding one more</h2><p>Someone asks you 1+1+1+1+1. You count 5. They add "+1" and you say 6 at once. You did not start again, because you remembered the last answer. That is dynamic programming.</p></section><section id="keys"><h2>Remember</h2><ul class="keys"><li>DP works when small problems repeat and the big answer is built from their answers.</li><li>Memoization is top-down with a cache. Tabulation is bottom-up with a table.</li><li>In Python, @lru_cache adds memoization in one line.</li><li>Choosing the biggest coin first can be wrong. DP checks every option.</li></ul></section><section id="code"><h2>The code</h2><div class="code"><div class="codebar"><span>Fibonacci calls and the fewest coins</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">from</i> functools <i class="k">import</i> lru_cache
 
 calls = <i class="n">0</i>
 <i class="k">def</i> slow_fib(n):
@@ -67,50 +68,51 @@ calls = <i class="n">0</i>
     <i class="k">return</i> best[amount]
 
 <i class="k">print</i>(<i class="s">&quot;Coins 1, 3, 4 to make 6:&quot;</i>, fewest_coins([<i class="n">1</i>, <i class="n">3</i>, <i class="n">4</i>], <i class="n">6</i>))
-<i class="k">print</i>(<i class="s">&quot;Coins 5, 10 to make 3:&quot;</i>, fewest_coins([<i class="n">5</i>, <i class="n">10</i>], <i class="n">3</i>))</code></pre></div><div class="out"><span>Output</span><pre><code>fib(20) = 6765 using 21891 calls
+<i class="k">print</i>(<i class="s">&quot;Coins 5, 10 to make 3:&quot;</i>, fewest_coins([<i class="n">5</i>, <i class="n">10</i>], <i class="n">3</i>))</code></pre></div><details class="out guess"><summary><b>What will it print?</b> Guess, then open the answer.</summary><pre><code>fib(20) = 6765 using 21891 calls
 fib(90) = 2880067194370816120
 Problems solved: 91
 Coins 1, 3, 4 to make 6: 2
-Coins 5, 10 to make 3: None</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Always taking the biggest coin gives 4+1+1 for 6. How many coins did DP use, and which ones?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What is the main idea of dynamic programming?</legend><div class="opts"><button type="button" data-j="0">Use more computers</button><button type="button" data-j="1">Solve each small problem once and save the answer</button><button type="button" data-j="2">Guess and check</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What does memoization mean?</legend><div class="opts"><button type="button" data-j="0">Remembering results in a cache</button><button type="button" data-j="1">Writing notes in the code</button><button type="button" data-j="2">Sorting memory</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Tabulation works…</legend><div class="opts"><button type="button" data-j="0">From the biggest problem down</button><button type="button" data-j="1">From the smallest problem up</button><button type="button" data-j="2">In random order</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Interview patterns: how to solve new problems</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/cs-graphs/"><small>Previous</small>Graphs: maps, friends and networks</a><a class="nx" href="/lessons/cs-problem-patterns/"><small>Next</small>Interview patterns: how to solve new problems</a></nav></article><aside style="--c:var(--cs)"><div class="box"><h3>Computer science basics</h3><ol class="toc"><li class=""><a href="/lessons/cs-binary/">Binary: how computers store everything</a></li><li class=""><a href="/lessons/cs-big-o/">Big O: how fast is your code?</a></li><li class=""><a href="/lessons/cs-arrays-linked-lists/">Arrays and linked lists</a></li><li class=""><a href="/lessons/cs-stacks-queues/">Stacks and queues</a></li><li class=""><a href="/lessons/cs-hash-tables/">Hash tables: instant lookup</a></li><li class=""><a href="/lessons/cs-recursion/">Recursion: functions that call themselves</a></li><li class=""><a href="/lessons/cs-search-sort/">Searching and sorting</a></li><li class=""><a href="/lessons/cs-trees/">Trees: data with branches</a></li><li class=""><a href="/lessons/cs-graphs/">Graphs: maps, friends and networks</a></li><li class="cur"><a href="/lessons/cs-dynamic-programming/" aria-current="page">Dynamic programming: never solve it twice</a></li><li class=""><a href="/lessons/cs-problem-patterns/">Interview patterns: how to solve new problems</a></li><li class=""><a href="/lessons/cs-project-search/">Master project: build a search engine</a></li></ol></div></aside></div></div></main>
+Coins 5, 10 to make 3: None</code></pre></details></section><section id="try"><section class="try"><h2>Try it yourself</h2><p class="task">Always taking the biggest coin gives 4+1+1 for 6. How many coins did DP use, and which ones?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What is the main idea of dynamic programming?</legend><div class="opts"><button type="button" data-j="0">Use more computers</button><button type="button" data-j="1">Solve each small problem once and save the answer</button><button type="button" data-j="2">Guess and check</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What does memoization mean?</legend><div class="opts"><button type="button" data-j="0">Remembering results in a cache</button><button type="button" data-j="1">Writing notes in the code</button><button type="button" data-j="2">Sorting memory</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Tabulation works…</legend><div class="opts"><button type="button" data-j="0">From the biggest problem down</button><button type="button" data-j="1">From the smallest problem up</button><button type="button" data-j="2">In random order</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><a class="btn next" href="/lessons/cs-problem-patterns/" hidden>Next lesson</a><span class="muted">Next up: Interview patterns: how to solve new problems</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/cs-graphs/"><small>Previous</small>Graphs: maps, friends and networks</a><a class="nx" href="/lessons/cs-problem-patterns/"><small>Next</small>Interview patterns: how to solve new problems</a></nav></article><aside style="--c:var(--cs)"><div class="box"><h3>Computer science basics</h3><ol class="toc"><li class=""><a href="/lessons/cs-binary/">Binary: how computers store everything</a></li><li class=""><a href="/lessons/cs-big-o/">Big O: how fast is your code?</a></li><li class=""><a href="/lessons/cs-arrays-linked-lists/">Arrays and linked lists</a></li><li class=""><a href="/lessons/cs-stacks-queues/">Stacks and queues</a></li><li class=""><a href="/lessons/cs-hash-tables/">Hash tables: instant lookup</a></li><li class=""><a href="/lessons/cs-recursion/">Recursion: functions that call themselves</a></li><li class=""><a href="/lessons/cs-search-sort/">Searching and sorting</a></li><li class=""><a href="/lessons/cs-trees/">Trees: data with branches</a></li><li class=""><a href="/lessons/cs-graphs/">Graphs: maps, friends and networks</a></li><li class="cur"><a href="/lessons/cs-dynamic-programming/" aria-current="page">Dynamic programming: never solve it twice</a></li><li class=""><a href="/lessons/cs-problem-patterns/">Interview patterns: how to solve new problems</a></li><li class=""><a href="/lessons/cs-project-search/">Master project: build a search engine</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
   <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
   <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=13"></script>
-<script src="/js/content/languages.js?v=13"></script>
-<script src="/js/content/lessons-start.js?v=13"></script>
-<script src="/js/content/lessons-html.js?v=13"></script>
-<script src="/js/content/lessons-css.js?v=13"></script>
-<script src="/js/content/lessons-js.js?v=13"></script>
-<script src="/js/content/lessons-python.js?v=13"></script>
-<script src="/js/content/lessons-sql.js?v=13"></script>
-<script src="/js/content/lessons-mobile.js?v=13"></script>
-<script src="/js/content/lessons-ai.js?v=13"></script>
-<script src="/js/content/lessons-web-tools.js?v=13"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
-<script src="/js/content/lessons-ai-tools.js?v=13"></script>
-<script src="/js/content/lessons-systems.js?v=13"></script>
-<script src="/js/content/lessons-cs.js?v=13"></script>
-<script src="/js/content/lessons-net.js?v=13"></script>
-<script src="/js/content/lessons-linux.js?v=13"></script>
-<script src="/js/content/lessons-sec.js?v=13"></script>
-<script src="/js/content/lessons-cloud.js?v=13"></script>
-<script src="/js/content/lessons-devops.js?v=13"></script>
-<script src="/js/content/lessons-db.js?v=13"></script>
-<script src="/js/content/lessons-data.js?v=13"></script>
-<script src="/js/content/lessons-test.js?v=13"></script>
-<script src="/js/content/lessons-ux.js?v=13"></script>
-<script src="/js/content/lessons-game.js?v=13"></script>
-<script src="/js/content/lessons-iot.js?v=13"></script>
-<script src="/js/content/lessons-chain.js?v=13"></script>
-<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
-<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
-<script src="/js/content/lessons-pro-ai.js?v=13"></script>
-<script src="/js/content/lessons-pro-systems.js?v=13"></script>
-<script src="/js/content/az.js?v=13"></script>
-<script src="/js/core.js?v=13"></script>
-<script src="/js/runner.js?v=13"></script>
-<script src="/js/app.js?v=13"></script>
+<script src="/js/content/tracks.js?v=14"></script>
+<script src="/js/content/languages.js?v=14"></script>
+<script src="/js/content/lessons-start.js?v=14"></script>
+<script src="/js/content/lessons-html.js?v=14"></script>
+<script src="/js/content/lessons-css.js?v=14"></script>
+<script src="/js/content/lessons-js.js?v=14"></script>
+<script src="/js/content/lessons-python.js?v=14"></script>
+<script src="/js/content/lessons-sql.js?v=14"></script>
+<script src="/js/content/lessons-mobile.js?v=14"></script>
+<script src="/js/content/lessons-ai.js?v=14"></script>
+<script src="/js/content/lessons-web-tools.js?v=14"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=14"></script>
+<script src="/js/content/lessons-ai-tools.js?v=14"></script>
+<script src="/js/content/lessons-systems.js?v=14"></script>
+<script src="/js/content/lessons-cs.js?v=14"></script>
+<script src="/js/content/lessons-net.js?v=14"></script>
+<script src="/js/content/lessons-linux.js?v=14"></script>
+<script src="/js/content/lessons-sec.js?v=14"></script>
+<script src="/js/content/lessons-cloud.js?v=14"></script>
+<script src="/js/content/lessons-devops.js?v=14"></script>
+<script src="/js/content/lessons-db.js?v=14"></script>
+<script src="/js/content/lessons-data.js?v=14"></script>
+<script src="/js/content/lessons-test.js?v=14"></script>
+<script src="/js/content/lessons-ux.js?v=14"></script>
+<script src="/js/content/lessons-game.js?v=14"></script>
+<script src="/js/content/lessons-iot.js?v=14"></script>
+<script src="/js/content/lessons-chain.js?v=14"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=14"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=14"></script>
+<script src="/js/content/lessons-pro-ai.js?v=14"></script>
+<script src="/js/content/lessons-pro-systems.js?v=14"></script>
+<script src="/js/content/az.js?v=14"></script>
+<script src="/js/core.js?v=14"></script>
+<script src="/js/runner.js?v=14"></script>
+<script src="/js/space.js?v=14"></script>
+<script src="/js/app.js?v=14"></script>
 </body>
 </html>

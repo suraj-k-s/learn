@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>User research: find out what people need · TechPath</title>
-<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners pick a planet on an interactive star map, follow its steps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
 <meta name="description" content="Five good conversations teach you more than a month of guessing.">
 <link rel="canonical" href="https://learn.surajks.com/lessons/ux-research/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=14">
 </head>
 <body>
 <header class="top">
@@ -37,12 +37,13 @@
     <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
     <div id="results" class="results" hidden></div>
   </div>
+  <a class="gauge" id="gauge" href="/paths/" aria-label="Lessons done. See all paths"><b>0</b></a>
 </header>
-<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--ux)"><div class="wrap"><p class="crumb"><a href="/paths/design/">UI and UX design</a> / Step 1: Understand people first</p><h1>User research: find out what people need</h1><p class="lede">Five good conversations teach you more than a month of guessing.</p><p class="meta">14 min · Lesson 2 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--ux)"><section><h2>The idea</h2><p>Ask about the <b>past</b>, not about the future. "Would you use this app?" gets a polite yes. "Tell me about the last time you booked a doctor" gets the truth.</p>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--ux)"><div class="wrap"><p class="crumb"><a href="/paths/design/">UI and UX design</a> / Step 1: Understand people first</p><h1>User research: find out what people need</h1><p class="lede">Five good conversations teach you more than a month of guessing.</p><p class="meta">14 min · Lesson 2 of 11 on this path</p></div></section><div class="stages" style="--c:var(--ux)"><div class="scroll" role="group" aria-label="Parts of this lesson"><button type="button" data-part="idea">Idea</button><button type="button" data-part="real">Real life</button><button type="button" data-part="keys">Remember</button><button type="button" data-part="code">Code</button><button type="button" data-part="try">Try it</button><button type="button" data-part="quiz">Quiz</button></div></div><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--ux)"><section id="idea"><h2>The idea</h2><p>Ask about the <b>past</b>, not about the future. "Would you use this app?" gets a polite yes. "Tell me about the last time you booked a doctor" gets the truth.</p>
 <p>Useful methods:</p>
 <ul><li><b>Interview</b>: one person, open questions, and a lot of silence from you.</li><li><b>Observation</b>: watch people do the task where they normally do it.</li><li><b>Survey</b>: many people, simple questions. Good for "how many", poor for "why".</li></ul>
 <p>Afterwards, put each remark on its own note and group the notes by theme. This is <b>affinity mapping</b>. The largest groups show the real problems.</p>
-<p>Sum it up as one clear statement: <i>"A busy parent needs a way to book in the evening, because the phone line closes at five."</i></p></section><section class="analogy"><h2>Real-life example: A new playground</h2><p>The planners ask children what they want, and hear "a rocket!". Then they watch for an afternoon, and see that everybody plays with the water tap. What people do is often more useful than what they say.</p></section><section><h2>Remember</h2><ul class="keys"><li>Do not ask "Do you like it?" Ask "What did you do then?"</li><li>Do not explain or defend your idea. Listen.</li><li>Record only with permission, and keep names out of your notes.</li><li>A persona should come from research, not from imagination.</li><li>Talk to people who differ in age, ability and devices.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Group interview notes by theme</span><button class="copy" type="button">Copy</button></div><pre><code>notes = [
+<p>Sum it up as one clear statement: <i>"A busy parent needs a way to book in the evening, because the phone line closes at five."</i></p></section><section class="analogy" id="real"><h2>Real-life example: A new playground</h2><p>The planners ask children what they want, and hear "a rocket!". Then they watch for an afternoon, and see that everybody plays with the water tap. What people do is often more useful than what they say.</p></section><section id="keys"><h2>Remember</h2><ul class="keys"><li>Do not ask "Do you like it?" Ask "What did you do then?"</li><li>Do not explain or defend your idea. Listen.</li><li>Record only with permission, and keep names out of your notes.</li><li>A persona should come from research, not from imagination.</li><li>Talk to people who differ in age, ability and devices.</li></ul></section><section id="code"><h2>The code</h2><div class="code"><div class="codebar"><span>Group interview notes by theme</span><button class="copy" type="button">Copy</button></div><pre><code>notes = [
     (<i class="s">&quot;P1&quot;</i>, <i class="s">&quot;I called three times, nobody answered&quot;</i>, <i class="s">&quot;phone&quot;</i>),
     (<i class="s">&quot;P2&quot;</i>, <i class="s">&quot;The line closes at five, I work until six&quot;</i>, <i class="s">&quot;opening hours&quot;</i>),
     (<i class="s">&quot;P3&quot;</i>, <i class="s">&quot;I waited 20 minutes on the phone&quot;</i>, <i class="s">&quot;phone&quot;</i>),
@@ -72,7 +73,7 @@ ranked = sorted(themes.items(), key=<i class="k">lambda</i> t: -<i class="k">len
 
 <i class="k">print</i>()
 <i class="k">for</i> q <i class="k">in</i> [<i class="s">&quot;Would you use a booking app?&quot;</i>, <i class="s">&quot;Tell me about your last booking.&quot;</i>, <i class="s">&quot;Don&#39;t you hate the phone line?&quot;</i>]:
-    <i class="k">print</i>(f<i class="s">&quot;{q:&lt;36} {question_check(q)}&quot;</i>)</code></pre></div><div class="out"><span>Output</span><pre><code>phone: 3 of 5 people, 4 remarks
+    <i class="k">print</i>(f<i class="s">&quot;{q:&lt;36} {question_check(q)}&quot;</i>)</code></pre></div><details class="out guess"><summary><b>What will it print?</b> Guess, then open the answer.</summary><pre><code>phone: 3 of 5 people, 4 remarks
    e.g. &#39;I called three times, nobody answered&#39;
 opening hours: 3 of 5 people, 3 remarks
    e.g. &#39;The line closes at five, I work until six&#39;
@@ -83,46 +84,47 @@ other: 1 of 5 people, 1 remarks
 
 Would you use a booking app?         asks about the future
 Tell me about your last booking.     good
-Don&#39;t you hate the phone line?       pushes to an answer</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Interview two people about the last time they looked for a recipe. Replace the notes with theirs, and see which theme comes out on top. Then write one sentence: &quot;[Who] needs [what], because [why].&quot;</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Which question is best?</legend><div class="opts"><button type="button" data-j="0">Would you pay for this?</button><button type="button" data-j="1">Tell me about the last time you did this</button><button type="button" data-j="2">It is great, isn&#39;t it?</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Which method answers &quot;why&quot; best?</legend><div class="opts"><button type="button" data-j="0">An interview</button><button type="button" data-j="1">A survey with 1,000 people</button><button type="button" data-j="2">Counting visitors</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Why count people and not remarks?</legend><div class="opts"><button type="button" data-j="0">It is quicker</button><button type="button" data-j="1">One talkative person could distort the result</button><button type="button" data-j="2">Remarks are secret</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: User flows and wireframes</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/ux-basics/"><small>Previous</small>What UX and UI design really mean</a><a class="nx" href="/lessons/ux-wireframes/"><small>Next</small>User flows and wireframes</a></nav></article><aside style="--c:var(--ux)"><div class="box"><h3>UI and UX design</h3><ol class="toc"><li class=""><a href="/lessons/ux-basics/">What UX and UI design really mean</a></li><li class="cur"><a href="/lessons/ux-research/" aria-current="page">User research: find out what people need</a></li><li class=""><a href="/lessons/ux-wireframes/">User flows and wireframes</a></li><li class=""><a href="/lessons/ux-layout/">Layout: guide the eye</a></li><li class=""><a href="/lessons/ux-color-type/">Colour and typography</a></li><li class=""><a href="/lessons/ux-forms/">Forms and messages that help</a></li><li class=""><a href="/lessons/ux-design-systems/">Components, states and design systems</a></li><li class=""><a href="/lessons/ux-mobile-motion/">Touch, screens and motion</a></li><li class=""><a href="/lessons/ux-usability-testing/">Usability testing</a></li><li class=""><a href="/lessons/ux-honest-design/">Honest design: no dark patterns</a></li><li class=""><a href="/lessons/ux-project-booking/">Master project: design, build and test a booking screen</a></li></ol></div></aside></div></div></main>
+Don&#39;t you hate the phone line?       pushes to an answer</code></pre></details></section><section id="try"><section class="try"><h2>Try it yourself</h2><p class="task">Interview two people about the last time they looked for a recipe. Replace the notes with theirs, and see which theme comes out on top. Then write one sentence: &quot;[Who] needs [what], because [why].&quot;</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Which question is best?</legend><div class="opts"><button type="button" data-j="0">Would you pay for this?</button><button type="button" data-j="1">Tell me about the last time you did this</button><button type="button" data-j="2">It is great, isn&#39;t it?</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Which method answers &quot;why&quot; best?</legend><div class="opts"><button type="button" data-j="0">An interview</button><button type="button" data-j="1">A survey with 1,000 people</button><button type="button" data-j="2">Counting visitors</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Why count people and not remarks?</legend><div class="opts"><button type="button" data-j="0">It is quicker</button><button type="button" data-j="1">One talkative person could distort the result</button><button type="button" data-j="2">Remarks are secret</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><a class="btn next" href="/lessons/ux-wireframes/" hidden>Next lesson</a><span class="muted">Next up: User flows and wireframes</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/ux-basics/"><small>Previous</small>What UX and UI design really mean</a><a class="nx" href="/lessons/ux-wireframes/"><small>Next</small>User flows and wireframes</a></nav></article><aside style="--c:var(--ux)"><div class="box"><h3>UI and UX design</h3><ol class="toc"><li class=""><a href="/lessons/ux-basics/">What UX and UI design really mean</a></li><li class="cur"><a href="/lessons/ux-research/" aria-current="page">User research: find out what people need</a></li><li class=""><a href="/lessons/ux-wireframes/">User flows and wireframes</a></li><li class=""><a href="/lessons/ux-layout/">Layout: guide the eye</a></li><li class=""><a href="/lessons/ux-color-type/">Colour and typography</a></li><li class=""><a href="/lessons/ux-forms/">Forms and messages that help</a></li><li class=""><a href="/lessons/ux-design-systems/">Components, states and design systems</a></li><li class=""><a href="/lessons/ux-mobile-motion/">Touch, screens and motion</a></li><li class=""><a href="/lessons/ux-usability-testing/">Usability testing</a></li><li class=""><a href="/lessons/ux-honest-design/">Honest design: no dark patterns</a></li><li class=""><a href="/lessons/ux-project-booking/">Master project: design, build and test a booking screen</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
   <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
   <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=13"></script>
-<script src="/js/content/languages.js?v=13"></script>
-<script src="/js/content/lessons-start.js?v=13"></script>
-<script src="/js/content/lessons-html.js?v=13"></script>
-<script src="/js/content/lessons-css.js?v=13"></script>
-<script src="/js/content/lessons-js.js?v=13"></script>
-<script src="/js/content/lessons-python.js?v=13"></script>
-<script src="/js/content/lessons-sql.js?v=13"></script>
-<script src="/js/content/lessons-mobile.js?v=13"></script>
-<script src="/js/content/lessons-ai.js?v=13"></script>
-<script src="/js/content/lessons-web-tools.js?v=13"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
-<script src="/js/content/lessons-ai-tools.js?v=13"></script>
-<script src="/js/content/lessons-systems.js?v=13"></script>
-<script src="/js/content/lessons-cs.js?v=13"></script>
-<script src="/js/content/lessons-net.js?v=13"></script>
-<script src="/js/content/lessons-linux.js?v=13"></script>
-<script src="/js/content/lessons-sec.js?v=13"></script>
-<script src="/js/content/lessons-cloud.js?v=13"></script>
-<script src="/js/content/lessons-devops.js?v=13"></script>
-<script src="/js/content/lessons-db.js?v=13"></script>
-<script src="/js/content/lessons-data.js?v=13"></script>
-<script src="/js/content/lessons-test.js?v=13"></script>
-<script src="/js/content/lessons-ux.js?v=13"></script>
-<script src="/js/content/lessons-game.js?v=13"></script>
-<script src="/js/content/lessons-iot.js?v=13"></script>
-<script src="/js/content/lessons-chain.js?v=13"></script>
-<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
-<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
-<script src="/js/content/lessons-pro-ai.js?v=13"></script>
-<script src="/js/content/lessons-pro-systems.js?v=13"></script>
-<script src="/js/content/az.js?v=13"></script>
-<script src="/js/core.js?v=13"></script>
-<script src="/js/runner.js?v=13"></script>
-<script src="/js/app.js?v=13"></script>
+<script src="/js/content/tracks.js?v=14"></script>
+<script src="/js/content/languages.js?v=14"></script>
+<script src="/js/content/lessons-start.js?v=14"></script>
+<script src="/js/content/lessons-html.js?v=14"></script>
+<script src="/js/content/lessons-css.js?v=14"></script>
+<script src="/js/content/lessons-js.js?v=14"></script>
+<script src="/js/content/lessons-python.js?v=14"></script>
+<script src="/js/content/lessons-sql.js?v=14"></script>
+<script src="/js/content/lessons-mobile.js?v=14"></script>
+<script src="/js/content/lessons-ai.js?v=14"></script>
+<script src="/js/content/lessons-web-tools.js?v=14"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=14"></script>
+<script src="/js/content/lessons-ai-tools.js?v=14"></script>
+<script src="/js/content/lessons-systems.js?v=14"></script>
+<script src="/js/content/lessons-cs.js?v=14"></script>
+<script src="/js/content/lessons-net.js?v=14"></script>
+<script src="/js/content/lessons-linux.js?v=14"></script>
+<script src="/js/content/lessons-sec.js?v=14"></script>
+<script src="/js/content/lessons-cloud.js?v=14"></script>
+<script src="/js/content/lessons-devops.js?v=14"></script>
+<script src="/js/content/lessons-db.js?v=14"></script>
+<script src="/js/content/lessons-data.js?v=14"></script>
+<script src="/js/content/lessons-test.js?v=14"></script>
+<script src="/js/content/lessons-ux.js?v=14"></script>
+<script src="/js/content/lessons-game.js?v=14"></script>
+<script src="/js/content/lessons-iot.js?v=14"></script>
+<script src="/js/content/lessons-chain.js?v=14"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=14"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=14"></script>
+<script src="/js/content/lessons-pro-ai.js?v=14"></script>
+<script src="/js/content/lessons-pro-systems.js?v=14"></script>
+<script src="/js/content/az.js?v=14"></script>
+<script src="/js/core.js?v=14"></script>
+<script src="/js/runner.js?v=14"></script>
+<script src="/js/space.js?v=14"></script>
+<script src="/js/app.js?v=14"></script>
 </body>
 </html>

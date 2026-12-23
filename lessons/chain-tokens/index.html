@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tokens, NFTs and stablecoins · TechPath</title>
-<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners pick a planet on an interactive star map, follow its steps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
 <meta name="description" content="A token is only a table in a contract. Look inside, and you will see through many promises.">
 <link rel="canonical" href="https://learn.surajks.com/lessons/chain-tokens/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=14">
 </head>
 <body>
 <header class="top">
@@ -37,11 +37,12 @@
     <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
     <div id="results" class="results" hidden></div>
   </div>
+  <a class="gauge" id="gauge" href="/paths/" aria-label="Lessons done. See all paths"><b>0</b></a>
 </header>
-<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--chain)"><div class="wrap"><p class="crumb"><a href="/paths/blockchain/">Blockchain</a> / Step 5: Smart contracts and tokens</p><h1>Tokens, NFTs and stablecoins</h1><p class="lede">A token is only a table in a contract. Look inside, and you will see through many promises.</p><p class="meta">15 min · Lesson 7 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--chain)"><section><h2>The idea</h2><p>A <b>token</b> is not a coin of the network itself. It is a <b>table in a contract</b>: address → number. The standard <b>ERC-20</b> says which functions it must have, so that all wallets can handle it.</p>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--chain)"><div class="wrap"><p class="crumb"><a href="/paths/blockchain/">Blockchain</a> / Step 5: Smart contracts and tokens</p><h1>Tokens, NFTs and stablecoins</h1><p class="lede">A token is only a table in a contract. Look inside, and you will see through many promises.</p><p class="meta">15 min · Lesson 7 of 11 on this path</p></div></section><div class="stages" style="--c:var(--chain)"><div class="scroll" role="group" aria-label="Parts of this lesson"><button type="button" data-part="idea">Idea</button><button type="button" data-part="real">Real life</button><button type="button" data-part="keys">Remember</button><button type="button" data-part="code">Code</button><button type="button" data-part="try">Try it</button><button type="button" data-part="quiz">Quiz</button></div></div><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--chain)"><section id="idea"><h2>The idea</h2><p>A <b>token</b> is not a coin of the network itself. It is a <b>table in a contract</b>: address → number. The standard <b>ERC-20</b> says which functions it must have, so that all wallets can handle it.</p>
 <ul><li><b>Exchangeable</b> tokens (ERC-20): each unit is like any other.</li><li><b>NFTs</b> (ERC-721): each one has its own number and one owner. The picture is often not on the chain at all, only a link to it. And the token alone does not give you the copyright.</li>
 <li><b>Stablecoins</b> try to keep the value of a normal currency, usually with reserves. They can fail: TerraUSD lost nearly all of its value in May 2022.</li></ul>
-<p>With <code>approve</code> you allow another contract to take tokens from you, up to a limit. Many thefts abuse exactly this permission.</p></section><section class="analogy"><h2>Real-life example: Vouchers from a café</h2><p>Anyone can print a voucher. The paper is worth something only as long as the café exists and accepts it. If the owner can secretly print a million more, your ten become nearly worthless.</p></section><section><h2>Remember</h2><ul class="keys"><li>Creating a token takes minutes and proves nothing.</li><li>Ask: who can create more? Who can block transfers? Who owns most of it?</li><li>Never give unlimited approvals, and take back old ones.</li><li>Typical signs of fraud: guaranteed profit, time pressure, famous faces, "you may only buy, but not sell".</li><li>Laws and taxes differ from country to country. Ask a professional before you start something with real money.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Look inside a token, and find the traps</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">class</i> Token:
+<p>With <code>approve</code> you allow another contract to take tokens from you, up to a limit. Many thefts abuse exactly this permission.</p></section><section class="analogy" id="real"><h2>Real-life example: Vouchers from a café</h2><p>Anyone can print a voucher. The paper is worth something only as long as the café exists and accepts it. If the owner can secretly print a million more, your ten become nearly worthless.</p></section><section id="keys"><h2>Remember</h2><ul class="keys"><li>Creating a token takes minutes and proves nothing.</li><li>Ask: who can create more? Who can block transfers? Who owns most of it?</li><li>Never give unlimited approvals, and take back old ones.</li><li>Typical signs of fraud: guaranteed profit, time pressure, famous faces, "you may only buy, but not sell".</li><li>Laws and taxes differ from country to country. Ask a professional before you start something with real money.</li></ul></section><section id="code"><h2>The code</h2><div class="code"><div class="codebar"><span>Look inside a token, and find the traps</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">class</i> Token:
     <i class="k">def</i> __init__(self, owner, supply):
         self.owner, self.balance, self.allowed = owner, {owner: supply}, {}
     <i class="k">def</i> transfer(self, sender, receiver, amount):
@@ -95,7 +96,7 @@ trap = TrapToken(<i class="s">&quot;maker&quot;</i>, <i class="n">1000</i>)
 trap.transfer(<i class="s">&quot;maker&quot;</i>, <i class="s">&quot;Ben&quot;</i>, <i class="n">50</i>)
 <i class="k">print</i>(<i class="s">&quot;\nChecking the trap token:&quot;</i>)
 <i class="k">for</i> finding <i class="k">in</i> inspect(trap, [<i class="s">&quot;Ben&quot;</i>]):
-    <i class="k">print</i>(<i class="s">&quot;  -&quot;</i>, finding)</code></pre></div><div class="out"><span>Output</span><pre><code>Shop without permission:    refused: not allowed
+    <i class="k">print</i>(<i class="s">&quot;  -&quot;</i>, finding)</code></pre></div><details class="out guess"><summary><b>What will it print?</b> Guess, then open the answer.</summary><pre><code>Shop without permission:    refused: not allowed
 Shop with a limit of 30:    ok
 Shop wants 30 more:         refused: not allowed
 &#39;Free gift&#39; with no limit:  ok -&gt; Anu has 0
@@ -103,46 +104,47 @@ Shop wants 30 more:         refused: not allowed
 Checking the trap token:
   - the owner can create new tokens at any time
   - the owner holds 95%
-  - Ben cannot sell</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Write an NFT class: number → owner, with transfer and a link to the picture. Then change the content behind the link. What does the owner really own?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What is a token, technically?</legend><div class="opts"><button type="button" data-j="0">A file on your phone</button><button type="button" data-j="1">An entry in the table of a contract</button><button type="button" data-j="2">A piece of metal</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Do you get the copyright of a picture with an NFT?</legend><div class="opts"><button type="button" data-j="0">Always</button><button type="button" data-j="1">Not automatically</button><button type="button" data-j="2">Only for large pictures</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. A website asks for unlimited approval. What is the risk?</legend><div class="opts"><button type="button" data-j="0">It may take all of these tokens, even later</button><button type="button" data-j="1">None</button><button type="button" data-j="2">The site gets slower</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Contract security: learn from famous attacks</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/chain-smart-contracts/"><small>Previous</small>Smart contracts</a><a class="nx" href="/lessons/chain-security/"><small>Next</small>Contract security: learn from famous attacks</a></nav></article><aside style="--c:var(--chain)"><div class="box"><h3>Blockchain</h3><ol class="toc"><li class=""><a href="/lessons/chain-basics/">What a blockchain is, and when you do not need one</a></li><li class=""><a href="/lessons/chain-keys-wallets/">Keys, signatures and wallets</a></li><li class=""><a href="/lessons/chain-transactions/">Transactions, fees and double spending</a></li><li class=""><a href="/lessons/chain-consensus/">Consensus: mining and staking</a></li><li class=""><a href="/lessons/chain-merkle/">Merkle trees: proof without the whole list</a></li><li class=""><a href="/lessons/chain-smart-contracts/">Smart contracts</a></li><li class="cur"><a href="/lessons/chain-tokens/" aria-current="page">Tokens, NFTs and stablecoins</a></li><li class=""><a href="/lessons/chain-security/">Contract security: learn from famous attacks</a></li><li class=""><a href="/lessons/chain-defi/">DeFi: exchanges and loans as programs</a></li><li class=""><a href="/lessons/chain-scaling-privacy/">Scaling and zero-knowledge proofs</a></li><li class=""><a href="/lessons/chain-project-certificates/">Master project: certificates that nobody can fake</a></li></ol></div></aside></div></div></main>
+  - Ben cannot sell</code></pre></details></section><section id="try"><section class="try"><h2>Try it yourself</h2><p class="task">Write an NFT class: number → owner, with transfer and a link to the picture. Then change the content behind the link. What does the owner really own?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What is a token, technically?</legend><div class="opts"><button type="button" data-j="0">A file on your phone</button><button type="button" data-j="1">An entry in the table of a contract</button><button type="button" data-j="2">A piece of metal</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Do you get the copyright of a picture with an NFT?</legend><div class="opts"><button type="button" data-j="0">Always</button><button type="button" data-j="1">Not automatically</button><button type="button" data-j="2">Only for large pictures</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. A website asks for unlimited approval. What is the risk?</legend><div class="opts"><button type="button" data-j="0">It may take all of these tokens, even later</button><button type="button" data-j="1">None</button><button type="button" data-j="2">The site gets slower</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><a class="btn next" href="/lessons/chain-security/" hidden>Next lesson</a><span class="muted">Next up: Contract security: learn from famous attacks</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/chain-smart-contracts/"><small>Previous</small>Smart contracts</a><a class="nx" href="/lessons/chain-security/"><small>Next</small>Contract security: learn from famous attacks</a></nav></article><aside style="--c:var(--chain)"><div class="box"><h3>Blockchain</h3><ol class="toc"><li class=""><a href="/lessons/chain-basics/">What a blockchain is, and when you do not need one</a></li><li class=""><a href="/lessons/chain-keys-wallets/">Keys, signatures and wallets</a></li><li class=""><a href="/lessons/chain-transactions/">Transactions, fees and double spending</a></li><li class=""><a href="/lessons/chain-consensus/">Consensus: mining and staking</a></li><li class=""><a href="/lessons/chain-merkle/">Merkle trees: proof without the whole list</a></li><li class=""><a href="/lessons/chain-smart-contracts/">Smart contracts</a></li><li class="cur"><a href="/lessons/chain-tokens/" aria-current="page">Tokens, NFTs and stablecoins</a></li><li class=""><a href="/lessons/chain-security/">Contract security: learn from famous attacks</a></li><li class=""><a href="/lessons/chain-defi/">DeFi: exchanges and loans as programs</a></li><li class=""><a href="/lessons/chain-scaling-privacy/">Scaling and zero-knowledge proofs</a></li><li class=""><a href="/lessons/chain-project-certificates/">Master project: certificates that nobody can fake</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
   <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
   <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=13"></script>
-<script src="/js/content/languages.js?v=13"></script>
-<script src="/js/content/lessons-start.js?v=13"></script>
-<script src="/js/content/lessons-html.js?v=13"></script>
-<script src="/js/content/lessons-css.js?v=13"></script>
-<script src="/js/content/lessons-js.js?v=13"></script>
-<script src="/js/content/lessons-python.js?v=13"></script>
-<script src="/js/content/lessons-sql.js?v=13"></script>
-<script src="/js/content/lessons-mobile.js?v=13"></script>
-<script src="/js/content/lessons-ai.js?v=13"></script>
-<script src="/js/content/lessons-web-tools.js?v=13"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
-<script src="/js/content/lessons-ai-tools.js?v=13"></script>
-<script src="/js/content/lessons-systems.js?v=13"></script>
-<script src="/js/content/lessons-cs.js?v=13"></script>
-<script src="/js/content/lessons-net.js?v=13"></script>
-<script src="/js/content/lessons-linux.js?v=13"></script>
-<script src="/js/content/lessons-sec.js?v=13"></script>
-<script src="/js/content/lessons-cloud.js?v=13"></script>
-<script src="/js/content/lessons-devops.js?v=13"></script>
-<script src="/js/content/lessons-db.js?v=13"></script>
-<script src="/js/content/lessons-data.js?v=13"></script>
-<script src="/js/content/lessons-test.js?v=13"></script>
-<script src="/js/content/lessons-ux.js?v=13"></script>
-<script src="/js/content/lessons-game.js?v=13"></script>
-<script src="/js/content/lessons-iot.js?v=13"></script>
-<script src="/js/content/lessons-chain.js?v=13"></script>
-<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
-<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
-<script src="/js/content/lessons-pro-ai.js?v=13"></script>
-<script src="/js/content/lessons-pro-systems.js?v=13"></script>
-<script src="/js/content/az.js?v=13"></script>
-<script src="/js/core.js?v=13"></script>
-<script src="/js/runner.js?v=13"></script>
-<script src="/js/app.js?v=13"></script>
+<script src="/js/content/tracks.js?v=14"></script>
+<script src="/js/content/languages.js?v=14"></script>
+<script src="/js/content/lessons-start.js?v=14"></script>
+<script src="/js/content/lessons-html.js?v=14"></script>
+<script src="/js/content/lessons-css.js?v=14"></script>
+<script src="/js/content/lessons-js.js?v=14"></script>
+<script src="/js/content/lessons-python.js?v=14"></script>
+<script src="/js/content/lessons-sql.js?v=14"></script>
+<script src="/js/content/lessons-mobile.js?v=14"></script>
+<script src="/js/content/lessons-ai.js?v=14"></script>
+<script src="/js/content/lessons-web-tools.js?v=14"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=14"></script>
+<script src="/js/content/lessons-ai-tools.js?v=14"></script>
+<script src="/js/content/lessons-systems.js?v=14"></script>
+<script src="/js/content/lessons-cs.js?v=14"></script>
+<script src="/js/content/lessons-net.js?v=14"></script>
+<script src="/js/content/lessons-linux.js?v=14"></script>
+<script src="/js/content/lessons-sec.js?v=14"></script>
+<script src="/js/content/lessons-cloud.js?v=14"></script>
+<script src="/js/content/lessons-devops.js?v=14"></script>
+<script src="/js/content/lessons-db.js?v=14"></script>
+<script src="/js/content/lessons-data.js?v=14"></script>
+<script src="/js/content/lessons-test.js?v=14"></script>
+<script src="/js/content/lessons-ux.js?v=14"></script>
+<script src="/js/content/lessons-game.js?v=14"></script>
+<script src="/js/content/lessons-iot.js?v=14"></script>
+<script src="/js/content/lessons-chain.js?v=14"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=14"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=14"></script>
+<script src="/js/content/lessons-pro-ai.js?v=14"></script>
+<script src="/js/content/lessons-pro-systems.js?v=14"></script>
+<script src="/js/content/az.js?v=14"></script>
+<script src="/js/core.js?v=14"></script>
+<script src="/js/runner.js?v=14"></script>
+<script src="/js/space.js?v=14"></script>
+<script src="/js/app.js?v=14"></script>
 </body>
 </html>

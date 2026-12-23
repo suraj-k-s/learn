@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Master project: a smart greenhouse · TechPath</title>
-<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners pick a planet on an interactive star map, follow its steps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
 <meta name="description" content="Sensors, filters, control, safety and a report. Develop it completely in simulation, then build it.">
 <link rel="canonical" href="https://learn.surajks.com/lessons/iot-project-greenhouse/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=14">
 </head>
 <body>
 <header class="top">
@@ -37,11 +37,12 @@
     <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
     <div id="results" class="results" hidden></div>
   </div>
+  <a class="gauge" id="gauge" href="/paths/" aria-label="Lessons done. See all paths"><b>0</b></a>
 </header>
-<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--iot)"><div class="wrap"><p class="crumb"><a href="/paths/iot/">IoT and electronics</a> / Step 6: A smart greenhouse</p><h1>Master project: a smart greenhouse</h1><p class="lede">Sensors, filters, control, safety and a report. Develop it completely in simulation, then build it.</p><p class="meta">30 min · Lesson 11 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--iot)"><section><h2>The idea</h2><p>Professionals often test a device against a <b>simulated world</b> first. That is quicker than waiting for a hot summer day, and no plant dies.</p>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--iot)"><div class="wrap"><p class="crumb"><a href="/paths/iot/">IoT and electronics</a> / Step 6: A smart greenhouse</p><h1>Master project: a smart greenhouse</h1><p class="lede">Sensors, filters, control, safety and a report. Develop it completely in simulation, then build it.</p><p class="meta">30 min · Lesson 11 of 11 on this path</p></div></section><div class="stages" style="--c:var(--iot)"><div class="scroll" role="group" aria-label="Parts of this lesson"><button type="button" data-part="idea">Idea</button><button type="button" data-part="real">Real life</button><button type="button" data-part="keys">Remember</button><button type="button" data-part="code">Code</button><button type="button" data-part="try">Try it</button><button type="button" data-part="quiz">Quiz</button></div></div><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--iot)"><section id="idea"><h2>The idea</h2><p>Professionals often test a device against a <b>simulated world</b> first. That is quicker than waiting for a hot summer day, and no plant dies.</p>
 <p>The rules for your greenhouse:</p>
 <ol><li>Measure soil moisture and temperature, and <b>filter</b> the values.</li><li><b>Water</b> when it is too dry, with hysteresis, and only for a limited time.</li><li>Open the <b>window</b> when it is hot.</li><li><b>Fail safe</b>: broken sensor → pump off and alarm. No rise in moisture after watering → the tank is empty or the hose is off.</li><li>Send a short <b>report</b>.</li></ol>
-<p>The logic knows nothing about pins and wires. So you can later move it to an ESP32 almost unchanged, and only the small layer for the hardware is new.</p></section><section class="analogy"><h2>Real-life example: A flight simulator</h2><p>Pilots practise an engine failure many times on the ground, so that they stay calm if it happens in the air. You let the sensor fail in the simulation, and not on the first day of your holiday.</p></section><section><h2>Remember</h2><ul class="keys"><li>Separate the logic from the hardware. That is what makes it testable.</li><li>Every pump needs a maximum running time.</li><li>Water and electricity: low voltage only, a waterproof case, and cables that hang down in a loop.</li><li>Start with one plant for two weeks before you build ten.</li><li>Find building instructions at the <a href="https://projects.raspberrypi.org/en" target="_blank" rel="noopener">Raspberry Pi Foundation</a> and in the <a href="https://docs.micropython.org/en/latest/" target="_blank" rel="noopener">MicroPython documentation</a>.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Greenhouse logic against a simulated world</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> math, random
+<p>The logic knows nothing about pins and wires. So you can later move it to an ESP32 almost unchanged, and only the small layer for the hardware is new.</p></section><section class="analogy" id="real"><h2>Real-life example: A flight simulator</h2><p>Pilots practise an engine failure many times on the ground, so that they stay calm if it happens in the air. You let the sensor fail in the simulation, and not on the first day of your holiday.</p></section><section id="keys"><h2>Remember</h2><ul class="keys"><li>Separate the logic from the hardware. That is what makes it testable.</li><li>Every pump needs a maximum running time.</li><li>Water and electricity: low voltage only, a waterproof case, and cables that hang down in a loop.</li><li>Start with one plant for two weeks before you build ten.</li><li>Find building instructions at the <a href="https://projects.raspberrypi.org/en" target="_blank" rel="noopener">Raspberry Pi Foundation</a> and in the <a href="https://docs.micropython.org/en/latest/" target="_blank" rel="noopener">MicroPython documentation</a>.</li></ul></section><section id="code"><h2>The code</h2><div class="code"><div class="codebar"><span>Greenhouse logic against a simulated world</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> math, random
 <i class="k">from</i> statistics <i class="k">import</i> median
 
 <i class="k">class</i> World:
@@ -109,7 +110,7 @@
 simulate(<i class="s">&quot;A normal week&quot;</i>)
 simulate(<i class="s">&quot;The soil sensor breaks on day 3&quot;</i>, faults=[(<i class="s">&quot;sensor broken&quot;</i>, <i class="n">2</i> * <i class="n">144</i> + <i class="n">60</i>)])
 simulate(<i class="s">&quot;The hose comes off on day 2&quot;</i>, faults=[(<i class="s">&quot;hose off&quot;</i>, <i class="n">144</i>)])
-simulate(<i class="s">&quot;Three weeks of holiday&quot;</i>, days=<i class="n">21</i>)</code></pre></div><div class="out"><span>Output</span><pre><code>A normal week
+simulate(<i class="s">&quot;Three weeks of holiday&quot;</i>, days=<i class="n">21</i>)</code></pre></div><details class="out guess"><summary><b>What will it print?</b> Guess, then open the answer.</summary><pre><code>A normal week
   watered 240 min, window open 47 h, tank 2.4 l, soil 58%
   too dry: 0 h, too hot: 0 h, alarm: none
 The soil sensor breaks on day 3
@@ -120,46 +121,47 @@ The hose comes off on day 2
   too dry: 110 h, too hot: 0 h, alarm: day 2, 17:00: no water arrives (tank or hose?)
 Three weeks of holiday
   watered 360 min, window open 140 h, tank 0.0 l, soil 0%
-  too dry: 250 h, too hot: 0 h, alarm: day 11, 10:00: no water arrives (tank or hose?)</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Challenge 1: the tank does not last for three weeks. How large must it be? Challenge 2: water only in the early morning, because less evaporates. Challenge 3: let the alarm end by itself when the sensor delivers good values for an hour. Master check: build it in Wokwi or with real parts, and send the report with MQTT.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Why is the logic separate from the hardware?</legend><div class="opts"><button type="button" data-j="0">It can be tested without any parts</button><button type="button" data-j="1">It looks more complicated</button><button type="button" data-j="2">Chips demand it</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. The moisture does not rise after watering. What does the device do?</legend><div class="opts"><button type="button" data-j="0">It keeps pumping</button><button type="button" data-j="1">It stops and raises an alarm</button><button type="button" data-j="2">It restarts for ever</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What is the safe state of the pump?</legend><div class="opts"><button type="button" data-j="0">On</button><button type="button" data-j="1">Off</button><button type="button" data-j="2">Half</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">This is the last lesson on this path for now.</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/iot-fleet/"><small>Previous</small>From one device to ten thousand</a><a class="nx" href="/paths/iot/"><small>Finished</small>Back to the roadmap</a></nav></article><aside style="--c:var(--iot)"><div class="box"><h3>IoT and electronics</h3><ol class="toc"><li class=""><a href="/lessons/iot-electricity/">Electricity in one lesson</a></li><li class=""><a href="/lessons/iot-first-circuit/">Your first microcontroller</a></li><li class=""><a href="/lessons/iot-sensors/">Sensors: measuring the world</a></li><li class=""><a href="/lessons/iot-responsive-code/">Code that never sleeps</a></li><li class=""><a href="/lessons/iot-buses/">How chips talk: I2C, SPI and UART</a></li><li class=""><a href="/lessons/iot-mqtt/">Going online with MQTT</a></li><li class=""><a href="/lessons/iot-control/">Control: keep it warm, keep it steady</a></li><li class=""><a href="/lessons/iot-power-radio/">Years on one battery: power and radio</a></li><li class=""><a href="/lessons/iot-security/">Secure devices and updates</a></li><li class=""><a href="/lessons/iot-fleet/">From one device to ten thousand</a></li><li class="cur"><a href="/lessons/iot-project-greenhouse/" aria-current="page">Master project: a smart greenhouse</a></li></ol></div></aside></div></div></main>
+  too dry: 250 h, too hot: 0 h, alarm: day 11, 10:00: no water arrives (tank or hose?)</code></pre></details></section><section id="try"><section class="try"><h2>Try it yourself</h2><p class="task">Challenge 1: the tank does not last for three weeks. How large must it be? Challenge 2: water only in the early morning, because less evaporates. Challenge 3: let the alarm end by itself when the sensor delivers good values for an hour. Master check: build it in Wokwi or with real parts, and send the report with MQTT.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Why is the logic separate from the hardware?</legend><div class="opts"><button type="button" data-j="0">It can be tested without any parts</button><button type="button" data-j="1">It looks more complicated</button><button type="button" data-j="2">Chips demand it</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. The moisture does not rise after watering. What does the device do?</legend><div class="opts"><button type="button" data-j="0">It keeps pumping</button><button type="button" data-j="1">It stops and raises an alarm</button><button type="button" data-j="2">It restarts for ever</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What is the safe state of the pump?</legend><div class="opts"><button type="button" data-j="0">On</button><button type="button" data-j="1">Off</button><button type="button" data-j="2">Half</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">This is the last lesson on this path.</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/iot-fleet/"><small>Previous</small>From one device to ten thousand</a><a class="nx" href="/paths/iot/"><small>Finished</small>Back to the roadmap</a></nav></article><aside style="--c:var(--iot)"><div class="box"><h3>IoT and electronics</h3><ol class="toc"><li class=""><a href="/lessons/iot-electricity/">Electricity in one lesson</a></li><li class=""><a href="/lessons/iot-first-circuit/">Your first microcontroller</a></li><li class=""><a href="/lessons/iot-sensors/">Sensors: measuring the world</a></li><li class=""><a href="/lessons/iot-responsive-code/">Code that never sleeps</a></li><li class=""><a href="/lessons/iot-buses/">How chips talk: I2C, SPI and UART</a></li><li class=""><a href="/lessons/iot-mqtt/">Going online with MQTT</a></li><li class=""><a href="/lessons/iot-control/">Control: keep it warm, keep it steady</a></li><li class=""><a href="/lessons/iot-power-radio/">Years on one battery: power and radio</a></li><li class=""><a href="/lessons/iot-security/">Secure devices and updates</a></li><li class=""><a href="/lessons/iot-fleet/">From one device to ten thousand</a></li><li class="cur"><a href="/lessons/iot-project-greenhouse/" aria-current="page">Master project: a smart greenhouse</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
   <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
   <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=13"></script>
-<script src="/js/content/languages.js?v=13"></script>
-<script src="/js/content/lessons-start.js?v=13"></script>
-<script src="/js/content/lessons-html.js?v=13"></script>
-<script src="/js/content/lessons-css.js?v=13"></script>
-<script src="/js/content/lessons-js.js?v=13"></script>
-<script src="/js/content/lessons-python.js?v=13"></script>
-<script src="/js/content/lessons-sql.js?v=13"></script>
-<script src="/js/content/lessons-mobile.js?v=13"></script>
-<script src="/js/content/lessons-ai.js?v=13"></script>
-<script src="/js/content/lessons-web-tools.js?v=13"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
-<script src="/js/content/lessons-ai-tools.js?v=13"></script>
-<script src="/js/content/lessons-systems.js?v=13"></script>
-<script src="/js/content/lessons-cs.js?v=13"></script>
-<script src="/js/content/lessons-net.js?v=13"></script>
-<script src="/js/content/lessons-linux.js?v=13"></script>
-<script src="/js/content/lessons-sec.js?v=13"></script>
-<script src="/js/content/lessons-cloud.js?v=13"></script>
-<script src="/js/content/lessons-devops.js?v=13"></script>
-<script src="/js/content/lessons-db.js?v=13"></script>
-<script src="/js/content/lessons-data.js?v=13"></script>
-<script src="/js/content/lessons-test.js?v=13"></script>
-<script src="/js/content/lessons-ux.js?v=13"></script>
-<script src="/js/content/lessons-game.js?v=13"></script>
-<script src="/js/content/lessons-iot.js?v=13"></script>
-<script src="/js/content/lessons-chain.js?v=13"></script>
-<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
-<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
-<script src="/js/content/lessons-pro-ai.js?v=13"></script>
-<script src="/js/content/lessons-pro-systems.js?v=13"></script>
-<script src="/js/content/az.js?v=13"></script>
-<script src="/js/core.js?v=13"></script>
-<script src="/js/runner.js?v=13"></script>
-<script src="/js/app.js?v=13"></script>
+<script src="/js/content/tracks.js?v=14"></script>
+<script src="/js/content/languages.js?v=14"></script>
+<script src="/js/content/lessons-start.js?v=14"></script>
+<script src="/js/content/lessons-html.js?v=14"></script>
+<script src="/js/content/lessons-css.js?v=14"></script>
+<script src="/js/content/lessons-js.js?v=14"></script>
+<script src="/js/content/lessons-python.js?v=14"></script>
+<script src="/js/content/lessons-sql.js?v=14"></script>
+<script src="/js/content/lessons-mobile.js?v=14"></script>
+<script src="/js/content/lessons-ai.js?v=14"></script>
+<script src="/js/content/lessons-web-tools.js?v=14"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=14"></script>
+<script src="/js/content/lessons-ai-tools.js?v=14"></script>
+<script src="/js/content/lessons-systems.js?v=14"></script>
+<script src="/js/content/lessons-cs.js?v=14"></script>
+<script src="/js/content/lessons-net.js?v=14"></script>
+<script src="/js/content/lessons-linux.js?v=14"></script>
+<script src="/js/content/lessons-sec.js?v=14"></script>
+<script src="/js/content/lessons-cloud.js?v=14"></script>
+<script src="/js/content/lessons-devops.js?v=14"></script>
+<script src="/js/content/lessons-db.js?v=14"></script>
+<script src="/js/content/lessons-data.js?v=14"></script>
+<script src="/js/content/lessons-test.js?v=14"></script>
+<script src="/js/content/lessons-ux.js?v=14"></script>
+<script src="/js/content/lessons-game.js?v=14"></script>
+<script src="/js/content/lessons-iot.js?v=14"></script>
+<script src="/js/content/lessons-chain.js?v=14"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=14"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=14"></script>
+<script src="/js/content/lessons-pro-ai.js?v=14"></script>
+<script src="/js/content/lessons-pro-systems.js?v=14"></script>
+<script src="/js/content/az.js?v=14"></script>
+<script src="/js/core.js?v=14"></script>
+<script src="/js/runner.js?v=14"></script>
+<script src="/js/space.js?v=14"></script>
+<script src="/js/app.js?v=14"></script>
 </body>
 </html>

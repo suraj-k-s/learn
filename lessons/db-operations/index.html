@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Looking after a database: migrations and backups · TechPath</title>
-<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners pick a planet on an interactive star map, follow its steps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
 <meta name="description" content="Change tables without losing data, restore after a mistake, and give each app only the rights it needs.">
 <link rel="canonical" href="https://learn.surajks.com/lessons/db-operations/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=14">
 </head>
 <body>
 <header class="top">
@@ -37,12 +37,13 @@
     <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
     <div id="results" class="results" hidden></div>
   </div>
+  <a class="gauge" id="gauge" href="/paths/" aria-label="Lessons done. See all paths"><b>0</b></a>
 </header>
-<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--db)"><div class="wrap"><p class="crumb"><a href="/paths/databases/">Databases</a> / Step 6: NoSQL, operations and scaling</p><h1>Looking after a database: migrations and backups</h1><p class="lede">Change tables without losing data, restore after a mistake, and give each app only the rights it needs.</p><p class="meta">15 min · Lesson 11 of 13 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--db)"><section><h2>The idea</h2><p>A database lives longer than any app. Three habits keep it healthy:</p>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--db)"><div class="wrap"><p class="crumb"><a href="/paths/databases/">Databases</a> / Step 6: NoSQL, operations and scaling</p><h1>Looking after a database: migrations and backups</h1><p class="lede">Change tables without losing data, restore after a mistake, and give each app only the rights it needs.</p><p class="meta">15 min · Lesson 11 of 13 on this path</p></div></section><div class="stages" style="--c:var(--db)"><div class="scroll" role="group" aria-label="Parts of this lesson"><button type="button" data-part="idea">Idea</button><button type="button" data-part="real">Real life</button><button type="button" data-part="keys">Remember</button><button type="button" data-part="code">Code</button><button type="button" data-part="try">Try it</button><button type="button" data-part="quiz">Quiz</button></div></div><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--db)"><section id="idea"><h2>The idea</h2><p>A database lives longer than any app. Three habits keep it healthy:</p>
 <ul><li><b>Migrations</b>: each change of the schema is a small numbered script, kept in Git. The database remembers which ones have run, so every copy ends up the same.</li>
 <li><b>Backups</b>: regular, automatic, in another place, and <b>tested</b>. Large databases also save the change log, so you can go back to an exact minute.</li>
 <li><b>Least privilege</b>: the web app may read and write its own tables. It may not drop them. People get their own accounts.</li></ul>
-<p>Opening a connection is slow, so apps share a small group of open ones: a <b>connection pool</b>.</p></section><section class="analogy"><h2>Real-life example: Renovating a hotel that is open</h2><p>You do not tear the building down. You renovate floor by floor, tick off each step on a list, and keep the old keys until every guest has a new one. And there is a photo of every room, in case something must go back to how it was.</p></section><section><h2>Remember</h2><ul class="keys"><li>Never change production tables by hand. Write a migration and try it on a copy first.</li><li>Before a dangerous UPDATE or DELETE, run the same WHERE with SELECT COUNT(*).</li><li>Add a column first, fill it, use it, and remove the old one later. The app keeps running.</li><li>Restore a backup regularly, and measure how long it takes.</li><li>Always use parameters in queries. See <a href="/lessons/sec-web-attacks/">Web attacks</a>.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Migrations, a mistake, and a rescue</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> sqlite3
+<p>Opening a connection is slow, so apps share a small group of open ones: a <b>connection pool</b>.</p></section><section class="analogy" id="real"><h2>Real-life example: Renovating a hotel that is open</h2><p>You do not tear the building down. You renovate floor by floor, tick off each step on a list, and keep the old keys until every guest has a new one. And there is a photo of every room, in case something must go back to how it was.</p></section><section id="keys"><h2>Remember</h2><ul class="keys"><li>Never change production tables by hand. Write a migration and try it on a copy first.</li><li>Before a dangerous UPDATE or DELETE, run the same WHERE with SELECT COUNT(*).</li><li>Add a column first, fill it, use it, and remove the old one later. The app keeps running.</li><li>Restore a backup regularly, and measure how long it takes.</li><li>Always use parameters in queries. See <a href="/lessons/sec-web-attacks/">Web attacks</a>.</li></ul></section><section id="code"><h2>The code</h2><div class="code"><div class="codebar"><span>Migrations, a mistake, and a rescue</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> sqlite3
 
 MIGRATIONS = [
     (<i class="s">&quot;001 create customers&quot;</i>, <i class="s">&quot;create table customers (id integer primary key, name text not null);&quot;</i>),
@@ -93,7 +94,7 @@ backup.backup(db)                                      <i class="c"># restore</i
         <i class="k">print</i>(<i class="s">&quot;Stopped:&quot;</i>, error)
 
 careful_delete(<i class="s">&quot;name like ?&quot;</i>, (<i class="s">&quot;%&quot;</i>,), expected=<i class="n">1</i>)
-careful_delete(<i class="s">&quot;name = ?&quot;</i>, (<i class="s">&quot;Ben&quot;</i>,), expected=<i class="n">1</i>)</code></pre></div><div class="out"><span>Output</span><pre><code>First run
+careful_delete(<i class="s">&quot;name = ?&quot;</i>, (<i class="s">&quot;Ben&quot;</i>,), expected=<i class="n">1</i>)</code></pre></div><details class="out guess"><summary><b>What will it print?</b> Guess, then open the answer.</summary><pre><code>First run
   ran 001 create customers
   ran 002 add email
   ran 003 unique email
@@ -103,46 +104,47 @@ Backup has 3 customers
 Deleted by mistake: 3
 After the restore: [&#39;Anu&#39;, &#39;Ben&#39;, &#39;Chitra&#39;]
 Stopped: 3 rows instead of 1, undone
-Deleted 1</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Write migration 004 that adds a &quot;city&quot; column with the default value &#39;unknown&#39;, and run migrate(db) again. Only the new one should run.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What is a migration?</legend><div class="opts"><button type="button" data-j="0">Moving to another country</button><button type="button" data-j="1">A numbered script that changes the schema</button><button type="button" data-j="2">A type of index</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. When do you know that a backup works?</legend><div class="opts"><button type="button" data-j="0">When the file exists</button><button type="button" data-j="1">After you have restored it</button><button type="button" data-j="2">After a year</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Which rights should the web app&#39;s database user have?</legend><div class="opts"><button type="button" data-j="0">All rights, to be safe</button><button type="button" data-j="1">Only what the app needs</button><button type="button" data-j="2">None</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Scaling: copies, shards and CAP</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/db-nosql/"><small>Previous</small>NoSQL: documents, keys, graphs and vectors</a><a class="nx" href="/lessons/db-scaling/"><small>Next</small>Scaling: copies, shards and CAP</a></nav></article><aside style="--c:var(--db)"><div class="box"><h3>Databases</h3><ol class="toc"><li class=""><a href="/lessons/sql-select/">Databases and SQL: asking questions</a></li><li class=""><a href="/lessons/sql-filter-group/">Sorting, counting and grouping</a></li><li class=""><a href="/lessons/db-tables-keys/">Tables, keys and relationships</a></li><li class=""><a href="/lessons/db-joins/">Joins: bring tables together</a></li><li class=""><a href="/lessons/db-normal-forms/">Good table design: say everything once</a></li><li class=""><a href="/lessons/db-advanced-queries/">Powerful queries: CTEs and window functions</a></li><li class=""><a href="/lessons/db-transactions/">Transactions: all or nothing</a></li><li class=""><a href="/lessons/db-indexes/">Indexes: from slow to instant</a></li><li class=""><a href="/lessons/db-inside/">Inside a database: logs, pages and B-trees</a></li><li class=""><a href="/lessons/db-nosql/">NoSQL: documents, keys, graphs and vectors</a></li><li class="cur"><a href="/lessons/db-operations/" aria-current="page">Looking after a database: migrations and backups</a></li><li class=""><a href="/lessons/db-scaling/">Scaling: copies, shards and CAP</a></li><li class=""><a href="/lessons/db-project-shop/">Master project: a database for an online shop</a></li></ol></div></aside></div></div></main>
+Deleted 1</code></pre></details></section><section id="try"><section class="try"><h2>Try it yourself</h2><p class="task">Write migration 004 that adds a &quot;city&quot; column with the default value &#39;unknown&#39;, and run migrate(db) again. Only the new one should run.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What is a migration?</legend><div class="opts"><button type="button" data-j="0">Moving to another country</button><button type="button" data-j="1">A numbered script that changes the schema</button><button type="button" data-j="2">A type of index</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. When do you know that a backup works?</legend><div class="opts"><button type="button" data-j="0">When the file exists</button><button type="button" data-j="1">After you have restored it</button><button type="button" data-j="2">After a year</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Which rights should the web app&#39;s database user have?</legend><div class="opts"><button type="button" data-j="0">All rights, to be safe</button><button type="button" data-j="1">Only what the app needs</button><button type="button" data-j="2">None</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><a class="btn next" href="/lessons/db-scaling/" hidden>Next lesson</a><span class="muted">Next up: Scaling: copies, shards and CAP</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/db-nosql/"><small>Previous</small>NoSQL: documents, keys, graphs and vectors</a><a class="nx" href="/lessons/db-scaling/"><small>Next</small>Scaling: copies, shards and CAP</a></nav></article><aside style="--c:var(--db)"><div class="box"><h3>Databases</h3><ol class="toc"><li class=""><a href="/lessons/sql-select/">Databases and SQL: asking questions</a></li><li class=""><a href="/lessons/sql-filter-group/">Sorting, counting and grouping</a></li><li class=""><a href="/lessons/db-tables-keys/">Tables, keys and relationships</a></li><li class=""><a href="/lessons/db-joins/">Joins: bring tables together</a></li><li class=""><a href="/lessons/db-normal-forms/">Good table design: say everything once</a></li><li class=""><a href="/lessons/db-advanced-queries/">Powerful queries: CTEs and window functions</a></li><li class=""><a href="/lessons/db-transactions/">Transactions: all or nothing</a></li><li class=""><a href="/lessons/db-indexes/">Indexes: from slow to instant</a></li><li class=""><a href="/lessons/db-inside/">Inside a database: logs, pages and B-trees</a></li><li class=""><a href="/lessons/db-nosql/">NoSQL: documents, keys, graphs and vectors</a></li><li class="cur"><a href="/lessons/db-operations/" aria-current="page">Looking after a database: migrations and backups</a></li><li class=""><a href="/lessons/db-scaling/">Scaling: copies, shards and CAP</a></li><li class=""><a href="/lessons/db-project-shop/">Master project: a database for an online shop</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
   <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
   <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=13"></script>
-<script src="/js/content/languages.js?v=13"></script>
-<script src="/js/content/lessons-start.js?v=13"></script>
-<script src="/js/content/lessons-html.js?v=13"></script>
-<script src="/js/content/lessons-css.js?v=13"></script>
-<script src="/js/content/lessons-js.js?v=13"></script>
-<script src="/js/content/lessons-python.js?v=13"></script>
-<script src="/js/content/lessons-sql.js?v=13"></script>
-<script src="/js/content/lessons-mobile.js?v=13"></script>
-<script src="/js/content/lessons-ai.js?v=13"></script>
-<script src="/js/content/lessons-web-tools.js?v=13"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
-<script src="/js/content/lessons-ai-tools.js?v=13"></script>
-<script src="/js/content/lessons-systems.js?v=13"></script>
-<script src="/js/content/lessons-cs.js?v=13"></script>
-<script src="/js/content/lessons-net.js?v=13"></script>
-<script src="/js/content/lessons-linux.js?v=13"></script>
-<script src="/js/content/lessons-sec.js?v=13"></script>
-<script src="/js/content/lessons-cloud.js?v=13"></script>
-<script src="/js/content/lessons-devops.js?v=13"></script>
-<script src="/js/content/lessons-db.js?v=13"></script>
-<script src="/js/content/lessons-data.js?v=13"></script>
-<script src="/js/content/lessons-test.js?v=13"></script>
-<script src="/js/content/lessons-ux.js?v=13"></script>
-<script src="/js/content/lessons-game.js?v=13"></script>
-<script src="/js/content/lessons-iot.js?v=13"></script>
-<script src="/js/content/lessons-chain.js?v=13"></script>
-<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
-<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
-<script src="/js/content/lessons-pro-ai.js?v=13"></script>
-<script src="/js/content/lessons-pro-systems.js?v=13"></script>
-<script src="/js/content/az.js?v=13"></script>
-<script src="/js/core.js?v=13"></script>
-<script src="/js/runner.js?v=13"></script>
-<script src="/js/app.js?v=13"></script>
+<script src="/js/content/tracks.js?v=14"></script>
+<script src="/js/content/languages.js?v=14"></script>
+<script src="/js/content/lessons-start.js?v=14"></script>
+<script src="/js/content/lessons-html.js?v=14"></script>
+<script src="/js/content/lessons-css.js?v=14"></script>
+<script src="/js/content/lessons-js.js?v=14"></script>
+<script src="/js/content/lessons-python.js?v=14"></script>
+<script src="/js/content/lessons-sql.js?v=14"></script>
+<script src="/js/content/lessons-mobile.js?v=14"></script>
+<script src="/js/content/lessons-ai.js?v=14"></script>
+<script src="/js/content/lessons-web-tools.js?v=14"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=14"></script>
+<script src="/js/content/lessons-ai-tools.js?v=14"></script>
+<script src="/js/content/lessons-systems.js?v=14"></script>
+<script src="/js/content/lessons-cs.js?v=14"></script>
+<script src="/js/content/lessons-net.js?v=14"></script>
+<script src="/js/content/lessons-linux.js?v=14"></script>
+<script src="/js/content/lessons-sec.js?v=14"></script>
+<script src="/js/content/lessons-cloud.js?v=14"></script>
+<script src="/js/content/lessons-devops.js?v=14"></script>
+<script src="/js/content/lessons-db.js?v=14"></script>
+<script src="/js/content/lessons-data.js?v=14"></script>
+<script src="/js/content/lessons-test.js?v=14"></script>
+<script src="/js/content/lessons-ux.js?v=14"></script>
+<script src="/js/content/lessons-game.js?v=14"></script>
+<script src="/js/content/lessons-iot.js?v=14"></script>
+<script src="/js/content/lessons-chain.js?v=14"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=14"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=14"></script>
+<script src="/js/content/lessons-pro-ai.js?v=14"></script>
+<script src="/js/content/lessons-pro-systems.js?v=14"></script>
+<script src="/js/content/az.js?v=14"></script>
+<script src="/js/core.js?v=14"></script>
+<script src="/js/runner.js?v=14"></script>
+<script src="/js/space.js?v=14"></script>
+<script src="/js/app.js?v=14"></script>
 </body>
 </html>

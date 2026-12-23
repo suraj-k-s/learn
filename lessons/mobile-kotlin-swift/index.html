@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kotlin and Swift side by side · TechPath</title>
-<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners pick a planet on an interactive star map, follow its steps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
 <meta name="description" content="Kotlin builds native Android apps and Swift builds native iPhone apps. They are surprisingly alike.">
 <link rel="canonical" href="https://learn.surajks.com/lessons/mobile-kotlin-swift/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=14">
 </head>
 <body>
 <header class="top">
@@ -37,12 +37,13 @@
     <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
     <div id="results" class="results" hidden></div>
   </div>
+  <a class="gauge" id="gauge" href="/paths/" aria-label="Lessons done. See all paths"><b>0</b></a>
 </header>
-<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--mob)"><div class="wrap"><p class="crumb"><a href="/paths/mobile/">Mobile apps</a> / Step 5: Kotlin and Swift</p><h1>Kotlin and Swift side by side</h1><p class="lede">Kotlin builds native Android apps and Swift builds native iPhone apps. They are surprisingly alike.</p><p class="meta">12 min · Lesson 7 of 15 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--mob)"><section><h2>The idea</h2><p>When an app needs top speed or the newest phone features, teams build <b>native</b> apps:</p>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--mob)"><div class="wrap"><p class="crumb"><a href="/paths/mobile/">Mobile apps</a> / Step 5: Kotlin and Swift</p><h1>Kotlin and Swift side by side</h1><p class="lede">Kotlin builds native Android apps and Swift builds native iPhone apps. They are surprisingly alike.</p><p class="meta">12 min · Lesson 7 of 15 on this path</p></div></section><div class="stages" style="--c:var(--mob)"><div class="scroll" role="group" aria-label="Parts of this lesson"><button type="button" data-part="idea">Idea</button><button type="button" data-part="real">Real life</button><button type="button" data-part="keys">Remember</button><button type="button" data-part="code">Code</button><button type="button" data-part="try">Try it</button><button type="button" data-part="quiz">Quiz</button></div></div><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--mob)"><section id="idea"><h2>The idea</h2><p>When an app needs top speed or the newest phone features, teams build <b>native</b> apps:</p>
 <ul><li><b>Kotlin</b> for Android, built in <b>Android Studio</b> (free, on any computer). Google recommends it over Java.</li>
 <li><b>Swift</b> for iPhone and iPad, built in <b>Xcode</b> (free, needs a Mac).</li></ul>
 <p>Look at the same program in both below. Each uses one keyword for values that never change (<code>val</code> / <code>let</code>), <code>var</code> for ones that do, values inside strings, and <code>?</code> for values that may be empty. Learn one and the other comes easily.</p>
-<p>Modern screens are written as code in both: <b>Jetpack Compose</b> on Android and <b>SwiftUI</b> on iPhone, similar to Flutter widgets.</p></section><section class="analogy"><h2>Real-life example: Two dialects</h2><p>Kotlin and Swift are like British and American English: <i>lift</i> and <i>elevator</i> mean the same thing. Here it is <code>fun</code> and <code>func</code>, <code>val</code> and <code>let</code>.</p></section><section><h2>Remember</h2><ul class="keys"><li>Kotlin: <code>val</code> (fixed), <code>var</code> (changeable), <code>println</code>.</li><li>Swift: <code>let</code> (fixed), <code>var</code> (changeable), <code>print</code>.</li><li>Android Studio works on Windows, Mac and Linux; Xcode needs a Mac.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Kotlin (Android)</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">fun</i> main() {
+<p>Modern screens are written as code in both: <b>Jetpack Compose</b> on Android and <b>SwiftUI</b> on iPhone, similar to Flutter widgets.</p></section><section class="analogy" id="real"><h2>Real-life example: Two dialects</h2><p>Kotlin and Swift are like British and American English: <i>lift</i> and <i>elevator</i> mean the same thing. Here it is <code>fun</code> and <code>func</code>, <code>val</code> and <code>let</code>.</p></section><section id="keys"><h2>Remember</h2><ul class="keys"><li>Kotlin: <code>val</code> (fixed), <code>var</code> (changeable), <code>println</code>.</li><li>Swift: <code>let</code> (fixed), <code>var</code> (changeable), <code>print</code>.</li><li>Android Studio works on Windows, Mac and Linux; Xcode needs a Mac.</li></ul></section><section id="code"><h2>The code</h2><div class="code"><div class="codebar"><span>Kotlin (Android)</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">fun</i> main() {
     <i class="k">val</i> name = <i class="s">&quot;Riya&quot;</i>
     <i class="k">var</i> tasks = <i class="n">3</i>
     tasks += <i class="n">1</i>
@@ -52,9 +53,9 @@
     <i class="k">for</i> (fruit <i class="k">in</i> fruits) {
         <i class="k">println</i>(<i class="s">&quot;I like $fruit&quot;</i>)
     }
-}</code></pre></div><div class="out"><span>Output</span><pre><code>Riya has 4 tasks
+}</code></pre></div><details class="out guess"><summary><b>What will it print?</b> Guess, then open the answer.</summary><pre><code>Riya has 4 tasks
 I like mango
-I like banana</code></pre></div><div class="code"><div class="codebar"><span>Swift (iPhone)</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">let</i> name = <i class="s">&quot;Riya&quot;</i>
+I like banana</code></pre></details><div class="code"><div class="codebar"><span>Swift (iPhone)</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">let</i> name = <i class="s">&quot;Riya&quot;</i>
 <i class="k">var</i> tasks = <i class="n">3</i>
 tasks += <i class="n">1</i>
 <i class="k">print</i>(<i class="s">&quot;\(name) has \(tasks) tasks&quot;</i>)
@@ -62,48 +63,49 @@ tasks += <i class="n">1</i>
 <i class="k">let</i> fruits = [<i class="s">&quot;mango&quot;</i>, <i class="s">&quot;banana&quot;</i>]
 <i class="k">for</i> fruit <i class="k">in</i> fruits {
     <i class="k">print</i>(<i class="s">&quot;I like \(fruit)&quot;</i>)
-}</code></pre></div><div class="out"><span>Output</span><pre><code>Riya has 4 tasks
+}</code></pre></div><details class="out guess"><summary><b>What will it print?</b> Guess, then open the answer.</summary><pre><code>Riya has 4 tasks
 I like mango
-I like banana</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Paste the Kotlin code into the Kotlin Playground and run it. Add a third fruit and print how many fruits there are with fruits.size.</p><p>Kotlin needs its own tools, so it cannot run on this page. This playground is free and runs in your browser.</p><div class="ext"><button class="btn line copyall" type="button">Copy the code</button><a class="btn" href="https://play.kotlinlang.org/" target="_blank" rel="noopener">Open Kotlin Playground</a></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Which language do you use for native iPhone apps?</legend><div class="opts"><button type="button" data-j="0">Kotlin</button><button type="button" data-j="1">Swift</button><button type="button" data-j="2">Dart</button><button type="button" data-j="3">SQL</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. In Kotlin, val means...</legend><div class="opts"><button type="button" data-j="0">A value that cannot be reassigned</button><button type="button" data-j="1">A loop</button><button type="button" data-j="2">A function</button><button type="button" data-j="3">A list</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What do you need to build iPhone apps with Xcode?</legend><div class="opts"><button type="button" data-j="0">A Windows PC</button><button type="button" data-j="1">A Mac</button><button type="button" data-j="2">An Android phone</button><button type="button" data-j="3">Nothing</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Apps and data: APIs and saving on the phone</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/mobile-flutter-first-app/"><small>Previous</small>Flutter: your first app</a><a class="nx" href="/lessons/mobile-data/"><small>Next</small>Apps and data: APIs and saving on the phone</a></nav></article><aside style="--c:var(--mob)"><div class="box"><h3>Mobile apps</h3><ol class="toc"><li class=""><a href="/lessons/mobile-how-apps-work/">How mobile apps work</a></li><li class=""><a href="/lessons/js-basics/">JavaScript basics: values and variables</a></li><li class=""><a href="/lessons/js-decisions-loops/">Decisions and loops</a></li><li class=""><a href="/lessons/js-functions/">Functions: reusable code</a></li><li class=""><a href="/lessons/mobile-dart-basics/">Dart basics</a></li><li class=""><a href="/lessons/mobile-flutter-first-app/">Flutter: your first app</a></li><li class="cur"><a href="/lessons/mobile-kotlin-swift/" aria-current="page">Kotlin and Swift side by side</a></li><li class=""><a href="/lessons/mobile-data/">Apps and data: APIs and saving on the phone</a></li><li class=""><a href="/lessons/mobile-publish/">Publishing your app</a></li><li class=""><a href="/lessons/mobile-architecture/">App architecture: layers and state</a></li><li class=""><a href="/lessons/mobile-offline-sync/">Offline first: save now, send later</a></li><li class=""><a href="/lessons/mobile-device-features/">Camera, location and notifications: ask politely</a></li><li class=""><a href="/lessons/mobile-performance/">Smooth apps: 16 milliseconds per picture</a></li><li class=""><a href="/lessons/mobile-quality-release/">Tests, crashes and careful releases</a></li><li class=""><a href="/lessons/mobile-project-expenses/">Master project: an expense app</a></li></ol></div></aside></div></div></main>
+I like banana</code></pre></details></section><section id="try"><section class="try"><h2>Try it yourself</h2><p class="task">Paste the Kotlin code into the Kotlin Playground and run it. Add a third fruit and print how many fruits there are with fruits.size.</p><p>Kotlin needs its own tools, so it cannot run on this page. This playground is free and runs in your browser.</p><div class="ext"><button class="btn line copyall" type="button">Copy the code</button><a class="btn" href="https://play.kotlinlang.org/" target="_blank" rel="noopener">Open Kotlin Playground</a></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Which language do you use for native iPhone apps?</legend><div class="opts"><button type="button" data-j="0">Kotlin</button><button type="button" data-j="1">Swift</button><button type="button" data-j="2">Dart</button><button type="button" data-j="3">SQL</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. In Kotlin, val means...</legend><div class="opts"><button type="button" data-j="0">A value that cannot be reassigned</button><button type="button" data-j="1">A loop</button><button type="button" data-j="2">A function</button><button type="button" data-j="3">A list</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What do you need to build iPhone apps with Xcode?</legend><div class="opts"><button type="button" data-j="0">A Windows PC</button><button type="button" data-j="1">A Mac</button><button type="button" data-j="2">An Android phone</button><button type="button" data-j="3">Nothing</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><a class="btn next" href="/lessons/mobile-data/" hidden>Next lesson</a><span class="muted">Next up: Apps and data: APIs and saving on the phone</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/mobile-flutter-first-app/"><small>Previous</small>Flutter: your first app</a><a class="nx" href="/lessons/mobile-data/"><small>Next</small>Apps and data: APIs and saving on the phone</a></nav></article><aside style="--c:var(--mob)"><div class="box"><h3>Mobile apps</h3><ol class="toc"><li class=""><a href="/lessons/mobile-how-apps-work/">How mobile apps work</a></li><li class=""><a href="/lessons/js-basics/">JavaScript basics: values and variables</a></li><li class=""><a href="/lessons/js-decisions-loops/">Decisions and loops</a></li><li class=""><a href="/lessons/js-functions/">Functions: reusable code</a></li><li class=""><a href="/lessons/mobile-dart-basics/">Dart basics</a></li><li class=""><a href="/lessons/mobile-flutter-first-app/">Flutter: your first app</a></li><li class="cur"><a href="/lessons/mobile-kotlin-swift/" aria-current="page">Kotlin and Swift side by side</a></li><li class=""><a href="/lessons/mobile-data/">Apps and data: APIs and saving on the phone</a></li><li class=""><a href="/lessons/mobile-publish/">Publishing your app</a></li><li class=""><a href="/lessons/mobile-architecture/">App architecture: layers and state</a></li><li class=""><a href="/lessons/mobile-offline-sync/">Offline first: save now, send later</a></li><li class=""><a href="/lessons/mobile-device-features/">Camera, location and notifications: ask politely</a></li><li class=""><a href="/lessons/mobile-performance/">Smooth apps: 16 milliseconds per picture</a></li><li class=""><a href="/lessons/mobile-quality-release/">Tests, crashes and careful releases</a></li><li class=""><a href="/lessons/mobile-project-expenses/">Master project: an expense app</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
   <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
   <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=13"></script>
-<script src="/js/content/languages.js?v=13"></script>
-<script src="/js/content/lessons-start.js?v=13"></script>
-<script src="/js/content/lessons-html.js?v=13"></script>
-<script src="/js/content/lessons-css.js?v=13"></script>
-<script src="/js/content/lessons-js.js?v=13"></script>
-<script src="/js/content/lessons-python.js?v=13"></script>
-<script src="/js/content/lessons-sql.js?v=13"></script>
-<script src="/js/content/lessons-mobile.js?v=13"></script>
-<script src="/js/content/lessons-ai.js?v=13"></script>
-<script src="/js/content/lessons-web-tools.js?v=13"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
-<script src="/js/content/lessons-ai-tools.js?v=13"></script>
-<script src="/js/content/lessons-systems.js?v=13"></script>
-<script src="/js/content/lessons-cs.js?v=13"></script>
-<script src="/js/content/lessons-net.js?v=13"></script>
-<script src="/js/content/lessons-linux.js?v=13"></script>
-<script src="/js/content/lessons-sec.js?v=13"></script>
-<script src="/js/content/lessons-cloud.js?v=13"></script>
-<script src="/js/content/lessons-devops.js?v=13"></script>
-<script src="/js/content/lessons-db.js?v=13"></script>
-<script src="/js/content/lessons-data.js?v=13"></script>
-<script src="/js/content/lessons-test.js?v=13"></script>
-<script src="/js/content/lessons-ux.js?v=13"></script>
-<script src="/js/content/lessons-game.js?v=13"></script>
-<script src="/js/content/lessons-iot.js?v=13"></script>
-<script src="/js/content/lessons-chain.js?v=13"></script>
-<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
-<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
-<script src="/js/content/lessons-pro-ai.js?v=13"></script>
-<script src="/js/content/lessons-pro-systems.js?v=13"></script>
-<script src="/js/content/az.js?v=13"></script>
-<script src="/js/core.js?v=13"></script>
-<script src="/js/runner.js?v=13"></script>
-<script src="/js/app.js?v=13"></script>
+<script src="/js/content/tracks.js?v=14"></script>
+<script src="/js/content/languages.js?v=14"></script>
+<script src="/js/content/lessons-start.js?v=14"></script>
+<script src="/js/content/lessons-html.js?v=14"></script>
+<script src="/js/content/lessons-css.js?v=14"></script>
+<script src="/js/content/lessons-js.js?v=14"></script>
+<script src="/js/content/lessons-python.js?v=14"></script>
+<script src="/js/content/lessons-sql.js?v=14"></script>
+<script src="/js/content/lessons-mobile.js?v=14"></script>
+<script src="/js/content/lessons-ai.js?v=14"></script>
+<script src="/js/content/lessons-web-tools.js?v=14"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=14"></script>
+<script src="/js/content/lessons-ai-tools.js?v=14"></script>
+<script src="/js/content/lessons-systems.js?v=14"></script>
+<script src="/js/content/lessons-cs.js?v=14"></script>
+<script src="/js/content/lessons-net.js?v=14"></script>
+<script src="/js/content/lessons-linux.js?v=14"></script>
+<script src="/js/content/lessons-sec.js?v=14"></script>
+<script src="/js/content/lessons-cloud.js?v=14"></script>
+<script src="/js/content/lessons-devops.js?v=14"></script>
+<script src="/js/content/lessons-db.js?v=14"></script>
+<script src="/js/content/lessons-data.js?v=14"></script>
+<script src="/js/content/lessons-test.js?v=14"></script>
+<script src="/js/content/lessons-ux.js?v=14"></script>
+<script src="/js/content/lessons-game.js?v=14"></script>
+<script src="/js/content/lessons-iot.js?v=14"></script>
+<script src="/js/content/lessons-chain.js?v=14"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=14"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=14"></script>
+<script src="/js/content/lessons-pro-ai.js?v=14"></script>
+<script src="/js/content/lessons-pro-systems.js?v=14"></script>
+<script src="/js/content/az.js?v=14"></script>
+<script src="/js/core.js?v=14"></script>
+<script src="/js/runner.js?v=14"></script>
+<script src="/js/space.js?v=14"></script>
+<script src="/js/app.js?v=14"></script>
 </body>
 </html>

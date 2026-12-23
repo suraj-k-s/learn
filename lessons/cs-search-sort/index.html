@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Searching and sorting · TechPath</title>
-<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners pick a planet on an interactive star map, follow its steps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
 <meta name="description" content="The two most used jobs in computing, and the clever versions that make them fast.">
 <link rel="canonical" href="https://learn.surajks.com/lessons/cs-search-sort/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=14">
 </head>
 <body>
 <header class="top">
@@ -37,10 +37,11 @@
     <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
     <div id="results" class="results" hidden></div>
   </div>
+  <a class="gauge" id="gauge" href="/paths/" aria-label="Lessons done. See all paths"><b>0</b></a>
 </header>
-<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--cs)"><div class="wrap"><p class="crumb"><a href="/paths/cs/">Computer science basics</a> / Step 5: Recursion, searching and sorting</p><h1>Searching and sorting</h1><p class="lede">The two most used jobs in computing, and the clever versions that make them fast.</p><p class="meta">16 min · Lesson 7 of 12 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--cs)"><section><h2>The idea</h2><p><b>Linear search</b> checks every item: O(n). If the data is <b>sorted</b>, <b>binary search</b> looks at the middle and throws away half each time: O(log n).</p>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--cs)"><div class="wrap"><p class="crumb"><a href="/paths/cs/">Computer science basics</a> / Step 5: Recursion, searching and sorting</p><h1>Searching and sorting</h1><p class="lede">The two most used jobs in computing, and the clever versions that make them fast.</p><p class="meta">16 min · Lesson 7 of 12 on this path</p></div></section><div class="stages" style="--c:var(--cs)"><div class="scroll" role="group" aria-label="Parts of this lesson"><button type="button" data-part="idea">Idea</button><button type="button" data-part="real">Real life</button><button type="button" data-part="keys">Remember</button><button type="button" data-part="code">Code</button><button type="button" data-part="try">Try it</button><button type="button" data-part="quiz">Quiz</button></div></div><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--cs)"><section id="idea"><h2>The idea</h2><p><b>Linear search</b> checks every item: O(n). If the data is <b>sorted</b>, <b>binary search</b> looks at the middle and throws away half each time: O(log n).</p>
 <p>Simple sorts such as <b>bubble sort</b> compare neighbours again and again: O(n²). <b>Merge sort</b> splits the list in half, sorts each half, then merges the two sorted halves: O(n log n).</p>
-<p>In real code, use the built-in <code>sorted()</code>. It is fast and well tested. You learn sorting to understand <b>divide and conquer</b>, an idea used everywhere.</p></section><section class="analogy"><h2>Real-life example: The number guessing game</h2><p>Think of a number from 1 to 100. If I guess 50 and you say "higher", half the numbers are gone in one question. Seven guesses are always enough. That is binary search.</p></section><section><h2>Remember</h2><ul class="keys"><li>Binary search only works on sorted data.</li><li>Binary search is O(log n). Good sorting is O(n log n).</li><li>Merge sort is divide and conquer: split, solve the halves, combine.</li><li>In real projects use the built-in sort, and tell it what to sort by with a key.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Binary search and merge sort</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">def</i> binary_search(items, target):
+<p>In real code, use the built-in <code>sorted()</code>. It is fast and well tested. You learn sorting to understand <b>divide and conquer</b>, an idea used everywhere.</p></section><section class="analogy" id="real"><h2>Real-life example: The number guessing game</h2><p>Think of a number from 1 to 100. If I guess 50 and you say "higher", half the numbers are gone in one question. Seven guesses are always enough. That is binary search.</p></section><section id="keys"><h2>Remember</h2><ul class="keys"><li>Binary search only works on sorted data.</li><li>Binary search is O(log n). Good sorting is O(n log n).</li><li>Merge sort is divide and conquer: split, solve the halves, combine.</li><li>In real projects use the built-in sort, and tell it what to sort by with a key.</li></ul></section><section id="code"><h2>The code</h2><div class="code"><div class="codebar"><span>Binary search and merge sort</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">def</i> binary_search(items, target):
     low, high, steps = <i class="n">0</i>, <i class="k">len</i>(items) - <i class="n">1</i>, <i class="n">0</i>
     <i class="k">while</i> low &lt;= high:
         steps += <i class="n">1</i>
@@ -70,48 +71,49 @@ position, steps = binary_search(numbers, <i class="n">777776</i>)
 <i class="k">print</i>(<i class="s">&quot;Found at&quot;</i>, position, <i class="s">&quot;in&quot;</i>, steps, <i class="s">&quot;steps&quot;</i>)
 
 people = [(<i class="s">&quot;Anu&quot;</i>, <i class="n">31</i>), (<i class="s">&quot;Ben&quot;</i>, <i class="n">24</i>), (<i class="s">&quot;Chitra&quot;</i>, <i class="n">28</i>)]
-<i class="k">print</i>(sorted(people, key=<i class="k">lambda</i> p: p[<i class="n">1</i>]))   <i class="c"># the everyday way</i></code></pre></div><div class="out"><span>Output</span><pre><code>[3, 9, 10, 27, 38, 43, 82]
+<i class="k">print</i>(sorted(people, key=<i class="k">lambda</i> p: p[<i class="n">1</i>]))   <i class="c"># the everyday way</i></code></pre></div><details class="out guess"><summary><b>What will it print?</b> Guess, then open the answer.</summary><pre><code>[3, 9, 10, 27, 38, 43, 82]
 Found at 388888 in 18 steps
-[(&#39;Ben&#39;, 24), (&#39;Chitra&#39;, 28), (&#39;Anu&#39;, 31)]</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Search for an odd number such as 777777. What position do you get, and how many steps did it take?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What must be true before you use binary search?</legend><div class="opts"><button type="button" data-j="0">The list is short</button><button type="button" data-j="1">The list is sorted</button><button type="button" data-j="2">The list has no numbers</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. About how many steps does binary search need for a million items?</legend><div class="opts"><button type="button" data-j="0">20</button><button type="button" data-j="1">1,000</button><button type="button" data-j="2">500,000</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. How does merge sort work?</legend><div class="opts"><button type="button" data-j="0">Swaps neighbours until done</button><button type="button" data-j="1">Splits in half, sorts each half, then merges</button><button type="button" data-j="2">Picks random items</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Trees: data with branches</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/cs-recursion/"><small>Previous</small>Recursion: functions that call themselves</a><a class="nx" href="/lessons/cs-trees/"><small>Next</small>Trees: data with branches</a></nav></article><aside style="--c:var(--cs)"><div class="box"><h3>Computer science basics</h3><ol class="toc"><li class=""><a href="/lessons/cs-binary/">Binary: how computers store everything</a></li><li class=""><a href="/lessons/cs-big-o/">Big O: how fast is your code?</a></li><li class=""><a href="/lessons/cs-arrays-linked-lists/">Arrays and linked lists</a></li><li class=""><a href="/lessons/cs-stacks-queues/">Stacks and queues</a></li><li class=""><a href="/lessons/cs-hash-tables/">Hash tables: instant lookup</a></li><li class=""><a href="/lessons/cs-recursion/">Recursion: functions that call themselves</a></li><li class="cur"><a href="/lessons/cs-search-sort/" aria-current="page">Searching and sorting</a></li><li class=""><a href="/lessons/cs-trees/">Trees: data with branches</a></li><li class=""><a href="/lessons/cs-graphs/">Graphs: maps, friends and networks</a></li><li class=""><a href="/lessons/cs-dynamic-programming/">Dynamic programming: never solve it twice</a></li><li class=""><a href="/lessons/cs-problem-patterns/">Interview patterns: how to solve new problems</a></li><li class=""><a href="/lessons/cs-project-search/">Master project: build a search engine</a></li></ol></div></aside></div></div></main>
+[(&#39;Ben&#39;, 24), (&#39;Chitra&#39;, 28), (&#39;Anu&#39;, 31)]</code></pre></details></section><section id="try"><section class="try"><h2>Try it yourself</h2><p class="task">Search for an odd number such as 777777. What position do you get, and how many steps did it take?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What must be true before you use binary search?</legend><div class="opts"><button type="button" data-j="0">The list is short</button><button type="button" data-j="1">The list is sorted</button><button type="button" data-j="2">The list has no numbers</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. About how many steps does binary search need for a million items?</legend><div class="opts"><button type="button" data-j="0">20</button><button type="button" data-j="1">1,000</button><button type="button" data-j="2">500,000</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. How does merge sort work?</legend><div class="opts"><button type="button" data-j="0">Swaps neighbours until done</button><button type="button" data-j="1">Splits in half, sorts each half, then merges</button><button type="button" data-j="2">Picks random items</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><a class="btn next" href="/lessons/cs-trees/" hidden>Next lesson</a><span class="muted">Next up: Trees: data with branches</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/cs-recursion/"><small>Previous</small>Recursion: functions that call themselves</a><a class="nx" href="/lessons/cs-trees/"><small>Next</small>Trees: data with branches</a></nav></article><aside style="--c:var(--cs)"><div class="box"><h3>Computer science basics</h3><ol class="toc"><li class=""><a href="/lessons/cs-binary/">Binary: how computers store everything</a></li><li class=""><a href="/lessons/cs-big-o/">Big O: how fast is your code?</a></li><li class=""><a href="/lessons/cs-arrays-linked-lists/">Arrays and linked lists</a></li><li class=""><a href="/lessons/cs-stacks-queues/">Stacks and queues</a></li><li class=""><a href="/lessons/cs-hash-tables/">Hash tables: instant lookup</a></li><li class=""><a href="/lessons/cs-recursion/">Recursion: functions that call themselves</a></li><li class="cur"><a href="/lessons/cs-search-sort/" aria-current="page">Searching and sorting</a></li><li class=""><a href="/lessons/cs-trees/">Trees: data with branches</a></li><li class=""><a href="/lessons/cs-graphs/">Graphs: maps, friends and networks</a></li><li class=""><a href="/lessons/cs-dynamic-programming/">Dynamic programming: never solve it twice</a></li><li class=""><a href="/lessons/cs-problem-patterns/">Interview patterns: how to solve new problems</a></li><li class=""><a href="/lessons/cs-project-search/">Master project: build a search engine</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
   <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
   <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=13"></script>
-<script src="/js/content/languages.js?v=13"></script>
-<script src="/js/content/lessons-start.js?v=13"></script>
-<script src="/js/content/lessons-html.js?v=13"></script>
-<script src="/js/content/lessons-css.js?v=13"></script>
-<script src="/js/content/lessons-js.js?v=13"></script>
-<script src="/js/content/lessons-python.js?v=13"></script>
-<script src="/js/content/lessons-sql.js?v=13"></script>
-<script src="/js/content/lessons-mobile.js?v=13"></script>
-<script src="/js/content/lessons-ai.js?v=13"></script>
-<script src="/js/content/lessons-web-tools.js?v=13"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
-<script src="/js/content/lessons-ai-tools.js?v=13"></script>
-<script src="/js/content/lessons-systems.js?v=13"></script>
-<script src="/js/content/lessons-cs.js?v=13"></script>
-<script src="/js/content/lessons-net.js?v=13"></script>
-<script src="/js/content/lessons-linux.js?v=13"></script>
-<script src="/js/content/lessons-sec.js?v=13"></script>
-<script src="/js/content/lessons-cloud.js?v=13"></script>
-<script src="/js/content/lessons-devops.js?v=13"></script>
-<script src="/js/content/lessons-db.js?v=13"></script>
-<script src="/js/content/lessons-data.js?v=13"></script>
-<script src="/js/content/lessons-test.js?v=13"></script>
-<script src="/js/content/lessons-ux.js?v=13"></script>
-<script src="/js/content/lessons-game.js?v=13"></script>
-<script src="/js/content/lessons-iot.js?v=13"></script>
-<script src="/js/content/lessons-chain.js?v=13"></script>
-<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
-<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
-<script src="/js/content/lessons-pro-ai.js?v=13"></script>
-<script src="/js/content/lessons-pro-systems.js?v=13"></script>
-<script src="/js/content/az.js?v=13"></script>
-<script src="/js/core.js?v=13"></script>
-<script src="/js/runner.js?v=13"></script>
-<script src="/js/app.js?v=13"></script>
+<script src="/js/content/tracks.js?v=14"></script>
+<script src="/js/content/languages.js?v=14"></script>
+<script src="/js/content/lessons-start.js?v=14"></script>
+<script src="/js/content/lessons-html.js?v=14"></script>
+<script src="/js/content/lessons-css.js?v=14"></script>
+<script src="/js/content/lessons-js.js?v=14"></script>
+<script src="/js/content/lessons-python.js?v=14"></script>
+<script src="/js/content/lessons-sql.js?v=14"></script>
+<script src="/js/content/lessons-mobile.js?v=14"></script>
+<script src="/js/content/lessons-ai.js?v=14"></script>
+<script src="/js/content/lessons-web-tools.js?v=14"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=14"></script>
+<script src="/js/content/lessons-ai-tools.js?v=14"></script>
+<script src="/js/content/lessons-systems.js?v=14"></script>
+<script src="/js/content/lessons-cs.js?v=14"></script>
+<script src="/js/content/lessons-net.js?v=14"></script>
+<script src="/js/content/lessons-linux.js?v=14"></script>
+<script src="/js/content/lessons-sec.js?v=14"></script>
+<script src="/js/content/lessons-cloud.js?v=14"></script>
+<script src="/js/content/lessons-devops.js?v=14"></script>
+<script src="/js/content/lessons-db.js?v=14"></script>
+<script src="/js/content/lessons-data.js?v=14"></script>
+<script src="/js/content/lessons-test.js?v=14"></script>
+<script src="/js/content/lessons-ux.js?v=14"></script>
+<script src="/js/content/lessons-game.js?v=14"></script>
+<script src="/js/content/lessons-iot.js?v=14"></script>
+<script src="/js/content/lessons-chain.js?v=14"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=14"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=14"></script>
+<script src="/js/content/lessons-pro-ai.js?v=14"></script>
+<script src="/js/content/lessons-pro-systems.js?v=14"></script>
+<script src="/js/content/az.js?v=14"></script>
+<script src="/js/core.js?v=14"></script>
+<script src="/js/runner.js?v=14"></script>
+<script src="/js/space.js?v=14"></script>
+<script src="/js/app.js?v=14"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Why we test, and what kinds of tests exist · TechPath</title>
-<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners pick a planet on an interactive star map, follow its steps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
 <meta name="description" content="A test compares what should happen with what does happen. Meet the main kinds and the famous pyramid.">
 <link rel="canonical" href="https://learn.surajks.com/lessons/test-basics/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=14">
 </head>
 <body>
 <header class="top">
@@ -37,12 +37,13 @@
     <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
     <div id="results" class="results" hidden></div>
   </div>
+  <a class="gauge" id="gauge" href="/paths/" aria-label="Lessons done. See all paths"><b>0</b></a>
 </header>
-<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--test)"><div class="wrap"><p class="crumb"><a href="/paths/testing/">Software testing</a> / Step 1: Why and what we test</p><h1>Why we test, and what kinds of tests exist</h1><p class="lede">A test compares what should happen with what does happen. Meet the main kinds and the famous pyramid.</p><p class="meta">12 min · Lesson 1 of 12 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--test)"><section><h2>The idea</h2><p>A <b>bug</b> is a difference between what a program should do and what it does. <b>Testing</b> looks for such differences before the users find them. It lowers risk, but it can never prove that no bugs are left.</p>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--test)"><div class="wrap"><p class="crumb"><a href="/paths/testing/">Software testing</a> / Step 1: Why and what we test</p><h1>Why we test, and what kinds of tests exist</h1><p class="lede">A test compares what should happen with what does happen. Meet the main kinds and the famous pyramid.</p><p class="meta">12 min · Lesson 1 of 12 on this path</p></div></section><div class="stages" style="--c:var(--test)"><div class="scroll" role="group" aria-label="Parts of this lesson"><button type="button" data-part="idea">Idea</button><button type="button" data-part="real">Real life</button><button type="button" data-part="keys">Remember</button><button type="button" data-part="code">Code</button><button type="button" data-part="try">Try it</button><button type="button" data-part="quiz">Quiz</button></div></div><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--test)"><section id="idea"><h2>The idea</h2><p>A <b>bug</b> is a difference between what a program should do and what it does. <b>Testing</b> looks for such differences before the users find them. It lowers risk, but it can never prove that no bugs are left.</p>
 <p>Every test has three parts: a <b>start</b> situation, an <b>action</b>, and an <b>expected result</b>.</p>
 <ul><li><b>Unit test</b>: one small piece of code. Very fast.</li><li><b>Integration test</b>: several parts together, such as code and a database.</li><li><b>End-to-end test</b> (E2E): the whole app, used like a person would. Slow, but realistic.</li></ul>
 <p>The <b>test pyramid</b> gives the usual mix: many unit tests at the bottom, fewer integration tests, and a few E2E tests at the top.</p>
-<p>A <b>regression</b> is something that used to work and is now broken. Automated tests are the best protection against it.</p></section><section class="analogy"><h2>Real-life example: Building a car</h2><p>You test each bolt (unit), then the engine as a whole (integration), and at the end you take the car for a drive (end-to-end). If you only ever did the test drive, you would never know which bolt was loose.</p></section><section><h2>Remember</h2><ul class="keys"><li>Testing shows that bugs exist. It cannot show that there are none.</li><li>The earlier you find a bug, the cheaper it is to fix.</li><li>Let machines repeat the boring checks, and let people explore and think.</li><li>Test the most important and the riskiest parts first.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>The smallest possible test tool</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">def</i> delivery_fee(total, distance_km):
+<p>A <b>regression</b> is something that used to work and is now broken. Automated tests are the best protection against it.</p></section><section class="analogy" id="real"><h2>Real-life example: Building a car</h2><p>You test each bolt (unit), then the engine as a whole (integration), and at the end you take the car for a drive (end-to-end). If you only ever did the test drive, you would never know which bolt was loose.</p></section><section id="keys"><h2>Remember</h2><ul class="keys"><li>Testing shows that bugs exist. It cannot show that there are none.</li><li>The earlier you find a bug, the cheaper it is to fix.</li><li>Let machines repeat the boring checks, and let people explore and think.</li><li>Test the most important and the riskiest parts first.</li></ul></section><section id="code"><h2>The code</h2><div class="code"><div class="codebar"><span>The smallest possible test tool</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">def</i> delivery_fee(total, distance_km):
     <i class="s">&quot;&quot;</i><i class="s">&quot;Free from 500. Otherwise 40, plus 10 for each km after the first 5.&quot;</i><i class="s">&quot;&quot;</i>
     <i class="k">if</i> total &gt; <i class="n">500</i>:                          <i class="c"># there is a bug here!</i>
         <i class="k">return</i> <i class="n">0</i>
@@ -57,49 +58,50 @@
 check(<i class="s">&quot;small order, near&quot;</i>, delivery_fee(<i class="n">200</i>, <i class="n">3</i>), <i class="n">40</i>)
 check(<i class="s">&quot;small order, far&quot;</i>, delivery_fee(<i class="n">200</i>, <i class="n">8</i>), <i class="n">70</i>)
 check(<i class="s">&quot;large order&quot;</i>, delivery_fee(<i class="n">900</i>, <i class="n">8</i>), <i class="n">0</i>)
-check(<i class="s">&quot;exactly 500&quot;</i>, delivery_fee(<i class="n">500</i>, <i class="n">3</i>), <i class="n">0</i>)</code></pre></div><div class="out"><span>Output</span><pre><code>PASS small order, near
+check(<i class="s">&quot;exactly 500&quot;</i>, delivery_fee(<i class="n">500</i>, <i class="n">3</i>), <i class="n">0</i>)</code></pre></div><details class="out guess"><summary><b>What will it print?</b> Guess, then open the answer.</summary><pre><code>PASS small order, near
 PASS small order, far
 PASS large order
-FAIL exactly 500 - expected 0 but got 40</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Fix the bug so that all four checks pass. Then add a check for a distance of exactly 5 km.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Which tests should you have the most of?</legend><div class="opts"><button type="button" data-j="0">End-to-end tests</button><button type="button" data-j="1">Unit tests</button><button type="button" data-j="2">No tests</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. A login worked last week and is broken today. This is…</legend><div class="opts"><button type="button" data-j="0">a regression</button><button type="button" data-j="1">a feature</button><button type="button" data-j="2">a unit</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. All tests pass. What do you know?</legend><div class="opts"><button type="button" data-j="0">There are no bugs</button><button type="button" data-j="1">The things you tested work as expected</button><button type="button" data-j="2">The app is finished</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Choosing good test cases</span></div><nav class="pn" aria-label="Lesson navigation"><a class="nx" href="/lessons/test-cases/"><small>Next</small>Choosing good test cases</a></nav></article><aside style="--c:var(--test)"><div class="box"><h3>Software testing</h3><ol class="toc"><li class="cur"><a href="/lessons/test-basics/" aria-current="page">Why we test, and what kinds of tests exist</a></li><li class=""><a href="/lessons/test-cases/">Choosing good test cases</a></li><li class=""><a href="/lessons/test-bug-reports/">Bug reports that get fixed</a></li><li class=""><a href="/lessons/test-unit/">Unit tests</a></li><li class=""><a href="/lessons/test-doubles/">Mocks and fakes: test without the real world</a></li><li class=""><a href="/lessons/test-tdd/">Test-driven development</a></li><li class=""><a href="/lessons/test-integration-api/">Testing APIs and parts together</a></li><li class=""><a href="/lessons/test-ui/">Testing in a real browser</a></li><li class=""><a href="/lessons/test-performance/">Performance and load tests</a></li><li class=""><a href="/lessons/test-accessibility/">Accessibility: does it work for everyone?</a></li><li class=""><a href="/lessons/test-advanced/">Tests that find bugs you did not think of</a></li><li class=""><a href="/lessons/test-project-strategy/">Master project: a test strategy and a quality gate</a></li></ol></div></aside></div></div></main>
+FAIL exactly 500 - expected 0 but got 40</code></pre></details></section><section id="try"><section class="try"><h2>Try it yourself</h2><p class="task">Fix the bug so that all four checks pass. Then add a check for a distance of exactly 5 km.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Which tests should you have the most of?</legend><div class="opts"><button type="button" data-j="0">End-to-end tests</button><button type="button" data-j="1">Unit tests</button><button type="button" data-j="2">No tests</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. A login worked last week and is broken today. This is…</legend><div class="opts"><button type="button" data-j="0">a regression</button><button type="button" data-j="1">a feature</button><button type="button" data-j="2">a unit</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. All tests pass. What do you know?</legend><div class="opts"><button type="button" data-j="0">There are no bugs</button><button type="button" data-j="1">The things you tested work as expected</button><button type="button" data-j="2">The app is finished</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><a class="btn next" href="/lessons/test-cases/" hidden>Next lesson</a><span class="muted">Next up: Choosing good test cases</span></div><nav class="pn" aria-label="Lesson navigation"><a class="nx" href="/lessons/test-cases/"><small>Next</small>Choosing good test cases</a></nav></article><aside style="--c:var(--test)"><div class="box"><h3>Software testing</h3><ol class="toc"><li class="cur"><a href="/lessons/test-basics/" aria-current="page">Why we test, and what kinds of tests exist</a></li><li class=""><a href="/lessons/test-cases/">Choosing good test cases</a></li><li class=""><a href="/lessons/test-bug-reports/">Bug reports that get fixed</a></li><li class=""><a href="/lessons/test-unit/">Unit tests</a></li><li class=""><a href="/lessons/test-doubles/">Mocks and fakes: test without the real world</a></li><li class=""><a href="/lessons/test-tdd/">Test-driven development</a></li><li class=""><a href="/lessons/test-integration-api/">Testing APIs and parts together</a></li><li class=""><a href="/lessons/test-ui/">Testing in a real browser</a></li><li class=""><a href="/lessons/test-performance/">Performance and load tests</a></li><li class=""><a href="/lessons/test-accessibility/">Accessibility: does it work for everyone?</a></li><li class=""><a href="/lessons/test-advanced/">Tests that find bugs you did not think of</a></li><li class=""><a href="/lessons/test-project-strategy/">Master project: a test strategy and a quality gate</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
   <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
   <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=13"></script>
-<script src="/js/content/languages.js?v=13"></script>
-<script src="/js/content/lessons-start.js?v=13"></script>
-<script src="/js/content/lessons-html.js?v=13"></script>
-<script src="/js/content/lessons-css.js?v=13"></script>
-<script src="/js/content/lessons-js.js?v=13"></script>
-<script src="/js/content/lessons-python.js?v=13"></script>
-<script src="/js/content/lessons-sql.js?v=13"></script>
-<script src="/js/content/lessons-mobile.js?v=13"></script>
-<script src="/js/content/lessons-ai.js?v=13"></script>
-<script src="/js/content/lessons-web-tools.js?v=13"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
-<script src="/js/content/lessons-ai-tools.js?v=13"></script>
-<script src="/js/content/lessons-systems.js?v=13"></script>
-<script src="/js/content/lessons-cs.js?v=13"></script>
-<script src="/js/content/lessons-net.js?v=13"></script>
-<script src="/js/content/lessons-linux.js?v=13"></script>
-<script src="/js/content/lessons-sec.js?v=13"></script>
-<script src="/js/content/lessons-cloud.js?v=13"></script>
-<script src="/js/content/lessons-devops.js?v=13"></script>
-<script src="/js/content/lessons-db.js?v=13"></script>
-<script src="/js/content/lessons-data.js?v=13"></script>
-<script src="/js/content/lessons-test.js?v=13"></script>
-<script src="/js/content/lessons-ux.js?v=13"></script>
-<script src="/js/content/lessons-game.js?v=13"></script>
-<script src="/js/content/lessons-iot.js?v=13"></script>
-<script src="/js/content/lessons-chain.js?v=13"></script>
-<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
-<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
-<script src="/js/content/lessons-pro-ai.js?v=13"></script>
-<script src="/js/content/lessons-pro-systems.js?v=13"></script>
-<script src="/js/content/az.js?v=13"></script>
-<script src="/js/core.js?v=13"></script>
-<script src="/js/runner.js?v=13"></script>
-<script src="/js/app.js?v=13"></script>
+<script src="/js/content/tracks.js?v=14"></script>
+<script src="/js/content/languages.js?v=14"></script>
+<script src="/js/content/lessons-start.js?v=14"></script>
+<script src="/js/content/lessons-html.js?v=14"></script>
+<script src="/js/content/lessons-css.js?v=14"></script>
+<script src="/js/content/lessons-js.js?v=14"></script>
+<script src="/js/content/lessons-python.js?v=14"></script>
+<script src="/js/content/lessons-sql.js?v=14"></script>
+<script src="/js/content/lessons-mobile.js?v=14"></script>
+<script src="/js/content/lessons-ai.js?v=14"></script>
+<script src="/js/content/lessons-web-tools.js?v=14"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=14"></script>
+<script src="/js/content/lessons-ai-tools.js?v=14"></script>
+<script src="/js/content/lessons-systems.js?v=14"></script>
+<script src="/js/content/lessons-cs.js?v=14"></script>
+<script src="/js/content/lessons-net.js?v=14"></script>
+<script src="/js/content/lessons-linux.js?v=14"></script>
+<script src="/js/content/lessons-sec.js?v=14"></script>
+<script src="/js/content/lessons-cloud.js?v=14"></script>
+<script src="/js/content/lessons-devops.js?v=14"></script>
+<script src="/js/content/lessons-db.js?v=14"></script>
+<script src="/js/content/lessons-data.js?v=14"></script>
+<script src="/js/content/lessons-test.js?v=14"></script>
+<script src="/js/content/lessons-ux.js?v=14"></script>
+<script src="/js/content/lessons-game.js?v=14"></script>
+<script src="/js/content/lessons-iot.js?v=14"></script>
+<script src="/js/content/lessons-chain.js?v=14"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=14"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=14"></script>
+<script src="/js/content/lessons-pro-ai.js?v=14"></script>
+<script src="/js/content/lessons-pro-systems.js?v=14"></script>
+<script src="/js/content/az.js?v=14"></script>
+<script src="/js/core.js?v=14"></script>
+<script src="/js/runner.js?v=14"></script>
+<script src="/js/space.js?v=14"></script>
+<script src="/js/app.js?v=14"></script>
 </body>
 </html>

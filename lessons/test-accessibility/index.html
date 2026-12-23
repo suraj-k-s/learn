@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Accessibility: does it work for everyone? · TechPath</title>
-<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners pick a planet on an interactive star map, follow its steps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
 <meta name="description" content="Check colour contrast, labels and keyboard use, and make your site work for many more people.">
 <link rel="canonical" href="https://learn.surajks.com/lessons/test-accessibility/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=14">
 </head>
 <body>
 <header class="top">
@@ -37,11 +37,12 @@
     <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
     <div id="results" class="results" hidden></div>
   </div>
+  <a class="gauge" id="gauge" href="/paths/" aria-label="Lessons done. See all paths"><b>0</b></a>
 </header>
-<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--test)"><div class="wrap"><p class="crumb"><a href="/paths/testing/">Software testing</a> / Step 5: Speed, access and hidden bugs</p><h1>Accessibility: does it work for everyone?</h1><p class="lede">Check colour contrast, labels and keyboard use, and make your site work for many more people.</p><p class="meta">15 min · Lesson 10 of 12 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--test)"><section><h2>The idea</h2><p>About one in six people in the world lives with a significant disability. Some use a <b>screen reader</b> that reads the page aloud, some use only the keyboard, and many simply cannot read light grey text on white.</p>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--test)"><div class="wrap"><p class="crumb"><a href="/paths/testing/">Software testing</a> / Step 5: Speed, access and hidden bugs</p><h1>Accessibility: does it work for everyone?</h1><p class="lede">Check colour contrast, labels and keyboard use, and make your site work for many more people.</p><p class="meta">15 min · Lesson 10 of 12 on this path</p></div></section><div class="stages" style="--c:var(--test)"><div class="scroll" role="group" aria-label="Parts of this lesson"><button type="button" data-part="idea">Idea</button><button type="button" data-part="real">Real life</button><button type="button" data-part="keys">Remember</button><button type="button" data-part="code">Code</button><button type="button" data-part="try">Try it</button><button type="button" data-part="quiz">Quiz</button></div></div><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--test)"><section id="idea"><h2>The idea</h2><p>About one in six people in the world lives with a significant disability. Some use a <b>screen reader</b> that reads the page aloud, some use only the keyboard, and many simply cannot read light grey text on white.</p>
 <p>The international rules are called <b>WCAG</b>. Many countries require public and commercial sites to follow them. The usual goal is level <b>AA</b>. The most important checks:</p>
 <ul><li>Text contrast of at least <b>4.5 to 1</b> (3 to 1 for large text).</li><li>Every image that carries meaning has an <code>alt</code> text.</li><li>Every form field has a <b>label</b>.</li><li>Everything works with the <b>keyboard</b>, and you can see where you are.</li></ul>
-<p>Tools find perhaps a third to a half of the problems. The rest needs a person.</p></section><section class="analogy"><h2>Real-life example: A ramp at the entrance</h2><p>It was built for wheelchairs. But parents with prams, travellers with suitcases and people with a sore knee all use it. Subtitles, good contrast and clear labels work the same way.</p></section><section><h2>Remember</h2><ul class="keys"><li>Put the mouse away for five minutes, and use your site with Tab, Enter and Escape.</li><li>Use real HTML elements. A button is reachable by keyboard, a clickable div is not.</li><li>Do not show meaning by colour alone. Add a word or a symbol.</li><li>Decorative images get an empty alt="", so that the screen reader skips them.</li><li>Start with the free <a href="https://www.w3.org/WAI/test-evaluate/preliminary/" target="_blank" rel="noopener">Easy Checks</a> from the W3C. The Lighthouse tool is built into Chrome.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>A small accessibility checker</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">from</i> html.parser <i class="k">import</i> HTMLParser
+<p>Tools find perhaps a third to a half of the problems. The rest needs a person.</p></section><section class="analogy" id="real"><h2>Real-life example: A ramp at the entrance</h2><p>It was built for wheelchairs. But parents with prams, travellers with suitcases and people with a sore knee all use it. Subtitles, good contrast and clear labels work the same way.</p></section><section id="keys"><h2>Remember</h2><ul class="keys"><li>Put the mouse away for five minutes, and use your site with Tab, Enter and Escape.</li><li>Use real HTML elements. A button is reachable by keyboard, a clickable div is not.</li><li>Do not show meaning by colour alone. Add a word or a symbol.</li><li>Decorative images get an empty alt="", so that the screen reader skips them.</li><li>Start with the free <a href="https://www.w3.org/WAI/test-evaluate/preliminary/" target="_blank" rel="noopener">Easy Checks</a> from the W3C. The Lighthouse tool is built into Chrome.</li></ul></section><section id="code"><h2>The code</h2><div class="code"><div class="codebar"><span>A small accessibility checker</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">from</i> html.parser <i class="k">import</i> HTMLParser
 
 <i class="k">def</i> brightness(colour):
     parts = [int(colour[i:i + <i class="n">2</i>], <i class="n">16</i>) / <i class="n">255</i> <i class="k">for</i> i <i class="k">in</i> (<i class="n">1</i>, <i class="n">3</i>, <i class="n">5</i>)]
@@ -94,7 +95,7 @@ checker = Checker()
 checker.feed(page)
 <i class="k">print</i>()
 <i class="k">for</i> line, problem <i class="k">in</i> checker.report():
-    <i class="k">print</i>(f<i class="s">&quot;line {line}: {problem}&quot;</i>)</code></pre></div><div class="out"><span>Output</span><pre><code>black on white        21.0 to 1 ok
+    <i class="k">print</i>(f<i class="s">&quot;line {line}: {problem}&quot;</i>)</code></pre></div><details class="out guess"><summary><b>What will it print?</b> Guess, then open the answer.</summary><pre><code>black on white        21.0 to 1 ok
 light grey on white    2.3 to 1 TOO WEAK
 dark grey on white     7.0 to 1 ok
 white on orange        2.4 to 1 TOO WEAK
@@ -103,46 +104,47 @@ line 1: the page does not say its language
 line 3: heading jumps to h3
 line 4: image without alt text
 line 7: field without a label
-line 8: clickable div: use a button</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Repair the page until the report is empty. Then find an orange that is dark enough for white text.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What is the minimum contrast for normal text at level AA?</legend><div class="opts"><button type="button" data-j="0">2 to 1</button><button type="button" data-j="1">4.5 to 1</button><button type="button" data-j="2">21 to 1</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. An automatic tool finds no problems. Is the site accessible?</legend><div class="opts"><button type="button" data-j="0">Yes</button><button type="button" data-j="1">Not proven: many problems need a person</button><button type="button" data-j="2">Only on phones</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Why is a clickable div a problem?</legend><div class="opts"><button type="button" data-j="0">It cannot be reached with the keyboard by default</button><button type="button" data-j="1">It is too wide</button><button type="button" data-j="2">It has no colour</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Tests that find bugs you did not think of</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/test-performance/"><small>Previous</small>Performance and load tests</a><a class="nx" href="/lessons/test-advanced/"><small>Next</small>Tests that find bugs you did not think of</a></nav></article><aside style="--c:var(--test)"><div class="box"><h3>Software testing</h3><ol class="toc"><li class=""><a href="/lessons/test-basics/">Why we test, and what kinds of tests exist</a></li><li class=""><a href="/lessons/test-cases/">Choosing good test cases</a></li><li class=""><a href="/lessons/test-bug-reports/">Bug reports that get fixed</a></li><li class=""><a href="/lessons/test-unit/">Unit tests</a></li><li class=""><a href="/lessons/test-doubles/">Mocks and fakes: test without the real world</a></li><li class=""><a href="/lessons/test-tdd/">Test-driven development</a></li><li class=""><a href="/lessons/test-integration-api/">Testing APIs and parts together</a></li><li class=""><a href="/lessons/test-ui/">Testing in a real browser</a></li><li class=""><a href="/lessons/test-performance/">Performance and load tests</a></li><li class="cur"><a href="/lessons/test-accessibility/" aria-current="page">Accessibility: does it work for everyone?</a></li><li class=""><a href="/lessons/test-advanced/">Tests that find bugs you did not think of</a></li><li class=""><a href="/lessons/test-project-strategy/">Master project: a test strategy and a quality gate</a></li></ol></div></aside></div></div></main>
+line 8: clickable div: use a button</code></pre></details></section><section id="try"><section class="try"><h2>Try it yourself</h2><p class="task">Repair the page until the report is empty. Then find an orange that is dark enough for white text.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What is the minimum contrast for normal text at level AA?</legend><div class="opts"><button type="button" data-j="0">2 to 1</button><button type="button" data-j="1">4.5 to 1</button><button type="button" data-j="2">21 to 1</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. An automatic tool finds no problems. Is the site accessible?</legend><div class="opts"><button type="button" data-j="0">Yes</button><button type="button" data-j="1">Not proven: many problems need a person</button><button type="button" data-j="2">Only on phones</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Why is a clickable div a problem?</legend><div class="opts"><button type="button" data-j="0">It cannot be reached with the keyboard by default</button><button type="button" data-j="1">It is too wide</button><button type="button" data-j="2">It has no colour</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><a class="btn next" href="/lessons/test-advanced/" hidden>Next lesson</a><span class="muted">Next up: Tests that find bugs you did not think of</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/test-performance/"><small>Previous</small>Performance and load tests</a><a class="nx" href="/lessons/test-advanced/"><small>Next</small>Tests that find bugs you did not think of</a></nav></article><aside style="--c:var(--test)"><div class="box"><h3>Software testing</h3><ol class="toc"><li class=""><a href="/lessons/test-basics/">Why we test, and what kinds of tests exist</a></li><li class=""><a href="/lessons/test-cases/">Choosing good test cases</a></li><li class=""><a href="/lessons/test-bug-reports/">Bug reports that get fixed</a></li><li class=""><a href="/lessons/test-unit/">Unit tests</a></li><li class=""><a href="/lessons/test-doubles/">Mocks and fakes: test without the real world</a></li><li class=""><a href="/lessons/test-tdd/">Test-driven development</a></li><li class=""><a href="/lessons/test-integration-api/">Testing APIs and parts together</a></li><li class=""><a href="/lessons/test-ui/">Testing in a real browser</a></li><li class=""><a href="/lessons/test-performance/">Performance and load tests</a></li><li class="cur"><a href="/lessons/test-accessibility/" aria-current="page">Accessibility: does it work for everyone?</a></li><li class=""><a href="/lessons/test-advanced/">Tests that find bugs you did not think of</a></li><li class=""><a href="/lessons/test-project-strategy/">Master project: a test strategy and a quality gate</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
   <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
   <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=13"></script>
-<script src="/js/content/languages.js?v=13"></script>
-<script src="/js/content/lessons-start.js?v=13"></script>
-<script src="/js/content/lessons-html.js?v=13"></script>
-<script src="/js/content/lessons-css.js?v=13"></script>
-<script src="/js/content/lessons-js.js?v=13"></script>
-<script src="/js/content/lessons-python.js?v=13"></script>
-<script src="/js/content/lessons-sql.js?v=13"></script>
-<script src="/js/content/lessons-mobile.js?v=13"></script>
-<script src="/js/content/lessons-ai.js?v=13"></script>
-<script src="/js/content/lessons-web-tools.js?v=13"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
-<script src="/js/content/lessons-ai-tools.js?v=13"></script>
-<script src="/js/content/lessons-systems.js?v=13"></script>
-<script src="/js/content/lessons-cs.js?v=13"></script>
-<script src="/js/content/lessons-net.js?v=13"></script>
-<script src="/js/content/lessons-linux.js?v=13"></script>
-<script src="/js/content/lessons-sec.js?v=13"></script>
-<script src="/js/content/lessons-cloud.js?v=13"></script>
-<script src="/js/content/lessons-devops.js?v=13"></script>
-<script src="/js/content/lessons-db.js?v=13"></script>
-<script src="/js/content/lessons-data.js?v=13"></script>
-<script src="/js/content/lessons-test.js?v=13"></script>
-<script src="/js/content/lessons-ux.js?v=13"></script>
-<script src="/js/content/lessons-game.js?v=13"></script>
-<script src="/js/content/lessons-iot.js?v=13"></script>
-<script src="/js/content/lessons-chain.js?v=13"></script>
-<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
-<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
-<script src="/js/content/lessons-pro-ai.js?v=13"></script>
-<script src="/js/content/lessons-pro-systems.js?v=13"></script>
-<script src="/js/content/az.js?v=13"></script>
-<script src="/js/core.js?v=13"></script>
-<script src="/js/runner.js?v=13"></script>
-<script src="/js/app.js?v=13"></script>
+<script src="/js/content/tracks.js?v=14"></script>
+<script src="/js/content/languages.js?v=14"></script>
+<script src="/js/content/lessons-start.js?v=14"></script>
+<script src="/js/content/lessons-html.js?v=14"></script>
+<script src="/js/content/lessons-css.js?v=14"></script>
+<script src="/js/content/lessons-js.js?v=14"></script>
+<script src="/js/content/lessons-python.js?v=14"></script>
+<script src="/js/content/lessons-sql.js?v=14"></script>
+<script src="/js/content/lessons-mobile.js?v=14"></script>
+<script src="/js/content/lessons-ai.js?v=14"></script>
+<script src="/js/content/lessons-web-tools.js?v=14"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=14"></script>
+<script src="/js/content/lessons-ai-tools.js?v=14"></script>
+<script src="/js/content/lessons-systems.js?v=14"></script>
+<script src="/js/content/lessons-cs.js?v=14"></script>
+<script src="/js/content/lessons-net.js?v=14"></script>
+<script src="/js/content/lessons-linux.js?v=14"></script>
+<script src="/js/content/lessons-sec.js?v=14"></script>
+<script src="/js/content/lessons-cloud.js?v=14"></script>
+<script src="/js/content/lessons-devops.js?v=14"></script>
+<script src="/js/content/lessons-db.js?v=14"></script>
+<script src="/js/content/lessons-data.js?v=14"></script>
+<script src="/js/content/lessons-test.js?v=14"></script>
+<script src="/js/content/lessons-ux.js?v=14"></script>
+<script src="/js/content/lessons-game.js?v=14"></script>
+<script src="/js/content/lessons-iot.js?v=14"></script>
+<script src="/js/content/lessons-chain.js?v=14"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=14"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=14"></script>
+<script src="/js/content/lessons-pro-ai.js?v=14"></script>
+<script src="/js/content/lessons-pro-systems.js?v=14"></script>
+<script src="/js/content/az.js?v=14"></script>
+<script src="/js/core.js?v=14"></script>
+<script src="/js/runner.js?v=14"></script>
+<script src="/js/space.js?v=14"></script>
+<script src="/js/app.js?v=14"></script>
 </body>
 </html>

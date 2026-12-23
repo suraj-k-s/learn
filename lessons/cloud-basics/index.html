@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What the cloud is · TechPath</title>
-<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners pick a planet on an interactive star map, follow its steps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
 <meta name="description" content="The cloud is someone else&#39;s computers, rented by the minute. See the three service types and who is responsible for what.">
 <link rel="canonical" href="https://learn.surajks.com/lessons/cloud-basics/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=14">
 </head>
 <body>
 <header class="top">
@@ -37,11 +37,12 @@
     <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
     <div id="results" class="results" hidden></div>
   </div>
+  <a class="gauge" id="gauge" href="/paths/" aria-label="Lessons done. See all paths"><b>0</b></a>
 </header>
-<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--cloud)"><div class="wrap"><p class="crumb"><a href="/paths/cloud/">Cloud computing</a> / Step 1: What the cloud is</p><h1>What the cloud is</h1><p class="lede">The cloud is someone else&#39;s computers, rented by the minute. See the three service types and who is responsible for what.</p><p class="meta">12 min · Lesson 1 of 10 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--cloud)"><section><h2>The idea</h2><p>With <b>cloud computing</b> you rent computers, storage and services over the internet and pay for what you use. The three largest providers are <b>AWS</b> (Amazon), <b>Azure</b> (Microsoft) and <b>Google Cloud</b>.</p>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--cloud)"><div class="wrap"><p class="crumb"><a href="/paths/cloud/">Cloud computing</a> / Step 1: What the cloud is</p><h1>What the cloud is</h1><p class="lede">The cloud is someone else&#39;s computers, rented by the minute. See the three service types and who is responsible for what.</p><p class="meta">12 min · Lesson 1 of 10 on this path</p></div></section><div class="stages" style="--c:var(--cloud)"><div class="scroll" role="group" aria-label="Parts of this lesson"><button type="button" data-part="idea">Idea</button><button type="button" data-part="real">Real life</button><button type="button" data-part="keys">Remember</button><button type="button" data-part="code">Code</button><button type="button" data-part="try">Try it</button><button type="button" data-part="quiz">Quiz</button></div></div><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--cloud)"><section id="idea"><h2>The idea</h2><p>With <b>cloud computing</b> you rent computers, storage and services over the internet and pay for what you use. The three largest providers are <b>AWS</b> (Amazon), <b>Azure</b> (Microsoft) and <b>Google Cloud</b>.</p>
 <p>There are three main types, from more control to less work:</p>
 <ul><li><b>IaaS</b> (infrastructure): you rent a server and manage everything on it.</li><li><b>PaaS</b> (platform): you bring your code, and the provider runs the servers.</li><li><b>SaaS</b> (software): you just use a finished program, such as Gmail.</li></ul>
-<p>Security is <b>shared</b>. The provider protects the buildings, hardware and network. You always protect your data, your accounts and your settings. Most cloud leaks come from the customer's own wrong settings.</p></section><section class="analogy"><h2>Real-life example: Pizza, four ways</h2><p>Making it at home: your own servers. Buying a frozen pizza and baking it: IaaS. Having it delivered and using your own table: PaaS. Eating in a restaurant: SaaS. Each step means less work and less control.</p></section><section><h2>Remember</h2><ul class="keys"><li>The cloud changes a big purchase into a monthly bill.</li><li>The main benefit is speed and flexibility: start in minutes, stop at any time.</li><li>It is not always cheaper. A steady, simple workload can cost less elsewhere.</li><li>Your data and your settings are always your responsibility.</li><li>The ideas are the same everywhere. Learn one provider well, and the others become easy.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Who is responsible?</span><button class="copy" type="button">Copy</button></div><pre><code>layers = [<i class="s">&quot;data&quot;</i>, <i class="s">&quot;accounts and settings&quot;</i>, <i class="s">&quot;application code&quot;</i>, <i class="s">&quot;operating system&quot;</i>, <i class="s">&quot;servers&quot;</i>, <i class="s">&quot;building and power&quot;</i>]
+<p>Security is <b>shared</b>. The provider protects the buildings, hardware and network. You always protect your data, your accounts and your settings. Most cloud leaks come from the customer's own wrong settings.</p></section><section class="analogy" id="real"><h2>Real-life example: Pizza, four ways</h2><p>Making it at home: your own servers. Buying a frozen pizza and baking it: IaaS. Having it delivered and using your own table: PaaS. Eating in a restaurant: SaaS. Each step means less work and less control.</p></section><section id="keys"><h2>Remember</h2><ul class="keys"><li>The cloud changes a big purchase into a monthly bill.</li><li>The main benefit is speed and flexibility: start in minutes, stop at any time.</li><li>It is not always cheaper. A steady, simple workload can cost less elsewhere.</li><li>Your data and your settings are always your responsibility.</li><li>The ideas are the same everywhere. Learn one provider well, and the others become easy.</li></ul></section><section id="code"><h2>The code</h2><div class="code"><div class="codebar"><span>Who is responsible?</span><button class="copy" type="button">Copy</button></div><pre><code>layers = [<i class="s">&quot;data&quot;</i>, <i class="s">&quot;accounts and settings&quot;</i>, <i class="s">&quot;application code&quot;</i>, <i class="s">&quot;operating system&quot;</i>, <i class="s">&quot;servers&quot;</i>, <i class="s">&quot;building and power&quot;</i>]
 customer_part = {<i class="s">&quot;own servers&quot;</i>: <i class="n">6</i>, <i class="s">&quot;IaaS&quot;</i>: <i class="n">4</i>, <i class="s">&quot;PaaS&quot;</i>: <i class="n">3</i>, <i class="s">&quot;SaaS&quot;</i>: <i class="n">2</i>}
 
 <i class="k">print</i>(f<i class="s">&quot;{&#39;&#39;:&lt;23}&quot;</i> + <i class="s">&quot;&quot;</i>.join(f<i class="s">&quot;{name:&lt;13}&quot;</i> <i class="k">for</i> name <i class="k">in</i> customer_part))
@@ -56,7 +57,7 @@ customer_part = {<i class="s">&quot;own servers&quot;</i>: <i class="n">6</i>, <
 
 <i class="k">print</i>(<i class="s">&quot;Company email:&quot;</i>, advise(<i class="k">False</i>, <i class="k">False</i>))
 <i class="k">print</i>(<i class="s">&quot;Your web app:&quot;</i>, advise(<i class="k">False</i>, <i class="k">True</i>))
-<i class="k">print</i>(<i class="s">&quot;Old program that needs a special system:&quot;</i>, advise(<i class="k">True</i>, <i class="k">True</i>))</code></pre></div><div class="out"><span>Output</span><pre><code>                       own servers  IaaS         PaaS         SaaS         
+<i class="k">print</i>(<i class="s">&quot;Old program that needs a special system:&quot;</i>, advise(<i class="k">True</i>, <i class="k">True</i>))</code></pre></div><details class="out guess"><summary><b>What will it print?</b> Guess, then open the answer.</summary><pre><code>                       own servers  IaaS         PaaS         SaaS         
 data                   you          you          you          you
 accounts and settings  you          you          you          you
 application code       you          you          you          provider
@@ -65,46 +66,47 @@ servers                you          provider     provider     provider
 building and power     you          provider     provider     provider
 Company email: SaaS
 Your web app: PaaS
-Old program that needs a special system: IaaS</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Add three things you use, such as Google Docs, a rented Linux server or a website host. Which type is each one?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. You upload only your code, and the provider runs it. This is…</legend><div class="opts"><button type="button" data-j="0">IaaS</button><button type="button" data-j="1">PaaS</button><button type="button" data-j="2">SaaS</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Files leak because you made a storage folder public. Who is responsible?</legend><div class="opts"><button type="button" data-j="0">You</button><button type="button" data-j="1">The provider</button><button type="button" data-j="2">Nobody</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Is the cloud always cheaper?</legend><div class="opts"><button type="button" data-j="0">Yes</button><button type="button" data-j="1">No, it depends on how you use it</button><button type="button" data-j="2">Only at night</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Regions, zones and the monthly bill</span></div><nav class="pn" aria-label="Lesson navigation"><a class="nx" href="/lessons/cloud-regions-cost/"><small>Next</small>Regions, zones and the monthly bill</a></nav></article><aside style="--c:var(--cloud)"><div class="box"><h3>Cloud computing</h3><ol class="toc"><li class="cur"><a href="/lessons/cloud-basics/" aria-current="page">What the cloud is</a></li><li class=""><a href="/lessons/cloud-regions-cost/">Regions, zones and the monthly bill</a></li><li class=""><a href="/lessons/cloud-compute/">Compute: virtual machines, containers and functions</a></li><li class=""><a href="/lessons/cloud-storage-databases/">Storage and databases in the cloud</a></li><li class=""><a href="/lessons/cloud-iam/">IAM: who may do what</a></li><li class=""><a href="/lessons/cloud-networking/">Private networks in the cloud</a></li><li class=""><a href="/lessons/cloud-scaling/">Scaling and staying online</a></li><li class=""><a href="/lessons/cloud-events-queues/">Events, queues and safe retries</a></li><li class=""><a href="/lessons/cloud-architecture/">Good architecture and disaster recovery</a></li><li class=""><a href="/lessons/cloud-project-design/">Master project: design a cloud system</a></li></ol></div></aside></div></div></main>
+Old program that needs a special system: IaaS</code></pre></details></section><section id="try"><section class="try"><h2>Try it yourself</h2><p class="task">Add three things you use, such as Google Docs, a rented Linux server or a website host. Which type is each one?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. You upload only your code, and the provider runs it. This is…</legend><div class="opts"><button type="button" data-j="0">IaaS</button><button type="button" data-j="1">PaaS</button><button type="button" data-j="2">SaaS</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Files leak because you made a storage folder public. Who is responsible?</legend><div class="opts"><button type="button" data-j="0">You</button><button type="button" data-j="1">The provider</button><button type="button" data-j="2">Nobody</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Is the cloud always cheaper?</legend><div class="opts"><button type="button" data-j="0">Yes</button><button type="button" data-j="1">No, it depends on how you use it</button><button type="button" data-j="2">Only at night</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><a class="btn next" href="/lessons/cloud-regions-cost/" hidden>Next lesson</a><span class="muted">Next up: Regions, zones and the monthly bill</span></div><nav class="pn" aria-label="Lesson navigation"><a class="nx" href="/lessons/cloud-regions-cost/"><small>Next</small>Regions, zones and the monthly bill</a></nav></article><aside style="--c:var(--cloud)"><div class="box"><h3>Cloud computing</h3><ol class="toc"><li class="cur"><a href="/lessons/cloud-basics/" aria-current="page">What the cloud is</a></li><li class=""><a href="/lessons/cloud-regions-cost/">Regions, zones and the monthly bill</a></li><li class=""><a href="/lessons/cloud-compute/">Compute: virtual machines, containers and functions</a></li><li class=""><a href="/lessons/cloud-storage-databases/">Storage and databases in the cloud</a></li><li class=""><a href="/lessons/cloud-iam/">IAM: who may do what</a></li><li class=""><a href="/lessons/cloud-networking/">Private networks in the cloud</a></li><li class=""><a href="/lessons/cloud-scaling/">Scaling and staying online</a></li><li class=""><a href="/lessons/cloud-events-queues/">Events, queues and safe retries</a></li><li class=""><a href="/lessons/cloud-architecture/">Good architecture and disaster recovery</a></li><li class=""><a href="/lessons/cloud-project-design/">Master project: design a cloud system</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
   <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
   <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=13"></script>
-<script src="/js/content/languages.js?v=13"></script>
-<script src="/js/content/lessons-start.js?v=13"></script>
-<script src="/js/content/lessons-html.js?v=13"></script>
-<script src="/js/content/lessons-css.js?v=13"></script>
-<script src="/js/content/lessons-js.js?v=13"></script>
-<script src="/js/content/lessons-python.js?v=13"></script>
-<script src="/js/content/lessons-sql.js?v=13"></script>
-<script src="/js/content/lessons-mobile.js?v=13"></script>
-<script src="/js/content/lessons-ai.js?v=13"></script>
-<script src="/js/content/lessons-web-tools.js?v=13"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
-<script src="/js/content/lessons-ai-tools.js?v=13"></script>
-<script src="/js/content/lessons-systems.js?v=13"></script>
-<script src="/js/content/lessons-cs.js?v=13"></script>
-<script src="/js/content/lessons-net.js?v=13"></script>
-<script src="/js/content/lessons-linux.js?v=13"></script>
-<script src="/js/content/lessons-sec.js?v=13"></script>
-<script src="/js/content/lessons-cloud.js?v=13"></script>
-<script src="/js/content/lessons-devops.js?v=13"></script>
-<script src="/js/content/lessons-db.js?v=13"></script>
-<script src="/js/content/lessons-data.js?v=13"></script>
-<script src="/js/content/lessons-test.js?v=13"></script>
-<script src="/js/content/lessons-ux.js?v=13"></script>
-<script src="/js/content/lessons-game.js?v=13"></script>
-<script src="/js/content/lessons-iot.js?v=13"></script>
-<script src="/js/content/lessons-chain.js?v=13"></script>
-<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
-<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
-<script src="/js/content/lessons-pro-ai.js?v=13"></script>
-<script src="/js/content/lessons-pro-systems.js?v=13"></script>
-<script src="/js/content/az.js?v=13"></script>
-<script src="/js/core.js?v=13"></script>
-<script src="/js/runner.js?v=13"></script>
-<script src="/js/app.js?v=13"></script>
+<script src="/js/content/tracks.js?v=14"></script>
+<script src="/js/content/languages.js?v=14"></script>
+<script src="/js/content/lessons-start.js?v=14"></script>
+<script src="/js/content/lessons-html.js?v=14"></script>
+<script src="/js/content/lessons-css.js?v=14"></script>
+<script src="/js/content/lessons-js.js?v=14"></script>
+<script src="/js/content/lessons-python.js?v=14"></script>
+<script src="/js/content/lessons-sql.js?v=14"></script>
+<script src="/js/content/lessons-mobile.js?v=14"></script>
+<script src="/js/content/lessons-ai.js?v=14"></script>
+<script src="/js/content/lessons-web-tools.js?v=14"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=14"></script>
+<script src="/js/content/lessons-ai-tools.js?v=14"></script>
+<script src="/js/content/lessons-systems.js?v=14"></script>
+<script src="/js/content/lessons-cs.js?v=14"></script>
+<script src="/js/content/lessons-net.js?v=14"></script>
+<script src="/js/content/lessons-linux.js?v=14"></script>
+<script src="/js/content/lessons-sec.js?v=14"></script>
+<script src="/js/content/lessons-cloud.js?v=14"></script>
+<script src="/js/content/lessons-devops.js?v=14"></script>
+<script src="/js/content/lessons-db.js?v=14"></script>
+<script src="/js/content/lessons-data.js?v=14"></script>
+<script src="/js/content/lessons-test.js?v=14"></script>
+<script src="/js/content/lessons-ux.js?v=14"></script>
+<script src="/js/content/lessons-game.js?v=14"></script>
+<script src="/js/content/lessons-iot.js?v=14"></script>
+<script src="/js/content/lessons-chain.js?v=14"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=14"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=14"></script>
+<script src="/js/content/lessons-pro-ai.js?v=14"></script>
+<script src="/js/content/lessons-pro-systems.js?v=14"></script>
+<script src="/js/content/az.js?v=14"></script>
+<script src="/js/core.js?v=14"></script>
+<script src="/js/runner.js?v=14"></script>
+<script src="/js/space.js?v=14"></script>
+<script src="/js/app.js?v=14"></script>
 </body>
 </html>

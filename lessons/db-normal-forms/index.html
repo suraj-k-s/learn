@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Good table design: say everything once · TechPath</title>
-<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners pick a planet on an interactive star map, follow its steps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
 <meta name="description" content="Turn one messy spreadsheet into clean tables, so that a fact is stored in exactly one place.">
 <link rel="canonical" href="https://learn.surajks.com/lessons/db-normal-forms/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=14">
 </head>
 <body>
 <header class="top">
@@ -37,12 +37,13 @@
     <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
     <div id="results" class="results" hidden></div>
   </div>
+  <a class="gauge" id="gauge" href="/paths/" aria-label="Lessons done. See all paths"><b>0</b></a>
 </header>
-<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--db)"><div class="wrap"><p class="crumb"><a href="/paths/databases/">Databases</a> / Step 3: Good design and powerful queries</p><h1>Good table design: say everything once</h1><p class="lede">Turn one messy spreadsheet into clean tables, so that a fact is stored in exactly one place.</p><p class="meta">14 min · Lesson 5 of 13 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--db)"><section><h2>The idea</h2><p>If Anu's phone number is stored in 40 orders and she changes it, 40 rows must change. Miss one, and the data contradicts itself. <b>Normalization</b> is the art of storing each fact <b>once</b>.</p>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--db)"><div class="wrap"><p class="crumb"><a href="/paths/databases/">Databases</a> / Step 3: Good design and powerful queries</p><h1>Good table design: say everything once</h1><p class="lede">Turn one messy spreadsheet into clean tables, so that a fact is stored in exactly one place.</p><p class="meta">14 min · Lesson 5 of 13 on this path</p></div></section><div class="stages" style="--c:var(--db)"><div class="scroll" role="group" aria-label="Parts of this lesson"><button type="button" data-part="idea">Idea</button><button type="button" data-part="real">Real life</button><button type="button" data-part="keys">Remember</button><button type="button" data-part="code">Code</button><button type="button" data-part="try">Try it</button><button type="button" data-part="quiz">Quiz</button></div></div><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--db)"><section id="idea"><h2>The idea</h2><p>If Anu's phone number is stored in 40 orders and she changes it, 40 rows must change. Miss one, and the data contradicts itself. <b>Normalization</b> is the art of storing each fact <b>once</b>.</p>
 <p>Three simple checks, known as the first three <b>normal forms</b>:</p>
 <ol><li>One value in each cell. Not "tea, milk, sugar".</li><li>Each column depends on the <b>whole</b> key, and not on a part of it.</li><li>Each column depends <b>only</b> on the key, and not on another column. The city belongs to the customer, not to the order.</li></ol>
 <p>A short way to remember it: every column tells something about the key, the whole key, and nothing but the key.</p>
-<p>Copying data on purpose, to make reading faster, is called <b>denormalization</b>. Do it only when you have measured a real need.</p></section><section class="analogy"><h2>Real-life example: Contacts in your phone</h2><p>You save a friend's number once, under their name. Messages, calls and calendar entries all use that one contact. If every message had its own copy of the number, a new number would be a nightmare.</p></section><section><h2>Remember</h2><ul class="keys"><li>Repeated text in many rows is a sign that a table is missing.</li><li>Split first, and join when you read.</li><li>An order should store the price at the time of buying. That looks like a copy, but it is a different fact.</li><li>Draw the tables and lines on paper (an ER diagram) before you write SQL.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>From one messy table to four clean ones</span><button class="copy" type="button">Copy</button></div><pre><code><i class="c">-- The problem: Anu has two different phone numbers. Which one is right?</i>
+<p>Copying data on purpose, to make reading faster, is called <b>denormalization</b>. Do it only when you have measured a real need.</p></section><section class="analogy" id="real"><h2>Real-life example: Contacts in your phone</h2><p>You save a friend's number once, under their name. Messages, calls and calendar entries all use that one contact. If every message had its own copy of the number, a new number would be a nightmare.</p></section><section id="keys"><h2>Remember</h2><ul class="keys"><li>Repeated text in many rows is a sign that a table is missing.</li><li>Split first, and join when you read.</li><li>An order should store the price at the time of buying. That looks like a copy, but it is a different fact.</li><li>Draw the tables and lines on paper (an ER diagram) before you write SQL.</li></ul></section><section id="code"><h2>The code</h2><div class="code"><div class="codebar"><span>From one messy table to four clean ones</span><button class="copy" type="button">Copy</button></div><pre><code><i class="c">-- The problem: Anu has two different phone numbers. Which one is right?</i>
 <i class="k">SELECT</i> <i class="k">DISTINCT</i> customer, phone <i class="k">FROM</i> messy;
 
 <i class="k">CREATE</i> <i class="k">TABLE</i> customers (id <i class="k">INTEGER</i> <i class="k">PRIMARY</i> <i class="k">KEY</i>, name <i class="k">TEXT</i> <i class="k">UNIQUE</i>, phone <i class="k">TEXT</i>);
@@ -67,46 +68,47 @@
 <i class="k">JOIN</i> customers c   <i class="k">ON</i> c.id = o.customer_id
 <i class="k">JOIN</i> order_lines l <i class="k">ON</i> l.order_id = o.id
 <i class="k">JOIN</i> products p    <i class="k">ON</i> p.id = l.product_id
-<i class="k">GROUP</i> <i class="k">BY</i> o.id;</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">The shop raises the price of tea to 150. Update it and look at the totals again. Old orders change too! Which column would you add to order_lines to prevent that?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (SQL)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Ready to use: messy (order_no, customer, phone, product, price, qty). SQL runs on Python, which loads the first time (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What is the main goal of normalization?</legend><div class="opts"><button type="button" data-j="0">Fewer tables</button><button type="button" data-j="1">Each fact is stored in one place</button><button type="button" data-j="2">Shorter column names</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. A cell contains &quot;red, blue, green&quot;. Which rule is broken?</legend><div class="opts"><button type="button" data-j="0">One value in each cell</button><button type="button" data-j="1">Every table needs a date</button><button type="button" data-j="2">No rule</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. When is a copy of the price in an order correct?</legend><div class="opts"><button type="button" data-j="0">Never</button><button type="button" data-j="1">When it means &quot;the price at the time of buying&quot;</button><button type="button" data-j="2">Only for tea</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Powerful queries: CTEs and window functions</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/db-joins/"><small>Previous</small>Joins: bring tables together</a><a class="nx" href="/lessons/db-advanced-queries/"><small>Next</small>Powerful queries: CTEs and window functions</a></nav></article><aside style="--c:var(--db)"><div class="box"><h3>Databases</h3><ol class="toc"><li class=""><a href="/lessons/sql-select/">Databases and SQL: asking questions</a></li><li class=""><a href="/lessons/sql-filter-group/">Sorting, counting and grouping</a></li><li class=""><a href="/lessons/db-tables-keys/">Tables, keys and relationships</a></li><li class=""><a href="/lessons/db-joins/">Joins: bring tables together</a></li><li class="cur"><a href="/lessons/db-normal-forms/" aria-current="page">Good table design: say everything once</a></li><li class=""><a href="/lessons/db-advanced-queries/">Powerful queries: CTEs and window functions</a></li><li class=""><a href="/lessons/db-transactions/">Transactions: all or nothing</a></li><li class=""><a href="/lessons/db-indexes/">Indexes: from slow to instant</a></li><li class=""><a href="/lessons/db-inside/">Inside a database: logs, pages and B-trees</a></li><li class=""><a href="/lessons/db-nosql/">NoSQL: documents, keys, graphs and vectors</a></li><li class=""><a href="/lessons/db-operations/">Looking after a database: migrations and backups</a></li><li class=""><a href="/lessons/db-scaling/">Scaling: copies, shards and CAP</a></li><li class=""><a href="/lessons/db-project-shop/">Master project: a database for an online shop</a></li></ol></div></aside></div></div></main>
+<i class="k">GROUP</i> <i class="k">BY</i> o.id;</code></pre></div></section><section id="try"><section class="try"><h2>Try it yourself</h2><p class="task">The shop raises the price of tea to 150. Update it and look at the totals again. Old orders change too! Which column would you add to order_lines to prevent that?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (SQL)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Ready to use: messy (order_no, customer, phone, product, price, qty). SQL runs on Python, which loads the first time (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What is the main goal of normalization?</legend><div class="opts"><button type="button" data-j="0">Fewer tables</button><button type="button" data-j="1">Each fact is stored in one place</button><button type="button" data-j="2">Shorter column names</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. A cell contains &quot;red, blue, green&quot;. Which rule is broken?</legend><div class="opts"><button type="button" data-j="0">One value in each cell</button><button type="button" data-j="1">Every table needs a date</button><button type="button" data-j="2">No rule</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. When is a copy of the price in an order correct?</legend><div class="opts"><button type="button" data-j="0">Never</button><button type="button" data-j="1">When it means &quot;the price at the time of buying&quot;</button><button type="button" data-j="2">Only for tea</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><a class="btn next" href="/lessons/db-advanced-queries/" hidden>Next lesson</a><span class="muted">Next up: Powerful queries: CTEs and window functions</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/db-joins/"><small>Previous</small>Joins: bring tables together</a><a class="nx" href="/lessons/db-advanced-queries/"><small>Next</small>Powerful queries: CTEs and window functions</a></nav></article><aside style="--c:var(--db)"><div class="box"><h3>Databases</h3><ol class="toc"><li class=""><a href="/lessons/sql-select/">Databases and SQL: asking questions</a></li><li class=""><a href="/lessons/sql-filter-group/">Sorting, counting and grouping</a></li><li class=""><a href="/lessons/db-tables-keys/">Tables, keys and relationships</a></li><li class=""><a href="/lessons/db-joins/">Joins: bring tables together</a></li><li class="cur"><a href="/lessons/db-normal-forms/" aria-current="page">Good table design: say everything once</a></li><li class=""><a href="/lessons/db-advanced-queries/">Powerful queries: CTEs and window functions</a></li><li class=""><a href="/lessons/db-transactions/">Transactions: all or nothing</a></li><li class=""><a href="/lessons/db-indexes/">Indexes: from slow to instant</a></li><li class=""><a href="/lessons/db-inside/">Inside a database: logs, pages and B-trees</a></li><li class=""><a href="/lessons/db-nosql/">NoSQL: documents, keys, graphs and vectors</a></li><li class=""><a href="/lessons/db-operations/">Looking after a database: migrations and backups</a></li><li class=""><a href="/lessons/db-scaling/">Scaling: copies, shards and CAP</a></li><li class=""><a href="/lessons/db-project-shop/">Master project: a database for an online shop</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
   <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
   <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=13"></script>
-<script src="/js/content/languages.js?v=13"></script>
-<script src="/js/content/lessons-start.js?v=13"></script>
-<script src="/js/content/lessons-html.js?v=13"></script>
-<script src="/js/content/lessons-css.js?v=13"></script>
-<script src="/js/content/lessons-js.js?v=13"></script>
-<script src="/js/content/lessons-python.js?v=13"></script>
-<script src="/js/content/lessons-sql.js?v=13"></script>
-<script src="/js/content/lessons-mobile.js?v=13"></script>
-<script src="/js/content/lessons-ai.js?v=13"></script>
-<script src="/js/content/lessons-web-tools.js?v=13"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
-<script src="/js/content/lessons-ai-tools.js?v=13"></script>
-<script src="/js/content/lessons-systems.js?v=13"></script>
-<script src="/js/content/lessons-cs.js?v=13"></script>
-<script src="/js/content/lessons-net.js?v=13"></script>
-<script src="/js/content/lessons-linux.js?v=13"></script>
-<script src="/js/content/lessons-sec.js?v=13"></script>
-<script src="/js/content/lessons-cloud.js?v=13"></script>
-<script src="/js/content/lessons-devops.js?v=13"></script>
-<script src="/js/content/lessons-db.js?v=13"></script>
-<script src="/js/content/lessons-data.js?v=13"></script>
-<script src="/js/content/lessons-test.js?v=13"></script>
-<script src="/js/content/lessons-ux.js?v=13"></script>
-<script src="/js/content/lessons-game.js?v=13"></script>
-<script src="/js/content/lessons-iot.js?v=13"></script>
-<script src="/js/content/lessons-chain.js?v=13"></script>
-<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
-<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
-<script src="/js/content/lessons-pro-ai.js?v=13"></script>
-<script src="/js/content/lessons-pro-systems.js?v=13"></script>
-<script src="/js/content/az.js?v=13"></script>
-<script src="/js/core.js?v=13"></script>
-<script src="/js/runner.js?v=13"></script>
-<script src="/js/app.js?v=13"></script>
+<script src="/js/content/tracks.js?v=14"></script>
+<script src="/js/content/languages.js?v=14"></script>
+<script src="/js/content/lessons-start.js?v=14"></script>
+<script src="/js/content/lessons-html.js?v=14"></script>
+<script src="/js/content/lessons-css.js?v=14"></script>
+<script src="/js/content/lessons-js.js?v=14"></script>
+<script src="/js/content/lessons-python.js?v=14"></script>
+<script src="/js/content/lessons-sql.js?v=14"></script>
+<script src="/js/content/lessons-mobile.js?v=14"></script>
+<script src="/js/content/lessons-ai.js?v=14"></script>
+<script src="/js/content/lessons-web-tools.js?v=14"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=14"></script>
+<script src="/js/content/lessons-ai-tools.js?v=14"></script>
+<script src="/js/content/lessons-systems.js?v=14"></script>
+<script src="/js/content/lessons-cs.js?v=14"></script>
+<script src="/js/content/lessons-net.js?v=14"></script>
+<script src="/js/content/lessons-linux.js?v=14"></script>
+<script src="/js/content/lessons-sec.js?v=14"></script>
+<script src="/js/content/lessons-cloud.js?v=14"></script>
+<script src="/js/content/lessons-devops.js?v=14"></script>
+<script src="/js/content/lessons-db.js?v=14"></script>
+<script src="/js/content/lessons-data.js?v=14"></script>
+<script src="/js/content/lessons-test.js?v=14"></script>
+<script src="/js/content/lessons-ux.js?v=14"></script>
+<script src="/js/content/lessons-game.js?v=14"></script>
+<script src="/js/content/lessons-iot.js?v=14"></script>
+<script src="/js/content/lessons-chain.js?v=14"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=14"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=14"></script>
+<script src="/js/content/lessons-pro-ai.js?v=14"></script>
+<script src="/js/content/lessons-pro-systems.js?v=14"></script>
+<script src="/js/content/az.js?v=14"></script>
+<script src="/js/core.js?v=14"></script>
+<script src="/js/runner.js?v=14"></script>
+<script src="/js/space.js?v=14"></script>
+<script src="/js/app.js?v=14"></script>
 </body>
 </html>

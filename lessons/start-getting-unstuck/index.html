@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Getting unstuck: documentation, questions and AI helpers · TechPath</title>
-<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners pick a planet on an interactive star map, follow its steps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
 <meta name="description" content="Nobody knows everything by heart. Learn to look things up, to ask well, and to check what an AI tells you.">
 <link rel="canonical" href="https://learn.surajks.com/lessons/start-getting-unstuck/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=14">
 </head>
 <body>
 <header class="top">
@@ -37,13 +37,14 @@
     <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
     <div id="results" class="results" hidden></div>
   </div>
+  <a class="gauge" id="gauge" href="/paths/" aria-label="Lessons done. See all paths"><b>0</b></a>
 </header>
-<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--start)"><div class="wrap"><p class="crumb"><a href="/paths/start/">Start here</a> / Step 7: Get unstuck</p><h1>Getting unstuck: documentation, questions and AI helpers</h1><p class="lede">Nobody knows everything by heart. Learn to look things up, to ask well, and to check what an AI tells you.</p><p class="meta">12 min · Lesson 7 of 9 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--start)"><section><h2>The idea</h2><p>Professionals look things up many times a day. The skill is to do it <b>well</b>.</p>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--start)"><div class="wrap"><p class="crumb"><a href="/paths/start/">Start here</a> / Step 7: Get unstuck</p><h1>Getting unstuck: documentation, questions and AI helpers</h1><p class="lede">Nobody knows everything by heart. Learn to look things up, to ask well, and to check what an AI tells you.</p><p class="meta">12 min · Lesson 7 of 9 on this path</p></div></section><div class="stages" style="--c:var(--start)"><div class="scroll" role="group" aria-label="Parts of this lesson"><button type="button" data-part="idea">Idea</button><button type="button" data-part="real">Real life</button><button type="button" data-part="keys">Remember</button><button type="button" data-part="code">Code</button><button type="button" data-part="try">Try it</button><button type="button" data-part="quiz">Quiz</button></div></div><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--start)"><section id="idea"><h2>The idea</h2><p>Professionals look things up many times a day. The skill is to do it <b>well</b>.</p>
 <ul><li><b>Documentation</b>: the official description. Read the first example, try it, and then change it.</li>
 <li><b>Searching</b>: use the exact error message, plus the name of the language. Leave out your own file names.</li>
 <li><b>Asking people</b>: say what you want to do, what you tried, what happened, and what you expected. Add the shortest code that shows the problem.</li>
 <li><b>AI helpers</b>: they explain patiently and at any hour. But they can be <b>wrong and sound sure</b>. Treat an answer like a tip from a stranger: useful, but check it.</li></ul>
-<p>To learn, first try for ten minutes yourself. Then ask the AI for a <b>hint</b>, not for the solution. Otherwise only the AI gets better at it.</p></section><section class="analogy"><h2>Real-life example: Asking for directions</h2><p>"I am lost" helps nobody. "I am at the post office, I want to go to the station, and the map shows a street that is closed" gets a good answer in ten seconds. A good question already contains half of the answer.</p></section><section><h2>Remember</h2><ul class="keys"><li>Never paste passwords, keys or other people's data into a question or an AI tool.</li><li>Do not use code that you cannot explain. Ask until you can.</li><li>Test an answer with easy cases, and then with strange ones: zero, empty, very large, negative.</li><li>Look at the date. An answer from ten years ago may be outdated.</li><li>Stack Overflow explains how to make <a href="https://stackoverflow.com/help/minimal-reproducible-example" target="_blank" rel="noopener">a small example that others can run</a>.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Check an answer before you trust it</span><button class="copy" type="button">Copy</button></div><pre><code><i class="c"># You asked: &quot;How do I find out if a year is a leap year?&quot;</i>
+<p>To learn, first try for ten minutes yourself. Then ask the AI for a <b>hint</b>, not for the solution. Otherwise only the AI gets better at it.</p></section><section class="analogy" id="real"><h2>Real-life example: Asking for directions</h2><p>"I am lost" helps nobody. "I am at the post office, I want to go to the station, and the map shows a street that is closed" gets a good answer in ten seconds. A good question already contains half of the answer.</p></section><section id="keys"><h2>Remember</h2><ul class="keys"><li>Never paste passwords, keys or other people's data into a question or an AI tool.</li><li>Do not use code that you cannot explain. Ask until you can.</li><li>Test an answer with easy cases, and then with strange ones: zero, empty, very large, negative.</li><li>Look at the date. An answer from ten years ago may be outdated.</li><li>Stack Overflow explains how to make <a href="https://stackoverflow.com/help/minimal-reproducible-example" target="_blank" rel="noopener">a small example that others can run</a>.</li></ul></section><section id="code"><h2>The code</h2><div class="code"><div class="codebar"><span>Check an answer before you trust it</span><button class="copy" type="button">Copy</button></div><pre><code><i class="c"># You asked: &quot;How do I find out if a year is a leap year?&quot;</i>
 <i class="k">def</i> answer_from_a_helper(year):
     <i class="k">return</i> year % <i class="n">4</i> == <i class="n">0</i>                      <i class="c"># sounds right, looks right ...</i>
 
@@ -68,51 +69,52 @@ strange = [(<i class="n">1900</i>, <i class="k">False</i>), (<i class="n">2000</
     <i class="k">return</i> <i class="s">&quot;good question&quot;</i> <i class="k">if</i> <i class="k">not</i> missing <i class="k">else</i> <i class="s">&quot;please add: &quot;</i> + <i class="s">&quot;, &quot;</i>.join(missing)
 
 <i class="k">print</i>(<i class="s">&quot;\n&#39;My code is broken, help!&#39; -&gt;&quot;</i>, rate_question(<i class="s">&quot;My code is broken, help!&quot;</i>))
-<i class="k">print</i>(<i class="s">&quot;Second try -&gt;&quot;</i>, rate_question(<i class="s">&quot;I want to add two prices. I tried &#39;5&#39; + &#39;7&#39;, but I got 57. I expected 12.&quot;</i>))</code></pre></div><div class="out"><span>Output</span><pre><code>Easy cases:    all fine
+<i class="k">print</i>(<i class="s">&quot;Second try -&gt;&quot;</i>, rate_question(<i class="s">&quot;I want to add two prices. I tried &#39;5&#39; + &#39;7&#39;, but I got 57. I expected 12.&quot;</i>))</code></pre></div><details class="out guess"><summary><b>What will it print?</b> Guess, then open the answer.</summary><pre><code>Easy cases:    all fine
 Strange cases: WRONG for [1900, 2100]
 By the rule:   all fine
 
 &#39;My code is broken, help!&#39; -&gt; please add: the goal, what you tried, what happened, what you expected
-Second try -&gt; good question</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">A helper says: &quot;To find the largest number in a list, start with largest = 0 and compare.&quot; Write that function and find a list for which it is wrong. (Tip: temperatures in winter.)</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. An AI gives you code that looks perfect. What next?</legend><div class="opts"><button type="button" data-j="0">Use it at once</button><button type="button" data-j="1">Read it, and test it with easy and strange cases</button><button type="button" data-j="2">Delete it</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What belongs in a good question?</legend><div class="opts"><button type="button" data-j="0">Only &quot;it does not work&quot;</button><button type="button" data-j="1">Goal, attempt, result and expectation</button><button type="button" data-j="2">Your password</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. You want to learn, not only to finish. What do you ask the AI for?</legend><div class="opts"><button type="button" data-j="0">The complete solution</button><button type="button" data-j="1">A hint</button><button type="button" data-j="2">Nothing, ever</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Choose your path, and keep going</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/start-debugging/"><small>Previous</small>Finding mistakes like a detective</a><a class="nx" href="/lessons/start-choose-path/"><small>Next</small>Choose your path, and keep going</a></nav></article><aside style="--c:var(--start)"><div class="box"><h3>Start here</h3><ol class="toc"><li class=""><a href="/lessons/start-computer/">What a computer really does</a></li><li class=""><a href="/lessons/start-internet/">How the internet works</a></li><li class=""><a href="/lessons/start-code/">What code is</a></li><li class=""><a href="/lessons/start-thinking/">Thinking like a programmer</a></li><li class=""><a href="/lessons/start-logic/">The four building blocks</a></li><li class=""><a href="/lessons/start-debugging/">Finding mistakes like a detective</a></li><li class="cur"><a href="/lessons/start-getting-unstuck/" aria-current="page">Getting unstuck: documentation, questions and AI helpers</a></li><li class=""><a href="/lessons/start-choose-path/">Choose your path, and keep going</a></li><li class=""><a href="/lessons/start-project-habits/">Master project: your first real program</a></li></ol></div></aside></div></div></main>
+Second try -&gt; good question</code></pre></details></section><section id="try"><section class="try"><h2>Try it yourself</h2><p class="task">A helper says: &quot;To find the largest number in a list, start with largest = 0 and compare.&quot; Write that function and find a list for which it is wrong. (Tip: temperatures in winter.)</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. An AI gives you code that looks perfect. What next?</legend><div class="opts"><button type="button" data-j="0">Use it at once</button><button type="button" data-j="1">Read it, and test it with easy and strange cases</button><button type="button" data-j="2">Delete it</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What belongs in a good question?</legend><div class="opts"><button type="button" data-j="0">Only &quot;it does not work&quot;</button><button type="button" data-j="1">Goal, attempt, result and expectation</button><button type="button" data-j="2">Your password</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. You want to learn, not only to finish. What do you ask the AI for?</legend><div class="opts"><button type="button" data-j="0">The complete solution</button><button type="button" data-j="1">A hint</button><button type="button" data-j="2">Nothing, ever</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><a class="btn next" href="/lessons/start-choose-path/" hidden>Next lesson</a><span class="muted">Next up: Choose your path, and keep going</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/start-debugging/"><small>Previous</small>Finding mistakes like a detective</a><a class="nx" href="/lessons/start-choose-path/"><small>Next</small>Choose your path, and keep going</a></nav></article><aside style="--c:var(--start)"><div class="box"><h3>Start here</h3><ol class="toc"><li class=""><a href="/lessons/start-computer/">What a computer really does</a></li><li class=""><a href="/lessons/start-internet/">How the internet works</a></li><li class=""><a href="/lessons/start-code/">What code is</a></li><li class=""><a href="/lessons/start-thinking/">Thinking like a programmer</a></li><li class=""><a href="/lessons/start-logic/">The four building blocks</a></li><li class=""><a href="/lessons/start-debugging/">Finding mistakes like a detective</a></li><li class="cur"><a href="/lessons/start-getting-unstuck/" aria-current="page">Getting unstuck: documentation, questions and AI helpers</a></li><li class=""><a href="/lessons/start-choose-path/">Choose your path, and keep going</a></li><li class=""><a href="/lessons/start-project-habits/">Master project: your first real program</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
   <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
   <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=13"></script>
-<script src="/js/content/languages.js?v=13"></script>
-<script src="/js/content/lessons-start.js?v=13"></script>
-<script src="/js/content/lessons-html.js?v=13"></script>
-<script src="/js/content/lessons-css.js?v=13"></script>
-<script src="/js/content/lessons-js.js?v=13"></script>
-<script src="/js/content/lessons-python.js?v=13"></script>
-<script src="/js/content/lessons-sql.js?v=13"></script>
-<script src="/js/content/lessons-mobile.js?v=13"></script>
-<script src="/js/content/lessons-ai.js?v=13"></script>
-<script src="/js/content/lessons-web-tools.js?v=13"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
-<script src="/js/content/lessons-ai-tools.js?v=13"></script>
-<script src="/js/content/lessons-systems.js?v=13"></script>
-<script src="/js/content/lessons-cs.js?v=13"></script>
-<script src="/js/content/lessons-net.js?v=13"></script>
-<script src="/js/content/lessons-linux.js?v=13"></script>
-<script src="/js/content/lessons-sec.js?v=13"></script>
-<script src="/js/content/lessons-cloud.js?v=13"></script>
-<script src="/js/content/lessons-devops.js?v=13"></script>
-<script src="/js/content/lessons-db.js?v=13"></script>
-<script src="/js/content/lessons-data.js?v=13"></script>
-<script src="/js/content/lessons-test.js?v=13"></script>
-<script src="/js/content/lessons-ux.js?v=13"></script>
-<script src="/js/content/lessons-game.js?v=13"></script>
-<script src="/js/content/lessons-iot.js?v=13"></script>
-<script src="/js/content/lessons-chain.js?v=13"></script>
-<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
-<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
-<script src="/js/content/lessons-pro-ai.js?v=13"></script>
-<script src="/js/content/lessons-pro-systems.js?v=13"></script>
-<script src="/js/content/az.js?v=13"></script>
-<script src="/js/core.js?v=13"></script>
-<script src="/js/runner.js?v=13"></script>
-<script src="/js/app.js?v=13"></script>
+<script src="/js/content/tracks.js?v=14"></script>
+<script src="/js/content/languages.js?v=14"></script>
+<script src="/js/content/lessons-start.js?v=14"></script>
+<script src="/js/content/lessons-html.js?v=14"></script>
+<script src="/js/content/lessons-css.js?v=14"></script>
+<script src="/js/content/lessons-js.js?v=14"></script>
+<script src="/js/content/lessons-python.js?v=14"></script>
+<script src="/js/content/lessons-sql.js?v=14"></script>
+<script src="/js/content/lessons-mobile.js?v=14"></script>
+<script src="/js/content/lessons-ai.js?v=14"></script>
+<script src="/js/content/lessons-web-tools.js?v=14"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=14"></script>
+<script src="/js/content/lessons-ai-tools.js?v=14"></script>
+<script src="/js/content/lessons-systems.js?v=14"></script>
+<script src="/js/content/lessons-cs.js?v=14"></script>
+<script src="/js/content/lessons-net.js?v=14"></script>
+<script src="/js/content/lessons-linux.js?v=14"></script>
+<script src="/js/content/lessons-sec.js?v=14"></script>
+<script src="/js/content/lessons-cloud.js?v=14"></script>
+<script src="/js/content/lessons-devops.js?v=14"></script>
+<script src="/js/content/lessons-db.js?v=14"></script>
+<script src="/js/content/lessons-data.js?v=14"></script>
+<script src="/js/content/lessons-test.js?v=14"></script>
+<script src="/js/content/lessons-ux.js?v=14"></script>
+<script src="/js/content/lessons-game.js?v=14"></script>
+<script src="/js/content/lessons-iot.js?v=14"></script>
+<script src="/js/content/lessons-chain.js?v=14"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=14"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=14"></script>
+<script src="/js/content/lessons-pro-ai.js?v=14"></script>
+<script src="/js/content/lessons-pro-systems.js?v=14"></script>
+<script src="/js/content/az.js?v=14"></script>
+<script src="/js/core.js?v=14"></script>
+<script src="/js/runner.js?v=14"></script>
+<script src="/js/space.js?v=14"></script>
+<script src="/js/app.js?v=14"></script>
 </body>
 </html>

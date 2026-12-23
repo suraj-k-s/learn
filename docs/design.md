@@ -5,6 +5,7 @@ The sections after this one are the original plan. These parts have changed sinc
 - Live at https://learn.surajks.com on GitHub Pages. A push to `main` publishes the site.
 - 237 lessons, 18 languages and 18 paths. No step is "coming soon".
 - Paths with a `group` in tracks.js ('core': computer science, networking, Linux; 'ops': security, cloud, DevOps; 'data': databases, data, testing; 'make': design, games, IoT, blockchain) have four levels: Beginner, Intermediate, Advanced, Master.
+- Look (2026-12-23): one dark "star map" theme. Moving parts are in `js/space.js` (map, planets, ship toy, finish burst); they stop off screen and with reduced motion. The metro map is gone.
 - `/a-z/` explains more than 400 IT words (`js/content/az.js`, one line each). `/paths/` lists every path.
 - Linux tasks open WebVM, a free Linux in the browser. It has no `ps`, `top`, systemd or running cron.
 - Security lessons teach defence and legal practice only. Cloud prices in examples are invented, and the lessons say so.

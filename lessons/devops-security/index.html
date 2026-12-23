@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DevSecOps: secrets and the supply chain · TechPath</title>
-<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners pick a planet on an interactive star map, follow its steps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
 <meta name="description" content="Find leaked passwords before Git does, and be sure that what you run is what you built.">
 <link rel="canonical" href="https://learn.surajks.com/lessons/devops-security/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=14">
 </head>
 <body>
 <header class="top">
@@ -37,11 +37,12 @@
     <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
     <div id="results" class="results" hidden></div>
   </div>
+  <a class="gauge" id="gauge" href="/paths/" aria-label="Lessons done. See all paths"><b>0</b></a>
 </header>
-<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--ops)"><div class="wrap"><p class="crumb"><a href="/paths/devops/">DevOps</a> / Step 7: Secure it and build it all</p><h1>DevSecOps: secrets and the supply chain</h1><p class="lede">Find leaked passwords before Git does, and be sure that what you run is what you built.</p><p class="meta">16 min · Lesson 10 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--ops)"><section><h2>The idea</h2><p><b>DevSecOps</b> puts security checks inside the pipeline, where they run on every change and not once a year.</p>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--ops)"><div class="wrap"><p class="crumb"><a href="/paths/devops/">DevOps</a> / Step 7: Secure it and build it all</p><h1>DevSecOps: secrets and the supply chain</h1><p class="lede">Find leaked passwords before Git does, and be sure that what you run is what you built.</p><p class="meta">16 min · Lesson 10 of 11 on this path</p></div></section><div class="stages" style="--c:var(--ops)"><div class="scroll" role="group" aria-label="Parts of this lesson"><button type="button" data-part="idea">Idea</button><button type="button" data-part="real">Real life</button><button type="button" data-part="keys">Remember</button><button type="button" data-part="code">Code</button><button type="button" data-part="try">Try it</button><button type="button" data-part="quiz">Quiz</button></div></div><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--ops)"><section id="idea"><h2>The idea</h2><p><b>DevSecOps</b> puts security checks inside the pipeline, where they run on every change and not once a year.</p>
 <p><b>Secrets</b> (passwords, tokens, keys) leak most often through code. Once pushed, a secret is in the history for ever, so you must <b>replace</b> it. Deleting the line is not enough.</p>
 <p>Your <b>supply chain</b> is all the code you did not write: libraries, base images and build tools. Attackers sometimes add harmful code there. To protect yourself:</p>
-<ul><li>Use a <b>lock file</b> with exact versions and hashes.</li><li>Scan libraries and images for known holes.</li><li>Keep a list of what is inside your product (an <b>SBOM</b>, software bill of materials).</li><li><b>Sign</b> what you build, and check the signature before you run it.</li></ul></section><section class="analogy"><h2>Real-life example: A restaurant kitchen</h2><p>The cook is careful, but where did the fish come from? A good kitchen keeps the delivery notes, checks the seal on every box and sends back anything that was opened. Then one bad supplier cannot poison the guests.</p></section><section><h2>Remember</h2><ul class="keys"><li>Scan for secrets before the commit, and again in the pipeline.</li><li>Leaked? Replace the secret first, then clean up, then ask how it happened.</li><li>Short-lived tokens are better than passwords that live for years.</li><li>Fewer libraries mean fewer risks. Check who maintains them before you add one.</li><li>A finding that blocks the release must be serious and clear, or people will work around it.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>A secret scanner and a lock file check</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> hashlib, math, re
+<ul><li>Use a <b>lock file</b> with exact versions and hashes.</li><li>Scan libraries and images for known holes.</li><li>Keep a list of what is inside your product (an <b>SBOM</b>, software bill of materials).</li><li><b>Sign</b> what you build, and check the signature before you run it.</li></ul></section><section class="analogy" id="real"><h2>Real-life example: A restaurant kitchen</h2><p>The cook is careful, but where did the fish come from? A good kitchen keeps the delivery notes, checks the seal on every box and sends back anything that was opened. Then one bad supplier cannot poison the guests.</p></section><section id="keys"><h2>Remember</h2><ul class="keys"><li>Scan for secrets before the commit, and again in the pipeline.</li><li>Leaked? Replace the secret first, then clean up, then ask how it happened.</li><li>Short-lived tokens are better than passwords that live for years.</li><li>Fewer libraries mean fewer risks. Check who maintains them before you add one.</li><li>A finding that blocks the release must be serious and clear, or people will work around it.</li></ul></section><section id="code"><h2>The code</h2><div class="code"><div class="codebar"><span>A secret scanner and a lock file check</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> hashlib, math, re
 <i class="k">from</i> collections <i class="k">import</i> Counter
 
 <i class="k">def</i> randomness(text):                              <i class="c"># random strings score high, normal words low</i>
@@ -73,48 +74,49 @@ download[<i class="s">&quot;dates-3.0&quot;</i>] = b<i class="s">&quot;def today
 
 <i class="k">for</i> name, data <i class="k">in</i> download.items():
     same = hashlib.sha256(data).hexdigest() == lock[name]
-    <i class="k">print</i>(name, <i class="s">&quot;ok&quot;</i> <i class="k">if</i> same <i class="k">else</i> <i class="s">&quot;DOES NOT MATCH THE LOCK FILE. Stop the build!&quot;</i>)</code></pre></div><div class="out"><span>Output</span><pre><code>[&#39;config.py:2 api_key looks real: q7Z...&#39;]
+    <i class="k">print</i>(name, <i class="s">&quot;ok&quot;</i> <i class="k">if</i> same <i class="k">else</i> <i class="s">&quot;DOES NOT MATCH THE LOCK FILE. Stop the build!&quot;</i>)</code></pre></div><details class="out guess"><summary><b>What will it print?</b> Guess, then open the answer.</summary><pre><code>[&#39;config.py:2 api_key looks real: q7Z...&#39;]
 colours-1.2 ok
-dates-3.0 DOES NOT MATCH THE LOCK FILE. Stop the build!</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Add a file with the line secret = &quot;correct-horse-battery&quot; and scan again. Is it a real secret or a false alarm? How could people mark a line as checked and safe?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. You pushed a token by mistake and then deleted the line. Are you safe?</legend><div class="opts"><button type="button" data-j="0">Yes</button><button type="button" data-j="1">No, it is still in the history. Replace the token</button><button type="button" data-j="2">Only on weekends</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What does a lock file do?</legend><div class="opts"><button type="button" data-j="0">Fixes exact versions and hashes of libraries</button><button type="button" data-j="1">Locks your screen</button><button type="button" data-j="2">Encrypts the code</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What is an SBOM?</legend><div class="opts"><button type="button" data-j="0">A type of malware</button><button type="button" data-j="1">A list of everything inside your software</button><button type="button" data-j="2">A backup</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Master project: a complete delivery pipeline</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/devops-monitoring/"><small>Previous</small>Monitoring, SLOs and error budgets</a><a class="nx" href="/lessons/devops-project-pipeline/"><small>Next</small>Master project: a complete delivery pipeline</a></nav></article><aside style="--c:var(--ops)"><div class="box"><h3>DevOps</h3><ol class="toc"><li class=""><a href="/lessons/devops-basics/">What DevOps really means</a></li><li class=""><a href="/lessons/devops-git-teamwork/">Git for teams: branches, reviews and conflicts</a></li><li class=""><a href="/lessons/devops-containers/">Containers and Docker</a></li><li class=""><a href="/lessons/devops-compose/">Many containers together: Docker Compose</a></li><li class=""><a href="/lessons/devops-ci-cd/">CI/CD: test and publish automatically</a></li><li class=""><a href="/lessons/devops-iac/">Infrastructure as code: Terraform and Ansible</a></li><li class=""><a href="/lessons/devops-kubernetes/">Kubernetes: a manager for containers</a></li><li class=""><a href="/lessons/devops-release-strategies/">Releasing without fear</a></li><li class=""><a href="/lessons/devops-monitoring/">Monitoring, SLOs and error budgets</a></li><li class="cur"><a href="/lessons/devops-security/" aria-current="page">DevSecOps: secrets and the supply chain</a></li><li class=""><a href="/lessons/devops-project-pipeline/">Master project: a complete delivery pipeline</a></li></ol></div></aside></div></div></main>
+dates-3.0 DOES NOT MATCH THE LOCK FILE. Stop the build!</code></pre></details></section><section id="try"><section class="try"><h2>Try it yourself</h2><p class="task">Add a file with the line secret = &quot;correct-horse-battery&quot; and scan again. Is it a real secret or a false alarm? How could people mark a line as checked and safe?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. You pushed a token by mistake and then deleted the line. Are you safe?</legend><div class="opts"><button type="button" data-j="0">Yes</button><button type="button" data-j="1">No, it is still in the history. Replace the token</button><button type="button" data-j="2">Only on weekends</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What does a lock file do?</legend><div class="opts"><button type="button" data-j="0">Fixes exact versions and hashes of libraries</button><button type="button" data-j="1">Locks your screen</button><button type="button" data-j="2">Encrypts the code</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What is an SBOM?</legend><div class="opts"><button type="button" data-j="0">A type of malware</button><button type="button" data-j="1">A list of everything inside your software</button><button type="button" data-j="2">A backup</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><a class="btn next" href="/lessons/devops-project-pipeline/" hidden>Next lesson</a><span class="muted">Next up: Master project: a complete delivery pipeline</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/devops-monitoring/"><small>Previous</small>Monitoring, SLOs and error budgets</a><a class="nx" href="/lessons/devops-project-pipeline/"><small>Next</small>Master project: a complete delivery pipeline</a></nav></article><aside style="--c:var(--ops)"><div class="box"><h3>DevOps</h3><ol class="toc"><li class=""><a href="/lessons/devops-basics/">What DevOps really means</a></li><li class=""><a href="/lessons/devops-git-teamwork/">Git for teams: branches, reviews and conflicts</a></li><li class=""><a href="/lessons/devops-containers/">Containers and Docker</a></li><li class=""><a href="/lessons/devops-compose/">Many containers together: Docker Compose</a></li><li class=""><a href="/lessons/devops-ci-cd/">CI/CD: test and publish automatically</a></li><li class=""><a href="/lessons/devops-iac/">Infrastructure as code: Terraform and Ansible</a></li><li class=""><a href="/lessons/devops-kubernetes/">Kubernetes: a manager for containers</a></li><li class=""><a href="/lessons/devops-release-strategies/">Releasing without fear</a></li><li class=""><a href="/lessons/devops-monitoring/">Monitoring, SLOs and error budgets</a></li><li class="cur"><a href="/lessons/devops-security/" aria-current="page">DevSecOps: secrets and the supply chain</a></li><li class=""><a href="/lessons/devops-project-pipeline/">Master project: a complete delivery pipeline</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
   <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
   <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=13"></script>
-<script src="/js/content/languages.js?v=13"></script>
-<script src="/js/content/lessons-start.js?v=13"></script>
-<script src="/js/content/lessons-html.js?v=13"></script>
-<script src="/js/content/lessons-css.js?v=13"></script>
-<script src="/js/content/lessons-js.js?v=13"></script>
-<script src="/js/content/lessons-python.js?v=13"></script>
-<script src="/js/content/lessons-sql.js?v=13"></script>
-<script src="/js/content/lessons-mobile.js?v=13"></script>
-<script src="/js/content/lessons-ai.js?v=13"></script>
-<script src="/js/content/lessons-web-tools.js?v=13"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
-<script src="/js/content/lessons-ai-tools.js?v=13"></script>
-<script src="/js/content/lessons-systems.js?v=13"></script>
-<script src="/js/content/lessons-cs.js?v=13"></script>
-<script src="/js/content/lessons-net.js?v=13"></script>
-<script src="/js/content/lessons-linux.js?v=13"></script>
-<script src="/js/content/lessons-sec.js?v=13"></script>
-<script src="/js/content/lessons-cloud.js?v=13"></script>
-<script src="/js/content/lessons-devops.js?v=13"></script>
-<script src="/js/content/lessons-db.js?v=13"></script>
-<script src="/js/content/lessons-data.js?v=13"></script>
-<script src="/js/content/lessons-test.js?v=13"></script>
-<script src="/js/content/lessons-ux.js?v=13"></script>
-<script src="/js/content/lessons-game.js?v=13"></script>
-<script src="/js/content/lessons-iot.js?v=13"></script>
-<script src="/js/content/lessons-chain.js?v=13"></script>
-<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
-<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
-<script src="/js/content/lessons-pro-ai.js?v=13"></script>
-<script src="/js/content/lessons-pro-systems.js?v=13"></script>
-<script src="/js/content/az.js?v=13"></script>
-<script src="/js/core.js?v=13"></script>
-<script src="/js/runner.js?v=13"></script>
-<script src="/js/app.js?v=13"></script>
+<script src="/js/content/tracks.js?v=14"></script>
+<script src="/js/content/languages.js?v=14"></script>
+<script src="/js/content/lessons-start.js?v=14"></script>
+<script src="/js/content/lessons-html.js?v=14"></script>
+<script src="/js/content/lessons-css.js?v=14"></script>
+<script src="/js/content/lessons-js.js?v=14"></script>
+<script src="/js/content/lessons-python.js?v=14"></script>
+<script src="/js/content/lessons-sql.js?v=14"></script>
+<script src="/js/content/lessons-mobile.js?v=14"></script>
+<script src="/js/content/lessons-ai.js?v=14"></script>
+<script src="/js/content/lessons-web-tools.js?v=14"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=14"></script>
+<script src="/js/content/lessons-ai-tools.js?v=14"></script>
+<script src="/js/content/lessons-systems.js?v=14"></script>
+<script src="/js/content/lessons-cs.js?v=14"></script>
+<script src="/js/content/lessons-net.js?v=14"></script>
+<script src="/js/content/lessons-linux.js?v=14"></script>
+<script src="/js/content/lessons-sec.js?v=14"></script>
+<script src="/js/content/lessons-cloud.js?v=14"></script>
+<script src="/js/content/lessons-devops.js?v=14"></script>
+<script src="/js/content/lessons-db.js?v=14"></script>
+<script src="/js/content/lessons-data.js?v=14"></script>
+<script src="/js/content/lessons-test.js?v=14"></script>
+<script src="/js/content/lessons-ux.js?v=14"></script>
+<script src="/js/content/lessons-game.js?v=14"></script>
+<script src="/js/content/lessons-iot.js?v=14"></script>
+<script src="/js/content/lessons-chain.js?v=14"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=14"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=14"></script>
+<script src="/js/content/lessons-pro-ai.js?v=14"></script>
+<script src="/js/content/lessons-pro-systems.js?v=14"></script>
+<script src="/js/content/az.js?v=14"></script>
+<script src="/js/core.js?v=14"></script>
+<script src="/js/runner.js?v=14"></script>
+<script src="/js/space.js?v=14"></script>
+<script src="/js/app.js?v=14"></script>
 </body>
 </html>

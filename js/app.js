@@ -32,7 +32,6 @@
     if (!ls.length) return 'soon';
     return ls.every(isDone) ? 'done' : 'open';
   }
-  function anySoon() { return TP.tracks.some(function (t) { return t.steps.some(function (s) { return stepState(s) === 'soon'; }); }); }
   function stats(t) {
     var ls = C.trackLessons(t.id), done = ls.filter(isDone).length, next = null;
     for (var i = 0; i < ls.length; i++) if (!isDone(ls[i])) { next = ls[i]; break; }
@@ -44,6 +43,8 @@
     return '<div class="code"><div class="codebar"><span>' + esc(label || NAMES[s.lang] || s.lang) + '</span><button class="copy" type="button">Copy</button></div><pre><code>' + C.highlight(s.src, s.lang) + '</code></pre></div>';
   }
   function outBlock(text, label) { return '<div class="out"><span>' + esc(label || 'Output') + '</span><pre><code>' + esc(text) + '</code></pre></div>'; }
+  // In lessons the reader guesses first, then looks.
+  function guessBlock(text) { return '<details class="out guess"><summary><b>What will it print?</b> Guess, then open the answer.</summary><pre><code>' + esc(text) + '</code></pre></details>'; }
   function lessonLink(lid) {
     var L = C.lesson(lid);
     return '<li><a href="#lesson-' + lid + '"><span>' + esc(L.title) + '</span><span class="m">' + L.minutes + ' min' + (isDone(lid) ? CHECK : '') + '</span></a></li>';
@@ -62,10 +63,10 @@
 
   function pathRow(t) {
     var s = stats(t);
-    var strip = t.steps.map(function (st) { var k = stepState(st); return '<i class="' + (k === 'done' ? 'f' : k === 'soon' ? 's' : '') + '"></i><b></b>'; }).join('');
+    var strip = t.steps.map(function (st) { return '<i class="' + (stepState(st) === 'done' ? 'f' : '') + '"></i>'; }).join('');
     return '<a class="prow" href="#track-' + t.id + '" style="--c:' + col(t) + '"><span class="badge' + (t.color === 'start' ? ' start' : '') + '" aria-hidden="true">' + t.badge + '</span>' +
-      '<div><h3>' + esc(t.name) + '</h3><p>' + esc(t.short) + '</p><div class="strip" aria-hidden="true">' + strip + '</div></div>' +
-      '<div class="pmeta"><strong>' + s.done + ' / ' + s.total + '</strong>lessons done</div></a>';
+      '<div><h3>' + esc(t.name) + '</h3><p>' + esc(t.short) + '</p></div>' +
+      '<div class="pfoot"><div class="strip" aria-hidden="true">' + strip + '</div><span><strong>' + s.done + '</strong> of ' + s.total + ' lessons done</span></div></a>';
   }
 
   // Paths in groups: the main ones, then the skills that every IT job uses.
@@ -77,7 +78,7 @@
       '<div class="sec-title" style="margin-top:36px"><h2>Design, play and invent, zero to master</h2><p class="muted" style="margin:0">Screens, games, smart devices and new kinds of networks.</p></div>' + rows('make');
   }
   function pathsView() {
-    return { title: 'All learning paths', nav: 'paths', html: '<section class="band hero"><div class="wrap"><p class="crumb"><a href="#home">Home</a> / Paths</p><h1>All learning paths</h1><p class="lede">Each path is a line with stations in the right order. Pick one and follow it from the first stop.</p></div></section>' +
+    return { title: 'All learning paths', nav: 'paths', html: '<section class="band hero"><div class="wrap"><p class="crumb"><a href="#home">Home</a> / Paths</p><h1>All learning paths</h1><p class="lede">Each path is a planet, and its steps are in the right order. Pick one and land on the first step.</p></div></section>' +
       '<section class="band"><div class="wrap"><div class="sec-title"><h2>Build something</h2><p class="muted" style="margin:0">New to tech? Begin with the first five short lessons of Start here.</p></div>' + pathGroups() + '</div></section>' };
   }
 
@@ -127,118 +128,83 @@
     a.addEventListener('change', filter);
   }
 
+  // ---- Star map: every path is a planet around "Start here" ----
+  var SHORT = { start: 'Start here', web: 'Web', mobile: 'Mobile', ai: 'AI', systems: 'Systems', cs: 'Computer science', net: 'Networks', linux: 'Linux', security: 'Security', cloud: 'Cloud', devops: 'DevOps', databases: 'Databases', data: 'Data', testing: 'Testing', design: 'Design', games: 'Games', iot: 'Gadgets', blockchain: 'Blockchain' };
+  var WISH = [['I am new to tech', 'start'], ['Websites', 'web'], ['Phone apps', 'mobile'], ['AI', 'ai'], ['Games', 'games'], ['Security', 'security'], ['Data', 'data'], ['Gadgets', 'iot']];
+
+  function pickHtml(id) {
+    var t = C.track(id), s = stats(t), min = 0;
+    C.trackLessons(id).forEach(function (l) { min += C.lesson(l).minutes; });
+    return '<h2>' + esc(t.name) + '</h2><p>' + esc(t.goal) + '</p>' +
+      '<dl><div><dt>Lessons</dt><dd>' + s.total + '</dd></div><div><dt>Time</dt><dd>' + (min < 90 ? min + ' min' : 'about ' + Math.round(min / 60) + ' h') + '</dd></div><div><dt>Done</dt><dd>' + s.done + '</dd></div></dl>' +
+      '<div class="cta"><a class="btn" href="#lesson-' + (s.next || s.first) + '">' + (s.done === 0 ? 'Start lesson 1' : s.next ? 'Continue' : 'Review the lessons') + '</a><a class="btn line" href="#track-' + id + '">See all steps</a></div>';
+  }
+
   function home() {
-    var resume = '';
+    var resume = '', at = 'start';
     if (state.last && C.lesson(state.last)) {
       var nb = C.neighbours(state.last);
       var nx = isDone(state.last) && nb.next ? nb.next : state.last;
-      resume = '<div class="resume"><span>Welcome back.</span><a href="#lesson-' + nx + '">Continue: ' + esc(C.lesson(nx).title) + ' →</a></div>';
+      at = nb.track;
+      resume = '<p class="resume">Welcome back. <a href="#lesson-' + nx + '">Continue: ' + esc(C.lesson(nx).title) + '</a></p>';
     }
-    var html = '<section class="band hero"><div class="wrap">' +
-      '<h1>Learn web, mobile, AI and more. Free, one step at a time.</h1>' +
-      '<p class="lede">No sign-up and no fees. Plain words, real-life examples, and code you run right here in your browser.</p>' +
-      '<div class="cta"><a class="btn" href="#track-start">Start from zero</a><a class="btn line" href="#languages">Browse languages</a></div>' + resume +
-      '<div class="mapbox" id="map"><svg role="img" aria-label="Map of the learning paths. Start here leads to four lines: Web development, Mobile apps, AI and machine learning, and Systems and speed."></svg></div>' +
-      '<div class="legend"><span><i></i>Ready</span><span><i class="f"></i>Done</span>' + (anySoon() ? '<span><i class="s"></i>Coming soon</span>' : '') + '<span>Tap a line to open its roadmap.</span></div>' +
+    var html = '<section class="band space"><div class="wrap">' +
+      '<div class="intro"><h1>Learn technology by exploring it</h1>' +
+      '<p class="lede">Free lessons in plain words, with code you run right here. No sign-up.</p>' + resume + '</div>' +
+      '<div class="stage" id="stage"><canvas aria-hidden="true"></canvas>' + TP.tracks.map(function (t) {
+        return '<button type="button" class="pl" data-id="' + t.id + '" aria-pressed="' + (t.id === at) + '" style="--c:' + col(t) + '"><span>' + SHORT[t.id] + '</span></button>';
+      }).join('') + '<button type="button" class="pause">Pause motion</button><p class="tip">Drag to spin. Tap a planet to choose it.</p></div>' +
+      '<div class="choice"><h2 class="ask">What do you want to make?</h2><div class="wishes">' + WISH.map(function (w) {
+        return '<button type="button" class="wish" data-id="' + w[1] + '" aria-pressed="' + (w[1] === at) + '">' + w[0] + '</button>';
+      }).join('') + '</div><div class="pick" id="pick" aria-live="polite" style="--c:' + col(C.track(at)) + '">' + pickHtml(at) + '</div></div>' +
       '</div></section>';
-    html += '<section class="band"><div class="wrap"><div class="sec-title"><h2>Choose a path</h2><p class="muted" style="margin:0">New to tech? Begin with the first five short lessons of Start here.</p></div>' + pathGroups() + '</div></section>';
+    html += '<section class="band toyband"><div class="wrap toy" id="toy"><div><h2>Write your first code now</h2><p>These lines control the ship. Move a slider or pick a colour, and watch what the code does.</p>' +
+      '<form class="toycode"><p><i class="c">// change anything</i></p>' +
+      '<p><label for="ts">ship.speed = <b data-of="speed">4</b></label><input id="ts" name="speed" type="range" min="0" max="10" value="4"></p>' +
+      '<p><label for="tz">ship.size = <b data-of="size">44</b></label><input id="tz" name="size" type="range" min="20" max="90" value="44"></p>' +
+      '<p><label for="tc">ship.color =</label><input id="tc" name="color" type="color" value="#7ce7ff"></p>' +
+      '<p><label for="tt">ship.trail = <b data-of="trail">true</b></label><input id="tt" name="trail" type="checkbox" checked></p></form>' +
+      '<p class="toysay" role="status" hidden>You just changed variables. That is what programmers do all day. <a href="#lesson-start-code">Learn how code works</a></p></div>' +
+      '<canvas role="img" aria-label="A small spaceship that flies in a loop and follows the values in the code"></canvas></div></section>';
+    html += '<section class="band"><div class="wrap"><div class="sec-title"><h2>All ' + TP.tracks.length + ' paths</h2><p class="muted" style="margin:0">New to tech? Begin with the first five short lessons of Start here.</p></div>' + pathGroups() + '</div></section>';
     html += '<section class="band azhome"><div class="wrap"><div><h2>What does that word mean?</h2><p class="muted" style="margin:0">From Agile to Zero trust: ' + TP.az.length + ' IT words, explained simply.</p></div><a class="btn" href="#az">Open the A–Z</a></div></section>';
     html += '<section class="band" style="background:var(--panel)"><div class="wrap"><h2>Every lesson works the same way</h2><p class="muted">So you always know what comes next.</p><ol class="how">' +
       HOW.map(function (h) { return '<li><b>' + h[0] + '</b><span>' + h[1] + '</span></li>'; }).join('') + '</ol></div></section>';
     html += '<section class="band"><div class="wrap"><div class="sec-title"><h2>' + TP.langs.length + ' programming languages</h2><a href="#languages">Which one should I learn first?</a></div>' + groupsHtml() + '</div></section>';
-    return { title: '', html: html, after: mountMap };
+    return { title: '', html: html, after: function () {
+      var map = TP.space.starMap($('#stage'), { selected: at, info: function (id) { return stats(C.track(id)); }, onSelect: function (id) {
+        var p = $('#pick');
+        p.innerHTML = C.linkify(pickHtml(id));
+        p.style.setProperty('--c', col(C.track(id)));
+        p.classList.remove('swap'); void p.offsetWidth; p.classList.add('swap');
+        $$('.wish').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.id === id)); });
+      } });
+      $$('.wish').forEach(function (b) { b.addEventListener('click', function () { map.select(b.dataset.id); }); });
+      live = [map, TP.space.toy($('#toy'))];
+    } };
   }
-
-  // ---- Metro map (drawn at real pixel size; redrawn on resize) ----
-  var mapObs = null, mapAnimated = false;
-  function mountMap() {
-    var box = $('#map');
-    if (!box || !window.ResizeObserver) { if (box) drawMap(box); return; }
-    mapObs = new ResizeObserver(function () { drawMap(box); });
-    mapObs.observe(box);
-  }
-  function station(x, y, c, k) {
-    return '<circle cx="' + x.toFixed(1) + '" cy="' + y + '" r="' + (k === 'soon' ? 5 : 7) + '" fill="' + (k === 'done' ? c : 'var(--bg)') + '" stroke="' + c + '" stroke-width="' + (k === 'soon' ? 3 : 4) + '"' + (k === 'soon' ? ' opacity=".5"' : '') + '/>';
-  }
-  function linePath(dd, c) { return '<path class="ln" pathLength="1" d="' + dd + '" stroke="' + c + '" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'; }
-  var SHORT = { web: 'Web', mobile: 'Mobile', ai: 'AI & ML', systems: 'Systems' };
-
-  // Phones and small tablets: the same map drawn top to bottom, three lines side by side, labels to the right of each stop.
-  // Systems runs beside the AI line, then turns in below the shorter Mobile line, so labels keep their room.
-  function drawMapV(box, s) {
-    var W = box.clientWidth, cw = Math.min((W - 8) / 3, 150), xl = 18 + (W - 8 - 3 * cw) / 2, xc = [xl, xl + cw, xl + 2 * cw], gap = 30, y0 = 34;
-    var st = C.track('start'), n0 = st.steps.length, yI = y0 + n0 * gap, yB = yI + cw, yMax = 0, yMob = 0, lines = '', out = '', g0 = '';
-    function lab(x, y, txt) { return '<text x="' + (x + 14).toFixed(1) + '" y="' + (y + 4.5).toFixed(1) + '">' + esc(txt) + '</text>'; }
-    for (var i = 0; i < n0; i++) g0 += station(xc[1], y0 + i * gap, col(st), stepState(st.steps[i])) + lab(xc[1], y0 + i * gap, st.steps[i].short);
-    out += '<a class="ml" href="#track-start" aria-label="Start here path">' + linePath('M' + xc[1].toFixed(1) + ' ' + (y0 - 14) + ' V' + yI.toFixed(1), col(st)) + g0 +
-      '<text class="nm" text-anchor="end" x="' + (xc[1] - 14).toFixed(1) + '" y="' + (y0 + 5) + '">Start here</text></a>';
-    ['web', 'mobile', 'ai', 'systems'].forEach(function (id, k) {
-      var sys = id === 'systems', lane = xc[2] - 20, turn = yMob + 30, yTop = sys ? turn + lane - xc[1] : yB;
-      var t = C.track(id), c = col(t), x = sys ? xc[1] : xc[k], n = t.steps.length, g = '', yEnd = yTop + (n + 1) * gap;
-      if (id === 'mobile') yMob = yEnd;
-      yMax = Math.max(yMax, yEnd);
-      var dd = 'M' + xc[1].toFixed(1) + ' ' + yI.toFixed(1) + (k === 1 ? '' : ' L' + x.toFixed(1) + ' ' + yB.toFixed(1)) + ' V' + yEnd.toFixed(1);
-      if (sys) dd = 'M' + x.toFixed(1) + ' ' + yI.toFixed(1) + ' v20 L' + lane.toFixed(1) + ' ' + yB.toFixed(1) + ' V' + turn.toFixed(1) + ' L' + x.toFixed(1) + ' ' + yTop.toFixed(1) + ' V' + yEnd.toFixed(1);
-      for (var j = 0; j < n; j++) { var y = yTop + (j + 1) * gap; g += station(x, y, c, stepState(t.steps[j])) + lab(x, y, t.steps[j].short); }
-      var words = t.end.split(' ');
-      g += '<circle cx="' + x.toFixed(1) + '" cy="' + yEnd.toFixed(1) + '" r="11" fill="var(--bg)" stroke="' + c + '" stroke-width="5"/><circle cx="' + x.toFixed(1) + '" cy="' + yEnd.toFixed(1) + '" r="4" fill="' + c + '"/>' +
-        '<text class="end" x="' + (x + 16).toFixed(1) + '" y="' + (yEnd + 2).toFixed(1) + '">' + esc(words[0]) + '<tspan x="' + (x + 16).toFixed(1) + '" dy="17">' + esc(words.slice(1).join(' ')) + '</tspan></text>';
-      var link = '<a class="ml" href="#track-' + id + '" aria-label="' + esc(t.name) + ' path">' + linePath(dd, c) + g + '<text class="nm" x="' + (x + 14).toFixed(1) + '" y="' + (yTop + 5).toFixed(1) + '">' + esc(SHORT[id]) + '</text></a>';
-      lines = sys ? link + lines : lines + link; // Systems goes underneath, so labels stay readable on small phones
-    });
-    out += lines;
-    out += '<circle cx="' + xc[1].toFixed(1) + '" cy="' + yI.toFixed(1) + '" r="14" fill="var(--bg)" stroke="var(--start)" stroke-width="5"/>';
-    var H = Math.ceil(yMax + 40);
-    s.setAttribute('width', W);
-    s.setAttribute('height', H);
-    s.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    s.innerHTML = C.linkify(out);
-  }
-
-  function drawMap(box) {
-    var s = box.querySelector('svg');
-    s.classList.toggle('anim', !mapAnimated);
-    mapAnimated = true;
-    if (box.clientWidth < 720) return drawMapV(box, s);
-    var W = box.clientWidth, H = 540;
-    s.setAttribute('width', W);
-    s.setAttribute('height', H);
-    s.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    var yM = 290, ys = [110, 230, 350, 470], xI = Math.round(W * 0.3), d = 120, x0 = 30, xa = xI + d + 24, xE = W - 118;
-    function label(x, y, txt, cls) { return '<text' + (cls ? ' class="' + cls + '"' : '') + ' transform="translate(' + (x + 5).toFixed(1) + ' ' + (y - 14) + ') rotate(-38)">' + esc(txt) + '</text>'; }
-    var out = '', st = C.track('start'), n0 = st.steps.length, g0 = '';
-    for (var i = 0; i < n0; i++) {
-      var x = x0 + i * (xI - 46 - x0) / (n0 - 1);
-      g0 += station(x, yM, col(st), stepState(st.steps[i])) + label(x, yM, st.steps[i].short);
-    }
-    out += '<a class="ml" href="#track-start" aria-label="Start here path">' + linePath('M' + x0 + ' ' + yM + ' H' + xI, col(st)) + g0 + '<text class="nm" x="' + x0 + '" y="' + (yM + 32) + '">Start here</text></a>';
-    ['web', 'mobile', 'ai', 'systems'].forEach(function (id, k) {
-      var t = C.track(id), c = col(t), y = ys[k], n = t.steps.length, g = '';
-      var dd = 'M' + xI + ' ' + yM + ' L' + (xI + d) + ' ' + y + ' H' + xE;
-      for (var j = 0; j < n; j++) {
-        var sx = xa + j * (xE - xa) / n;
-        g += station(sx, y, c, stepState(t.steps[j])) + label(sx, y, t.steps[j].short);
-      }
-      g += '<circle cx="' + xE + '" cy="' + y + '" r="11" fill="var(--bg)" stroke="' + c + '" stroke-width="5"/><circle cx="' + xE + '" cy="' + y + '" r="4" fill="' + c + '"/>' + label(xE + 2, y - 2, t.end, 'end');
-      out += '<a class="ml" href="#track-' + id + '" aria-label="' + esc(t.name) + ' path">' + linePath(dd, c) + g + '<text class="nm" x="' + (xI + d + 8) + '" y="' + (y + 32) + '">' + esc(SHORT[id]) + '</text></a>';
-    });
-    out += '<circle cx="' + xI + '" cy="' + yM + '" r="14" fill="var(--bg)" stroke="var(--start)" stroke-width="5"/>';
-    s.innerHTML = C.linkify(out);
-  }
+  var live = []; // moving parts of the page on screen; stopped when the page changes
 
   // ---- Track page ----
+  var LEVELS = ['', 'Beginner', 'Intermediate', 'Advanced', 'Master'];
   function trackView(id) {
     var t = C.track(id), s = stats(t), c = col(t);
     var cta = s.total ? '<a class="btn" href="#lesson-' + (s.next || s.first) + '">' + (s.done === 0 ? 'Start the first lesson' : s.next ? 'Continue' : 'Review the lessons') + '</a>' : '';
     var head = '<section class="band tband' + (t.color === 'start' ? ' start' : '') + '" style="--b:' + bandOf(t) + '"><div class="wrap thead"><div>' +
       '<p class="crumb"><a href="#home">Home</a> / Learning path</p><h1>' + esc(t.name) + '</h1><p class="lede">' + esc(t.goal) + '</p><p style="margin:0"><b>Who it is for:</b> ' + esc(t.forWho) + '</p></div>' +
-      '<div class="tfacts"><div><strong>' + t.steps.length + '</strong>steps</div><div><strong>' + s.total + '</strong>lessons ready</div><div><strong>' + s.done + '</strong>done</div>' + cta + '</div></div></section>';
-    var LEVELS = ['', 'Beginner', 'Intermediate', 'Advanced', 'Master'];
+      '<div class="tside"><canvas class="portrait" id="portrait" aria-hidden="true"></canvas>' + cta + '</div></div>' +
+      '<div class="wrap levels" role="group" aria-label="Jump to a level">' + [1, 2, 3, 4].map(function (n) {
+        var ls = [];
+        t.steps.forEach(function (st) { if (st.level === n) ls = ls.concat(st.lessons); });
+        var d = ls.filter(isDone).length;
+        return '<button type="button" data-level="' + n + '"><b>' + LEVELS[n] + '</b><span>' + (d ? d + ' of ' : '') + ls.length + (ls.length === 1 ? ' lesson' : ' lessons') + (d ? ' done' : '') + '</span><i><u style="width:' + (ls.length ? 100 * d / ls.length : 0) + '%"></u></i></button>';
+      }).join('') + '</div></section>';
+    var now = t.steps.map(stepState).indexOf('open');
     var route = '<ol class="route" style="--c:' + c + '">' + t.steps.map(function (st, i) {
       var items = (st.lessons || []).filter(C.lesson).map(lessonLink).join('') +
         (st.soon || []).map(function (x) { return '<li><span class="soonitem"><span>' + esc(x) + '</span><span class="m">Coming soon</span></span></li>'; }).join('');
-      var lv = st.level && (!i || t.steps[i - 1].level !== st.level) ? '<p class="level">Level ' + st.level + ': ' + LEVELS[st.level] + '</p>' : '';
-      return '<li class="stop ' + stepState(st) + '"><span class="dot" aria-hidden="true"></span>' + lv + '<h2>' + (i + 1) + '. ' + esc(st.title) + '</h2><p class="why">' + esc(st.why) + '</p><ul class="les">' + items + '</ul></li>';
+      var lv = st.level && (!i || t.steps[i - 1].level !== st.level) ? '<p class="level" id="level-' + st.level + '">Level ' + st.level + ': ' + LEVELS[st.level] + '</p>' : '';
+      return '<li class="stop ' + stepState(st) + (i === now ? ' now' : '') + '"><span class="dot" aria-hidden="true"></span>' + lv + (i === now ? '<p class="here">' + (s.done ? 'You are here' : 'Begin here') + '</p>' : '') + '<h2>' + (i + 1) + '. ' + esc(st.title) + '</h2><p class="why">' + esc(st.why) + '</p><ul class="les">' + items + '</ul></li>';
     }).join('') + '</ol>';
     var pct = s.total ? Math.round(100 * s.done / s.total) : 0;
     var side = '<aside class="side" style="--c:' + c + '">' +
@@ -250,8 +216,13 @@
         ? '<div class="box"><h3>After this</h3><p style="margin:0">Pick a path: <a href="#track-web">Web</a>, <a href="#track-mobile">Mobile</a>, <a href="#track-ai">AI &amp; ML</a> or <a href="#track-systems">Systems</a>.</p></div>'
         : '<div class="box"><h3>New to tech?</h3><p style="margin:0">Do <a href="#track-start">Start here</a> first. It takes about an hour.</p></div>') +
       '</aside>';
-    return { title: t.name, nav: id, html: head + '<section class="band"><div class="wrap tgrid">' + route + side + '</div></section>' };
+    return { title: t.name, nav: id, html: head + '<section class="band"><div class="wrap tgrid">' + route + side + '</div></section>', after: function () {
+      live = [TP.space.portrait($('#portrait'), id)];
+      $$('.levels button').forEach(function (b) { b.addEventListener('click', function () { glide($('#level-' + b.dataset.level)); }); });
+    } };
   }
+
+  function glide(el) { if (el) el.scrollIntoView({ behavior: TP.space.still() ? 'auto' : 'smooth', block: 'start' }); }
 
   // ---- Language pages ----
   function langView(id) {
@@ -333,21 +304,23 @@
       '<div class="result" id="result"></div></section>';
   }
 
+  var PARTS = [['idea', 'Idea'], ['real', 'Real life'], ['keys', 'Remember'], ['code', 'Code'], ['try', 'Try it'], ['quiz', 'Quiz']];
   function lessonView(id) {
     var L = C.lesson(id), nb = C.neighbours(id), t = C.track(nb.track), c = col(t);
     var list = C.trackLessons(t.id), pos = list.indexOf(id), so = C.stepOf(id, t.id);
     state.last = id;
     save();
     var head = '<section class="band lessonhead" style="--c:' + c + '"><div class="wrap"><p class="crumb"><a href="#track-' + t.id + '">' + esc(t.name) + '</a> / Step ' + (so.index + 1) + ': ' + esc(so.step.title) + '</p>' +
-      '<h1>' + esc(L.title) + '</h1><p class="lede">' + esc(L.summary) + '</p><p class="meta">' + L.minutes + ' min · Lesson ' + (pos + 1) + ' of ' + list.length + ' on this path</p></div></section>';
-    var code = L.code.map(function (s) { return codeBlock(s, s.label) + (s.out ? outBlock(s.out, s.outLabel) : ''); }).join('');
+      '<h1>' + esc(L.title) + '</h1><p class="lede">' + esc(L.summary) + '</p><p class="meta">' + L.minutes + ' min · Lesson ' + (pos + 1) + ' of ' + list.length + ' on this path</p></div></section>' +
+      '<div class="stages" style="--c:' + c + '"><div class="scroll" role="group" aria-label="Parts of this lesson">' + PARTS.map(function (p) { return '<button type="button" data-part="' + p[0] + '">' + p[1] + '</button>'; }).join('') + '</div></div>';
+    var code = L.code.map(function (s) { return codeBlock(s, s.label) + (!s.out ? '' : s.outLabel ? outBlock(s.out, s.outLabel) : guessBlock(s.out)); }).join('');
     var quiz = '<section id="quiz"><h2>Quick check</h2>' + L.quiz.map(function (q, i) {
       return '<fieldset class="q" data-i="' + i + '"><legend>' + (i + 1) + '. ' + esc(q.q) + '</legend><div class="opts">' +
         q.options.map(function (o, j) { return '<button type="button" data-j="' + j + '">' + esc(o) + '</button>'; }).join('') + '</div><p class="qwhy" hidden></p></fieldset>';
     }).join('') + '<div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section>';
     var done = isDone(id);
     var finish = '<div class="finish"><button class="btn done' + (done ? ' isdone' : '') + '" type="button" aria-pressed="' + done + '">' + (done ? CHECK_PLAIN + ' Lesson done' : 'Mark lesson as done') + '</button>' +
-      '<span class="muted">' + (nb.next ? 'Next up: ' + esc(C.lesson(nb.next).title) : 'This is the last lesson on this path for now.') + '</span></div>';
+      (nb.next ? '<a class="btn next" href="#lesson-' + nb.next + '"' + (done ? '' : ' hidden') + '>Next lesson</a><span class="muted">Next up: ' + esc(C.lesson(nb.next).title) + '</span>' : '<span class="muted">This is the last lesson on this path.</span>') + '</div>';
     var pn = '<nav class="pn" aria-label="Lesson navigation">' +
       (nb.prev ? '<a href="#lesson-' + nb.prev + '"><small>Previous</small>' + esc(C.lesson(nb.prev).title) + '</a>' : '') +
       (nb.next ? '<a class="nx" href="#lesson-' + nb.next + '"><small>Next</small>' + esc(C.lesson(nb.next).title) + '</a>'
@@ -356,16 +329,34 @@
       return '<li class="' + (isDone(lid) ? 'd ' : '') + (lid === id ? 'cur' : '') + '"><a href="#lesson-' + lid + '"' + (lid === id ? ' aria-current="page"' : '') + '>' + esc(C.lesson(lid).title) + '</a></li>';
     }).join('') + '</ol></div></aside>';
     var body = '<article class="lbody" style="--c:' + c + '">' +
-      '<section><h2>The idea</h2>' + L.intro + '</section>' +
-      '<section class="analogy"><h2>Real-life example: ' + esc(L.example.title) + '</h2>' + L.example.html + '</section>' +
-      '<section><h2>Remember</h2><ul class="keys">' + L.points.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul></section>' +
-      '<section><h2>The code</h2>' + code + '</section>' +
-      '<section>' + tryHtml(L) + '</section>' + quiz + finish + pn + '</article>';
+      '<section id="idea"><h2>The idea</h2>' + L.intro + '</section>' +
+      '<section class="analogy" id="real"><h2>Real-life example: ' + esc(L.example.title) + '</h2>' + L.example.html + '</section>' +
+      '<section id="keys"><h2>Remember</h2><ul class="keys">' + L.points.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul></section>' +
+      '<section id="code"><h2>The code</h2>' + code + '</section>' +
+      '<section id="try">' + tryHtml(L) + '</section>' + quiz + finish + pn + '</article>';
     var lg = C.lang(L.topic); // name the language in the page title when the lesson title does not
     return { title: L.title + (lg && L.title.indexOf(lg.name) < 0 ? ' (' + lg.name + ')' : ''), nav: t.id, html: head + '<div class="band"><div class="wrap lessongrid">' + body + toc + '</div></div>', after: function () { bindLesson(L); } };
   }
 
+  // The bar with the parts of a lesson: shows where you are, and jumps.
+  function bindParts() {
+    var btns = $$('.stages button'), secs = PARTS.map(function (p) { return document.getElementById(p[0]); });
+    btns.forEach(function (b, i) { b.addEventListener('click', function () { glide(secs[i]); }); });
+    function spy() {
+      var at = 0;
+      secs.forEach(function (s, i) { if (s.getBoundingClientRect().top < innerHeight * 0.4) at = i; });
+      if (innerHeight + scrollY > document.documentElement.scrollHeight - 4) at = secs.length - 1;
+      btns.forEach(function (b, i) { b.classList.toggle('past', i < at); if (i === at) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      var row = btns[0].parentNode, b = btns[at];
+      if (row.scrollWidth > row.clientWidth) row.scrollLeft = b.offsetLeft - row.clientWidth / 2 + b.offsetWidth / 2;
+    }
+    addEventListener('scroll', spy, { passive: true });
+    spy();
+    live.push({ stop: function () { removeEventListener('scroll', spy); } });
+  }
+
   function bindLesson(L) {
+    bindParts();
     var t = L.tryit, ed = $('#ed');
     if (ed) {
       var key = 'techpath-code-' + L.id, saved = null;
@@ -393,6 +384,7 @@
       copyText(snip.src, ca);
     });
 
+    var glow = TP.space.colour(C.track(C.neighbours(L.id).track).color);
     var answered = 0, right = 0, score = $('.score'), retry = $('.retry');
     $$('.q').forEach(function (fs) {
       var q = L.quiz[+fs.dataset.i];
@@ -409,6 +401,7 @@
           if (answered === L.quiz.length) {
             score.textContent = 'You got ' + right + ' of ' + L.quiz.length + (right === L.quiz.length ? '. Great work!' : '. Read the explanations, then try again.');
             retry.hidden = false;
+            if (right === L.quiz.length) TP.space.burst(score, glow);
           }
         });
       });
@@ -431,6 +424,10 @@
       db.innerHTML = v ? CHECK_PLAIN + ' Lesson done' : 'Mark lesson as done';
       var li = $('.toc li.cur');
       if (li) li.classList.toggle('d', v);
+      var nx = $('.finish .next');
+      if (nx) nx.hidden = !v;
+      if (v) TP.space.burst(db, glow);
+      gauge();
     });
   }
 
@@ -469,6 +466,16 @@
   function pageTitle(v) { return v.title ? v.title + ' · TechPath' : 'TechPath: learn web, mobile, AI and coding for free'; }
   if (TP.build) { TP.view = view; TP.pageTitle = pageTitle; return; } // used by tools/build.mjs
 
+  // Ring in the header: how many lessons are done.
+  function gauge() {
+    var n = TP.lessons.filter(function (l) { return isDone(l.id); }).length, el = $('#gauge');
+    if (!el) return;
+    el.style.setProperty('--p', 100 * n / TP.lessons.length);
+    el.setAttribute('aria-label', n + ' of ' + TP.lessons.length + ' lessons done. See all paths');
+    $('b', el).textContent = n;
+  }
+  gauge();
+
   var first = true, shown = null;
   // On the A-Z page, /a-z/#az-docker goes straight to that word.
   function toHash() {
@@ -477,7 +484,8 @@
     if (el) { if (el.classList.contains('term')) el.classList.add('hit'); el.scrollIntoView(); }
   }
   function render() {
-    if (mapObs) { mapObs.disconnect(); mapObs = null; }
+    live.forEach(function (x) { x.stop(); });
+    live = [];
     // Links from before the site had real addresses, such as /#lesson-py-basics, move to the new page.
     if (location.hash.length > 1 && C.parseRoute(location.hash).view !== 'notfound') history.replaceState(null, '', C.url(location.hash));
     var v;
@@ -504,7 +512,10 @@
     shown = location.pathname;
     toHash();
   }
-  function go(href) { history.pushState(null, '', href); render(); }
+  function go(href) {
+    history.pushState(null, '', href);
+    if (document.startViewTransition && !document.hidden && !TP.space.still()) document.startViewTransition(render); else render();
+  }
   window.addEventListener('popstate', function () {
     var oldLink = location.hash.length > 1 && C.parseRoute(location.hash).view !== 'notfound';
     if (location.pathname === shown && location.hash && !oldLink) toHash(); else render(); // a jump inside the page
@@ -542,6 +553,13 @@
       if (a) { go(a.getAttribute('href')); closeSearch(); q.blur(); }
     } else if (e.key === 'Escape') { closeSearch(); }
   });
+  document.addEventListener('keydown', function (e) { // press / to search
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    e.preventDefault();
+    q.focus();
+  });
+  if (window.matchMedia && matchMedia('(hover: hover) and (min-width: 1200px)').matches) q.placeholder = 'Search (press /)';
+  else if (innerWidth < 500) q.placeholder = 'Search';
   res.addEventListener('click', function (e) { if (e.target.closest('a')) closeSearch(); });
   document.addEventListener('click', function (e) { if (!e.target.closest('.find')) res.hidden = true; });
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Testing APIs and parts together · TechPath</title>
-<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners pick a planet on an interactive star map, follow its steps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
 <meta name="description" content="Each part works alone, but do they work together? Test an API from the outside, with good and bad requests.">
 <link rel="canonical" href="https://learn.surajks.com/lessons/test-integration-api/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=14">
 </head>
 <body>
 <header class="top">
@@ -37,12 +37,13 @@
     <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
     <div id="results" class="results" hidden></div>
   </div>
+  <a class="gauge" id="gauge" href="/paths/" aria-label="Lessons done. See all paths"><b>0</b></a>
 </header>
-<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--test)"><div class="wrap"><p class="crumb"><a href="/paths/testing/">Software testing</a> / Step 4: APIs and browsers</p><h1>Testing APIs and parts together</h1><p class="lede">Each part works alone, but do they work together? Test an API from the outside, with good and bad requests.</p><p class="meta">16 min · Lesson 7 of 12 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--test)"><section><h2>The idea</h2><p>Two parts can both be correct and still not fit: one sends <code>price</code> and the other expects <code>amount</code>. <b>Integration tests</b> find this.</p>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--test)"><div class="wrap"><p class="crumb"><a href="/paths/testing/">Software testing</a> / Step 4: APIs and browsers</p><h1>Testing APIs and parts together</h1><p class="lede">Each part works alone, but do they work together? Test an API from the outside, with good and bad requests.</p><p class="meta">16 min · Lesson 7 of 12 on this path</p></div></section><div class="stages" style="--c:var(--test)"><div class="scroll" role="group" aria-label="Parts of this lesson"><button type="button" data-part="idea">Idea</button><button type="button" data-part="real">Real life</button><button type="button" data-part="keys">Remember</button><button type="button" data-part="code">Code</button><button type="button" data-part="try">Try it</button><button type="button" data-part="quiz">Quiz</button></div></div><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--test)"><section id="idea"><h2>The idea</h2><p>Two parts can both be correct and still not fit: one sends <code>price</code> and the other expects <code>amount</code>. <b>Integration tests</b> find this.</p>
 <p>For an API, check more than the happy path:</p>
 <ul><li>The <b>status code</b>: 200 OK, 201 created, 400 bad request, 401 not logged in, 403 not allowed, 404 not found.</li><li>The <b>content</b>: are all fields there, with the right types?</li><li>The <b>effect</b>: was it really saved?</li><li><b>Wrong input</b>, no login, and someone else's data.</li></ul>
 <p>A <b>contract test</b> checks the agreed shape of the messages, so that two teams can work apart without breaking each other.</p>
-<p>Tools such as Postman, Bruno and curl let you try an API by hand. Then put the important checks into code.</p></section><section class="analogy"><h2>Real-life example: Two halves of a bridge</h2><p>One team builds from the left bank and one from the right. Both halves are strong. But do they meet in the middle, at the same height? You find out by checking the join, and early.</p></section><section><h2>Remember</h2><ul class="keys"><li>Give each test its own fresh data, for example a new database in memory.</li><li>Test a 401 and a 403 as carefully as a 200.</li><li>Adding a field is usually safe. Removing or renaming one breaks others.</li><li>Use a real database of the same kind as in production where you can. Containers make this easy.</li><li>Never run tests against real customer data.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Test a small API from the outside</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> json, sqlite3
+<p>Tools such as Postman, Bruno and curl let you try an API by hand. Then put the important checks into code.</p></section><section class="analogy" id="real"><h2>Real-life example: Two halves of a bridge</h2><p>One team builds from the left bank and one from the right. Both halves are strong. But do they meet in the middle, at the same height? You find out by checking the join, and early.</p></section><section id="keys"><h2>Remember</h2><ul class="keys"><li>Give each test its own fresh data, for example a new database in memory.</li><li>Test a 401 and a 403 as carefully as a 200.</li><li>Adding a field is usually safe. Removing or renaming one breaks others.</li><li>Use a real database of the same kind as in production where you can. Containers make this easy.</li><li>Never run tests against real customer data.</li></ul></section><section id="code"><h2>The code</h2><div class="code"><div class="codebar"><span>Test a small API from the outside</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> json, sqlite3
 
 <i class="k">def</i> make_api():                                         <i class="c"># a small app with a real database behind it</i>
     db = sqlite3.connect(<i class="s">&quot;:memory:&quot;</i>)
@@ -85,7 +86,7 @@ expect(<i class="s">&quot;a number as text is refused&quot;</i>, api(<i class="s
 expect(<i class="s">&quot;no login, no data&quot;</i>, api(<i class="s">&quot;GET&quot;</i>, <i class="s">&quot;/notes/1&quot;</i>)[<i class="n">0</i>] == <i class="n">401</i>)
 expect(<i class="s">&quot;unknown note&quot;</i>, api(<i class="s">&quot;GET&quot;</i>, <i class="s">&quot;/notes/999&quot;</i>, token=<i class="s">&quot;t-anu&quot;</i>)[<i class="n">0</i>] == <i class="n">404</i>)
 expect(<i class="s">&quot;Ben cannot read Anu&#39;s note&quot;</i>, api(<i class="s">&quot;GET&quot;</i>, <i class="s">&quot;/notes/1&quot;</i>, token=<i class="s">&quot;t-ben&quot;</i>)[<i class="n">0</i>] <i class="k">in</i> (<i class="n">403</i>, <i class="n">404</i>))
-<i class="k">print</i>(sum(results), <i class="s">&quot;of&quot;</i>, <i class="k">len</i>(results), <i class="s">&quot;passed&quot;</i>)</code></pre></div><div class="out"><span>Output</span><pre><code>PASS a note is created
+<i class="k">print</i>(sum(results), <i class="s">&quot;of&quot;</i>, <i class="k">len</i>(results), <i class="s">&quot;passed&quot;</i>)</code></pre></div><details class="out guess"><summary><b>What will it print?</b> Guess, then open the answer.</summary><pre><code>PASS a note is created
 PASS the answer keeps the contract
 PASS it was really saved
 PASS empty text is refused
@@ -93,46 +94,47 @@ PASS a number as text is refused
 PASS no login, no data
 PASS unknown note
 FAIL Ben cannot read Anu&#39;s note
-7 of 8 passed</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">The last test found a real security hole. Fix the API so that only the owner can read a note. Then add DELETE /notes/1 and test it, including the case where Ben tries it.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Which code fits &quot;you are logged in, but this is not yours&quot;?</legend><div class="opts"><button type="button" data-j="0">200</button><button type="button" data-j="1">403</button><button type="button" data-j="2">500</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. All unit tests pass, but the app fails. Why?</legend><div class="opts"><button type="button" data-j="0">The parts do not fit together</button><button type="button" data-j="1">Unit tests are always wrong</button><button type="button" data-j="2">Too much coverage</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Which change will most likely break other teams?</legend><div class="opts"><button type="button" data-j="0">Adding an optional field</button><button type="button" data-j="1">Renaming a field</button><button type="button" data-j="2">A faster answer</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Testing in a real browser</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/test-tdd/"><small>Previous</small>Test-driven development</a><a class="nx" href="/lessons/test-ui/"><small>Next</small>Testing in a real browser</a></nav></article><aside style="--c:var(--test)"><div class="box"><h3>Software testing</h3><ol class="toc"><li class=""><a href="/lessons/test-basics/">Why we test, and what kinds of tests exist</a></li><li class=""><a href="/lessons/test-cases/">Choosing good test cases</a></li><li class=""><a href="/lessons/test-bug-reports/">Bug reports that get fixed</a></li><li class=""><a href="/lessons/test-unit/">Unit tests</a></li><li class=""><a href="/lessons/test-doubles/">Mocks and fakes: test without the real world</a></li><li class=""><a href="/lessons/test-tdd/">Test-driven development</a></li><li class="cur"><a href="/lessons/test-integration-api/" aria-current="page">Testing APIs and parts together</a></li><li class=""><a href="/lessons/test-ui/">Testing in a real browser</a></li><li class=""><a href="/lessons/test-performance/">Performance and load tests</a></li><li class=""><a href="/lessons/test-accessibility/">Accessibility: does it work for everyone?</a></li><li class=""><a href="/lessons/test-advanced/">Tests that find bugs you did not think of</a></li><li class=""><a href="/lessons/test-project-strategy/">Master project: a test strategy and a quality gate</a></li></ol></div></aside></div></div></main>
+7 of 8 passed</code></pre></details></section><section id="try"><section class="try"><h2>Try it yourself</h2><p class="task">The last test found a real security hole. Fix the API so that only the owner can read a note. Then add DELETE /notes/1 and test it, including the case where Ben tries it.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Which code fits &quot;you are logged in, but this is not yours&quot;?</legend><div class="opts"><button type="button" data-j="0">200</button><button type="button" data-j="1">403</button><button type="button" data-j="2">500</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. All unit tests pass, but the app fails. Why?</legend><div class="opts"><button type="button" data-j="0">The parts do not fit together</button><button type="button" data-j="1">Unit tests are always wrong</button><button type="button" data-j="2">Too much coverage</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Which change will most likely break other teams?</legend><div class="opts"><button type="button" data-j="0">Adding an optional field</button><button type="button" data-j="1">Renaming a field</button><button type="button" data-j="2">A faster answer</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><a class="btn next" href="/lessons/test-ui/" hidden>Next lesson</a><span class="muted">Next up: Testing in a real browser</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/test-tdd/"><small>Previous</small>Test-driven development</a><a class="nx" href="/lessons/test-ui/"><small>Next</small>Testing in a real browser</a></nav></article><aside style="--c:var(--test)"><div class="box"><h3>Software testing</h3><ol class="toc"><li class=""><a href="/lessons/test-basics/">Why we test, and what kinds of tests exist</a></li><li class=""><a href="/lessons/test-cases/">Choosing good test cases</a></li><li class=""><a href="/lessons/test-bug-reports/">Bug reports that get fixed</a></li><li class=""><a href="/lessons/test-unit/">Unit tests</a></li><li class=""><a href="/lessons/test-doubles/">Mocks and fakes: test without the real world</a></li><li class=""><a href="/lessons/test-tdd/">Test-driven development</a></li><li class="cur"><a href="/lessons/test-integration-api/" aria-current="page">Testing APIs and parts together</a></li><li class=""><a href="/lessons/test-ui/">Testing in a real browser</a></li><li class=""><a href="/lessons/test-performance/">Performance and load tests</a></li><li class=""><a href="/lessons/test-accessibility/">Accessibility: does it work for everyone?</a></li><li class=""><a href="/lessons/test-advanced/">Tests that find bugs you did not think of</a></li><li class=""><a href="/lessons/test-project-strategy/">Master project: a test strategy and a quality gate</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
   <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
   <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=13"></script>
-<script src="/js/content/languages.js?v=13"></script>
-<script src="/js/content/lessons-start.js?v=13"></script>
-<script src="/js/content/lessons-html.js?v=13"></script>
-<script src="/js/content/lessons-css.js?v=13"></script>
-<script src="/js/content/lessons-js.js?v=13"></script>
-<script src="/js/content/lessons-python.js?v=13"></script>
-<script src="/js/content/lessons-sql.js?v=13"></script>
-<script src="/js/content/lessons-mobile.js?v=13"></script>
-<script src="/js/content/lessons-ai.js?v=13"></script>
-<script src="/js/content/lessons-web-tools.js?v=13"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
-<script src="/js/content/lessons-ai-tools.js?v=13"></script>
-<script src="/js/content/lessons-systems.js?v=13"></script>
-<script src="/js/content/lessons-cs.js?v=13"></script>
-<script src="/js/content/lessons-net.js?v=13"></script>
-<script src="/js/content/lessons-linux.js?v=13"></script>
-<script src="/js/content/lessons-sec.js?v=13"></script>
-<script src="/js/content/lessons-cloud.js?v=13"></script>
-<script src="/js/content/lessons-devops.js?v=13"></script>
-<script src="/js/content/lessons-db.js?v=13"></script>
-<script src="/js/content/lessons-data.js?v=13"></script>
-<script src="/js/content/lessons-test.js?v=13"></script>
-<script src="/js/content/lessons-ux.js?v=13"></script>
-<script src="/js/content/lessons-game.js?v=13"></script>
-<script src="/js/content/lessons-iot.js?v=13"></script>
-<script src="/js/content/lessons-chain.js?v=13"></script>
-<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
-<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
-<script src="/js/content/lessons-pro-ai.js?v=13"></script>
-<script src="/js/content/lessons-pro-systems.js?v=13"></script>
-<script src="/js/content/az.js?v=13"></script>
-<script src="/js/core.js?v=13"></script>
-<script src="/js/runner.js?v=13"></script>
-<script src="/js/app.js?v=13"></script>
+<script src="/js/content/tracks.js?v=14"></script>
+<script src="/js/content/languages.js?v=14"></script>
+<script src="/js/content/lessons-start.js?v=14"></script>
+<script src="/js/content/lessons-html.js?v=14"></script>
+<script src="/js/content/lessons-css.js?v=14"></script>
+<script src="/js/content/lessons-js.js?v=14"></script>
+<script src="/js/content/lessons-python.js?v=14"></script>
+<script src="/js/content/lessons-sql.js?v=14"></script>
+<script src="/js/content/lessons-mobile.js?v=14"></script>
+<script src="/js/content/lessons-ai.js?v=14"></script>
+<script src="/js/content/lessons-web-tools.js?v=14"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=14"></script>
+<script src="/js/content/lessons-ai-tools.js?v=14"></script>
+<script src="/js/content/lessons-systems.js?v=14"></script>
+<script src="/js/content/lessons-cs.js?v=14"></script>
+<script src="/js/content/lessons-net.js?v=14"></script>
+<script src="/js/content/lessons-linux.js?v=14"></script>
+<script src="/js/content/lessons-sec.js?v=14"></script>
+<script src="/js/content/lessons-cloud.js?v=14"></script>
+<script src="/js/content/lessons-devops.js?v=14"></script>
+<script src="/js/content/lessons-db.js?v=14"></script>
+<script src="/js/content/lessons-data.js?v=14"></script>
+<script src="/js/content/lessons-test.js?v=14"></script>
+<script src="/js/content/lessons-ux.js?v=14"></script>
+<script src="/js/content/lessons-game.js?v=14"></script>
+<script src="/js/content/lessons-iot.js?v=14"></script>
+<script src="/js/content/lessons-chain.js?v=14"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=14"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=14"></script>
+<script src="/js/content/lessons-pro-ai.js?v=14"></script>
+<script src="/js/content/lessons-pro-systems.js?v=14"></script>
+<script src="/js/content/az.js?v=14"></script>
+<script src="/js/core.js?v=14"></script>
+<script src="/js/runner.js?v=14"></script>
+<script src="/js/space.js?v=14"></script>
+<script src="/js/app.js?v=14"></script>
 </body>
 </html>

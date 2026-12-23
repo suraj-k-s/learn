@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>C basics: close to the machine · TechPath</title>
-<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners pick a planet on an interactive star map, follow its steps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
 <meta name="description" content="C is small and fast. You choose the exact type of every variable, and a compiler turns your code into instructions the processor runs directly.">
 <link rel="canonical" href="https://learn.surajks.com/lessons/c-basics/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=14">
 </head>
 <body>
 <header class="top">
@@ -37,8 +37,9 @@
     <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
     <div id="results" class="results" hidden></div>
   </div>
+  <a class="gauge" id="gauge" href="/paths/" aria-label="Lessons done. See all paths"><b>0</b></a>
 </header>
-<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--sys)"><div class="wrap"><p class="crumb"><a href="/paths/systems/">Systems and speed</a> / Step 1: C: close to the machine</p><h1>C basics: close to the machine</h1><p class="lede">C is small and fast. You choose the exact type of every variable, and a compiler turns your code into instructions the processor runs directly.</p><p class="meta">15 min · Lesson 1 of 18 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--sys)"><section><h2>The idea</h2><p><b>C</b> was created in 1972 to write the Unix operating system. Today it runs inside Linux, the core of Windows, Wi-Fi routers, cars and washing machines. It is fast because there is almost nothing between your code and the processor.</p>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--sys)"><div class="wrap"><p class="crumb"><a href="/paths/systems/">Systems and speed</a> / Step 1: C: close to the machine</p><h1>C basics: close to the machine</h1><p class="lede">C is small and fast. You choose the exact type of every variable, and a compiler turns your code into instructions the processor runs directly.</p><p class="meta">15 min · Lesson 1 of 18 on this path</p></div></section><div class="stages" style="--c:var(--sys)"><div class="scroll" role="group" aria-label="Parts of this lesson"><button type="button" data-part="idea">Idea</button><button type="button" data-part="real">Real life</button><button type="button" data-part="keys">Remember</button><button type="button" data-part="code">Code</button><button type="button" data-part="try">Try it</button><button type="button" data-part="quiz">Quiz</button></div></div><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--sys)"><section id="idea"><h2>The idea</h2><p><b>C</b> was created in 1972 to write the Unix operating system. Today it runs inside Linux, the core of Windows, Wi-Fi routers, cars and washing machines. It is fast because there is almost nothing between your code and the processor.</p>
 <p>How a C program runs:</p>
 <ol><li>You write a file such as <code>marks.c</code>.</li>
 <li>A <b>compiler</b> (GCC or Clang, both free) checks it and turns it into a program made of machine code: <code>gcc marks.c -o marks</code></li>
@@ -47,7 +48,7 @@
 <ul><li>Every variable has a fixed <b>type</b>: <code>int</code> (whole number), <code>double</code> (decimal), <code>char</code> (one character).</li>
 <li>Statements end with <code>;</code>, blocks use <code>{ }</code>, and the program starts in <code>main()</code>.</li>
 <li><code>printf</code> prints with placeholders: <code>%d</code> for an int, <code>%.2f</code> for a decimal with 2 places, <code>%s</code> for text, <code>%c</code> for a character, and <code>\n</code> for a new line.</li>
-<li>Text is an <b>array</b> of characters. Arrays have a fixed size, and C will not stop you reading past the end, so be careful.</li></ul></section><section class="analogy"><h2>Real-life example: A manual car</h2><p>Python is an automatic car: easy, and it makes many choices for you. C is a manual car: you choose every gear yourself. It takes more skill, but you get full control and the most speed, and you learn how the engine really works.</p></section><section><h2>Remember</h2><ul class="keys"><li>Every variable has a type, and the type never changes.</li><li>Dividing two whole numbers drops the decimal: <code>7 / 2</code> is 3. Write <code>7 / 2.0</code> to get 3.5.</li><li>Compile first (<code>gcc file.c -o name</code>), then run the program you made.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>C</span><button class="copy" type="button">Copy</button></div><pre><code>#<i class="k">include</i> &lt;stdio.h&gt;
+<li>Text is an <b>array</b> of characters. Arrays have a fixed size, and C will not stop you reading past the end, so be careful.</li></ul></section><section class="analogy" id="real"><h2>Real-life example: A manual car</h2><p>Python is an automatic car: easy, and it makes many choices for you. C is a manual car: you choose every gear yourself. It takes more skill, but you get full control and the most speed, and you learn how the engine really works.</p></section><section id="keys"><h2>Remember</h2><ul class="keys"><li>Every variable has a type, and the type never changes.</li><li>Dividing two whole numbers drops the decimal: <code>7 / 2</code> is 3. Write <code>7 / 2.0</code> to get 3.5.</li><li>Compile first (<code>gcc file.c -o name</code>), then run the program you made.</li></ul></section><section id="code"><h2>The code</h2><div class="code"><div class="codebar"><span>C</span><button class="copy" type="button">Copy</button></div><pre><code>#<i class="k">include</i> &lt;stdio.h&gt;
 
 <i class="c">// A function: return type, name, and typed inputs</i>
 <i class="k">int</i> square(<i class="k">int</i> n) {
@@ -72,50 +73,51 @@
     }
     printf(<i class="s">&quot;Total: %d, average: %.1f\n&quot;</i>, total, total / <i class="n">5.0</i>);
     <i class="k">return</i> <i class="n">0</i>;
-}</code></pre></div><div class="out"><span>Output</span><pre><code>Riya is 22 years old
+}</code></pre></div><details class="out guess"><summary><b>What will it print?</b> Guess, then open the answer.</summary><pre><code>Riya is 22 years old
 Price: 49.50, grade: A
 7 squared is 49
 7 / 2 = 3, but 7 / 2.0 = 3.5
-Total: 390, average: 78.0</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Add a sixth mark (change the array size and the loop to 6), then print the highest mark: keep a variable best and update it inside the loop.</p><p>C needs its own tools, so it cannot run on this page. The button opens the free Compiler Explorer with this lesson's code already loaded: the code is on the left and what it prints appears on the right. Change the code and the result updates.</p><div class="ext"><a class="btn" href="https://godbolt.org/clientstate/eyJzZXNzaW9ucyI6W3siaWQiOjEsImxhbmd1YWdlIjoiYyIsInNvdXJjZSI6IiNpbmNsdWRlIDxzdGRpby5oPlxuXG4vLyBBIGZ1bmN0aW9uOiByZXR1cm4gdHlwZSwgbmFtZSwgYW5kIHR5cGVkIGlucHV0c1xuaW50IHNxdWFyZShpbnQgbikge1xuICAgIHJldHVybiBuICogbjtcbn1cblxuaW50IG1haW4odm9pZCkge1xuICAgIGludCBhZ2UgPSAyMjsgICAgICAgICAgLy8gd2hvbGUgbnVtYmVyXG4gICAgZG91YmxlIHByaWNlID0gNDkuNTsgICAvLyBkZWNpbWFsIG51bWJlclxuICAgIGNoYXIgZ3JhZGUgPSAnQSc7ICAgICAgLy8gb25lIGNoYXJhY3RlclxuICAgIGNoYXIgbmFtZVtdID0gXCJSaXlhXCI7ICAvLyB0ZXh0IGlzIGFuIGFycmF5IG9mIGNoYXJhY3RlcnNcblxuICAgIHByaW50ZihcIiVzIGlzICVkIHllYXJzIG9sZFxcblwiLCBuYW1lLCBhZ2UpO1xuICAgIHByaW50ZihcIlByaWNlOiAlLjJmLCBncmFkZTogJWNcXG5cIiwgcHJpY2UsIGdyYWRlKTtcbiAgICBwcmludGYoXCI3IHNxdWFyZWQgaXMgJWRcXG5cIiwgc3F1YXJlKDcpKTtcbiAgICBwcmludGYoXCI3IC8gMiA9ICVkLCBidXQgNyAvIDIuMCA9ICUuMWZcXG5cIiwgNyAvIDIsIDcgLyAyLjApO1xuXG4gICAgaW50IG1hcmtzWzVdID0gezcyLCA4NSwgOTAsIDY0LCA3OX07XG4gICAgaW50IHRvdGFsID0gMDtcbiAgICBmb3IgKGludCBpID0gMDsgaSA8IDU7IGkrKykge1xuICAgICAgICB0b3RhbCArPSBtYXJrc1tpXTtcbiAgICB9XG4gICAgcHJpbnRmKFwiVG90YWw6ICVkLCBhdmVyYWdlOiAlLjFmXFxuXCIsIHRvdGFsLCB0b3RhbCAvIDUuMCk7XG4gICAgcmV0dXJuIDA7XG59XG4iLCJjb21waWxlcnMiOltdLCJleGVjdXRvcnMiOlt7ImFyZ3VtZW50cyI6IiIsImFyZ3VtZW50c1Zpc2libGUiOmZhbHNlLCJzdGRpbiI6IiIsInN0ZGluVmlzaWJsZSI6ZmFsc2UsImNvbXBpbGVyIjp7ImlkIjoiY2cxNjIiLCJsaWJzIjpbXSwib3B0aW9ucyI6IiJ9LCJjb21waWxlck91dHB1dFZpc2libGUiOnRydWUsIndyYXAiOnRydWV9XX1dfQ" target="_blank" rel="noopener">Open the code in Compiler Explorer</a><button class="btn line copyall" type="button">Copy the code</button></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What does a compiler do?</legend><div class="opts"><button type="button" data-j="0">Turns your code into a program the processor can run</button><button type="button" data-j="1">Draws the screen</button><button type="button" data-j="2">Stores data online</button><button type="button" data-j="3">Checks your spelling in comments</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. In C, what is 7 / 2?</legend><div class="opts"><button type="button" data-j="0">3.5</button><button type="button" data-j="1">3</button><button type="button" data-j="2">4</button><button type="button" data-j="3">An error</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Which placeholder prints a whole number with printf?</legend><div class="opts"><button type="button" data-j="0">%s</button><button type="button" data-j="1">%d</button><button type="button" data-j="2">%c</button><button type="button" data-j="3">%f</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Memory and pointers in C</span></div><nav class="pn" aria-label="Lesson navigation"><a class="nx" href="/lessons/c-pointers/"><small>Next</small>Memory and pointers in C</a></nav></article><aside style="--c:var(--sys)"><div class="box"><h3>Systems and speed</h3><ol class="toc"><li class="cur"><a href="/lessons/c-basics/" aria-current="page">C basics: close to the machine</a></li><li class=""><a href="/lessons/c-pointers/">Memory and pointers in C</a></li><li class=""><a href="/lessons/cpp-basics/">C++ basics: C with superpowers</a></li><li class=""><a href="/lessons/cpp-classes-stl/">Classes and the C++ toolbox</a></li><li class=""><a href="/lessons/java-basics/">Java basics: write once, run anywhere</a></li><li class=""><a href="/lessons/java-oop/">Classes and objects in Java</a></li><li class=""><a href="/lessons/go-basics/">Go basics: simple and fast</a></li><li class=""><a href="/lessons/go-concurrency/">Go: doing many things at once</a></li><li class=""><a href="/lessons/csharp-basics/">C# basics: friendly and powerful</a></li><li class=""><a href="/lessons/csharp-oop-linq/">C# in practice: classes, LINQ and async</a></li><li class=""><a href="/lessons/rust-basics/">Rust basics: fast, and strict in a good way</a></li><li class=""><a href="/lessons/rust-ownership/">Rust&#39;s big idea: ownership and borrowing</a></li><li class=""><a href="/lessons/cpp-modern-memory/">Modern C++: memory without tears</a></li><li class=""><a href="/lessons/java-modern/">Modern Java: records, streams and sealed types</a></li><li class=""><a href="/lessons/cpp-threads/">Threads and locks: when two write at once</a></li><li class=""><a href="/lessons/go-services/">Go in production: errors, context and workers</a></li><li class=""><a href="/lessons/c-performance/">Why is it slow? Caches, layout and measuring</a></li><li class=""><a href="/lessons/go-project-store/">Master project: a small database that survives a crash</a></li></ol></div></aside></div></div></main>
+Total: 390, average: 78.0</code></pre></details></section><section id="try"><section class="try"><h2>Try it yourself</h2><p class="task">Add a sixth mark (change the array size and the loop to 6), then print the highest mark: keep a variable best and update it inside the loop.</p><p>C needs its own tools, so it cannot run on this page. The button opens the free Compiler Explorer with this lesson's code already loaded: the code is on the left and what it prints appears on the right. Change the code and the result updates.</p><div class="ext"><a class="btn" href="https://godbolt.org/clientstate/eyJzZXNzaW9ucyI6W3siaWQiOjEsImxhbmd1YWdlIjoiYyIsInNvdXJjZSI6IiNpbmNsdWRlIDxzdGRpby5oPlxuXG4vLyBBIGZ1bmN0aW9uOiByZXR1cm4gdHlwZSwgbmFtZSwgYW5kIHR5cGVkIGlucHV0c1xuaW50IHNxdWFyZShpbnQgbikge1xuICAgIHJldHVybiBuICogbjtcbn1cblxuaW50IG1haW4odm9pZCkge1xuICAgIGludCBhZ2UgPSAyMjsgICAgICAgICAgLy8gd2hvbGUgbnVtYmVyXG4gICAgZG91YmxlIHByaWNlID0gNDkuNTsgICAvLyBkZWNpbWFsIG51bWJlclxuICAgIGNoYXIgZ3JhZGUgPSAnQSc7ICAgICAgLy8gb25lIGNoYXJhY3RlclxuICAgIGNoYXIgbmFtZVtdID0gXCJSaXlhXCI7ICAvLyB0ZXh0IGlzIGFuIGFycmF5IG9mIGNoYXJhY3RlcnNcblxuICAgIHByaW50ZihcIiVzIGlzICVkIHllYXJzIG9sZFxcblwiLCBuYW1lLCBhZ2UpO1xuICAgIHByaW50ZihcIlByaWNlOiAlLjJmLCBncmFkZTogJWNcXG5cIiwgcHJpY2UsIGdyYWRlKTtcbiAgICBwcmludGYoXCI3IHNxdWFyZWQgaXMgJWRcXG5cIiwgc3F1YXJlKDcpKTtcbiAgICBwcmludGYoXCI3IC8gMiA9ICVkLCBidXQgNyAvIDIuMCA9ICUuMWZcXG5cIiwgNyAvIDIsIDcgLyAyLjApO1xuXG4gICAgaW50IG1hcmtzWzVdID0gezcyLCA4NSwgOTAsIDY0LCA3OX07XG4gICAgaW50IHRvdGFsID0gMDtcbiAgICBmb3IgKGludCBpID0gMDsgaSA8IDU7IGkrKykge1xuICAgICAgICB0b3RhbCArPSBtYXJrc1tpXTtcbiAgICB9XG4gICAgcHJpbnRmKFwiVG90YWw6ICVkLCBhdmVyYWdlOiAlLjFmXFxuXCIsIHRvdGFsLCB0b3RhbCAvIDUuMCk7XG4gICAgcmV0dXJuIDA7XG59XG4iLCJjb21waWxlcnMiOltdLCJleGVjdXRvcnMiOlt7ImFyZ3VtZW50cyI6IiIsImFyZ3VtZW50c1Zpc2libGUiOmZhbHNlLCJzdGRpbiI6IiIsInN0ZGluVmlzaWJsZSI6ZmFsc2UsImNvbXBpbGVyIjp7ImlkIjoiY2cxNjIiLCJsaWJzIjpbXSwib3B0aW9ucyI6IiJ9LCJjb21waWxlck91dHB1dFZpc2libGUiOnRydWUsIndyYXAiOnRydWV9XX1dfQ" target="_blank" rel="noopener">Open the code in Compiler Explorer</a><button class="btn line copyall" type="button">Copy the code</button></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What does a compiler do?</legend><div class="opts"><button type="button" data-j="0">Turns your code into a program the processor can run</button><button type="button" data-j="1">Draws the screen</button><button type="button" data-j="2">Stores data online</button><button type="button" data-j="3">Checks your spelling in comments</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. In C, what is 7 / 2?</legend><div class="opts"><button type="button" data-j="0">3.5</button><button type="button" data-j="1">3</button><button type="button" data-j="2">4</button><button type="button" data-j="3">An error</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Which placeholder prints a whole number with printf?</legend><div class="opts"><button type="button" data-j="0">%s</button><button type="button" data-j="1">%d</button><button type="button" data-j="2">%c</button><button type="button" data-j="3">%f</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><a class="btn next" href="/lessons/c-pointers/" hidden>Next lesson</a><span class="muted">Next up: Memory and pointers in C</span></div><nav class="pn" aria-label="Lesson navigation"><a class="nx" href="/lessons/c-pointers/"><small>Next</small>Memory and pointers in C</a></nav></article><aside style="--c:var(--sys)"><div class="box"><h3>Systems and speed</h3><ol class="toc"><li class="cur"><a href="/lessons/c-basics/" aria-current="page">C basics: close to the machine</a></li><li class=""><a href="/lessons/c-pointers/">Memory and pointers in C</a></li><li class=""><a href="/lessons/cpp-basics/">C++ basics: C with superpowers</a></li><li class=""><a href="/lessons/cpp-classes-stl/">Classes and the C++ toolbox</a></li><li class=""><a href="/lessons/java-basics/">Java basics: write once, run anywhere</a></li><li class=""><a href="/lessons/java-oop/">Classes and objects in Java</a></li><li class=""><a href="/lessons/go-basics/">Go basics: simple and fast</a></li><li class=""><a href="/lessons/go-concurrency/">Go: doing many things at once</a></li><li class=""><a href="/lessons/csharp-basics/">C# basics: friendly and powerful</a></li><li class=""><a href="/lessons/csharp-oop-linq/">C# in practice: classes, LINQ and async</a></li><li class=""><a href="/lessons/rust-basics/">Rust basics: fast, and strict in a good way</a></li><li class=""><a href="/lessons/rust-ownership/">Rust&#39;s big idea: ownership and borrowing</a></li><li class=""><a href="/lessons/cpp-modern-memory/">Modern C++: memory without tears</a></li><li class=""><a href="/lessons/java-modern/">Modern Java: records, streams and sealed types</a></li><li class=""><a href="/lessons/cpp-threads/">Threads and locks: when two write at once</a></li><li class=""><a href="/lessons/go-services/">Go in production: errors, context and workers</a></li><li class=""><a href="/lessons/c-performance/">Why is it slow? Caches, layout and measuring</a></li><li class=""><a href="/lessons/go-project-store/">Master project: a small database that survives a crash</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
   <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
   <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=13"></script>
-<script src="/js/content/languages.js?v=13"></script>
-<script src="/js/content/lessons-start.js?v=13"></script>
-<script src="/js/content/lessons-html.js?v=13"></script>
-<script src="/js/content/lessons-css.js?v=13"></script>
-<script src="/js/content/lessons-js.js?v=13"></script>
-<script src="/js/content/lessons-python.js?v=13"></script>
-<script src="/js/content/lessons-sql.js?v=13"></script>
-<script src="/js/content/lessons-mobile.js?v=13"></script>
-<script src="/js/content/lessons-ai.js?v=13"></script>
-<script src="/js/content/lessons-web-tools.js?v=13"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
-<script src="/js/content/lessons-ai-tools.js?v=13"></script>
-<script src="/js/content/lessons-systems.js?v=13"></script>
-<script src="/js/content/lessons-cs.js?v=13"></script>
-<script src="/js/content/lessons-net.js?v=13"></script>
-<script src="/js/content/lessons-linux.js?v=13"></script>
-<script src="/js/content/lessons-sec.js?v=13"></script>
-<script src="/js/content/lessons-cloud.js?v=13"></script>
-<script src="/js/content/lessons-devops.js?v=13"></script>
-<script src="/js/content/lessons-db.js?v=13"></script>
-<script src="/js/content/lessons-data.js?v=13"></script>
-<script src="/js/content/lessons-test.js?v=13"></script>
-<script src="/js/content/lessons-ux.js?v=13"></script>
-<script src="/js/content/lessons-game.js?v=13"></script>
-<script src="/js/content/lessons-iot.js?v=13"></script>
-<script src="/js/content/lessons-chain.js?v=13"></script>
-<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
-<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
-<script src="/js/content/lessons-pro-ai.js?v=13"></script>
-<script src="/js/content/lessons-pro-systems.js?v=13"></script>
-<script src="/js/content/az.js?v=13"></script>
-<script src="/js/core.js?v=13"></script>
-<script src="/js/runner.js?v=13"></script>
-<script src="/js/app.js?v=13"></script>
+<script src="/js/content/tracks.js?v=14"></script>
+<script src="/js/content/languages.js?v=14"></script>
+<script src="/js/content/lessons-start.js?v=14"></script>
+<script src="/js/content/lessons-html.js?v=14"></script>
+<script src="/js/content/lessons-css.js?v=14"></script>
+<script src="/js/content/lessons-js.js?v=14"></script>
+<script src="/js/content/lessons-python.js?v=14"></script>
+<script src="/js/content/lessons-sql.js?v=14"></script>
+<script src="/js/content/lessons-mobile.js?v=14"></script>
+<script src="/js/content/lessons-ai.js?v=14"></script>
+<script src="/js/content/lessons-web-tools.js?v=14"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=14"></script>
+<script src="/js/content/lessons-ai-tools.js?v=14"></script>
+<script src="/js/content/lessons-systems.js?v=14"></script>
+<script src="/js/content/lessons-cs.js?v=14"></script>
+<script src="/js/content/lessons-net.js?v=14"></script>
+<script src="/js/content/lessons-linux.js?v=14"></script>
+<script src="/js/content/lessons-sec.js?v=14"></script>
+<script src="/js/content/lessons-cloud.js?v=14"></script>
+<script src="/js/content/lessons-devops.js?v=14"></script>
+<script src="/js/content/lessons-db.js?v=14"></script>
+<script src="/js/content/lessons-data.js?v=14"></script>
+<script src="/js/content/lessons-test.js?v=14"></script>
+<script src="/js/content/lessons-ux.js?v=14"></script>
+<script src="/js/content/lessons-game.js?v=14"></script>
+<script src="/js/content/lessons-iot.js?v=14"></script>
+<script src="/js/content/lessons-chain.js?v=14"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=14"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=14"></script>
+<script src="/js/content/lessons-pro-ai.js?v=14"></script>
+<script src="/js/content/lessons-pro-systems.js?v=14"></script>
+<script src="/js/content/az.js?v=14"></script>
+<script src="/js/core.js?v=14"></script>
+<script src="/js/runner.js?v=14"></script>
+<script src="/js/space.js?v=14"></script>
+<script src="/js/app.js?v=14"></script>
 </body>
 </html>

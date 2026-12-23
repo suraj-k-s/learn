@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The maths behind 3D · TechPath</title>
-<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners pick a planet on an interactive star map, follow its steps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
 <meta name="description" content="Turn eight points in space into a spinning cube, with nothing but a little school maths.">
 <link rel="canonical" href="https://learn.surajks.com/lessons/game-3d/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=14">
 </head>
 <body>
 <header class="top">
@@ -37,13 +37,14 @@
     <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
     <div id="results" class="results" hidden></div>
   </div>
+  <a class="gauge" id="gauge" href="/paths/" aria-label="Lessons done. See all paths"><b>0</b></a>
 </header>
-<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--game)"><div class="wrap"><p class="crumb"><a href="/paths/games/">Game development</a> / Step 4: Enemies and 3D</p><h1>The maths behind 3D</h1><p class="lede">Turn eight points in space into a spinning cube, with nothing but a little school maths.</p><p class="meta">17 min · Lesson 7 of 12 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--game)"><section><h2>The idea</h2><p>Your screen is flat. A 3D engine turns points in space into points on the screen:</p>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--game)"><div class="wrap"><p class="crumb"><a href="/paths/games/">Game development</a> / Step 4: Enemies and 3D</p><h1>The maths behind 3D</h1><p class="lede">Turn eight points in space into a spinning cube, with nothing but a little school maths.</p><p class="meta">17 min · Lesson 7 of 12 on this path</p></div></section><div class="stages" style="--c:var(--game)"><div class="scroll" role="group" aria-label="Parts of this lesson"><button type="button" data-part="idea">Idea</button><button type="button" data-part="real">Real life</button><button type="button" data-part="keys">Remember</button><button type="button" data-part="code">Code</button><button type="button" data-part="try">Try it</button><button type="button" data-part="quiz">Quiz</button></div></div><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--game)"><section id="idea"><h2>The idea</h2><p>Your screen is flat. A 3D engine turns points in space into points on the screen:</p>
 <ol><li><b>Rotate and move</b> the object. For a rotation you need only sine and cosine.</li>
 <li><b>Look</b> from the camera: calculate everything from its point of view.</li>
 <li><b>Project</b>: divide x and y by the distance z. Far things become small. That is all of perspective.</li></ol>
 <p>Objects are made of <b>triangles</b>, because three points always lie flat. A <b>normal</b> is an arrow that stands straight up on a surface. It shows whether you see the front, and how much light falls on it.</p>
-<p>The <b>graphics card</b> (GPU) does this for millions of triangles at once. Small programs called <b>shaders</b> calculate the position of each point and the colour of each pixel. Continue with <a href="https://thebookofshaders.com/" target="_blank" rel="noopener">The Book of Shaders</a>.</p></section><section class="analogy"><h2>Real-life example: A railway line</h2><p>The two rails are always the same distance apart, and yet they seem to meet at the horizon. Twice as far away looks half as wide. Dividing by the distance is exactly what your eye does.</p></section><section><h2>Remember</h2><ul class="keys"><li>Screen x = x / z × zoom. Remember this one line.</li><li>Surfaces that point away from the camera do not need to be drawn. This saves about half of the work.</li><li>Light is the angle between the normal and the direction of the light (the dot product).</li><li>Engines pack all these steps into matrices, so that one multiplication does everything.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>A spinning cube without any library</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;<i class="k">style</i>&gt;body { margin: 12px; font: 15px system-ui; background: #fff; color: #222 } canvas { width: 100%; max-width: 420px; background: #0e1117; border-radius: 10px }&lt;/<i class="k">style</i>&gt;
+<p>The <b>graphics card</b> (GPU) does this for millions of triangles at once. Small programs called <b>shaders</b> calculate the position of each point and the colour of each pixel. Continue with <a href="https://thebookofshaders.com/" target="_blank" rel="noopener">The Book of Shaders</a>.</p></section><section class="analogy" id="real"><h2>Real-life example: A railway line</h2><p>The two rails are always the same distance apart, and yet they seem to meet at the horizon. Twice as far away looks half as wide. Dividing by the distance is exactly what your eye does.</p></section><section id="keys"><h2>Remember</h2><ul class="keys"><li>Screen x = x / z × zoom. Remember this one line.</li><li>Surfaces that point away from the camera do not need to be drawn. This saves about half of the work.</li><li>Light is the angle between the normal and the direction of the light (the dot product).</li><li>Engines pack all these steps into matrices, so that one multiplication does everything.</li></ul></section><section id="code"><h2>The code</h2><div class="code"><div class="codebar"><span>A spinning cube without any library</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;<i class="k">style</i>&gt;body { margin: 12px; font: 15px system-ui; background: #fff; color: #222 } canvas { width: 100%; max-width: 420px; background: #0e1117; border-radius: 10px }&lt;/<i class="k">style</i>&gt;
 &lt;<i class="k">canvas</i> <i class="a">id</i>=<i class="s">&quot;c&quot;</i> <i class="a">width</i>=<i class="s">&quot;420&quot;</i> <i class="a">height</i>=<i class="s">&quot;280&quot;</i>&gt;&lt;/<i class="k">canvas</i>&gt;&lt;<i class="k">br</i>&gt;
 &lt;<i class="k">label</i>&gt;Distance &lt;<i class="k">input</i> <i class="a">id</i>=<i class="s">&quot;far&quot;</i> <i class="a">type</i>=<i class="s">&quot;range&quot;</i> <i class="a">min</i>=<i class="s">&quot;2.6&quot;</i> <i class="a">max</i>=<i class="s">&quot;9&quot;</i> <i class="a">step</i>=<i class="s">&quot;0.1&quot;</i> <i class="a">value</i>=<i class="s">&quot;4&quot;</i>&gt;&lt;/<i class="k">label</i>&gt;
 
@@ -76,46 +77,47 @@
     }
     requestAnimationFrame(loop);
   });
-&lt;/<i class="k">script</i>&gt;</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Move the slider close to the cube and far away. How does the shape change? Then remove &quot;/ z&quot; twice and use a zoom of 60: what kind of picture is this, and where have you seen it in games?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (HTML)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Your result appears below. Ctrl + Enter also runs the code.</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. How does perspective work?</legend><div class="opts"><button type="button" data-j="0">x and y are divided by the distance</button><button type="button" data-j="1">Colours become darker</button><button type="button" data-j="2">The screen is bent</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Why are 3D models made of triangles?</legend><div class="opts"><button type="button" data-j="0">They are pretty</button><button type="button" data-j="1">Three points always form a flat surface</button><button type="button" data-j="2">Squares are protected by law</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What is a shader?</legend><div class="opts"><button type="button" data-j="0">A curtain</button><button type="button" data-j="1">A small program on the graphics card</button><button type="button" data-j="2">A 3D model</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Game engines: Godot, Unity and Unreal</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/game-ai/"><small>Previous</small>Enemies that think: states and path finding</a><a class="nx" href="/lessons/game-engines/"><small>Next</small>Game engines: Godot, Unity and Unreal</a></nav></article><aside style="--c:var(--game)"><div class="box"><h3>Game development</h3><ol class="toc"><li class=""><a href="/lessons/game-loop/">The game loop: your first moving thing</a></li><li class=""><a href="/lessons/game-input-collision/">Control and collision: a complete mini game</a></li><li class=""><a href="/lessons/game-physics/">Jumping: gravity and platforms</a></li><li class=""><a href="/lessons/game-design/">Game design: why is it fun?</a></li><li class=""><a href="/lessons/game-feel/">Game feel: juice, particles and sound</a></li><li class=""><a href="/lessons/game-ai/">Enemies that think: states and path finding</a></li><li class="cur"><a href="/lessons/game-3d/" aria-current="page">The maths behind 3D</a></li><li class=""><a href="/lessons/game-engines/">Game engines: Godot, Unity and Unreal</a></li><li class=""><a href="/lessons/game-fixed-timestep/">Fair physics and smooth speed</a></li><li class=""><a href="/lessons/game-multiplayer/">Multiplayer: everyone lives in the past</a></li><li class=""><a href="/lessons/game-publish/">Finish it and publish it</a></li><li class=""><a href="/lessons/game-project-space/">Master project: a complete arcade game</a></li></ol></div></aside></div></div></main>
+&lt;/<i class="k">script</i>&gt;</code></pre></div></section><section id="try"><section class="try"><h2>Try it yourself</h2><p class="task">Move the slider close to the cube and far away. How does the shape change? Then remove &quot;/ z&quot; twice and use a zoom of 60: what kind of picture is this, and where have you seen it in games?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (HTML)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Your result appears below. Ctrl + Enter also runs the code.</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. How does perspective work?</legend><div class="opts"><button type="button" data-j="0">x and y are divided by the distance</button><button type="button" data-j="1">Colours become darker</button><button type="button" data-j="2">The screen is bent</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Why are 3D models made of triangles?</legend><div class="opts"><button type="button" data-j="0">They are pretty</button><button type="button" data-j="1">Three points always form a flat surface</button><button type="button" data-j="2">Squares are protected by law</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What is a shader?</legend><div class="opts"><button type="button" data-j="0">A curtain</button><button type="button" data-j="1">A small program on the graphics card</button><button type="button" data-j="2">A 3D model</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><a class="btn next" href="/lessons/game-engines/" hidden>Next lesson</a><span class="muted">Next up: Game engines: Godot, Unity and Unreal</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/game-ai/"><small>Previous</small>Enemies that think: states and path finding</a><a class="nx" href="/lessons/game-engines/"><small>Next</small>Game engines: Godot, Unity and Unreal</a></nav></article><aside style="--c:var(--game)"><div class="box"><h3>Game development</h3><ol class="toc"><li class=""><a href="/lessons/game-loop/">The game loop: your first moving thing</a></li><li class=""><a href="/lessons/game-input-collision/">Control and collision: a complete mini game</a></li><li class=""><a href="/lessons/game-physics/">Jumping: gravity and platforms</a></li><li class=""><a href="/lessons/game-design/">Game design: why is it fun?</a></li><li class=""><a href="/lessons/game-feel/">Game feel: juice, particles and sound</a></li><li class=""><a href="/lessons/game-ai/">Enemies that think: states and path finding</a></li><li class="cur"><a href="/lessons/game-3d/" aria-current="page">The maths behind 3D</a></li><li class=""><a href="/lessons/game-engines/">Game engines: Godot, Unity and Unreal</a></li><li class=""><a href="/lessons/game-fixed-timestep/">Fair physics and smooth speed</a></li><li class=""><a href="/lessons/game-multiplayer/">Multiplayer: everyone lives in the past</a></li><li class=""><a href="/lessons/game-publish/">Finish it and publish it</a></li><li class=""><a href="/lessons/game-project-space/">Master project: a complete arcade game</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
   <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
   <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=13"></script>
-<script src="/js/content/languages.js?v=13"></script>
-<script src="/js/content/lessons-start.js?v=13"></script>
-<script src="/js/content/lessons-html.js?v=13"></script>
-<script src="/js/content/lessons-css.js?v=13"></script>
-<script src="/js/content/lessons-js.js?v=13"></script>
-<script src="/js/content/lessons-python.js?v=13"></script>
-<script src="/js/content/lessons-sql.js?v=13"></script>
-<script src="/js/content/lessons-mobile.js?v=13"></script>
-<script src="/js/content/lessons-ai.js?v=13"></script>
-<script src="/js/content/lessons-web-tools.js?v=13"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
-<script src="/js/content/lessons-ai-tools.js?v=13"></script>
-<script src="/js/content/lessons-systems.js?v=13"></script>
-<script src="/js/content/lessons-cs.js?v=13"></script>
-<script src="/js/content/lessons-net.js?v=13"></script>
-<script src="/js/content/lessons-linux.js?v=13"></script>
-<script src="/js/content/lessons-sec.js?v=13"></script>
-<script src="/js/content/lessons-cloud.js?v=13"></script>
-<script src="/js/content/lessons-devops.js?v=13"></script>
-<script src="/js/content/lessons-db.js?v=13"></script>
-<script src="/js/content/lessons-data.js?v=13"></script>
-<script src="/js/content/lessons-test.js?v=13"></script>
-<script src="/js/content/lessons-ux.js?v=13"></script>
-<script src="/js/content/lessons-game.js?v=13"></script>
-<script src="/js/content/lessons-iot.js?v=13"></script>
-<script src="/js/content/lessons-chain.js?v=13"></script>
-<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
-<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
-<script src="/js/content/lessons-pro-ai.js?v=13"></script>
-<script src="/js/content/lessons-pro-systems.js?v=13"></script>
-<script src="/js/content/az.js?v=13"></script>
-<script src="/js/core.js?v=13"></script>
-<script src="/js/runner.js?v=13"></script>
-<script src="/js/app.js?v=13"></script>
+<script src="/js/content/tracks.js?v=14"></script>
+<script src="/js/content/languages.js?v=14"></script>
+<script src="/js/content/lessons-start.js?v=14"></script>
+<script src="/js/content/lessons-html.js?v=14"></script>
+<script src="/js/content/lessons-css.js?v=14"></script>
+<script src="/js/content/lessons-js.js?v=14"></script>
+<script src="/js/content/lessons-python.js?v=14"></script>
+<script src="/js/content/lessons-sql.js?v=14"></script>
+<script src="/js/content/lessons-mobile.js?v=14"></script>
+<script src="/js/content/lessons-ai.js?v=14"></script>
+<script src="/js/content/lessons-web-tools.js?v=14"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=14"></script>
+<script src="/js/content/lessons-ai-tools.js?v=14"></script>
+<script src="/js/content/lessons-systems.js?v=14"></script>
+<script src="/js/content/lessons-cs.js?v=14"></script>
+<script src="/js/content/lessons-net.js?v=14"></script>
+<script src="/js/content/lessons-linux.js?v=14"></script>
+<script src="/js/content/lessons-sec.js?v=14"></script>
+<script src="/js/content/lessons-cloud.js?v=14"></script>
+<script src="/js/content/lessons-devops.js?v=14"></script>
+<script src="/js/content/lessons-db.js?v=14"></script>
+<script src="/js/content/lessons-data.js?v=14"></script>
+<script src="/js/content/lessons-test.js?v=14"></script>
+<script src="/js/content/lessons-ux.js?v=14"></script>
+<script src="/js/content/lessons-game.js?v=14"></script>
+<script src="/js/content/lessons-iot.js?v=14"></script>
+<script src="/js/content/lessons-chain.js?v=14"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=14"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=14"></script>
+<script src="/js/content/lessons-pro-ai.js?v=14"></script>
+<script src="/js/content/lessons-pro-systems.js?v=14"></script>
+<script src="/js/content/az.js?v=14"></script>
+<script src="/js/core.js?v=14"></script>
+<script src="/js/runner.js?v=14"></script>
+<script src="/js/space.js?v=14"></script>
+<script src="/js/app.js?v=14"></script>
 </body>
 </html>

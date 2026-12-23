@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What cybersecurity protects · TechPath</title>
-<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners pick a planet on an interactive star map, follow its steps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
 <meta name="description" content="Three goals, four key words and one law: the ideas behind every security job.">
 <link rel="canonical" href="https://learn.surajks.com/lessons/sec-basics/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=14">
 </head>
 <body>
 <header class="top">
@@ -37,12 +37,13 @@
     <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
     <div id="results" class="results" hidden></div>
   </div>
+  <a class="gauge" id="gauge" href="/paths/" aria-label="Lessons done. See all paths"><b>0</b></a>
 </header>
-<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--sec)"><div class="wrap"><p class="crumb"><a href="/paths/security/">Cybersecurity</a> / Step 1: What security protects</p><h1>What cybersecurity protects</h1><p class="lede">Three goals, four key words and one law: the ideas behind every security job.</p><p class="meta">13 min · Lesson 1 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--sec)"><section><h2>The idea</h2><p><b>Cybersecurity</b> protects computers, networks and data. It has three goals, known as the <b>CIA triad</b>:</p>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--sec)"><div class="wrap"><p class="crumb"><a href="/paths/security/">Cybersecurity</a> / Step 1: What security protects</p><h1>What cybersecurity protects</h1><p class="lede">Three goals, four key words and one law: the ideas behind every security job.</p><p class="meta">13 min · Lesson 1 of 11 on this path</p></div></section><div class="stages" style="--c:var(--sec)"><div class="scroll" role="group" aria-label="Parts of this lesson"><button type="button" data-part="idea">Idea</button><button type="button" data-part="real">Real life</button><button type="button" data-part="keys">Remember</button><button type="button" data-part="code">Code</button><button type="button" data-part="try">Try it</button><button type="button" data-part="quiz">Quiz</button></div></div><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--sec)"><section id="idea"><h2>The idea</h2><p><b>Cybersecurity</b> protects computers, networks and data. It has three goals, known as the <b>CIA triad</b>:</p>
 <ul><li><b>Confidentiality</b>: only the right people can read it.</li><li><b>Integrity</b>: nobody can change it secretly.</li><li><b>Availability</b>: it works when you need it.</li></ul>
 <p>Four words are used all the time:</p>
 <ul><li><b>Asset</b>: something worth protecting, such as customer data.</li><li><b>Vulnerability</b>: a weakness, such as an old program with a known hole.</li><li><b>Threat</b>: something that could use the weakness, such as a criminal or a flood.</li><li><b>Risk</b>: how likely it is, together with how bad it would be.</li></ul>
-<p><b>Stay legal.</b> Testing a system without written permission is a crime in most countries, even if you break nothing. On this path you practise only on your own code and on sites built for practice.</p></section><section class="analogy"><h2>Real-life example: Protecting a house</h2><p>The jewellery is the asset. A broken window lock is the vulnerability. A burglar is the threat. The risk is high in a busy street with a broken lock, and low when the window is fixed. You fix the biggest risks first, because you can never fix everything.</p></section><section><h2>Remember</h2><ul class="keys"><li>CIA: confidentiality, integrity, availability.</li><li>Risk = likelihood × impact. Spend time on the highest risks first.</li><li>Perfect security does not exist. The goal is to lower risk to a level you can accept.</li><li>Never test systems you do not own unless you have written permission.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Rank the risks of a small shop</span><button class="copy" type="button">Copy</button></div><pre><code>risks = [
+<p><b>Stay legal.</b> Testing a system without written permission is a crime in most countries, even if you break nothing. On this path you practise only on your own code and on sites built for practice.</p></section><section class="analogy" id="real"><h2>Real-life example: Protecting a house</h2><p>The jewellery is the asset. A broken window lock is the vulnerability. A burglar is the threat. The risk is high in a busy street with a broken lock, and low when the window is fixed. You fix the biggest risks first, because you can never fix everything.</p></section><section id="keys"><h2>Remember</h2><ul class="keys"><li>CIA: confidentiality, integrity, availability.</li><li>Risk = likelihood × impact. Spend time on the highest risks first.</li><li>Perfect security does not exist. The goal is to lower risk to a level you can accept.</li><li>Never test systems you do not own unless you have written permission.</li></ul></section><section id="code"><h2>The code</h2><div class="code"><div class="codebar"><span>Rank the risks of a small shop</span><button class="copy" type="button">Copy</button></div><pre><code>risks = [
     <i class="c"># name, likelihood 1-5, impact 1-5, which goal it breaks</i>
     (<i class="s">&quot;Staff open a phishing email&quot;</i>, <i class="n">5</i>, <i class="n">4</i>, <i class="s">&quot;confidentiality&quot;</i>),
     (<i class="s">&quot;Laptop is stolen&quot;</i>, <i class="n">3</i>, <i class="n">3</i>, <i class="s">&quot;confidentiality&quot;</i>),
@@ -56,50 +57,51 @@
 
 <i class="k">for</i> name, likely, impact, goal <i class="k">in</i> sorted(risks, key=<i class="k">lambda</i> r: -(r[<i class="n">1</i>] * r[<i class="n">2</i>])):
     score = likely * impact
-    <i class="k">print</i>(f<i class="s">&quot;{score:&gt;2} {level(score):&lt;6} {name} ({goal})&quot;</i>)</code></pre></div><div class="out"><span>Output</span><pre><code>20 HIGH   Staff open a phishing email (confidentiality)
+    <i class="k">print</i>(f<i class="s">&quot;{score:&gt;2} {level(score):&lt;6} {name} ({goal})&quot;</i>)</code></pre></div><details class="out guess"><summary><b>What will it print?</b> Guess, then open the answer.</summary><pre><code>20 HIGH   Staff open a phishing email (confidentiality)
 20 HIGH   Backup is never tested (availability)
  9 medium Laptop is stolen (confidentiality)
  8 medium Website goes down (availability)
- 5 low    Prices are changed by a hacker (integrity)</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Add two risks from your own life, such as losing your phone. Which one should you fix first?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. An attacker secretly changes an exam mark. Which goal is broken?</legend><div class="opts"><button type="button" data-j="0">Confidentiality</button><button type="button" data-j="1">Integrity</button><button type="button" data-j="2">Availability</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. An unpatched program with a known hole is a…</legend><div class="opts"><button type="button" data-j="0">Vulnerability</button><button type="button" data-j="1">Threat</button><button type="button" data-j="2">Asset</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. You find a weakness in a company website by chance. What is right?</legend><div class="opts"><button type="button" data-j="0">Test how far you can get</button><button type="button" data-j="1">Post it online</button><button type="button" data-j="2">Stop, and report it privately to the company</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Passwords, 2FA and passkeys</span></div><nav class="pn" aria-label="Lesson navigation"><a class="nx" href="/lessons/sec-passwords-mfa/"><small>Next</small>Passwords, 2FA and passkeys</a></nav></article><aside style="--c:var(--sec)"><div class="box"><h3>Cybersecurity</h3><ol class="toc"><li class="cur"><a href="/lessons/sec-basics/" aria-current="page">What cybersecurity protects</a></li><li class=""><a href="/lessons/sec-passwords-mfa/">Passwords, 2FA and passkeys</a></li><li class=""><a href="/lessons/sec-phishing-malware/">Phishing, malware and safe habits</a></li><li class=""><a href="/lessons/sec-cryptography/">Cryptography: secrets, seals and signatures</a></li><li class=""><a href="/lessons/sec-login-systems/">Building a safe login system</a></li><li class=""><a href="/lessons/sec-web-attacks/">Web attacks and how to stop them</a></li><li class=""><a href="/lessons/sec-threat-modeling/">Threat modelling and defence in depth</a></li><li class=""><a href="/lessons/sec-vulnerabilities/">Finding and fixing weaknesses</a></li><li class=""><a href="/lessons/sec-logs-detection/">Catching attacks: logs and alerts</a></li><li class=""><a href="/lessons/sec-incident-response/">When it happens: incident response</a></li><li class=""><a href="/lessons/sec-project-audit/">Master project: audit an application</a></li></ol></div></aside></div></div></main>
+ 5 low    Prices are changed by a hacker (integrity)</code></pre></details></section><section id="try"><section class="try"><h2>Try it yourself</h2><p class="task">Add two risks from your own life, such as losing your phone. Which one should you fix first?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. An attacker secretly changes an exam mark. Which goal is broken?</legend><div class="opts"><button type="button" data-j="0">Confidentiality</button><button type="button" data-j="1">Integrity</button><button type="button" data-j="2">Availability</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. An unpatched program with a known hole is a…</legend><div class="opts"><button type="button" data-j="0">Vulnerability</button><button type="button" data-j="1">Threat</button><button type="button" data-j="2">Asset</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. You find a weakness in a company website by chance. What is right?</legend><div class="opts"><button type="button" data-j="0">Test how far you can get</button><button type="button" data-j="1">Post it online</button><button type="button" data-j="2">Stop, and report it privately to the company</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><a class="btn next" href="/lessons/sec-passwords-mfa/" hidden>Next lesson</a><span class="muted">Next up: Passwords, 2FA and passkeys</span></div><nav class="pn" aria-label="Lesson navigation"><a class="nx" href="/lessons/sec-passwords-mfa/"><small>Next</small>Passwords, 2FA and passkeys</a></nav></article><aside style="--c:var(--sec)"><div class="box"><h3>Cybersecurity</h3><ol class="toc"><li class="cur"><a href="/lessons/sec-basics/" aria-current="page">What cybersecurity protects</a></li><li class=""><a href="/lessons/sec-passwords-mfa/">Passwords, 2FA and passkeys</a></li><li class=""><a href="/lessons/sec-phishing-malware/">Phishing, malware and safe habits</a></li><li class=""><a href="/lessons/sec-cryptography/">Cryptography: secrets, seals and signatures</a></li><li class=""><a href="/lessons/sec-login-systems/">Building a safe login system</a></li><li class=""><a href="/lessons/sec-web-attacks/">Web attacks and how to stop them</a></li><li class=""><a href="/lessons/sec-threat-modeling/">Threat modelling and defence in depth</a></li><li class=""><a href="/lessons/sec-vulnerabilities/">Finding and fixing weaknesses</a></li><li class=""><a href="/lessons/sec-logs-detection/">Catching attacks: logs and alerts</a></li><li class=""><a href="/lessons/sec-incident-response/">When it happens: incident response</a></li><li class=""><a href="/lessons/sec-project-audit/">Master project: audit an application</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
   <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
   <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=13"></script>
-<script src="/js/content/languages.js?v=13"></script>
-<script src="/js/content/lessons-start.js?v=13"></script>
-<script src="/js/content/lessons-html.js?v=13"></script>
-<script src="/js/content/lessons-css.js?v=13"></script>
-<script src="/js/content/lessons-js.js?v=13"></script>
-<script src="/js/content/lessons-python.js?v=13"></script>
-<script src="/js/content/lessons-sql.js?v=13"></script>
-<script src="/js/content/lessons-mobile.js?v=13"></script>
-<script src="/js/content/lessons-ai.js?v=13"></script>
-<script src="/js/content/lessons-web-tools.js?v=13"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
-<script src="/js/content/lessons-ai-tools.js?v=13"></script>
-<script src="/js/content/lessons-systems.js?v=13"></script>
-<script src="/js/content/lessons-cs.js?v=13"></script>
-<script src="/js/content/lessons-net.js?v=13"></script>
-<script src="/js/content/lessons-linux.js?v=13"></script>
-<script src="/js/content/lessons-sec.js?v=13"></script>
-<script src="/js/content/lessons-cloud.js?v=13"></script>
-<script src="/js/content/lessons-devops.js?v=13"></script>
-<script src="/js/content/lessons-db.js?v=13"></script>
-<script src="/js/content/lessons-data.js?v=13"></script>
-<script src="/js/content/lessons-test.js?v=13"></script>
-<script src="/js/content/lessons-ux.js?v=13"></script>
-<script src="/js/content/lessons-game.js?v=13"></script>
-<script src="/js/content/lessons-iot.js?v=13"></script>
-<script src="/js/content/lessons-chain.js?v=13"></script>
-<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
-<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
-<script src="/js/content/lessons-pro-ai.js?v=13"></script>
-<script src="/js/content/lessons-pro-systems.js?v=13"></script>
-<script src="/js/content/az.js?v=13"></script>
-<script src="/js/core.js?v=13"></script>
-<script src="/js/runner.js?v=13"></script>
-<script src="/js/app.js?v=13"></script>
+<script src="/js/content/tracks.js?v=14"></script>
+<script src="/js/content/languages.js?v=14"></script>
+<script src="/js/content/lessons-start.js?v=14"></script>
+<script src="/js/content/lessons-html.js?v=14"></script>
+<script src="/js/content/lessons-css.js?v=14"></script>
+<script src="/js/content/lessons-js.js?v=14"></script>
+<script src="/js/content/lessons-python.js?v=14"></script>
+<script src="/js/content/lessons-sql.js?v=14"></script>
+<script src="/js/content/lessons-mobile.js?v=14"></script>
+<script src="/js/content/lessons-ai.js?v=14"></script>
+<script src="/js/content/lessons-web-tools.js?v=14"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=14"></script>
+<script src="/js/content/lessons-ai-tools.js?v=14"></script>
+<script src="/js/content/lessons-systems.js?v=14"></script>
+<script src="/js/content/lessons-cs.js?v=14"></script>
+<script src="/js/content/lessons-net.js?v=14"></script>
+<script src="/js/content/lessons-linux.js?v=14"></script>
+<script src="/js/content/lessons-sec.js?v=14"></script>
+<script src="/js/content/lessons-cloud.js?v=14"></script>
+<script src="/js/content/lessons-devops.js?v=14"></script>
+<script src="/js/content/lessons-db.js?v=14"></script>
+<script src="/js/content/lessons-data.js?v=14"></script>
+<script src="/js/content/lessons-test.js?v=14"></script>
+<script src="/js/content/lessons-ux.js?v=14"></script>
+<script src="/js/content/lessons-game.js?v=14"></script>
+<script src="/js/content/lessons-iot.js?v=14"></script>
+<script src="/js/content/lessons-chain.js?v=14"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=14"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=14"></script>
+<script src="/js/content/lessons-pro-ai.js?v=14"></script>
+<script src="/js/content/lessons-pro-systems.js?v=14"></script>
+<script src="/js/content/az.js?v=14"></script>
+<script src="/js/core.js?v=14"></script>
+<script src="/js/runner.js?v=14"></script>
+<script src="/js/space.js?v=14"></script>
+<script src="/js/app.js?v=14"></script>
 </body>
 </html>

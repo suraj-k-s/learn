@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DeFi: exchanges and loans as programs · TechPath</title>
-<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners pick a planet on an interactive star map, follow its steps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
 <meta name="description" content="An exchange without staff, run by one formula. Understand it, and you will also see its risks.">
 <link rel="canonical" href="https://learn.surajks.com/lessons/chain-defi/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=14">
 </head>
 <body>
 <header class="top">
@@ -37,12 +37,13 @@
     <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
     <div id="results" class="results" hidden></div>
   </div>
+  <a class="gauge" id="gauge" href="/paths/" aria-label="Lessons done. See all paths"><b>0</b></a>
 </header>
-<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--chain)"><div class="wrap"><p class="crumb"><a href="/paths/blockchain/">Blockchain</a> / Step 6: Security and finance</p><h1>DeFi: exchanges and loans as programs</h1><p class="lede">An exchange without staff, run by one formula. Understand it, and you will also see its risks.</p><p class="meta">17 min · Lesson 9 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--chain)"><section><h2>The idea</h2><p><b>DeFi</b> (decentralised finance) means financial services as smart contracts. Two basic ideas:</p>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--chain)"><div class="wrap"><p class="crumb"><a href="/paths/blockchain/">Blockchain</a> / Step 6: Security and finance</p><h1>DeFi: exchanges and loans as programs</h1><p class="lede">An exchange without staff, run by one formula. Understand it, and you will also see its risks.</p><p class="meta">17 min · Lesson 9 of 11 on this path</p></div></section><div class="stages" style="--c:var(--chain)"><div class="scroll" role="group" aria-label="Parts of this lesson"><button type="button" data-part="idea">Idea</button><button type="button" data-part="real">Real life</button><button type="button" data-part="keys">Remember</button><button type="button" data-part="code">Code</button><button type="button" data-part="try">Try it</button><button type="button" data-part="quiz">Quiz</button></div></div><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--chain)"><section id="idea"><h2>The idea</h2><p><b>DeFi</b> (decentralised finance) means financial services as smart contracts. Two basic ideas:</p>
 <p><b>Automatic exchange (AMM):</b> a pot holds two tokens, x and y. The rule is <b>x × y = constant</b>. If you take out some of y, you must put in enough x. The more you take, the more expensive it gets. This is called <b>slippage</b>.</p>
 <p><b>Loans with a deposit:</b> you deposit something worth 150 and may borrow 100. If your deposit falls too far, a program sells it (<b>liquidation</b>), at any time of the day, without asking you.</p>
 <p>Whoever fills the pot gets fees. But if the price moves strongly, simply keeping the tokens would often have been better (<b>impermanent loss</b>).</p>
-<p>High returns always have a source. If you cannot find it, <b>you may be the source</b>. This is about how it works, and not a recommendation.</p></section><section class="analogy"><h2>Real-life example: A seesaw with two buckets</h2><p>One bucket holds apples, the other pears. Whoever takes pears must add apples until the seesaw balances again. The fewer pears are left, the more apples each one costs. Nobody sets the price. The buckets do.</p></section><section><h2>Remember</h2><ul class="keys"><li>A small pot means large slippage. Set a limit for the worst price that you accept.</li><li>There is usually no deposit protection as at a bank, and no complaints office.</li><li>Several linked contracts also mean linked risks.</li><li>Loans in a chain reaction: many liquidations press the price, and this triggers more of them.</li><li>Never use money that you cannot afford to lose, and check the laws of your country.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>One formula runs an exchange</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">from</i> math <i class="k">import</i> sqrt
+<p>High returns always have a source. If you cannot find it, <b>you may be the source</b>. This is about how it works, and not a recommendation.</p></section><section class="analogy" id="real"><h2>Real-life example: A seesaw with two buckets</h2><p>One bucket holds apples, the other pears. Whoever takes pears must add apples until the seesaw balances again. The fewer pears are left, the more apples each one costs. Nobody sets the price. The buckets do.</p></section><section id="keys"><h2>Remember</h2><ul class="keys"><li>A small pot means large slippage. Set a limit for the worst price that you accept.</li><li>There is usually no deposit protection as at a bank, and no complaints office.</li><li>Several linked contracts also mean linked risks.</li><li>Loans in a chain reaction: many liquidations press the price, and this triggers more of them.</li><li>Never use money that you cannot afford to lose, and check the laws of your country.</li></ul></section><section id="code"><h2>The code</h2><div class="code"><div class="codebar"><span>One formula runs an exchange</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">from</i> math <i class="k">import</i> sqrt
 
 <i class="k">class</i> Pool:
     <i class="k">def</i> __init__(self, x, y, fee=<i class="n">0.003</i>):
@@ -77,7 +78,7 @@
 prices = [<i class="n">100</i>, <i class="n">96</i>, <i class="n">90</i>, <i class="n">80</i>, <i class="n">74</i>, <i class="n">88</i>, <i class="n">104</i>]
 <i class="k">print</i>(<i class="s">&quot;\nDeposit 15 tokens (1,500), price falls and recovers:&quot;</i>, prices)
 <i class="k">print</i>(<i class="s">&quot;  borrowed 1,000:&quot;</i>, loan(<i class="n">15</i>, <i class="n">1000</i>, prices))
-<i class="k">print</i>(<i class="s">&quot;  borrowed   600:&quot;</i>, loan(<i class="n">15</i>, <i class="n">600</i>, prices))</code></pre></div><div class="out"><span>Output</span><pre><code>Pot: 100,000 dollars and 1,000 tokens, so 100 each
+<i class="k">print</i>(<i class="s">&quot;  borrowed   600:&quot;</i>, loan(<i class="n">15</i>, <i class="n">600</i>, prices))</code></pre></div><details class="out guess"><summary><b>What will it print?</b> Guess, then open the answer.</summary><pre><code>Pot: 100,000 dollars and 1,000 tokens, so 100 each
   pay    100:    1.00 tokens, 100.40 each, +0.4% | new price 100.20
   pay  1,000:    9.87 tokens, 101.30 each, +1.3% | new price 102.01
   pay 10,000:   90.66 tokens, 110.30 each, +10.3% | new price 120.97
@@ -91,46 +92,47 @@ Filling the pot or simply keeping (without fees), if the price changes by
 
 Deposit 15 tokens (1,500), price falls and recovers: [100, 96, 90, 80, 74, 88, 104]
   borrowed 1,000: day 3: price 80, debt is 83% of the deposit -&gt; SOLD automatically
-  borrowed   600: no liquidation</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Pay the 50,000 in five steps of 10,000 into the same pot. Is it cheaper? And what if others refill the pot between your steps?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What sets the price in an AMM?</legend><div class="opts"><button type="button" data-j="0">An employee</button><button type="button" data-j="1">The ratio of the two amounts in the pot</button><button type="button" data-j="2">The weather</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What is slippage?</legend><div class="opts"><button type="button" data-j="0">A lost key</button><button type="button" data-j="1">A large purchase makes the price worse while you buy</button><button type="button" data-j="2">A type of token</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Your deposit loses a lot of value overnight. What can happen?</legend><div class="opts"><button type="button" data-j="0">A program sells it without asking you</button><button type="button" data-j="1">The bank calls first</button><button type="button" data-j="2">Nothing before Monday</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Scaling and zero-knowledge proofs</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/chain-security/"><small>Previous</small>Contract security: learn from famous attacks</a><a class="nx" href="/lessons/chain-scaling-privacy/"><small>Next</small>Scaling and zero-knowledge proofs</a></nav></article><aside style="--c:var(--chain)"><div class="box"><h3>Blockchain</h3><ol class="toc"><li class=""><a href="/lessons/chain-basics/">What a blockchain is, and when you do not need one</a></li><li class=""><a href="/lessons/chain-keys-wallets/">Keys, signatures and wallets</a></li><li class=""><a href="/lessons/chain-transactions/">Transactions, fees and double spending</a></li><li class=""><a href="/lessons/chain-consensus/">Consensus: mining and staking</a></li><li class=""><a href="/lessons/chain-merkle/">Merkle trees: proof without the whole list</a></li><li class=""><a href="/lessons/chain-smart-contracts/">Smart contracts</a></li><li class=""><a href="/lessons/chain-tokens/">Tokens, NFTs and stablecoins</a></li><li class=""><a href="/lessons/chain-security/">Contract security: learn from famous attacks</a></li><li class="cur"><a href="/lessons/chain-defi/" aria-current="page">DeFi: exchanges and loans as programs</a></li><li class=""><a href="/lessons/chain-scaling-privacy/">Scaling and zero-knowledge proofs</a></li><li class=""><a href="/lessons/chain-project-certificates/">Master project: certificates that nobody can fake</a></li></ol></div></aside></div></div></main>
+  borrowed   600: no liquidation</code></pre></details></section><section id="try"><section class="try"><h2>Try it yourself</h2><p class="task">Pay the 50,000 in five steps of 10,000 into the same pot. Is it cheaper? And what if others refill the pot between your steps?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What sets the price in an AMM?</legend><div class="opts"><button type="button" data-j="0">An employee</button><button type="button" data-j="1">The ratio of the two amounts in the pot</button><button type="button" data-j="2">The weather</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What is slippage?</legend><div class="opts"><button type="button" data-j="0">A lost key</button><button type="button" data-j="1">A large purchase makes the price worse while you buy</button><button type="button" data-j="2">A type of token</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Your deposit loses a lot of value overnight. What can happen?</legend><div class="opts"><button type="button" data-j="0">A program sells it without asking you</button><button type="button" data-j="1">The bank calls first</button><button type="button" data-j="2">Nothing before Monday</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><a class="btn next" href="/lessons/chain-scaling-privacy/" hidden>Next lesson</a><span class="muted">Next up: Scaling and zero-knowledge proofs</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/chain-security/"><small>Previous</small>Contract security: learn from famous attacks</a><a class="nx" href="/lessons/chain-scaling-privacy/"><small>Next</small>Scaling and zero-knowledge proofs</a></nav></article><aside style="--c:var(--chain)"><div class="box"><h3>Blockchain</h3><ol class="toc"><li class=""><a href="/lessons/chain-basics/">What a blockchain is, and when you do not need one</a></li><li class=""><a href="/lessons/chain-keys-wallets/">Keys, signatures and wallets</a></li><li class=""><a href="/lessons/chain-transactions/">Transactions, fees and double spending</a></li><li class=""><a href="/lessons/chain-consensus/">Consensus: mining and staking</a></li><li class=""><a href="/lessons/chain-merkle/">Merkle trees: proof without the whole list</a></li><li class=""><a href="/lessons/chain-smart-contracts/">Smart contracts</a></li><li class=""><a href="/lessons/chain-tokens/">Tokens, NFTs and stablecoins</a></li><li class=""><a href="/lessons/chain-security/">Contract security: learn from famous attacks</a></li><li class="cur"><a href="/lessons/chain-defi/" aria-current="page">DeFi: exchanges and loans as programs</a></li><li class=""><a href="/lessons/chain-scaling-privacy/">Scaling and zero-knowledge proofs</a></li><li class=""><a href="/lessons/chain-project-certificates/">Master project: certificates that nobody can fake</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
   <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
   <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=13"></script>
-<script src="/js/content/languages.js?v=13"></script>
-<script src="/js/content/lessons-start.js?v=13"></script>
-<script src="/js/content/lessons-html.js?v=13"></script>
-<script src="/js/content/lessons-css.js?v=13"></script>
-<script src="/js/content/lessons-js.js?v=13"></script>
-<script src="/js/content/lessons-python.js?v=13"></script>
-<script src="/js/content/lessons-sql.js?v=13"></script>
-<script src="/js/content/lessons-mobile.js?v=13"></script>
-<script src="/js/content/lessons-ai.js?v=13"></script>
-<script src="/js/content/lessons-web-tools.js?v=13"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
-<script src="/js/content/lessons-ai-tools.js?v=13"></script>
-<script src="/js/content/lessons-systems.js?v=13"></script>
-<script src="/js/content/lessons-cs.js?v=13"></script>
-<script src="/js/content/lessons-net.js?v=13"></script>
-<script src="/js/content/lessons-linux.js?v=13"></script>
-<script src="/js/content/lessons-sec.js?v=13"></script>
-<script src="/js/content/lessons-cloud.js?v=13"></script>
-<script src="/js/content/lessons-devops.js?v=13"></script>
-<script src="/js/content/lessons-db.js?v=13"></script>
-<script src="/js/content/lessons-data.js?v=13"></script>
-<script src="/js/content/lessons-test.js?v=13"></script>
-<script src="/js/content/lessons-ux.js?v=13"></script>
-<script src="/js/content/lessons-game.js?v=13"></script>
-<script src="/js/content/lessons-iot.js?v=13"></script>
-<script src="/js/content/lessons-chain.js?v=13"></script>
-<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
-<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
-<script src="/js/content/lessons-pro-ai.js?v=13"></script>
-<script src="/js/content/lessons-pro-systems.js?v=13"></script>
-<script src="/js/content/az.js?v=13"></script>
-<script src="/js/core.js?v=13"></script>
-<script src="/js/runner.js?v=13"></script>
-<script src="/js/app.js?v=13"></script>
+<script src="/js/content/tracks.js?v=14"></script>
+<script src="/js/content/languages.js?v=14"></script>
+<script src="/js/content/lessons-start.js?v=14"></script>
+<script src="/js/content/lessons-html.js?v=14"></script>
+<script src="/js/content/lessons-css.js?v=14"></script>
+<script src="/js/content/lessons-js.js?v=14"></script>
+<script src="/js/content/lessons-python.js?v=14"></script>
+<script src="/js/content/lessons-sql.js?v=14"></script>
+<script src="/js/content/lessons-mobile.js?v=14"></script>
+<script src="/js/content/lessons-ai.js?v=14"></script>
+<script src="/js/content/lessons-web-tools.js?v=14"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=14"></script>
+<script src="/js/content/lessons-ai-tools.js?v=14"></script>
+<script src="/js/content/lessons-systems.js?v=14"></script>
+<script src="/js/content/lessons-cs.js?v=14"></script>
+<script src="/js/content/lessons-net.js?v=14"></script>
+<script src="/js/content/lessons-linux.js?v=14"></script>
+<script src="/js/content/lessons-sec.js?v=14"></script>
+<script src="/js/content/lessons-cloud.js?v=14"></script>
+<script src="/js/content/lessons-devops.js?v=14"></script>
+<script src="/js/content/lessons-db.js?v=14"></script>
+<script src="/js/content/lessons-data.js?v=14"></script>
+<script src="/js/content/lessons-test.js?v=14"></script>
+<script src="/js/content/lessons-ux.js?v=14"></script>
+<script src="/js/content/lessons-game.js?v=14"></script>
+<script src="/js/content/lessons-iot.js?v=14"></script>
+<script src="/js/content/lessons-chain.js?v=14"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=14"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=14"></script>
+<script src="/js/content/lessons-pro-ai.js?v=14"></script>
+<script src="/js/content/lessons-pro-systems.js?v=14"></script>
+<script src="/js/content/az.js?v=14"></script>
+<script src="/js/core.js?v=14"></script>
+<script src="/js/runner.js?v=14"></script>
+<script src="/js/space.js?v=14"></script>
+<script src="/js/app.js?v=14"></script>
 </body>
 </html>

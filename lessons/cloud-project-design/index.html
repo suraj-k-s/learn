@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Master project: design a cloud system · TechPath</title>
-<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners pick a planet on an interactive star map, follow its steps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
 <meta name="description" content="Design a ticket shop for 100,000 fans: size it, price it, check it for weak points and defend your choices.">
 <link rel="canonical" href="https://learn.surajks.com/lessons/cloud-project-design/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=14">
 </head>
 <body>
 <header class="top">
@@ -37,10 +37,11 @@
     <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
     <div id="results" class="results" hidden></div>
   </div>
+  <a class="gauge" id="gauge" href="/paths/" aria-label="Lessons done. See all paths"><b>0</b></a>
 </header>
-<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--cloud)"><div class="wrap"><p class="crumb"><a href="/paths/cloud/">Cloud computing</a> / Step 6: Think like an architect</p><h1>Master project: design a cloud system</h1><p class="lede">Design a ticket shop for 100,000 fans: size it, price it, check it for weak points and defend your choices.</p><p class="meta">25 min · Lesson 10 of 10 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--cloud)"><section><h2>The idea</h2><p>This is how a cloud architect works, and it is also a common interview task: "Design a system that sells concert tickets."</p>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--cloud)"><div class="wrap"><p class="crumb"><a href="/paths/cloud/">Cloud computing</a> / Step 6: Think like an architect</p><h1>Master project: design a cloud system</h1><p class="lede">Design a ticket shop for 100,000 fans: size it, price it, check it for weak points and defend your choices.</p><p class="meta">25 min · Lesson 10 of 10 on this path</p></div></section><div class="stages" style="--c:var(--cloud)"><div class="scroll" role="group" aria-label="Parts of this lesson"><button type="button" data-part="idea">Idea</button><button type="button" data-part="real">Real life</button><button type="button" data-part="keys">Remember</button><button type="button" data-part="code">Code</button><button type="button" data-part="try">Try it</button><button type="button" data-part="quiz">Quiz</button></div></div><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--cloud)"><section id="idea"><h2>The idea</h2><p>This is how a cloud architect works, and it is also a common interview task: "Design a system that sells concert tickets."</p>
 <ol><li><b>Ask</b>: how many users, how much data, what must never happen? (Selling one seat twice!)</li><li><b>Estimate</b>: requests per second, storage, traffic.</li><li><b>Draw</b>: CDN → load balancer → app in two zones → queue → payment, with a database that has a standby copy.</li><li><b>Check</b>: single points of failure, security, cost.</li><li><b>Explain</b> the trade-offs.</li></ol>
-<p>The code is a design checker. You describe the system as data, and it finds problems, just as a senior colleague would in a review.</p></section><section class="analogy"><h2>Real-life example: Planning a wedding</h2><p>First you ask how many guests are coming. Then you calculate food and chairs, plan for rain, and check the budget. Only then do you book. A plan on paper is easy to change, and a tent in the wrong field is not.</p></section><section><h2>Remember</h2><ul class="keys"><li>Start with questions and rough numbers, never with a list of services.</li><li>Protect the one thing that must never go wrong. Here a database rule guarantees that a seat is sold once.</li><li>A waiting room (a queue) is fairer and cheaper than building for the biggest second of the year.</li><li>Say what you did not build, and why.</li><li>Free next steps: <a href="https://skillbuilder.aws/" target="_blank" rel="noopener">AWS Skill Builder</a> and <a href="https://learn.microsoft.com/en-us/training/azure/" target="_blank" rel="noopener">Microsoft Learn</a> have free courses. They may ask for a sign-up. <a href="https://calculator.aws/" target="_blank" rel="noopener">The AWS price calculator</a> works without an account.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Size, price and review a design</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> math, sqlite3
+<p>The code is a design checker. You describe the system as data, and it finds problems, just as a senior colleague would in a review.</p></section><section class="analogy" id="real"><h2>Real-life example: Planning a wedding</h2><p>First you ask how many guests are coming. Then you calculate food and chairs, plan for rain, and check the budget. Only then do you book. A plan on paper is easy to change, and a tent in the wrong field is not.</p></section><section id="keys"><h2>Remember</h2><ul class="keys"><li>Start with questions and rough numbers, never with a list of services.</li><li>Protect the one thing that must never go wrong. Here a database rule guarantees that a seat is sold once.</li><li>A waiting room (a queue) is fairer and cheaper than building for the biggest second of the year.</li><li>Say what you did not build, and why.</li><li>Free next steps: <a href="https://skillbuilder.aws/" target="_blank" rel="noopener">AWS Skill Builder</a> and <a href="https://learn.microsoft.com/en-us/training/azure/" target="_blank" rel="noopener">Microsoft Learn</a> have free courses. They may ask for a sign-up. <a href="https://calculator.aws/" target="_blank" rel="noopener">The AWS price calculator</a> works without an account.</li></ul></section><section id="code"><h2>The code</h2><div class="code"><div class="codebar"><span>Size, price and review a design</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> math, sqlite3
 
 <i class="c"># 1. Estimate</i>
 fans, minutes, pages_each, page_kb = 100_000, <i class="n">10</i>, <i class="n">12</i>, <i class="n">300</i>
@@ -84,7 +85,7 @@ db.execute(<i class="s">&quot;create table tickets (seat text primary key, fan t
         db.execute(<i class="s">&quot;insert into tickets values (?, ?)&quot;</i>, (seat, fan))
         <i class="k">print</i>(fan, <i class="s">&quot;gets&quot;</i>, seat)
     <i class="k">except</i> sqlite3.IntegrityError:
-        <i class="k">print</i>(fan, <i class="s">&quot;cannot have&quot;</i>, seat, <i class="s">&quot;- already sold&quot;</i>)</code></pre></div><div class="out"><span>Output</span><pre><code>2,000 requests per second, 200 reach the app -&gt; 6 servers, 360 GB
+        <i class="k">print</i>(fan, <i class="s">&quot;cannot have&quot;</i>, seat, <i class="s">&quot;- already sold&quot;</i>)</code></pre></div><details class="out guess"><summary><b>What will it print?</b> Guess, then open the answer.</summary><pre><code>2,000 requests per second, 200 reach the app -&gt; 6 servers, 360 GB
 Review 1:
   - database: single point of failure, use two zones
   - database: must not be public
@@ -93,46 +94,47 @@ Review 1:
 Review 2: no problems found
 anu gets A1
 ben cannot have A1 - already sold
-ben gets A2</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Challenge 1: the CDN fails and answers nothing. How many servers would you need? Challenge 2: add a monthly cost estimate with your own prices. Challenge 3: add two more review rules. Master check: draw the system on paper and explain it aloud in five minutes, with two trade-offs.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What comes first in a design interview?</legend><div class="opts"><button type="button" data-j="0">Naming twenty services</button><button type="button" data-j="1">Asking about users, data and what must never go wrong</button><button type="button" data-j="2">Choosing a logo</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. How do you make sure that a seat is never sold twice?</legend><div class="opts"><button type="button" data-j="0">Check in the browser</button><button type="button" data-j="1">A unique rule in the database</button><button type="button" data-j="2">Hope</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Why put a queue in front of the payment?</legend><div class="opts"><button type="button" data-j="0">It smooths the rush</button><button type="button" data-j="1">It makes tickets cheaper</button><button type="button" data-j="2">It replaces the database</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">This is the last lesson on this path for now.</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/cloud-architecture/"><small>Previous</small>Good architecture and disaster recovery</a><a class="nx" href="/paths/cloud/"><small>Finished</small>Back to the roadmap</a></nav></article><aside style="--c:var(--cloud)"><div class="box"><h3>Cloud computing</h3><ol class="toc"><li class=""><a href="/lessons/cloud-basics/">What the cloud is</a></li><li class=""><a href="/lessons/cloud-regions-cost/">Regions, zones and the monthly bill</a></li><li class=""><a href="/lessons/cloud-compute/">Compute: virtual machines, containers and functions</a></li><li class=""><a href="/lessons/cloud-storage-databases/">Storage and databases in the cloud</a></li><li class=""><a href="/lessons/cloud-iam/">IAM: who may do what</a></li><li class=""><a href="/lessons/cloud-networking/">Private networks in the cloud</a></li><li class=""><a href="/lessons/cloud-scaling/">Scaling and staying online</a></li><li class=""><a href="/lessons/cloud-events-queues/">Events, queues and safe retries</a></li><li class=""><a href="/lessons/cloud-architecture/">Good architecture and disaster recovery</a></li><li class="cur"><a href="/lessons/cloud-project-design/" aria-current="page">Master project: design a cloud system</a></li></ol></div></aside></div></div></main>
+ben gets A2</code></pre></details></section><section id="try"><section class="try"><h2>Try it yourself</h2><p class="task">Challenge 1: the CDN fails and answers nothing. How many servers would you need? Challenge 2: add a monthly cost estimate with your own prices. Challenge 3: add two more review rules. Master check: draw the system on paper and explain it aloud in five minutes, with two trade-offs.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What comes first in a design interview?</legend><div class="opts"><button type="button" data-j="0">Naming twenty services</button><button type="button" data-j="1">Asking about users, data and what must never go wrong</button><button type="button" data-j="2">Choosing a logo</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. How do you make sure that a seat is never sold twice?</legend><div class="opts"><button type="button" data-j="0">Check in the browser</button><button type="button" data-j="1">A unique rule in the database</button><button type="button" data-j="2">Hope</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Why put a queue in front of the payment?</legend><div class="opts"><button type="button" data-j="0">It smooths the rush</button><button type="button" data-j="1">It makes tickets cheaper</button><button type="button" data-j="2">It replaces the database</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">This is the last lesson on this path.</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/cloud-architecture/"><small>Previous</small>Good architecture and disaster recovery</a><a class="nx" href="/paths/cloud/"><small>Finished</small>Back to the roadmap</a></nav></article><aside style="--c:var(--cloud)"><div class="box"><h3>Cloud computing</h3><ol class="toc"><li class=""><a href="/lessons/cloud-basics/">What the cloud is</a></li><li class=""><a href="/lessons/cloud-regions-cost/">Regions, zones and the monthly bill</a></li><li class=""><a href="/lessons/cloud-compute/">Compute: virtual machines, containers and functions</a></li><li class=""><a href="/lessons/cloud-storage-databases/">Storage and databases in the cloud</a></li><li class=""><a href="/lessons/cloud-iam/">IAM: who may do what</a></li><li class=""><a href="/lessons/cloud-networking/">Private networks in the cloud</a></li><li class=""><a href="/lessons/cloud-scaling/">Scaling and staying online</a></li><li class=""><a href="/lessons/cloud-events-queues/">Events, queues and safe retries</a></li><li class=""><a href="/lessons/cloud-architecture/">Good architecture and disaster recovery</a></li><li class="cur"><a href="/lessons/cloud-project-design/" aria-current="page">Master project: design a cloud system</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
   <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
   <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=13"></script>
-<script src="/js/content/languages.js?v=13"></script>
-<script src="/js/content/lessons-start.js?v=13"></script>
-<script src="/js/content/lessons-html.js?v=13"></script>
-<script src="/js/content/lessons-css.js?v=13"></script>
-<script src="/js/content/lessons-js.js?v=13"></script>
-<script src="/js/content/lessons-python.js?v=13"></script>
-<script src="/js/content/lessons-sql.js?v=13"></script>
-<script src="/js/content/lessons-mobile.js?v=13"></script>
-<script src="/js/content/lessons-ai.js?v=13"></script>
-<script src="/js/content/lessons-web-tools.js?v=13"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
-<script src="/js/content/lessons-ai-tools.js?v=13"></script>
-<script src="/js/content/lessons-systems.js?v=13"></script>
-<script src="/js/content/lessons-cs.js?v=13"></script>
-<script src="/js/content/lessons-net.js?v=13"></script>
-<script src="/js/content/lessons-linux.js?v=13"></script>
-<script src="/js/content/lessons-sec.js?v=13"></script>
-<script src="/js/content/lessons-cloud.js?v=13"></script>
-<script src="/js/content/lessons-devops.js?v=13"></script>
-<script src="/js/content/lessons-db.js?v=13"></script>
-<script src="/js/content/lessons-data.js?v=13"></script>
-<script src="/js/content/lessons-test.js?v=13"></script>
-<script src="/js/content/lessons-ux.js?v=13"></script>
-<script src="/js/content/lessons-game.js?v=13"></script>
-<script src="/js/content/lessons-iot.js?v=13"></script>
-<script src="/js/content/lessons-chain.js?v=13"></script>
-<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
-<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
-<script src="/js/content/lessons-pro-ai.js?v=13"></script>
-<script src="/js/content/lessons-pro-systems.js?v=13"></script>
-<script src="/js/content/az.js?v=13"></script>
-<script src="/js/core.js?v=13"></script>
-<script src="/js/runner.js?v=13"></script>
-<script src="/js/app.js?v=13"></script>
+<script src="/js/content/tracks.js?v=14"></script>
+<script src="/js/content/languages.js?v=14"></script>
+<script src="/js/content/lessons-start.js?v=14"></script>
+<script src="/js/content/lessons-html.js?v=14"></script>
+<script src="/js/content/lessons-css.js?v=14"></script>
+<script src="/js/content/lessons-js.js?v=14"></script>
+<script src="/js/content/lessons-python.js?v=14"></script>
+<script src="/js/content/lessons-sql.js?v=14"></script>
+<script src="/js/content/lessons-mobile.js?v=14"></script>
+<script src="/js/content/lessons-ai.js?v=14"></script>
+<script src="/js/content/lessons-web-tools.js?v=14"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=14"></script>
+<script src="/js/content/lessons-ai-tools.js?v=14"></script>
+<script src="/js/content/lessons-systems.js?v=14"></script>
+<script src="/js/content/lessons-cs.js?v=14"></script>
+<script src="/js/content/lessons-net.js?v=14"></script>
+<script src="/js/content/lessons-linux.js?v=14"></script>
+<script src="/js/content/lessons-sec.js?v=14"></script>
+<script src="/js/content/lessons-cloud.js?v=14"></script>
+<script src="/js/content/lessons-devops.js?v=14"></script>
+<script src="/js/content/lessons-db.js?v=14"></script>
+<script src="/js/content/lessons-data.js?v=14"></script>
+<script src="/js/content/lessons-test.js?v=14"></script>
+<script src="/js/content/lessons-ux.js?v=14"></script>
+<script src="/js/content/lessons-game.js?v=14"></script>
+<script src="/js/content/lessons-iot.js?v=14"></script>
+<script src="/js/content/lessons-chain.js?v=14"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=14"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=14"></script>
+<script src="/js/content/lessons-pro-ai.js?v=14"></script>
+<script src="/js/content/lessons-pro-systems.js?v=14"></script>
+<script src="/js/content/az.js?v=14"></script>
+<script src="/js/core.js?v=14"></script>
+<script src="/js/runner.js?v=14"></script>
+<script src="/js/space.js?v=14"></script>
+<script src="/js/app.js?v=14"></script>
 </body>
 </html>

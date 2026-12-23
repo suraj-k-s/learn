@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Statistics you will really use · TechPath</title>
-<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners pick a planet on an interactive star map, follow its steps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
 <meta name="description" content="Averages lie, small samples shout, and two things that move together may have nothing to do with each other.">
 <link rel="canonical" href="https://learn.surajks.com/lessons/data-statistics/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=14">
 </head>
 <body>
 <header class="top">
@@ -37,13 +37,14 @@
     <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
     <div id="results" class="results" hidden></div>
   </div>
+  <a class="gauge" id="gauge" href="/paths/" aria-label="Lessons done. See all paths"><b>0</b></a>
 </header>
-<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--data)"><div class="wrap"><p class="crumb"><a href="/paths/data/">Data engineering and analytics</a> / Step 2: Numbers and charts</p><h1>Statistics you will really use</h1><p class="lede">Averages lie, small samples shout, and two things that move together may have nothing to do with each other.</p><p class="meta">16 min · Lesson 3 of 14 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--data)"><section><h2>The idea</h2><p>A few ideas answer most questions:</p>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--data)"><div class="wrap"><p class="crumb"><a href="/paths/data/">Data engineering and analytics</a> / Step 2: Numbers and charts</p><h1>Statistics you will really use</h1><p class="lede">Averages lie, small samples shout, and two things that move together may have nothing to do with each other.</p><p class="meta">16 min · Lesson 3 of 14 on this path</p></div></section><div class="stages" style="--c:var(--data)"><div class="scroll" role="group" aria-label="Parts of this lesson"><button type="button" data-part="idea">Idea</button><button type="button" data-part="real">Real life</button><button type="button" data-part="keys">Remember</button><button type="button" data-part="code">Code</button><button type="button" data-part="try">Try it</button><button type="button" data-part="quiz">Quiz</button></div></div><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--data)"><section id="idea"><h2>The idea</h2><p>A few ideas answer most questions:</p>
 <ul><li>The <b>mean</b> (average) is pulled by extreme values. The <b>median</b> is the middle value, and is calmer.</li>
 <li>The <b>standard deviation</b> says how far values usually are from the mean.</li>
 <li><b>Correlation</b>, from −1 to 1, says how strongly two things move together.</li></ul>
 <p><b>Correlation is not causation.</b> Ice cream sales and swimming accidents rise together. Ice cream does not cause accidents: summer causes both.</p>
-<p>Groups can fool you too. In <b>Simpson's paradox</b>, each group shows one thing, but the total shows the opposite, because the groups have different sizes.</p></section><section class="analogy"><h2>Real-life example: A billionaire enters a café</h2><p>Ten people with normal incomes sit there. A billionaire walks in, and the average income jumps to a hundred million. Nobody got richer. The median hardly moves, so it describes the room better.</p></section><section><h2>Remember</h2><ul class="keys"><li>For money and waiting times, show the median and not only the mean.</li><li>Always say how many values a number is based on.</li><li>Look at the data in a chart before you trust one number.</li><li>Ask what else could explain it before you say "because".</li><li>Compare within groups, not only in total.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Numbers that fool people</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">from</i> math <i class="k">import</i> sqrt
+<p>Groups can fool you too. In <b>Simpson's paradox</b>, each group shows one thing, but the total shows the opposite, because the groups have different sizes.</p></section><section class="analogy" id="real"><h2>Real-life example: A billionaire enters a café</h2><p>Ten people with normal incomes sit there. A billionaire walks in, and the average income jumps to a hundred million. Nobody got richer. The median hardly moves, so it describes the room better.</p></section><section id="keys"><h2>Remember</h2><ul class="keys"><li>For money and waiting times, show the median and not only the mean.</li><li>Always say how many values a number is based on.</li><li>Look at the data in a chart before you trust one number.</li><li>Ask what else could explain it before you say "because".</li><li>Compare within groups, not only in total.</li></ul></section><section id="code"><h2>The code</h2><div class="code"><div class="codebar"><span>Numbers that fool people</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">from</i> math <i class="k">import</i> sqrt
 <i class="k">from</i> statistics <i class="k">import</i> mean, median, stdev
 
 salaries = [<i class="n">30</i>, <i class="n">32</i>, <i class="n">33</i>, <i class="n">35</i>, <i class="n">36</i>, <i class="n">38</i>, <i class="n">40</i>]
@@ -70,51 +71,52 @@ results = {<i class="s">&quot;Clinic A&quot;</i>: {<i class="s">&quot;easy&quot;
 <i class="k">for</i> clinic, cases <i class="k">in</i> results.items():
     parts = <i class="s">&quot;, &quot;</i>.join(f<i class="s">&quot;{kind} {cured / total:.0%}&quot;</i> <i class="k">for</i> kind, (cured, total) <i class="k">in</i> cases.items())
     cured, total = (sum(values) <i class="k">for</i> values <i class="k">in</i> zip(*cases.values()))
-    <i class="k">print</i>(f<i class="s">&quot;{clinic}: {parts}, all together {cured / total:.0%}&quot;</i>)</code></pre></div><div class="out"><span>Output</span><pre><code>Mean, median: 34.9 35
+    <i class="k">print</i>(f<i class="s">&quot;{clinic}: {parts}, all together {cured / total:.0%}&quot;</i>)</code></pre></div><details class="out guess"><summary><b>What will it print?</b> Guess, then open the answer.</summary><pre><code>Mean, median: 34.9 35
 With one very rich person: 143 35.5
 Same mean: 100 100 | spread: 0.8 16.8
 Ice cream and accidents: 0.98 - but warm weather causes both
 Clinic A: easy 93%, hard 73%, all together 78%
-Clinic B: easy 87%, hard 69%, all together 83%</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Clinic A is better for easy cases and for hard cases, but looks worse in total. Print how many hard cases each clinic treated, and explain it in one sentence.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. House prices include a few palaces. Which number describes a typical house?</legend><div class="opts"><button type="button" data-j="0">The mean</button><button type="button" data-j="1">The median</button><button type="button" data-j="2">The largest</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Two things have a correlation of 0.9. What do you know?</legend><div class="opts"><button type="button" data-j="0">One causes the other</button><button type="button" data-j="1">They move together, and the reason is still open</button><button type="button" data-j="2">Nothing at all</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What does a large standard deviation mean?</legend><div class="opts"><button type="button" data-j="0">The values are spread widely</button><button type="button" data-j="1">The mean is wrong</button><button type="button" data-j="2">There are many values</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Charts that tell the truth</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/data-cleaning/"><small>Previous</small>Cleaning messy data</a><a class="nx" href="/lessons/data-charts/"><small>Next</small>Charts that tell the truth</a></nav></article><aside style="--c:var(--data)"><div class="box"><h3>Data engineering and analytics</h3><ol class="toc"><li class=""><a href="/lessons/data-basics/">From question to answer: how data work goes</a></li><li class=""><a href="/lessons/data-cleaning/">Cleaning messy data</a></li><li class="cur"><a href="/lessons/data-statistics/" aria-current="page">Statistics you will really use</a></li><li class=""><a href="/lessons/data-charts/">Charts that tell the truth</a></li><li class=""><a href="/lessons/data-sql-analysis/">SQL for analysts: funnels and returning customers</a></li><li class=""><a href="/lessons/data-pipelines/">Data pipelines: extract, transform, load</a></li><li class=""><a href="/lessons/data-warehouse/">Data warehouses and the star schema</a></li><li class=""><a href="/lessons/r-basics/">R basics: made for data</a></li><li class=""><a href="/lessons/r-analysis/">R in practice: from question to answer</a></li><li class=""><a href="/lessons/data-quality/">Data quality and orchestration</a></li><li class=""><a href="/lessons/data-experiments/">A/B tests: does it really work?</a></li><li class=""><a href="/lessons/data-big-data/">Big data: many computers, one answer</a></li><li class=""><a href="/lessons/data-streaming/">Streaming: data that never stops</a></li><li class=""><a href="/lessons/data-project-report/">Master project: from raw files to a decision</a></li></ol></div></aside></div></div></main>
+Clinic B: easy 87%, hard 69%, all together 83%</code></pre></details></section><section id="try"><section class="try"><h2>Try it yourself</h2><p class="task">Clinic A is better for easy cases and for hard cases, but looks worse in total. Print how many hard cases each clinic treated, and explain it in one sentence.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. House prices include a few palaces. Which number describes a typical house?</legend><div class="opts"><button type="button" data-j="0">The mean</button><button type="button" data-j="1">The median</button><button type="button" data-j="2">The largest</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Two things have a correlation of 0.9. What do you know?</legend><div class="opts"><button type="button" data-j="0">One causes the other</button><button type="button" data-j="1">They move together, and the reason is still open</button><button type="button" data-j="2">Nothing at all</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What does a large standard deviation mean?</legend><div class="opts"><button type="button" data-j="0">The values are spread widely</button><button type="button" data-j="1">The mean is wrong</button><button type="button" data-j="2">There are many values</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><a class="btn next" href="/lessons/data-charts/" hidden>Next lesson</a><span class="muted">Next up: Charts that tell the truth</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/data-cleaning/"><small>Previous</small>Cleaning messy data</a><a class="nx" href="/lessons/data-charts/"><small>Next</small>Charts that tell the truth</a></nav></article><aside style="--c:var(--data)"><div class="box"><h3>Data engineering and analytics</h3><ol class="toc"><li class=""><a href="/lessons/data-basics/">From question to answer: how data work goes</a></li><li class=""><a href="/lessons/data-cleaning/">Cleaning messy data</a></li><li class="cur"><a href="/lessons/data-statistics/" aria-current="page">Statistics you will really use</a></li><li class=""><a href="/lessons/data-charts/">Charts that tell the truth</a></li><li class=""><a href="/lessons/data-sql-analysis/">SQL for analysts: funnels and returning customers</a></li><li class=""><a href="/lessons/data-pipelines/">Data pipelines: extract, transform, load</a></li><li class=""><a href="/lessons/data-warehouse/">Data warehouses and the star schema</a></li><li class=""><a href="/lessons/r-basics/">R basics: made for data</a></li><li class=""><a href="/lessons/r-analysis/">R in practice: from question to answer</a></li><li class=""><a href="/lessons/data-quality/">Data quality and orchestration</a></li><li class=""><a href="/lessons/data-experiments/">A/B tests: does it really work?</a></li><li class=""><a href="/lessons/data-big-data/">Big data: many computers, one answer</a></li><li class=""><a href="/lessons/data-streaming/">Streaming: data that never stops</a></li><li class=""><a href="/lessons/data-project-report/">Master project: from raw files to a decision</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
   <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
   <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=13"></script>
-<script src="/js/content/languages.js?v=13"></script>
-<script src="/js/content/lessons-start.js?v=13"></script>
-<script src="/js/content/lessons-html.js?v=13"></script>
-<script src="/js/content/lessons-css.js?v=13"></script>
-<script src="/js/content/lessons-js.js?v=13"></script>
-<script src="/js/content/lessons-python.js?v=13"></script>
-<script src="/js/content/lessons-sql.js?v=13"></script>
-<script src="/js/content/lessons-mobile.js?v=13"></script>
-<script src="/js/content/lessons-ai.js?v=13"></script>
-<script src="/js/content/lessons-web-tools.js?v=13"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
-<script src="/js/content/lessons-ai-tools.js?v=13"></script>
-<script src="/js/content/lessons-systems.js?v=13"></script>
-<script src="/js/content/lessons-cs.js?v=13"></script>
-<script src="/js/content/lessons-net.js?v=13"></script>
-<script src="/js/content/lessons-linux.js?v=13"></script>
-<script src="/js/content/lessons-sec.js?v=13"></script>
-<script src="/js/content/lessons-cloud.js?v=13"></script>
-<script src="/js/content/lessons-devops.js?v=13"></script>
-<script src="/js/content/lessons-db.js?v=13"></script>
-<script src="/js/content/lessons-data.js?v=13"></script>
-<script src="/js/content/lessons-test.js?v=13"></script>
-<script src="/js/content/lessons-ux.js?v=13"></script>
-<script src="/js/content/lessons-game.js?v=13"></script>
-<script src="/js/content/lessons-iot.js?v=13"></script>
-<script src="/js/content/lessons-chain.js?v=13"></script>
-<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
-<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
-<script src="/js/content/lessons-pro-ai.js?v=13"></script>
-<script src="/js/content/lessons-pro-systems.js?v=13"></script>
-<script src="/js/content/az.js?v=13"></script>
-<script src="/js/core.js?v=13"></script>
-<script src="/js/runner.js?v=13"></script>
-<script src="/js/app.js?v=13"></script>
+<script src="/js/content/tracks.js?v=14"></script>
+<script src="/js/content/languages.js?v=14"></script>
+<script src="/js/content/lessons-start.js?v=14"></script>
+<script src="/js/content/lessons-html.js?v=14"></script>
+<script src="/js/content/lessons-css.js?v=14"></script>
+<script src="/js/content/lessons-js.js?v=14"></script>
+<script src="/js/content/lessons-python.js?v=14"></script>
+<script src="/js/content/lessons-sql.js?v=14"></script>
+<script src="/js/content/lessons-mobile.js?v=14"></script>
+<script src="/js/content/lessons-ai.js?v=14"></script>
+<script src="/js/content/lessons-web-tools.js?v=14"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=14"></script>
+<script src="/js/content/lessons-ai-tools.js?v=14"></script>
+<script src="/js/content/lessons-systems.js?v=14"></script>
+<script src="/js/content/lessons-cs.js?v=14"></script>
+<script src="/js/content/lessons-net.js?v=14"></script>
+<script src="/js/content/lessons-linux.js?v=14"></script>
+<script src="/js/content/lessons-sec.js?v=14"></script>
+<script src="/js/content/lessons-cloud.js?v=14"></script>
+<script src="/js/content/lessons-devops.js?v=14"></script>
+<script src="/js/content/lessons-db.js?v=14"></script>
+<script src="/js/content/lessons-data.js?v=14"></script>
+<script src="/js/content/lessons-test.js?v=14"></script>
+<script src="/js/content/lessons-ux.js?v=14"></script>
+<script src="/js/content/lessons-game.js?v=14"></script>
+<script src="/js/content/lessons-iot.js?v=14"></script>
+<script src="/js/content/lessons-chain.js?v=14"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=14"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=14"></script>
+<script src="/js/content/lessons-pro-ai.js?v=14"></script>
+<script src="/js/content/lessons-pro-systems.js?v=14"></script>
+<script src="/js/content/az.js?v=14"></script>
+<script src="/js/core.js?v=14"></script>
+<script src="/js/runner.js?v=14"></script>
+<script src="/js/space.js?v=14"></script>
+<script src="/js/app.js?v=14"></script>
 </body>
 </html>

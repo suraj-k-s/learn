@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Secure devices and updates · TechPath</title>
-<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners pick a planet on an interactive star map, follow its steps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
 <meta name="description" content="Huge numbers of cameras once took part in an attack, because of their factory passwords. Do better.">
 <link rel="canonical" href="https://learn.surajks.com/lessons/iot-security/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=14">
 </head>
 <body>
 <header class="top">
@@ -37,10 +37,11 @@
     <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
     <div id="results" class="results" hidden></div>
   </div>
+  <a class="gauge" id="gauge" href="/paths/" aria-label="Lessons done. See all paths"><b>0</b></a>
 </header>
-<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--iot)"><div class="wrap"><p class="crumb"><a href="/paths/iot/">IoT and electronics</a> / Step 5: Safe, and in large numbers</p><h1>Secure devices and updates</h1><p class="lede">Huge numbers of cameras once took part in an attack, because of their factory passwords. Do better.</p><p class="meta">16 min · Lesson 9 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--iot)"><section><h2>The idea</h2><p>In 2016, the <b>Mirai</b> botnet took over hundreds of thousands of cameras and routers. The trick was simple: a list of factory passwords. A device hangs on a wall for ten years, and nobody looks after it. So security must be built in.</p>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--iot)"><div class="wrap"><p class="crumb"><a href="/paths/iot/">IoT and electronics</a> / Step 5: Safe, and in large numbers</p><h1>Secure devices and updates</h1><p class="lede">Huge numbers of cameras once took part in an attack, because of their factory passwords. Do better.</p><p class="meta">16 min · Lesson 9 of 11 on this path</p></div></section><div class="stages" style="--c:var(--iot)"><div class="scroll" role="group" aria-label="Parts of this lesson"><button type="button" data-part="idea">Idea</button><button type="button" data-part="real">Real life</button><button type="button" data-part="keys">Remember</button><button type="button" data-part="code">Code</button><button type="button" data-part="try">Try it</button><button type="button" data-part="quiz">Quiz</button></div></div><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--iot)"><section id="idea"><h2>The idea</h2><p>In 2016, the <b>Mirai</b> botnet took over hundreds of thousands of cameras and routers. The trick was simple: a list of factory passwords. A device hangs on a wall for ten years, and nobody looks after it. So security must be built in.</p>
 <ul><li><b>No shared password</b>: each device gets its own key.</li><li><b>Encryption</b> for every connection (TLS).</li><li><b>As few open doors as possible</b>: no unused services.</li><li><b>Updates</b> over the air (OTA), and only <b>signed</b> ones. The device checks who made the update.</li><li><b>Two slots</b>: the new version goes into the second slot. If it does not start, the device goes back to the old one.</li></ul>
-<p>Several regions, such as the EU and the UK, now have laws that require basic security for connected products. A good starting point is the <a href="https://owasp.org/www-project-internet-of-things/" target="_blank" rel="noopener">OWASP IoT project</a>.</p></section><section class="analogy"><h2>Real-life example: Keys for a holiday flat</h2><p>If every flat in the town had the same key, one lost key would open them all. And you do not let just anyone in who says "I am here to change the lock". You look at the ID first. That is the signature of the update.</p></section><section><h2>Remember</h2><ul class="keys"><li>A secret in the firmware can often be read out by someone who holds the device. So never use the same one twice.</li><li>Refuse older versions too. Otherwise an attacker installs an old one with a known hole.</li><li>Update in small groups first: 1%, 10%, then all.</li><li>Say openly how long you will deliver updates.</li><li>At home: put IoT devices into the guest Wi-Fi, and change every factory password.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>A safe update with a way back</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> hashlib, hmac
+<p>Several regions, such as the EU and the UK, now have laws that require basic security for connected products. A good starting point is the <a href="https://owasp.org/www-project-internet-of-things/" target="_blank" rel="noopener">OWASP IoT project</a>.</p></section><section class="analogy" id="real"><h2>Real-life example: Keys for a holiday flat</h2><p>If every flat in the town had the same key, one lost key would open them all. And you do not let just anyone in who says "I am here to change the lock". You look at the ID first. That is the signature of the update.</p></section><section id="keys"><h2>Remember</h2><ul class="keys"><li>A secret in the firmware can often be read out by someone who holds the device. So never use the same one twice.</li><li>Refuse older versions too. Otherwise an attacker installs an old one with a known hole.</li><li>Update in small groups first: 1%, 10%, then all.</li><li>Say openly how long you will deliver updates.</li><li>At home: put IoT devices into the guest Wi-Fi, and change every factory password.</li></ul></section><section id="code"><h2>The code</h2><div class="code"><div class="codebar"><span>A safe update with a way back</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> hashlib, hmac
 
 <i class="c"># Real devices use public-key signatures: the device then holds no secret that could sign.</i>
 <i class="c"># Python has none built in, so this model uses HMAC with a key known to both sides.</i>
@@ -86,53 +87,54 @@ good, broken = b<i class="s">&quot;new features&quot;</i>, b<i class="s">&quot;c
             <i class="k">return</i> f<i class="s">&quot;stopped at {share:.0%}: only {failed} of {fleet} devices were hit&quot;</i>
     <i class="k">return</i> <i class="s">&quot;all devices updated&quot;</i>
 <i class="k">print</i>(<i class="s">&quot;\nGood version:&quot;</i>, rollout(10_000, <i class="n">0.001</i>))
-<i class="k">print</i>(<i class="s">&quot;Bad version: &quot;</i>, rollout(10_000, <i class="n">0.30</i>))</code></pre></div><div class="out"><span>Output</span><pre><code>Real update:    now running version 2
+<i class="k">print</i>(<i class="s">&quot;Bad version: &quot;</i>, rollout(10_000, <i class="n">0.30</i>))</code></pre></div><details class="out guess"><summary><b>What will it print?</b> Guess, then open the answer.</summary><pre><code>Real update:    now running version 2
 Changed on way: refused: wrong signature
 Old version:    refused: not newer than the installed version
 Broken update:  version 3 did not start, back to version 2
 Still working:  version 2
 
 Good version: all devices updated
-Bad version:  stopped at 1%: only 30 of 10000 devices were hit</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">The new version starts, but cannot reach the server any more, so no further update would be possible. Extend the self-test: the version is only kept if a connection works. How would you test that?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. How did Mirai get into so many devices?</legend><div class="opts"><button type="button" data-j="0">With factory passwords</button><button type="button" data-j="1">With a new kind of laser</button><button type="button" data-j="2">Through the power line</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Why must updates be signed?</legend><div class="opts"><button type="button" data-j="0">To make them smaller</button><button type="button" data-j="1">So that the device accepts only code from the real maker</button><button type="button" data-j="2">To install them faster</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What are two firmware slots good for?</legend><div class="opts"><button type="button" data-j="0">Twice the speed</button><button type="button" data-j="1">If the new version fails, the old one starts again</button><button type="button" data-j="2">Two users</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: From one device to ten thousand</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/iot-power-radio/"><small>Previous</small>Years on one battery: power and radio</a><a class="nx" href="/lessons/iot-fleet/"><small>Next</small>From one device to ten thousand</a></nav></article><aside style="--c:var(--iot)"><div class="box"><h3>IoT and electronics</h3><ol class="toc"><li class=""><a href="/lessons/iot-electricity/">Electricity in one lesson</a></li><li class=""><a href="/lessons/iot-first-circuit/">Your first microcontroller</a></li><li class=""><a href="/lessons/iot-sensors/">Sensors: measuring the world</a></li><li class=""><a href="/lessons/iot-responsive-code/">Code that never sleeps</a></li><li class=""><a href="/lessons/iot-buses/">How chips talk: I2C, SPI and UART</a></li><li class=""><a href="/lessons/iot-mqtt/">Going online with MQTT</a></li><li class=""><a href="/lessons/iot-control/">Control: keep it warm, keep it steady</a></li><li class=""><a href="/lessons/iot-power-radio/">Years on one battery: power and radio</a></li><li class="cur"><a href="/lessons/iot-security/" aria-current="page">Secure devices and updates</a></li><li class=""><a href="/lessons/iot-fleet/">From one device to ten thousand</a></li><li class=""><a href="/lessons/iot-project-greenhouse/">Master project: a smart greenhouse</a></li></ol></div></aside></div></div></main>
+Bad version:  stopped at 1%: only 30 of 10000 devices were hit</code></pre></details></section><section id="try"><section class="try"><h2>Try it yourself</h2><p class="task">The new version starts, but cannot reach the server any more, so no further update would be possible. Extend the self-test: the version is only kept if a connection works. How would you test that?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. How did Mirai get into so many devices?</legend><div class="opts"><button type="button" data-j="0">With factory passwords</button><button type="button" data-j="1">With a new kind of laser</button><button type="button" data-j="2">Through the power line</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Why must updates be signed?</legend><div class="opts"><button type="button" data-j="0">To make them smaller</button><button type="button" data-j="1">So that the device accepts only code from the real maker</button><button type="button" data-j="2">To install them faster</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What are two firmware slots good for?</legend><div class="opts"><button type="button" data-j="0">Twice the speed</button><button type="button" data-j="1">If the new version fails, the old one starts again</button><button type="button" data-j="2">Two users</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><a class="btn next" href="/lessons/iot-fleet/" hidden>Next lesson</a><span class="muted">Next up: From one device to ten thousand</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/iot-power-radio/"><small>Previous</small>Years on one battery: power and radio</a><a class="nx" href="/lessons/iot-fleet/"><small>Next</small>From one device to ten thousand</a></nav></article><aside style="--c:var(--iot)"><div class="box"><h3>IoT and electronics</h3><ol class="toc"><li class=""><a href="/lessons/iot-electricity/">Electricity in one lesson</a></li><li class=""><a href="/lessons/iot-first-circuit/">Your first microcontroller</a></li><li class=""><a href="/lessons/iot-sensors/">Sensors: measuring the world</a></li><li class=""><a href="/lessons/iot-responsive-code/">Code that never sleeps</a></li><li class=""><a href="/lessons/iot-buses/">How chips talk: I2C, SPI and UART</a></li><li class=""><a href="/lessons/iot-mqtt/">Going online with MQTT</a></li><li class=""><a href="/lessons/iot-control/">Control: keep it warm, keep it steady</a></li><li class=""><a href="/lessons/iot-power-radio/">Years on one battery: power and radio</a></li><li class="cur"><a href="/lessons/iot-security/" aria-current="page">Secure devices and updates</a></li><li class=""><a href="/lessons/iot-fleet/">From one device to ten thousand</a></li><li class=""><a href="/lessons/iot-project-greenhouse/">Master project: a smart greenhouse</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
   <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
   <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=13"></script>
-<script src="/js/content/languages.js?v=13"></script>
-<script src="/js/content/lessons-start.js?v=13"></script>
-<script src="/js/content/lessons-html.js?v=13"></script>
-<script src="/js/content/lessons-css.js?v=13"></script>
-<script src="/js/content/lessons-js.js?v=13"></script>
-<script src="/js/content/lessons-python.js?v=13"></script>
-<script src="/js/content/lessons-sql.js?v=13"></script>
-<script src="/js/content/lessons-mobile.js?v=13"></script>
-<script src="/js/content/lessons-ai.js?v=13"></script>
-<script src="/js/content/lessons-web-tools.js?v=13"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
-<script src="/js/content/lessons-ai-tools.js?v=13"></script>
-<script src="/js/content/lessons-systems.js?v=13"></script>
-<script src="/js/content/lessons-cs.js?v=13"></script>
-<script src="/js/content/lessons-net.js?v=13"></script>
-<script src="/js/content/lessons-linux.js?v=13"></script>
-<script src="/js/content/lessons-sec.js?v=13"></script>
-<script src="/js/content/lessons-cloud.js?v=13"></script>
-<script src="/js/content/lessons-devops.js?v=13"></script>
-<script src="/js/content/lessons-db.js?v=13"></script>
-<script src="/js/content/lessons-data.js?v=13"></script>
-<script src="/js/content/lessons-test.js?v=13"></script>
-<script src="/js/content/lessons-ux.js?v=13"></script>
-<script src="/js/content/lessons-game.js?v=13"></script>
-<script src="/js/content/lessons-iot.js?v=13"></script>
-<script src="/js/content/lessons-chain.js?v=13"></script>
-<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
-<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
-<script src="/js/content/lessons-pro-ai.js?v=13"></script>
-<script src="/js/content/lessons-pro-systems.js?v=13"></script>
-<script src="/js/content/az.js?v=13"></script>
-<script src="/js/core.js?v=13"></script>
-<script src="/js/runner.js?v=13"></script>
-<script src="/js/app.js?v=13"></script>
+<script src="/js/content/tracks.js?v=14"></script>
+<script src="/js/content/languages.js?v=14"></script>
+<script src="/js/content/lessons-start.js?v=14"></script>
+<script src="/js/content/lessons-html.js?v=14"></script>
+<script src="/js/content/lessons-css.js?v=14"></script>
+<script src="/js/content/lessons-js.js?v=14"></script>
+<script src="/js/content/lessons-python.js?v=14"></script>
+<script src="/js/content/lessons-sql.js?v=14"></script>
+<script src="/js/content/lessons-mobile.js?v=14"></script>
+<script src="/js/content/lessons-ai.js?v=14"></script>
+<script src="/js/content/lessons-web-tools.js?v=14"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=14"></script>
+<script src="/js/content/lessons-ai-tools.js?v=14"></script>
+<script src="/js/content/lessons-systems.js?v=14"></script>
+<script src="/js/content/lessons-cs.js?v=14"></script>
+<script src="/js/content/lessons-net.js?v=14"></script>
+<script src="/js/content/lessons-linux.js?v=14"></script>
+<script src="/js/content/lessons-sec.js?v=14"></script>
+<script src="/js/content/lessons-cloud.js?v=14"></script>
+<script src="/js/content/lessons-devops.js?v=14"></script>
+<script src="/js/content/lessons-db.js?v=14"></script>
+<script src="/js/content/lessons-data.js?v=14"></script>
+<script src="/js/content/lessons-test.js?v=14"></script>
+<script src="/js/content/lessons-ux.js?v=14"></script>
+<script src="/js/content/lessons-game.js?v=14"></script>
+<script src="/js/content/lessons-iot.js?v=14"></script>
+<script src="/js/content/lessons-chain.js?v=14"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=14"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=14"></script>
+<script src="/js/content/lessons-pro-ai.js?v=14"></script>
+<script src="/js/content/lessons-pro-systems.js?v=14"></script>
+<script src="/js/content/az.js?v=14"></script>
+<script src="/js/core.js?v=14"></script>
+<script src="/js/runner.js?v=14"></script>
+<script src="/js/space.js?v=14"></script>
+<script src="/js/app.js?v=14"></script>
 </body>
 </html>

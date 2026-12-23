@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TCP and UDP: careful or fast · TechPath</title>
-<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners pick a planet on an interactive star map, follow its steps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
 <meta name="description" content="TCP makes sure everything arrives. UDP just sends. Know when to use each.">
 <link rel="canonical" href="https://learn.surajks.com/lessons/net-tcp-udp/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=14">
 </head>
 <body>
 <header class="top">
@@ -37,11 +37,12 @@
     <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
     <div id="results" class="results" hidden></div>
   </div>
+  <a class="gauge" id="gauge" href="/paths/" aria-label="Lessons done. See all paths"><b>0</b></a>
 </header>
-<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--net)"><div class="wrap"><p class="crumb"><a href="/paths/net/">Networking</a> / Step 4: TCP, UDP and HTTP</p><h1>TCP and UDP: careful or fast</h1><p class="lede">TCP makes sure everything arrives. UDP just sends. Know when to use each.</p><p class="meta">13 min · Lesson 5 of 10 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--net)"><section><h2>The idea</h2><p><b>TCP</b> opens a connection first, with a <b>three-way handshake</b>: SYN ("can we talk?"), SYN-ACK ("yes, can you hear me?"), ACK ("yes"). After that it numbers the data, checks that it arrived, and sends lost parts again.</p>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--net)"><div class="wrap"><p class="crumb"><a href="/paths/net/">Networking</a> / Step 4: TCP, UDP and HTTP</p><h1>TCP and UDP: careful or fast</h1><p class="lede">TCP makes sure everything arrives. UDP just sends. Know when to use each.</p><p class="meta">13 min · Lesson 5 of 10 on this path</p></div></section><div class="stages" style="--c:var(--net)"><div class="scroll" role="group" aria-label="Parts of this lesson"><button type="button" data-part="idea">Idea</button><button type="button" data-part="real">Real life</button><button type="button" data-part="keys">Remember</button><button type="button" data-part="code">Code</button><button type="button" data-part="try">Try it</button><button type="button" data-part="quiz">Quiz</button></div></div><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--net)"><section id="idea"><h2>The idea</h2><p><b>TCP</b> opens a connection first, with a <b>three-way handshake</b>: SYN ("can we talk?"), SYN-ACK ("yes, can you hear me?"), ACK ("yes"). After that it numbers the data, checks that it arrived, and sends lost parts again.</p>
 <p><b>UDP</b> sends packets with no connection and no checking. Some may be lost, but nothing waits.</p>
 <p>Use TCP when every byte matters: web pages, email, files, databases. Use UDP when speed matters more than perfection: calls, live video, games, DNS questions.</p>
-<p>HTTP/3, the newest version of HTTP, runs on <b>QUIC</b>, which is built on UDP and adds its own checking.</p></section><section class="analogy"><h2>Real-life example: A registered letter and a radio show</h2><p>TCP is a registered letter: signed for, and sent again if it is lost. UDP is live radio: if you miss a word, the show goes on. Hearing that word 10 seconds later would only confuse you.</p></section><section><h2>Remember</h2><ul class="keys"><li>TCP: connection, order, checks and resending. More reliable, a little slower.</li><li>UDP: no connection, no promises. Quick and light.</li><li>Handshake: SYN, SYN-ACK, ACK.</li><li>"Connection refused" means the computer answered but no program is listening on that port. "Timed out" means no answer came back.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Losing packets, with and without TCP</span><button class="copy" type="button">Copy</button></div><pre><code>lost_first_time = {<i class="n">2</i>, <i class="n">4</i>}                 <i class="c"># these packets get lost once</i>
+<p>HTTP/3, the newest version of HTTP, runs on <b>QUIC</b>, which is built on UDP and adds its own checking.</p></section><section class="analogy" id="real"><h2>Real-life example: A registered letter and a radio show</h2><p>TCP is a registered letter: signed for, and sent again if it is lost. UDP is live radio: if you miss a word, the show goes on. Hearing that word 10 seconds later would only confuse you.</p></section><section id="keys"><h2>Remember</h2><ul class="keys"><li>TCP: connection, order, checks and resending. More reliable, a little slower.</li><li>UDP: no connection, no promises. Quick and light.</li><li>Handshake: SYN, SYN-ACK, ACK.</li><li>"Connection refused" means the computer answered but no program is listening on that port. "Timed out" means no answer came back.</li></ul></section><section id="code"><h2>The code</h2><div class="code"><div class="codebar"><span>Losing packets, with and without TCP</span><button class="copy" type="button">Copy</button></div><pre><code>lost_first_time = {<i class="n">2</i>, <i class="n">4</i>}                 <i class="c"># these packets get lost once</i>
 
 <i class="k">def</i> send_udp(parts):
     <i class="k">return</i> [p <i class="k">for</i> n, p <i class="k">in</i> enumerate(parts) <i class="k">if</i> n <i class="k">not</i> <i class="k">in</i> lost_first_time]
@@ -62,50 +63,51 @@
 
 message = [<i class="s">&quot;The&quot;</i>, <i class="s">&quot;meeting&quot;</i>, <i class="s">&quot;is&quot;</i>, <i class="s">&quot;not&quot;</i>, <i class="s">&quot;on&quot;</i>, <i class="s">&quot;Monday&quot;</i>]
 <i class="k">print</i>(<i class="s">&quot;UDP:&quot;</i>, <i class="s">&quot; &quot;</i>.join(send_udp(message)))
-<i class="k">print</i>(<i class="s">&quot;TCP:&quot;</i>, <i class="s">&quot; &quot;</i>.join(send_tcp(message)))</code></pre></div><div class="out"><span>Output</span><pre><code>UDP: The meeting not Monday
+<i class="k">print</i>(<i class="s">&quot;TCP:&quot;</i>, <i class="s">&quot; &quot;</i>.join(send_tcp(message)))</code></pre></div><details class="out guess"><summary><b>What will it print?</b> Guess, then open the answer.</summary><pre><code>UDP: The meeting not Monday
 SYN -&gt; SYN-ACK -&gt; ACK (connected)
 Try 1: got [0, 1, 3, 5], missing [2, 4]
 Try 2: got [2, 4], missing []
-TCP: The meeting is not on Monday</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Lose packet 3 as well. Read the UDP message: how does its meaning change?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Which should a bank transfer use?</legend><div class="opts"><button type="button" data-j="0">TCP</button><button type="button" data-j="1">UDP</button><button type="button" data-j="2">Either one</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Why do video calls often use UDP?</legend><div class="opts"><button type="button" data-j="0">It is more secure</button><button type="button" data-j="1">A late packet is useless, so waiting for it only adds delay</button><button type="button" data-j="2">TCP cannot carry video</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What is the order of the TCP handshake?</legend><div class="opts"><button type="button" data-j="0">ACK, SYN, SYN-ACK</button><button type="button" data-j="1">SYN, SYN-ACK, ACK</button><button type="button" data-j="2">SYN, ACK, SYN-ACK</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: HTTP and HTTPS: how the web talks</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/net-subnets/"><small>Previous</small>Subnets: dividing a network</a><a class="nx" href="/lessons/net-http-tls/"><small>Next</small>HTTP and HTTPS: how the web talks</a></nav></article><aside style="--c:var(--net)"><div class="box"><h3>Networking</h3><ol class="toc"><li class=""><a href="/lessons/net-basics/">What a network is: packets and layers</a></li><li class=""><a href="/lessons/net-ip-ports/">IP addresses, MAC addresses and ports</a></li><li class=""><a href="/lessons/net-dns/">DNS: the phone book of the internet</a></li><li class=""><a href="/lessons/net-subnets/">Subnets: dividing a network</a></li><li class="cur"><a href="/lessons/net-tcp-udp/" aria-current="page">TCP and UDP: careful or fast</a></li><li class=""><a href="/lessons/net-http-tls/">HTTP and HTTPS: how the web talks</a></li><li class=""><a href="/lessons/net-routing-nat/">Routing, NAT and firewalls</a></li><li class=""><a href="/lessons/net-load-balancing/">Big websites: load balancers, CDNs and VPNs</a></li><li class=""><a href="/lessons/net-troubleshooting/">Finding network problems like a professional</a></li><li class=""><a href="/lessons/net-project-office/">Master project: design an office network</a></li></ol></div></aside></div></div></main>
+TCP: The meeting is not on Monday</code></pre></details></section><section id="try"><section class="try"><h2>Try it yourself</h2><p class="task">Lose packet 3 as well. Read the UDP message: how does its meaning change?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Which should a bank transfer use?</legend><div class="opts"><button type="button" data-j="0">TCP</button><button type="button" data-j="1">UDP</button><button type="button" data-j="2">Either one</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Why do video calls often use UDP?</legend><div class="opts"><button type="button" data-j="0">It is more secure</button><button type="button" data-j="1">A late packet is useless, so waiting for it only adds delay</button><button type="button" data-j="2">TCP cannot carry video</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What is the order of the TCP handshake?</legend><div class="opts"><button type="button" data-j="0">ACK, SYN, SYN-ACK</button><button type="button" data-j="1">SYN, SYN-ACK, ACK</button><button type="button" data-j="2">SYN, ACK, SYN-ACK</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><a class="btn next" href="/lessons/net-http-tls/" hidden>Next lesson</a><span class="muted">Next up: HTTP and HTTPS: how the web talks</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/net-subnets/"><small>Previous</small>Subnets: dividing a network</a><a class="nx" href="/lessons/net-http-tls/"><small>Next</small>HTTP and HTTPS: how the web talks</a></nav></article><aside style="--c:var(--net)"><div class="box"><h3>Networking</h3><ol class="toc"><li class=""><a href="/lessons/net-basics/">What a network is: packets and layers</a></li><li class=""><a href="/lessons/net-ip-ports/">IP addresses, MAC addresses and ports</a></li><li class=""><a href="/lessons/net-dns/">DNS: the phone book of the internet</a></li><li class=""><a href="/lessons/net-subnets/">Subnets: dividing a network</a></li><li class="cur"><a href="/lessons/net-tcp-udp/" aria-current="page">TCP and UDP: careful or fast</a></li><li class=""><a href="/lessons/net-http-tls/">HTTP and HTTPS: how the web talks</a></li><li class=""><a href="/lessons/net-routing-nat/">Routing, NAT and firewalls</a></li><li class=""><a href="/lessons/net-load-balancing/">Big websites: load balancers, CDNs and VPNs</a></li><li class=""><a href="/lessons/net-troubleshooting/">Finding network problems like a professional</a></li><li class=""><a href="/lessons/net-project-office/">Master project: design an office network</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
   <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
   <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=13"></script>
-<script src="/js/content/languages.js?v=13"></script>
-<script src="/js/content/lessons-start.js?v=13"></script>
-<script src="/js/content/lessons-html.js?v=13"></script>
-<script src="/js/content/lessons-css.js?v=13"></script>
-<script src="/js/content/lessons-js.js?v=13"></script>
-<script src="/js/content/lessons-python.js?v=13"></script>
-<script src="/js/content/lessons-sql.js?v=13"></script>
-<script src="/js/content/lessons-mobile.js?v=13"></script>
-<script src="/js/content/lessons-ai.js?v=13"></script>
-<script src="/js/content/lessons-web-tools.js?v=13"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
-<script src="/js/content/lessons-ai-tools.js?v=13"></script>
-<script src="/js/content/lessons-systems.js?v=13"></script>
-<script src="/js/content/lessons-cs.js?v=13"></script>
-<script src="/js/content/lessons-net.js?v=13"></script>
-<script src="/js/content/lessons-linux.js?v=13"></script>
-<script src="/js/content/lessons-sec.js?v=13"></script>
-<script src="/js/content/lessons-cloud.js?v=13"></script>
-<script src="/js/content/lessons-devops.js?v=13"></script>
-<script src="/js/content/lessons-db.js?v=13"></script>
-<script src="/js/content/lessons-data.js?v=13"></script>
-<script src="/js/content/lessons-test.js?v=13"></script>
-<script src="/js/content/lessons-ux.js?v=13"></script>
-<script src="/js/content/lessons-game.js?v=13"></script>
-<script src="/js/content/lessons-iot.js?v=13"></script>
-<script src="/js/content/lessons-chain.js?v=13"></script>
-<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
-<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
-<script src="/js/content/lessons-pro-ai.js?v=13"></script>
-<script src="/js/content/lessons-pro-systems.js?v=13"></script>
-<script src="/js/content/az.js?v=13"></script>
-<script src="/js/core.js?v=13"></script>
-<script src="/js/runner.js?v=13"></script>
-<script src="/js/app.js?v=13"></script>
+<script src="/js/content/tracks.js?v=14"></script>
+<script src="/js/content/languages.js?v=14"></script>
+<script src="/js/content/lessons-start.js?v=14"></script>
+<script src="/js/content/lessons-html.js?v=14"></script>
+<script src="/js/content/lessons-css.js?v=14"></script>
+<script src="/js/content/lessons-js.js?v=14"></script>
+<script src="/js/content/lessons-python.js?v=14"></script>
+<script src="/js/content/lessons-sql.js?v=14"></script>
+<script src="/js/content/lessons-mobile.js?v=14"></script>
+<script src="/js/content/lessons-ai.js?v=14"></script>
+<script src="/js/content/lessons-web-tools.js?v=14"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=14"></script>
+<script src="/js/content/lessons-ai-tools.js?v=14"></script>
+<script src="/js/content/lessons-systems.js?v=14"></script>
+<script src="/js/content/lessons-cs.js?v=14"></script>
+<script src="/js/content/lessons-net.js?v=14"></script>
+<script src="/js/content/lessons-linux.js?v=14"></script>
+<script src="/js/content/lessons-sec.js?v=14"></script>
+<script src="/js/content/lessons-cloud.js?v=14"></script>
+<script src="/js/content/lessons-devops.js?v=14"></script>
+<script src="/js/content/lessons-db.js?v=14"></script>
+<script src="/js/content/lessons-data.js?v=14"></script>
+<script src="/js/content/lessons-test.js?v=14"></script>
+<script src="/js/content/lessons-ux.js?v=14"></script>
+<script src="/js/content/lessons-game.js?v=14"></script>
+<script src="/js/content/lessons-iot.js?v=14"></script>
+<script src="/js/content/lessons-chain.js?v=14"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=14"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=14"></script>
+<script src="/js/content/lessons-pro-ai.js?v=14"></script>
+<script src="/js/content/lessons-pro-systems.js?v=14"></script>
+<script src="/js/content/az.js?v=14"></script>
+<script src="/js/core.js?v=14"></script>
+<script src="/js/runner.js?v=14"></script>
+<script src="/js/space.js?v=14"></script>
+<script src="/js/app.js?v=14"></script>
 </body>
 </html>

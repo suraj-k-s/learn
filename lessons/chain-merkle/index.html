@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Merkle trees: proof without the whole list · TechPath</title>
-<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners pick a planet on an interactive star map, follow its steps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
 <meta name="description" content="Prove that one entry belongs to a list of a million, with only 20 fingerprints.">
 <link rel="canonical" href="https://learn.surajks.com/lessons/chain-merkle/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=14">
 </head>
 <body>
 <header class="top">
@@ -37,12 +37,13 @@
     <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
     <div id="results" class="results" hidden></div>
   </div>
+  <a class="gauge" id="gauge" href="/paths/" aria-label="Lessons done. See all paths"><b>0</b></a>
 </header>
-<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--chain)"><div class="wrap"><p class="crumb"><a href="/paths/blockchain/">Blockchain</a> / Step 4: Merkle trees</p><h1>Merkle trees: proof without the whole list</h1><p class="lede">Prove that one entry belongs to a list of a million, with only 20 fingerprints.</p><p class="meta">15 min · Lesson 5 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--chain)"><section><h2>The idea</h2><p>A block can contain thousands of transactions. Must your phone load all of them to check just one? No, thanks to the <b>Merkle tree</b>:</p>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--chain)"><div class="wrap"><p class="crumb"><a href="/paths/blockchain/">Blockchain</a> / Step 4: Merkle trees</p><h1>Merkle trees: proof without the whole list</h1><p class="lede">Prove that one entry belongs to a list of a million, with only 20 fingerprints.</p><p class="meta">15 min · Lesson 5 of 11 on this path</p></div></section><div class="stages" style="--c:var(--chain)"><div class="scroll" role="group" aria-label="Parts of this lesson"><button type="button" data-part="idea">Idea</button><button type="button" data-part="real">Real life</button><button type="button" data-part="keys">Remember</button><button type="button" data-part="code">Code</button><button type="button" data-part="try">Try it</button><button type="button" data-part="quiz">Quiz</button></div></div><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--chain)"><section id="idea"><h2>The idea</h2><p>A block can contain thousands of transactions. Must your phone load all of them to check just one? No, thanks to the <b>Merkle tree</b>:</p>
 <ol><li>Take the hash of each entry.</li><li>Always join two hashes and hash them again.</li><li>Repeat until one is left: the <b>root</b>.</li></ol>
 <p>The root stands in the block header. If a single letter in any entry changes, the root changes.</p>
 <p>To prove that your entry is included, you need only the <b>neighbours</b> on the way up. For 1,000,000 entries that is about 20 hashes, not a million.</p>
-<p>This idea is useful far beyond blockchains: Git, backup systems, BitTorrent and the public logs of web certificates all use trees of hashes.</p></section><section class="analogy"><h2>Real-life example: A knockout tournament</h2><p>To check that a player took part and won, you do not need the results of all matches. Their own path is enough: round 1 against this one, round 2 against that one, up to the final. With a million players, that is just 20 matches.</p></section><section><h2>Remember</h2><ul class="keys"><li>The effort grows with the logarithm: twice as many entries, one more step.</li><li>Mark leaves and inner nodes differently. Otherwise certain tricks with fake entries are possible.</li><li>A proof shows "is included in the list with this root". Where the root comes from must be trusted separately.</li><li>Contracts use this to store one hash instead of a long list of permissions.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Build a tree and check a proof</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> hashlib
+<p>This idea is useful far beyond blockchains: Git, backup systems, BitTorrent and the public logs of web certificates all use trees of hashes.</p></section><section class="analogy" id="real"><h2>Real-life example: A knockout tournament</h2><p>To check that a player took part and won, you do not need the results of all matches. Their own path is enough: round 1 against this one, round 2 against that one, up to the final. With a million players, that is just 20 matches.</p></section><section id="keys"><h2>Remember</h2><ul class="keys"><li>The effort grows with the logarithm: twice as many entries, one more step.</li><li>Mark leaves and inner nodes differently. Otherwise certain tricks with fake entries are possible.</li><li>A proof shows "is included in the list with this root". Where the root comes from must be trusted separately.</li><li>Contracts use this to store one hash instead of a long list of permissions.</li></ul></section><section id="code"><h2>The code</h2><div class="code"><div class="codebar"><span>Build a tree and check a proof</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> hashlib
 
 <i class="k">def</i> leaf(text):
     <i class="k">return</i> hashlib.sha256(b<i class="s">&quot;leaf&quot;</i> + text.encode()).hexdigest()
@@ -87,7 +88,7 @@ rows = levels(big)
 steps = proof(rows, 12_345)
 <i class="k">print</i>(f<i class="s">&quot;\n{len(big):,} entries, a proof has {len(steps)} hashes:&quot;</i>, check(<i class="s">&quot;person 12345&quot;</i>, steps, rows[-<i class="n">1</i>][<i class="n">0</i>]))
 entries[<i class="n">4</i>] = <i class="s">&quot;Ela 5&quot;</i>
-<i class="k">print</i>(<i class="s">&quot;One entry changed, same root?&quot;</i>, levels(entries)[-<i class="n">1</i>][<i class="n">0</i>] == root)</code></pre></div><div class="out"><span>Output</span><pre><code>                    175bee                    
+<i class="k">print</i>(<i class="s">&quot;One entry changed, same root?&quot;</i>, levels(entries)[-<i class="n">1</i>][<i class="n">0</i>] == root)</code></pre></div><details class="out guess"><summary><b>What will it print?</b> Guess, then open the answer.</summary><pre><code>                    175bee                    
                 0a114b  5a4fd1                
             5d9f5d  d81831  5a4fd1            
     c4ca6a  180101  f46eab  fb1d80  5a4fd1    
@@ -97,46 +98,47 @@ Chitra 9:  True
 Chitra 90: False
 
 20,000 entries, a proof has 15 hashes: True
-One entry changed, same root? False</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Two friends have lists with 1,000 entries, and exactly one is different. Write a function that finds it by going down the tree, and count the comparisons.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. How many hashes does a proof need for a million entries?</legend><div class="opts"><button type="button" data-j="0">About 20</button><button type="button" data-j="1">About 1,000</button><button type="button" data-j="2">A million</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What happens to the root if one entry changes?</legend><div class="opts"><button type="button" data-j="0">Nothing</button><button type="button" data-j="1">It changes</button><button type="button" data-j="2">It is deleted</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Where else are trees of hashes used?</legend><div class="opts"><button type="button" data-j="0">In Git</button><button type="button" data-j="1">In keyboards</button><button type="button" data-j="2">In light bulbs</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Smart contracts</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/chain-consensus/"><small>Previous</small>Consensus: mining and staking</a><a class="nx" href="/lessons/chain-smart-contracts/"><small>Next</small>Smart contracts</a></nav></article><aside style="--c:var(--chain)"><div class="box"><h3>Blockchain</h3><ol class="toc"><li class=""><a href="/lessons/chain-basics/">What a blockchain is, and when you do not need one</a></li><li class=""><a href="/lessons/chain-keys-wallets/">Keys, signatures and wallets</a></li><li class=""><a href="/lessons/chain-transactions/">Transactions, fees and double spending</a></li><li class=""><a href="/lessons/chain-consensus/">Consensus: mining and staking</a></li><li class="cur"><a href="/lessons/chain-merkle/" aria-current="page">Merkle trees: proof without the whole list</a></li><li class=""><a href="/lessons/chain-smart-contracts/">Smart contracts</a></li><li class=""><a href="/lessons/chain-tokens/">Tokens, NFTs and stablecoins</a></li><li class=""><a href="/lessons/chain-security/">Contract security: learn from famous attacks</a></li><li class=""><a href="/lessons/chain-defi/">DeFi: exchanges and loans as programs</a></li><li class=""><a href="/lessons/chain-scaling-privacy/">Scaling and zero-knowledge proofs</a></li><li class=""><a href="/lessons/chain-project-certificates/">Master project: certificates that nobody can fake</a></li></ol></div></aside></div></div></main>
+One entry changed, same root? False</code></pre></details></section><section id="try"><section class="try"><h2>Try it yourself</h2><p class="task">Two friends have lists with 1,000 entries, and exactly one is different. Write a function that finds it by going down the tree, and count the comparisons.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. How many hashes does a proof need for a million entries?</legend><div class="opts"><button type="button" data-j="0">About 20</button><button type="button" data-j="1">About 1,000</button><button type="button" data-j="2">A million</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What happens to the root if one entry changes?</legend><div class="opts"><button type="button" data-j="0">Nothing</button><button type="button" data-j="1">It changes</button><button type="button" data-j="2">It is deleted</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Where else are trees of hashes used?</legend><div class="opts"><button type="button" data-j="0">In Git</button><button type="button" data-j="1">In keyboards</button><button type="button" data-j="2">In light bulbs</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><a class="btn next" href="/lessons/chain-smart-contracts/" hidden>Next lesson</a><span class="muted">Next up: Smart contracts</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/chain-consensus/"><small>Previous</small>Consensus: mining and staking</a><a class="nx" href="/lessons/chain-smart-contracts/"><small>Next</small>Smart contracts</a></nav></article><aside style="--c:var(--chain)"><div class="box"><h3>Blockchain</h3><ol class="toc"><li class=""><a href="/lessons/chain-basics/">What a blockchain is, and when you do not need one</a></li><li class=""><a href="/lessons/chain-keys-wallets/">Keys, signatures and wallets</a></li><li class=""><a href="/lessons/chain-transactions/">Transactions, fees and double spending</a></li><li class=""><a href="/lessons/chain-consensus/">Consensus: mining and staking</a></li><li class="cur"><a href="/lessons/chain-merkle/" aria-current="page">Merkle trees: proof without the whole list</a></li><li class=""><a href="/lessons/chain-smart-contracts/">Smart contracts</a></li><li class=""><a href="/lessons/chain-tokens/">Tokens, NFTs and stablecoins</a></li><li class=""><a href="/lessons/chain-security/">Contract security: learn from famous attacks</a></li><li class=""><a href="/lessons/chain-defi/">DeFi: exchanges and loans as programs</a></li><li class=""><a href="/lessons/chain-scaling-privacy/">Scaling and zero-knowledge proofs</a></li><li class=""><a href="/lessons/chain-project-certificates/">Master project: certificates that nobody can fake</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
   <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
   <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=13"></script>
-<script src="/js/content/languages.js?v=13"></script>
-<script src="/js/content/lessons-start.js?v=13"></script>
-<script src="/js/content/lessons-html.js?v=13"></script>
-<script src="/js/content/lessons-css.js?v=13"></script>
-<script src="/js/content/lessons-js.js?v=13"></script>
-<script src="/js/content/lessons-python.js?v=13"></script>
-<script src="/js/content/lessons-sql.js?v=13"></script>
-<script src="/js/content/lessons-mobile.js?v=13"></script>
-<script src="/js/content/lessons-ai.js?v=13"></script>
-<script src="/js/content/lessons-web-tools.js?v=13"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
-<script src="/js/content/lessons-ai-tools.js?v=13"></script>
-<script src="/js/content/lessons-systems.js?v=13"></script>
-<script src="/js/content/lessons-cs.js?v=13"></script>
-<script src="/js/content/lessons-net.js?v=13"></script>
-<script src="/js/content/lessons-linux.js?v=13"></script>
-<script src="/js/content/lessons-sec.js?v=13"></script>
-<script src="/js/content/lessons-cloud.js?v=13"></script>
-<script src="/js/content/lessons-devops.js?v=13"></script>
-<script src="/js/content/lessons-db.js?v=13"></script>
-<script src="/js/content/lessons-data.js?v=13"></script>
-<script src="/js/content/lessons-test.js?v=13"></script>
-<script src="/js/content/lessons-ux.js?v=13"></script>
-<script src="/js/content/lessons-game.js?v=13"></script>
-<script src="/js/content/lessons-iot.js?v=13"></script>
-<script src="/js/content/lessons-chain.js?v=13"></script>
-<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
-<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
-<script src="/js/content/lessons-pro-ai.js?v=13"></script>
-<script src="/js/content/lessons-pro-systems.js?v=13"></script>
-<script src="/js/content/az.js?v=13"></script>
-<script src="/js/core.js?v=13"></script>
-<script src="/js/runner.js?v=13"></script>
-<script src="/js/app.js?v=13"></script>
+<script src="/js/content/tracks.js?v=14"></script>
+<script src="/js/content/languages.js?v=14"></script>
+<script src="/js/content/lessons-start.js?v=14"></script>
+<script src="/js/content/lessons-html.js?v=14"></script>
+<script src="/js/content/lessons-css.js?v=14"></script>
+<script src="/js/content/lessons-js.js?v=14"></script>
+<script src="/js/content/lessons-python.js?v=14"></script>
+<script src="/js/content/lessons-sql.js?v=14"></script>
+<script src="/js/content/lessons-mobile.js?v=14"></script>
+<script src="/js/content/lessons-ai.js?v=14"></script>
+<script src="/js/content/lessons-web-tools.js?v=14"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=14"></script>
+<script src="/js/content/lessons-ai-tools.js?v=14"></script>
+<script src="/js/content/lessons-systems.js?v=14"></script>
+<script src="/js/content/lessons-cs.js?v=14"></script>
+<script src="/js/content/lessons-net.js?v=14"></script>
+<script src="/js/content/lessons-linux.js?v=14"></script>
+<script src="/js/content/lessons-sec.js?v=14"></script>
+<script src="/js/content/lessons-cloud.js?v=14"></script>
+<script src="/js/content/lessons-devops.js?v=14"></script>
+<script src="/js/content/lessons-db.js?v=14"></script>
+<script src="/js/content/lessons-data.js?v=14"></script>
+<script src="/js/content/lessons-test.js?v=14"></script>
+<script src="/js/content/lessons-ux.js?v=14"></script>
+<script src="/js/content/lessons-game.js?v=14"></script>
+<script src="/js/content/lessons-iot.js?v=14"></script>
+<script src="/js/content/lessons-chain.js?v=14"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=14"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=14"></script>
+<script src="/js/content/lessons-pro-ai.js?v=14"></script>
+<script src="/js/content/lessons-pro-systems.js?v=14"></script>
+<script src="/js/content/az.js?v=14"></script>
+<script src="/js/core.js?v=14"></script>
+<script src="/js/runner.js?v=14"></script>
+<script src="/js/space.js?v=14"></script>
+<script src="/js/app.js?v=14"></script>
 </body>
 </html>

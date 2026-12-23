@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Streaming: data that never stops · TechPath</title>
-<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners pick a planet on an interactive star map, follow its steps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
 <meta name="description" content="Count what is happening right now, even when some events arrive late and out of order.">
 <link rel="canonical" href="https://learn.surajks.com/lessons/data-streaming/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=13">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=14">
 </head>
 <body>
 <header class="top">
@@ -37,11 +37,12 @@
     <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
     <div id="results" class="results" hidden></div>
   </div>
+  <a class="gauge" id="gauge" href="/paths/" aria-label="Lessons done. See all paths"><b>0</b></a>
 </header>
-<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--data)"><div class="wrap"><p class="crumb"><a href="/paths/data/">Data engineering and analytics</a> / Step 7: Big data and streaming</p><h1>Streaming: data that never stops</h1><p class="lede">Count what is happening right now, even when some events arrive late and out of order.</p><p class="meta">16 min · Lesson 13 of 14 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--data)"><section><h2>The idea</h2><p><b>Batch</b> works on a finished pile of data, for example every night. <b>Streaming</b> handles each event as it arrives. Use it when minutes matter: fraud, sensors, live maps.</p>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--data)"><div class="wrap"><p class="crumb"><a href="/paths/data/">Data engineering and analytics</a> / Step 7: Big data and streaming</p><h1>Streaming: data that never stops</h1><p class="lede">Count what is happening right now, even when some events arrive late and out of order.</p><p class="meta">16 min · Lesson 13 of 14 on this path</p></div></section><div class="stages" style="--c:var(--data)"><div class="scroll" role="group" aria-label="Parts of this lesson"><button type="button" data-part="idea">Idea</button><button type="button" data-part="real">Real life</button><button type="button" data-part="keys">Remember</button><button type="button" data-part="code">Code</button><button type="button" data-part="try">Try it</button><button type="button" data-part="quiz">Quiz</button></div></div><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--data)"><section id="idea"><h2>The idea</h2><p><b>Batch</b> works on a finished pile of data, for example every night. <b>Streaming</b> handles each event as it arrives. Use it when minutes matter: fraud, sensors, live maps.</p>
 <p><b>Apache Kafka</b> is the usual heart of such a system. Events are added to the end of a <b>topic</b>. Each reader remembers its own place, the <b>offset</b>, so several systems can read the same events, and even read them again.</p>
 <p>A stream has no end, so you calculate over <b>windows</b>, such as "each 5 minutes".</p>
-<p>Two clocks matter: <b>event time</b> (when it happened) and <b>processing time</b> (when it arrived). A phone in a tunnel sends its events later. A <b>watermark</b> says how long you wait for late events before you close a window.</p></section><section class="analogy"><h2>Real-life example: Postcards from a holiday</h2><p>A card written on Monday may arrive after the one from Wednesday. To tell the story correctly, you sort by the date on the card and not by the day it came. And at some point you stop waiting and make the photo album.</p></section><section><h2>Remember</h2><ul class="keys"><li>Ask first: is every hour good enough? Batch is simpler and cheaper.</li><li>Group by the time of the event, not of the arrival.</li><li>Waiting longer gives more complete results, but later. It is a trade-off.</li><li>Most systems deliver at least once, so events can come twice. Use an ID to ignore repeats.</li><li>Kafka spreads a topic over partitions. The order is kept only inside one partition.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Windows, late events and doubles</span><button class="copy" type="button">Copy</button></div><pre><code>WINDOW, WAIT = <i class="n">10</i>, <i class="n">5</i>                      <i class="c"># windows of 10 seconds, wait 5 seconds for late events</i>
+<p>Two clocks matter: <b>event time</b> (when it happened) and <b>processing time</b> (when it arrived). A phone in a tunnel sends its events later. A <b>watermark</b> says how long you wait for late events before you close a window.</p></section><section class="analogy" id="real"><h2>Real-life example: Postcards from a holiday</h2><p>A card written on Monday may arrive after the one from Wednesday. To tell the story correctly, you sort by the date on the card and not by the day it came. And at some point you stop waiting and make the photo album.</p></section><section id="keys"><h2>Remember</h2><ul class="keys"><li>Ask first: is every hour good enough? Batch is simpler and cheaper.</li><li>Group by the time of the event, not of the arrival.</li><li>Waiting longer gives more complete results, but later. It is a trade-off.</li><li>Most systems deliver at least once, so events can come twice. Use an ID to ignore repeats.</li><li>Kafka spreads a topic over partitions. The order is kept only inside one partition.</li></ul></section><section id="code"><h2>The code</h2><div class="code"><div class="codebar"><span>Windows, late events and doubles</span><button class="copy" type="button">Copy</button></div><pre><code>WINDOW, WAIT = <i class="n">10</i>, <i class="n">5</i>                      <i class="c"># windows of 10 seconds, wait 5 seconds for late events</i>
 
 events = [   <i class="c"># in order of arrival: (event id, time it happened, amount)</i>
     (<i class="s">&quot;a&quot;</i>, <i class="n">1</i>, <i class="n">10</i>), (<i class="s">&quot;b&quot;</i>, <i class="n">4</i>, <i class="n">20</i>), (<i class="s">&quot;c&quot;</i>, <i class="n">11</i>, <i class="n">5</i>), (<i class="s">&quot;d&quot;</i>, <i class="n">8</i>, <i class="n">30</i>),       <i class="c"># d is late, but in time</i>
@@ -78,7 +79,7 @@ topic, offsets = [e[<i class="n">0</i>] <i class="k">for</i> e <i class="k">in</
     <i class="k">return</i> topic[start:start + count]
 <i class="k">print</i>(<i class="s">&quot;fraud check: &quot;</i>, read(<i class="s">&quot;fraud check&quot;</i>, <i class="n">4</i>))
 <i class="k">print</i>(<i class="s">&quot;daily report:&quot;</i>, read(<i class="s">&quot;daily report&quot;</i>, <i class="n">2</i>))
-<i class="k">print</i>(<i class="s">&quot;fraud check: &quot;</i>, read(<i class="s">&quot;fraud check&quot;</i>, <i class="n">2</i>))</code></pre></div><div class="out"><span>Output</span><pre><code>b: repeat, ignored
+<i class="k">print</i>(<i class="s">&quot;fraud check: &quot;</i>, read(<i class="s">&quot;fraud check&quot;</i>, <i class="n">2</i>))</code></pre></div><details class="out guess"><summary><b>What will it print?</b> Guess, then open the answer.</summary><pre><code>b: repeat, ignored
 f: window 0-10 is final, total 60
 g: too late for window 0-10, set aside
 h: window 10-20 is final, total 25
@@ -86,46 +87,47 @@ i: window 20-30 is final, total 40
 Still open: {&#39;30-40&#39;: 1}
 fraud check:  [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;, &#39;d&#39;]
 daily report: [&#39;a&#39;, &#39;b&#39;]
-fraud check:  [&#39;b&#39;, &#39;e&#39;]</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Set WAIT to 10. Is event g counted now? When does the first window become final, and what is the price of waiting?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. When is batch the better choice?</legend><div class="opts"><button type="button" data-j="0">When a report once a day is enough</button><button type="button" data-j="1">For stopping fraud within a second</button><button type="button" data-j="2">Never</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. An event happened at 10:01 and arrived at 10:07. Which window is right?</legend><div class="opts"><button type="button" data-j="0">The one with 10:01</button><button type="button" data-j="1">The one with 10:07</button><button type="button" data-j="2">Both</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Why can two systems read the same Kafka topic?</legend><div class="opts"><button type="button" data-j="0">Each keeps its own offset</button><button type="button" data-j="1">The topic is copied by hand</button><button type="button" data-j="2">They cannot</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Master project: from raw files to a decision</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/data-big-data/"><small>Previous</small>Big data: many computers, one answer</a><a class="nx" href="/lessons/data-project-report/"><small>Next</small>Master project: from raw files to a decision</a></nav></article><aside style="--c:var(--data)"><div class="box"><h3>Data engineering and analytics</h3><ol class="toc"><li class=""><a href="/lessons/data-basics/">From question to answer: how data work goes</a></li><li class=""><a href="/lessons/data-cleaning/">Cleaning messy data</a></li><li class=""><a href="/lessons/data-statistics/">Statistics you will really use</a></li><li class=""><a href="/lessons/data-charts/">Charts that tell the truth</a></li><li class=""><a href="/lessons/data-sql-analysis/">SQL for analysts: funnels and returning customers</a></li><li class=""><a href="/lessons/data-pipelines/">Data pipelines: extract, transform, load</a></li><li class=""><a href="/lessons/data-warehouse/">Data warehouses and the star schema</a></li><li class=""><a href="/lessons/r-basics/">R basics: made for data</a></li><li class=""><a href="/lessons/r-analysis/">R in practice: from question to answer</a></li><li class=""><a href="/lessons/data-quality/">Data quality and orchestration</a></li><li class=""><a href="/lessons/data-experiments/">A/B tests: does it really work?</a></li><li class=""><a href="/lessons/data-big-data/">Big data: many computers, one answer</a></li><li class="cur"><a href="/lessons/data-streaming/" aria-current="page">Streaming: data that never stops</a></li><li class=""><a href="/lessons/data-project-report/">Master project: from raw files to a decision</a></li></ol></div></aside></div></div></main>
+fraud check:  [&#39;b&#39;, &#39;e&#39;]</code></pre></details></section><section id="try"><section class="try"><h2>Try it yourself</h2><p class="task">Set WAIT to 10. Is event g counted now? When does the first window become final, and what is the price of waiting?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. When is batch the better choice?</legend><div class="opts"><button type="button" data-j="0">When a report once a day is enough</button><button type="button" data-j="1">For stopping fraud within a second</button><button type="button" data-j="2">Never</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. An event happened at 10:01 and arrived at 10:07. Which window is right?</legend><div class="opts"><button type="button" data-j="0">The one with 10:01</button><button type="button" data-j="1">The one with 10:07</button><button type="button" data-j="2">Both</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Why can two systems read the same Kafka topic?</legend><div class="opts"><button type="button" data-j="0">Each keeps its own offset</button><button type="button" data-j="1">The topic is copied by hand</button><button type="button" data-j="2">They cannot</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><a class="btn next" href="/lessons/data-project-report/" hidden>Next lesson</a><span class="muted">Next up: Master project: from raw files to a decision</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/data-big-data/"><small>Previous</small>Big data: many computers, one answer</a><a class="nx" href="/lessons/data-project-report/"><small>Next</small>Master project: from raw files to a decision</a></nav></article><aside style="--c:var(--data)"><div class="box"><h3>Data engineering and analytics</h3><ol class="toc"><li class=""><a href="/lessons/data-basics/">From question to answer: how data work goes</a></li><li class=""><a href="/lessons/data-cleaning/">Cleaning messy data</a></li><li class=""><a href="/lessons/data-statistics/">Statistics you will really use</a></li><li class=""><a href="/lessons/data-charts/">Charts that tell the truth</a></li><li class=""><a href="/lessons/data-sql-analysis/">SQL for analysts: funnels and returning customers</a></li><li class=""><a href="/lessons/data-pipelines/">Data pipelines: extract, transform, load</a></li><li class=""><a href="/lessons/data-warehouse/">Data warehouses and the star schema</a></li><li class=""><a href="/lessons/r-basics/">R basics: made for data</a></li><li class=""><a href="/lessons/r-analysis/">R in practice: from question to answer</a></li><li class=""><a href="/lessons/data-quality/">Data quality and orchestration</a></li><li class=""><a href="/lessons/data-experiments/">A/B tests: does it really work?</a></li><li class=""><a href="/lessons/data-big-data/">Big data: many computers, one answer</a></li><li class="cur"><a href="/lessons/data-streaming/" aria-current="page">Streaming: data that never stops</a></li><li class=""><a href="/lessons/data-project-report/">Master project: from raw files to a decision</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
   <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
   <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=13"></script>
-<script src="/js/content/languages.js?v=13"></script>
-<script src="/js/content/lessons-start.js?v=13"></script>
-<script src="/js/content/lessons-html.js?v=13"></script>
-<script src="/js/content/lessons-css.js?v=13"></script>
-<script src="/js/content/lessons-js.js?v=13"></script>
-<script src="/js/content/lessons-python.js?v=13"></script>
-<script src="/js/content/lessons-sql.js?v=13"></script>
-<script src="/js/content/lessons-mobile.js?v=13"></script>
-<script src="/js/content/lessons-ai.js?v=13"></script>
-<script src="/js/content/lessons-web-tools.js?v=13"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
-<script src="/js/content/lessons-ai-tools.js?v=13"></script>
-<script src="/js/content/lessons-systems.js?v=13"></script>
-<script src="/js/content/lessons-cs.js?v=13"></script>
-<script src="/js/content/lessons-net.js?v=13"></script>
-<script src="/js/content/lessons-linux.js?v=13"></script>
-<script src="/js/content/lessons-sec.js?v=13"></script>
-<script src="/js/content/lessons-cloud.js?v=13"></script>
-<script src="/js/content/lessons-devops.js?v=13"></script>
-<script src="/js/content/lessons-db.js?v=13"></script>
-<script src="/js/content/lessons-data.js?v=13"></script>
-<script src="/js/content/lessons-test.js?v=13"></script>
-<script src="/js/content/lessons-ux.js?v=13"></script>
-<script src="/js/content/lessons-game.js?v=13"></script>
-<script src="/js/content/lessons-iot.js?v=13"></script>
-<script src="/js/content/lessons-chain.js?v=13"></script>
-<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
-<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
-<script src="/js/content/lessons-pro-ai.js?v=13"></script>
-<script src="/js/content/lessons-pro-systems.js?v=13"></script>
-<script src="/js/content/az.js?v=13"></script>
-<script src="/js/core.js?v=13"></script>
-<script src="/js/runner.js?v=13"></script>
-<script src="/js/app.js?v=13"></script>
+<script src="/js/content/tracks.js?v=14"></script>
+<script src="/js/content/languages.js?v=14"></script>
+<script src="/js/content/lessons-start.js?v=14"></script>
+<script src="/js/content/lessons-html.js?v=14"></script>
+<script src="/js/content/lessons-css.js?v=14"></script>
+<script src="/js/content/lessons-js.js?v=14"></script>
+<script src="/js/content/lessons-python.js?v=14"></script>
+<script src="/js/content/lessons-sql.js?v=14"></script>
+<script src="/js/content/lessons-mobile.js?v=14"></script>
+<script src="/js/content/lessons-ai.js?v=14"></script>
+<script src="/js/content/lessons-web-tools.js?v=14"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=14"></script>
+<script src="/js/content/lessons-ai-tools.js?v=14"></script>
+<script src="/js/content/lessons-systems.js?v=14"></script>
+<script src="/js/content/lessons-cs.js?v=14"></script>
+<script src="/js/content/lessons-net.js?v=14"></script>
+<script src="/js/content/lessons-linux.js?v=14"></script>
+<script src="/js/content/lessons-sec.js?v=14"></script>
+<script src="/js/content/lessons-cloud.js?v=14"></script>
+<script src="/js/content/lessons-devops.js?v=14"></script>
+<script src="/js/content/lessons-db.js?v=14"></script>
+<script src="/js/content/lessons-data.js?v=14"></script>
+<script src="/js/content/lessons-test.js?v=14"></script>
+<script src="/js/content/lessons-ux.js?v=14"></script>
+<script src="/js/content/lessons-game.js?v=14"></script>
+<script src="/js/content/lessons-iot.js?v=14"></script>
+<script src="/js/content/lessons-chain.js?v=14"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=14"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=14"></script>
+<script src="/js/content/lessons-pro-ai.js?v=14"></script>
+<script src="/js/content/lessons-pro-systems.js?v=14"></script>
+<script src="/js/content/az.js?v=14"></script>
+<script src="/js/core.js?v=14"></script>
+<script src="/js/runner.js?v=14"></script>
+<script src="/js/space.js?v=14"></script>
+<script src="/js/app.js?v=14"></script>
 </body>
 </html>
