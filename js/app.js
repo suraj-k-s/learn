@@ -78,7 +78,7 @@
       '<h1>Learn web, mobile, AI and more. Free, one step at a time.</h1>' +
       '<p class="lede">No sign-up and no fees. Plain words, real-life examples, and code you run right here in your browser.</p>' +
       '<div class="cta"><a class="btn" href="#track-start">Start from zero</a><a class="btn line" href="#languages">Browse languages</a></div>' + resume +
-      '<div class="mapbox" id="map"><svg role="img" aria-label="Map of the learning paths. Start here leads to three lines: Web development, Mobile apps, and AI and machine learning."></svg></div>' +
+      '<div class="mapbox" id="map"><svg role="img" aria-label="Map of the learning paths. Start here leads to four lines: Web development, Mobile apps, AI and machine learning, and Systems and speed."></svg></div>' +
       '<div class="legend"><span><i></i>Ready</span><span><i class="f"></i>Done</span>' + (anySoon() ? '<span><i class="s"></i>Coming soon</span>' : '') + '<span>Tap a line to open its roadmap.</span></div>' +
       '</div></section>';
     html += '<section class="band"><div class="wrap"><div class="sec-title"><h2>Choose a path</h2><p class="muted" style="margin:0">New to tech? Do Start here first: five short lessons.</p></div><div class="paths">' + TP.tracks.map(pathRow).join('') + '</div></div></section>';
@@ -100,28 +100,34 @@
     return '<circle cx="' + x.toFixed(1) + '" cy="' + y + '" r="' + (k === 'soon' ? 5 : 7) + '" fill="' + (k === 'done' ? c : 'var(--bg)') + '" stroke="' + c + '" stroke-width="' + (k === 'soon' ? 3 : 4) + '"' + (k === 'soon' ? ' opacity=".5"' : '') + '/>';
   }
   function linePath(dd, c) { return '<path class="ln" pathLength="1" d="' + dd + '" stroke="' + c + '" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'; }
-  var SHORT = { web: 'Web', mobile: 'Mobile', ai: 'AI & ML' };
+  var SHORT = { web: 'Web', mobile: 'Mobile', ai: 'AI & ML', systems: 'Systems' };
 
   // Phones: the same map drawn top to bottom, three lines side by side, labels to the right of each stop.
+  // Systems runs beside the AI line, then turns in below the shorter Mobile line, so labels keep their room.
   function drawMapV(box, s) {
     var W = box.clientWidth, cw = (W - 8) / 3, xc = [18, 18 + cw, 18 + 2 * cw], gap = 30, y0 = 34;
-    var st = C.track('start'), n0 = st.steps.length, yI = y0 + n0 * gap, yB = yI + cw, maxN = 0, out = '', g0 = '';
+    var st = C.track('start'), n0 = st.steps.length, yI = y0 + n0 * gap, yB = yI + cw, yMax = 0, yMob = 0, lines = '', out = '', g0 = '';
     function lab(x, y, txt) { return '<text x="' + (x + 14).toFixed(1) + '" y="' + (y + 4.5).toFixed(1) + '">' + esc(txt) + '</text>'; }
     for (var i = 0; i < n0; i++) g0 += station(xc[1], y0 + i * gap, col(st), stepState(st.steps[i])) + lab(xc[1], y0 + i * gap, st.steps[i].short);
     out += '<a class="ml" href="#track-start" aria-label="Start here path">' + linePath('M' + xc[1].toFixed(1) + ' ' + (y0 - 14) + ' V' + yI.toFixed(1), col(st)) + g0 +
       '<text class="nm" text-anchor="end" x="' + (xc[1] - 14).toFixed(1) + '" y="' + (y0 + 5) + '">Start here</text></a>';
-    ['web', 'mobile', 'ai'].forEach(function (id, k) {
-      var t = C.track(id), c = col(t), x = xc[k], n = t.steps.length, g = '', yEnd = yB + (n + 1) * gap;
-      maxN = Math.max(maxN, n);
+    ['web', 'mobile', 'ai', 'systems'].forEach(function (id, k) {
+      var sys = id === 'systems', lane = xc[2] - 20, turn = yMob + 30, yTop = sys ? turn + lane - xc[1] : yB;
+      var t = C.track(id), c = col(t), x = sys ? xc[1] : xc[k], n = t.steps.length, g = '', yEnd = yTop + (n + 1) * gap;
+      if (id === 'mobile') yMob = yEnd;
+      yMax = Math.max(yMax, yEnd);
       var dd = 'M' + xc[1].toFixed(1) + ' ' + yI.toFixed(1) + (k === 1 ? '' : ' L' + x.toFixed(1) + ' ' + yB.toFixed(1)) + ' V' + yEnd.toFixed(1);
-      for (var j = 0; j < n; j++) { var y = yB + (j + 1) * gap; g += station(x, y, c, stepState(t.steps[j])) + lab(x, y, t.steps[j].short); }
+      if (sys) dd = 'M' + x.toFixed(1) + ' ' + yI.toFixed(1) + ' v20 L' + lane.toFixed(1) + ' ' + yB.toFixed(1) + ' V' + turn.toFixed(1) + ' L' + x.toFixed(1) + ' ' + yTop.toFixed(1) + ' V' + yEnd.toFixed(1);
+      for (var j = 0; j < n; j++) { var y = yTop + (j + 1) * gap; g += station(x, y, c, stepState(t.steps[j])) + lab(x, y, t.steps[j].short); }
       var words = t.end.split(' ');
       g += '<circle cx="' + x.toFixed(1) + '" cy="' + yEnd.toFixed(1) + '" r="11" fill="var(--bg)" stroke="' + c + '" stroke-width="5"/><circle cx="' + x.toFixed(1) + '" cy="' + yEnd.toFixed(1) + '" r="4" fill="' + c + '"/>' +
         '<text class="end" x="' + (x + 16).toFixed(1) + '" y="' + (yEnd + 2).toFixed(1) + '">' + esc(words[0]) + '<tspan x="' + (x + 16).toFixed(1) + '" dy="17">' + esc(words.slice(1).join(' ')) + '</tspan></text>';
-      out += '<a class="ml" href="#track-' + id + '" aria-label="' + esc(t.name) + ' path">' + linePath(dd, c) + g + '<text class="nm" x="' + (x + 14).toFixed(1) + '" y="' + (yB + 5).toFixed(1) + '">' + esc(SHORT[id]) + '</text></a>';
+      var link = '<a class="ml" href="#track-' + id + '" aria-label="' + esc(t.name) + ' path">' + linePath(dd, c) + g + '<text class="nm" x="' + (x + 14).toFixed(1) + '" y="' + (yTop + 5).toFixed(1) + '">' + esc(SHORT[id]) + '</text></a>';
+      lines = sys ? link + lines : lines + link; // Systems goes underneath, so labels stay readable on small phones
     });
+    out += lines;
     out += '<circle cx="' + xc[1].toFixed(1) + '" cy="' + yI.toFixed(1) + '" r="14" fill="var(--bg)" stroke="var(--start)" stroke-width="5"/>';
-    var H = Math.ceil(yB + (maxN + 1) * gap + 40);
+    var H = Math.ceil(yMax + 40);
     s.setAttribute('width', W);
     s.setAttribute('height', H);
     s.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
@@ -133,11 +139,11 @@
     s.classList.toggle('anim', !mapAnimated);
     mapAnimated = true;
     if (box.clientWidth < 600) return drawMapV(box, s);
-    var W = Math.max(box.clientWidth, 720), H = 420;
+    var W = Math.max(box.clientWidth, 720), H = 540;
     s.setAttribute('width', W);
     s.setAttribute('height', H);
     s.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    var yM = 230, ys = [110, 230, 350], xI = Math.round(W * 0.3), d = 120, x0 = 30, xa = xI + d + 24, xE = W - 100;
+    var yM = 290, ys = [110, 230, 350, 470], xI = Math.round(W * 0.3), d = 120, x0 = 30, xa = xI + d + 24, xE = W - 118;
     function label(x, y, txt, cls) { return '<text' + (cls ? ' class="' + cls + '"' : '') + ' transform="translate(' + (x + 5).toFixed(1) + ' ' + (y - 14) + ') rotate(-38)">' + esc(txt) + '</text>'; }
     var out = '', st = C.track('start'), n0 = st.steps.length, g0 = '';
     for (var i = 0; i < n0; i++) {
@@ -145,9 +151,9 @@
       g0 += station(x, yM, col(st), stepState(st.steps[i])) + label(x, yM, st.steps[i].short);
     }
     out += '<a class="ml" href="#track-start" aria-label="Start here path">' + linePath('M' + x0 + ' ' + yM + ' H' + xI, col(st)) + g0 + '<text class="nm" x="' + x0 + '" y="' + (yM + 32) + '">Start here</text></a>';
-    ['web', 'mobile', 'ai'].forEach(function (id, k) {
+    ['web', 'mobile', 'ai', 'systems'].forEach(function (id, k) {
       var t = C.track(id), c = col(t), y = ys[k], n = t.steps.length, g = '';
-      var dd = k === 1 ? 'M' + xI + ' ' + yM + ' H' + xE : 'M' + xI + ' ' + yM + ' L' + (xI + d) + ' ' + y + ' H' + xE;
+      var dd = 'M' + xI + ' ' + yM + ' L' + (xI + d) + ' ' + y + ' H' + xE;
       for (var j = 0; j < n; j++) {
         var sx = xa + j * (xE - xa) / n;
         g += station(sx, y, c, stepState(t.steps[j])) + label(sx, y, t.steps[j].short);
