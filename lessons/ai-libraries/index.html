@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real ML tools: NumPy, pandas and scikit-learn (Python) · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Professionals do not write every formula by hand. NumPy does fast math on whole lists, pandas handles tables, and scikit-learn trains models in a few lines.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/ai-libraries/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Real ML tools: NumPy, pandas and scikit-learn (Python) · TechPath">
+<meta property="og:description" content="Professionals do not write every formula by hand. NumPy does fast math on whole lists, pandas handles tables, and scikit-learn trains models in a few lines.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/ai-libraries/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=8">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/web/">Web</a>
+    <a href="/paths/mobile/">Mobile</a>
+    <a href="/paths/ai/">AI &amp; ML</a>
+    <a href="/paths/systems/">Systems</a>
+    <a href="/languages/">Languages</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--ai)"><div class="wrap"><p class="crumb"><a href="/paths/ai/">AI and machine learning</a> / Step 9: Real ML tools</p><h1>Real ML tools: NumPy, pandas and scikit-learn</h1><p class="lede">Professionals do not write every formula by hand. NumPy does fast math on whole lists, pandas handles tables, and scikit-learn trains models in a few lines.</p><p class="meta">15 min · Lesson 14 of 14 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--ai)"><section><h2>The idea</h2><p>Everything you built by hand on this path, from averages to nearest neighbours, already exists in free, well-tested <b>libraries</b>:</p>
+<ul><li><b>NumPy</b>: fast <b>arrays</b>. Do math on a whole list at once: <code>marks + 5</code> adds 5 to every mark.</li>
+<li><b>pandas</b>: <b>DataFrames</b>, tables like a spreadsheet or a SQL table. Load a CSV file, filter rows, group and average.</li>
+<li><b>scikit-learn</b>: ready-made ML models. Every model follows the same steps: create it, <code>fit()</code> it on examples, then <code>predict()</code>.</li></ul>
+<p>You will also meet Matplotlib (charts), PyTorch (deep learning) and <b>Jupyter notebooks</b>, which mix code, results and notes. <b>Google Colab</b> runs notebooks free in your browser.</p>
+<p>On your own computer, install the libraries with <code>pip install numpy pandas scikit-learn</code>. On this page they download the first time you press Run, which can take a minute.</p></section><section class="analogy"><h2>Real-life example: Grinding spices</h2><p>You first ground spices by hand, so you know what each one does to the taste. A busy kitchen uses a mixer grinder: same result, far faster. Libraries are the mixer grinder. Because you learned by hand, you still know what is going on inside.</p></section><section><h2>Remember</h2><ul class="keys"><li>NumPy: math on whole arrays at once, like <code>np.array([1, 2, 3]) * 2</code>.</li><li>pandas: tables (DataFrames) you can filter, group and average, like SQL.</li><li>scikit-learn: every model uses <code>fit()</code> to learn, then <code>predict()</code>.</li><li>Always test a model on examples it did not learn from.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>NumPy and pandas</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> numpy <i class="k">as</i> np
+<i class="k">import</i> pandas <i class="k">as</i> pd
+
+<i class="c"># NumPy: maths on a whole list at once</i>
+marks = np.array([<i class="n">72</i>, <i class="n">85</i>, <i class="n">90</i>, <i class="n">64</i>, <i class="n">79</i>])
+<i class="k">print</i>(<i class="s">&quot;Mean:&quot;</i>, marks.mean())
+<i class="k">print</i>(<i class="s">&quot;With 5 bonus marks:&quot;</i>, marks + <i class="n">5</i>)
+
+<i class="c"># pandas: a table, like a spreadsheet or a SQL table</i>
+df = pd.DataFrame({
+    <i class="s">&quot;name&quot;</i>: [<i class="s">&quot;Anu&quot;</i>, <i class="s">&quot;Ravi&quot;</i>, <i class="s">&quot;Chitra&quot;</i>, <i class="s">&quot;Dev&quot;</i>, <i class="s">&quot;Farah&quot;</i>],
+    <i class="s">&quot;city&quot;</i>: [<i class="s">&quot;Kochi&quot;</i>, <i class="s">&quot;Chennai&quot;</i>, <i class="s">&quot;Kochi&quot;</i>, <i class="s">&quot;Mumbai&quot;</i>, <i class="s">&quot;Chennai&quot;</i>],
+    <i class="s">&quot;marks&quot;</i>: [<i class="n">88</i>, <i class="n">71</i>, <i class="n">92</i>, <i class="n">79</i>, <i class="n">95</i>],
+})
+<i class="k">print</i>(df[df[<i class="s">&quot;marks&quot;</i>] &gt; <i class="n">80</i>])
+<i class="k">print</i>(df.groupby(<i class="s">&quot;city&quot;</i>)[<i class="s">&quot;marks&quot;</i>].mean())</code></pre></div><div class="out"><span>Output</span><pre><code>Mean: 78.0
+With 5 bonus marks: [77 90 95 69 84]
+     name     city  marks
+0     Anu    Kochi     88
+2  Chitra    Kochi     92
+4   Farah  Chennai     95
+city
+Chennai    83.0
+Kochi      90.0
+Mumbai     79.0
+Name: marks, dtype: float64</code></pre></div><div class="code"><div class="codebar"><span>scikit-learn: your fruit model in a few lines</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">from</i> sklearn.neighbors <i class="k">import</i> KNeighborsClassifier
+
+<i class="c"># [weight in grams, size in cm] and the right answer for each</i>
+X = [[<i class="n">150</i>, <i class="n">7.0</i>], [<i class="n">170</i>, <i class="n">7.5</i>], [<i class="n">140</i>, <i class="n">6.8</i>],   <i class="c"># apples</i>
+     [<i class="n">130</i>, <i class="n">7.2</i>], [<i class="n">120</i>, <i class="n">6.9</i>], [<i class="n">115</i>, <i class="n">7.1</i>],   <i class="c"># oranges</i>
+     [<i class="n">300</i>, <i class="n">9.0</i>], [<i class="n">280</i>, <i class="n">8.6</i>], [<i class="n">320</i>, <i class="n">9.4</i>]]   <i class="c"># mangoes</i>
+y = [<i class="s">&quot;apple&quot;</i>] * <i class="n">3</i> + [<i class="s">&quot;orange&quot;</i>] * <i class="n">3</i> + [<i class="s">&quot;mango&quot;</i>] * <i class="n">3</i>
+
+model = KNeighborsClassifier(n_neighbors=<i class="n">3</i>)  <i class="c"># 1. choose a model</i>
+model.fit(X, y)                              <i class="c"># 2. learn from the examples</i>
+
+tests = [[<i class="n">160</i>, <i class="n">7.3</i>], [<i class="n">118</i>, <i class="n">7.0</i>], [<i class="n">295</i>, <i class="n">9.1</i>]]
+<i class="k">print</i>(model.predict(tests))                  <i class="c"># 3. predict</i>
+<i class="k">print</i>(<i class="s">&quot;Accuracy:&quot;</i>, model.score(tests, [<i class="s">&quot;apple&quot;</i>, <i class="s">&quot;orange&quot;</i>, <i class="s">&quot;mango&quot;</i>]))</code></pre></div><div class="out"><span>Output</span><pre><code>[&#39;apple&#39; &#39;orange&#39; &#39;mango&#39;]
+Accuracy: 1.0</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Add a sixth student to the table. Then print the table sorted by marks with df.sort_values(&quot;marks&quot;, ascending=False), and print only the students from Kochi.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python and these libraries download the first time you press Run. It can take a minute.</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What is pandas mainly used for?</legend><div class="opts"><button type="button" data-j="0">Drawing pictures</button><button type="button" data-j="1">Working with tables of data</button><button type="button" data-j="2">Building phone apps</button><button type="button" data-j="3">Sending email</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. In scikit-learn, what does fit() do?</legend><div class="opts"><button type="button" data-j="0">Resizes the window</button><button type="button" data-j="1">Trains the model on examples</button><button type="button" data-j="2">Deletes the data</button><button type="button" data-j="3">Prints the answer</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Why learn to write nearest neighbours by hand if scikit-learn has it?</legend><div class="opts"><button type="button" data-j="0">There is no reason</button><button type="button" data-j="1">To understand what the tool does and notice when it goes wrong</button><button type="button" data-j="2">Because scikit-learn is not free</button><button type="button" data-j="3">Hand-written code is always faster</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">This is the last lesson on this path for now.</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/ai-language-models/"><small>Previous</small>How ChatGPT-style models work</a><a class="nx" href="/paths/ai/"><small>Finished</small>Back to the roadmap</a></nav></article><aside style="--c:var(--ai)"><div class="box"><h3>AI and machine learning</h3><ol class="toc"><li class=""><a href="/lessons/py-basics/">Python basics</a></li><li class=""><a href="/lessons/py-decisions-loops/">Decisions and loops in Python</a></li><li class=""><a href="/lessons/py-functions/">Functions in Python</a></li><li class=""><a href="/lessons/py-lists-dicts/">Lists and dictionaries</a></li><li class=""><a href="/lessons/py-project/">Mini project: a marks report</a></li><li class=""><a href="/lessons/ai-what-is-ai/">What AI really is</a></li><li class=""><a href="/lessons/sql-select/">Databases and SQL: asking questions</a></li><li class=""><a href="/lessons/sql-filter-group/">Sorting, counting and grouping</a></li><li class=""><a href="/lessons/ai-math/">The math you need for ML</a></li><li class=""><a href="/lessons/ml-how-machines-learn/">How machines learn</a></li><li class=""><a href="/lessons/ml-first-model/">Your first model: nearest neighbours</a></li><li class=""><a href="/lessons/ml-neural-network/">A neuron that learns</a></li><li class=""><a href="/lessons/ai-language-models/">How ChatGPT-style models work</a></li><li class="cur"><a href="/lessons/ai-libraries/" aria-current="page">Real ML tools: NumPy, pandas and scikit-learn</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI and machine learning, and systems programming. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=8"></script>
+<script src="/js/content/languages.js?v=8"></script>
+<script src="/js/content/lessons-start.js?v=8"></script>
+<script src="/js/content/lessons-html.js?v=8"></script>
+<script src="/js/content/lessons-css.js?v=8"></script>
+<script src="/js/content/lessons-js.js?v=8"></script>
+<script src="/js/content/lessons-python.js?v=8"></script>
+<script src="/js/content/lessons-sql.js?v=8"></script>
+<script src="/js/content/lessons-mobile.js?v=8"></script>
+<script src="/js/content/lessons-ai.js?v=8"></script>
+<script src="/js/content/lessons-web-tools.js?v=8"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=8"></script>
+<script src="/js/content/lessons-ai-tools.js?v=8"></script>
+<script src="/js/content/lessons-systems.js?v=8"></script>
+<script src="/js/core.js?v=8"></script>
+<script src="/js/runner.js?v=8"></script>
+<script src="/js/app.js?v=8"></script>
+</body>
+</html>

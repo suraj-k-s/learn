@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What AI really is · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="AI is computers doing tasks that seem to need intelligence. Machine learning is AI that learns from examples instead of fixed rules.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/ai-what-is-ai/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="What AI really is · TechPath">
+<meta property="og:description" content="AI is computers doing tasks that seem to need intelligence. Machine learning is AI that learns from examples instead of fixed rules.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/ai-what-is-ai/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=8">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/web/">Web</a>
+    <a href="/paths/mobile/">Mobile</a>
+    <a href="/paths/ai/">AI &amp; ML</a>
+    <a href="/paths/systems/">Systems</a>
+    <a href="/languages/">Languages</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--ai)"><div class="wrap"><p class="crumb"><a href="/paths/ai/">AI and machine learning</a> / Step 2: What AI really is</p><h1>What AI really is</h1><p class="lede">AI is computers doing tasks that seem to need intelligence. Machine learning is AI that learns from examples instead of fixed rules.</p><p class="meta">12 min · Lesson 6 of 14 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--ai)"><section><h2>The idea</h2><p><b>Artificial intelligence (AI)</b> is a big umbrella: any computer system doing things that seem to need human intelligence, like recognising faces, translating languages or answering questions.</p>
+<p>Inside that umbrella:</p>
+<ul><li><b>Machine learning (ML)</b>: instead of writing every rule, we show the computer many <b>examples</b> and it finds the pattern itself.</li>
+<li><b>Deep learning</b>: ML using large <b>neural networks</b> with many layers. It powers image recognition, voice assistants and chatbots.</li>
+<li><b>Generative AI</b>: deep learning models that create new text, images or code, such as ChatGPT and Claude.</li></ul>
+<p>The key shift is <b>rules</b> written by people versus <b>patterns</b> learned from data. The code below detects spam both ways.</p></section><section class="analogy"><h2>Real-life example: Teaching a child</h2><p>You can teach a child rules: "a cat has pointy ears and whiskers". But some cats break the rules. Or you can show them hundreds of cats until they just know one when they see it. The first is traditional programming; the second is machine learning.</p></section><section><h2>Remember</h2><ul class="keys"><li>AI ⊃ machine learning ⊃ deep learning ⊃ much of generative AI.</li><li>Rules break on cases nobody thought of; learned patterns can generalise.</li><li>The rules version below misses the message because nobody wrote a rule for "prize". The learned version catches it from examples.</li><li>More and better examples usually mean a better model.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Python</span><button class="copy" type="button">Copy</button></div><pre><code><i class="c"># Way 1: rules written by a person</i>
+<i class="k">def</i> is_spam_rules(message):
+    message = message.lower()
+    <i class="k">return</i> <i class="s">&quot;free money&quot;</i> <i class="k">in</i> message <i class="k">or</i> <i class="s">&quot;click here&quot;</i> <i class="k">in</i> message
+
+<i class="c"># Way 2: learn from examples (a very tiny version)</i>
+examples = [
+    (<i class="s">&quot;win free money now&quot;</i>, <i class="k">True</i>),
+    (<i class="s">&quot;claim your prize click here&quot;</i>, <i class="k">True</i>),
+    (<i class="s">&quot;are we meeting today&quot;</i>, <i class="k">False</i>),
+    (<i class="s">&quot;send me the notes please&quot;</i>, <i class="k">False</i>),
+]
+
+spam_words = set()
+normal_words = set()
+<i class="k">for</i> text, is_spam <i class="k">in</i> examples:
+    <i class="k">for</i> word <i class="k">in</i> text.split():
+        <i class="k">if</i> is_spam:
+            spam_words.add(word)
+        <i class="k">else</i>:
+            normal_words.add(word)
+
+<i class="k">def</i> is_spam_learned(message):
+    words = message.lower().split()
+    spam_score = sum(w <i class="k">in</i> spam_words <i class="k">for</i> w <i class="k">in</i> words)
+    normal_score = sum(w <i class="k">in</i> normal_words <i class="k">for</i> w <i class="k">in</i> words)
+    <i class="k">return</i> spam_score &gt; normal_score
+
+test = <i class="s">&quot;you win a prize&quot;</i>
+<i class="k">print</i>(<i class="s">&quot;Rules say spam?&quot;</i>, is_spam_rules(test))
+<i class="k">print</i>(<i class="s">&quot;Learned says spam?&quot;</i>, is_spam_learned(test))</code></pre></div><div class="out"><span>Output</span><pre><code>Rules say spam? False
+Learned says spam? True</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Add two more examples (one spam, one normal) and test new messages. Can you write a message that fools the learned version?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What is machine learning?</legend><div class="opts"><button type="button" data-j="0">Robots with arms</button><button type="button" data-j="1">Computers finding patterns in examples instead of only following written rules</button><button type="button" data-j="2">A faster CPU</button><button type="button" data-j="3">A programming language</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Which is the biggest umbrella?</legend><div class="opts"><button type="button" data-j="0">Deep learning</button><button type="button" data-j="1">Machine learning</button><button type="button" data-j="2">Artificial intelligence</button><button type="button" data-j="3">Neural networks</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Why did the rules version miss &quot;you win a prize&quot;?</legend><div class="opts"><button type="button" data-j="0">Python was slow</button><button type="button" data-j="1">Nobody wrote a rule for those words</button><button type="button" data-j="2">The message was too long</button><button type="button" data-j="3">It was in capitals</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Databases and SQL: asking questions</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/py-project/"><small>Previous</small>Mini project: a marks report</a><a class="nx" href="/lessons/sql-select/"><small>Next</small>Databases and SQL: asking questions</a></nav></article><aside style="--c:var(--ai)"><div class="box"><h3>AI and machine learning</h3><ol class="toc"><li class=""><a href="/lessons/py-basics/">Python basics</a></li><li class=""><a href="/lessons/py-decisions-loops/">Decisions and loops in Python</a></li><li class=""><a href="/lessons/py-functions/">Functions in Python</a></li><li class=""><a href="/lessons/py-lists-dicts/">Lists and dictionaries</a></li><li class=""><a href="/lessons/py-project/">Mini project: a marks report</a></li><li class="cur"><a href="/lessons/ai-what-is-ai/" aria-current="page">What AI really is</a></li><li class=""><a href="/lessons/sql-select/">Databases and SQL: asking questions</a></li><li class=""><a href="/lessons/sql-filter-group/">Sorting, counting and grouping</a></li><li class=""><a href="/lessons/ai-math/">The math you need for ML</a></li><li class=""><a href="/lessons/ml-how-machines-learn/">How machines learn</a></li><li class=""><a href="/lessons/ml-first-model/">Your first model: nearest neighbours</a></li><li class=""><a href="/lessons/ml-neural-network/">A neuron that learns</a></li><li class=""><a href="/lessons/ai-language-models/">How ChatGPT-style models work</a></li><li class=""><a href="/lessons/ai-libraries/">Real ML tools: NumPy, pandas and scikit-learn</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI and machine learning, and systems programming. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=8"></script>
+<script src="/js/content/languages.js?v=8"></script>
+<script src="/js/content/lessons-start.js?v=8"></script>
+<script src="/js/content/lessons-html.js?v=8"></script>
+<script src="/js/content/lessons-css.js?v=8"></script>
+<script src="/js/content/lessons-js.js?v=8"></script>
+<script src="/js/content/lessons-python.js?v=8"></script>
+<script src="/js/content/lessons-sql.js?v=8"></script>
+<script src="/js/content/lessons-mobile.js?v=8"></script>
+<script src="/js/content/lessons-ai.js?v=8"></script>
+<script src="/js/content/lessons-web-tools.js?v=8"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=8"></script>
+<script src="/js/content/lessons-ai-tools.js?v=8"></script>
+<script src="/js/content/lessons-systems.js?v=8"></script>
+<script src="/js/core.js?v=8"></script>
+<script src="/js/runner.js?v=8"></script>
+<script src="/js/app.js?v=8"></script>
+</body>
+</html>

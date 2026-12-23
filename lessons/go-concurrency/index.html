@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go: doing many things at once · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Servers handle thousands of users at the same time. Go makes this easy with goroutines (light, cheap tasks) and channels (pipes that carry results between them).">
+<link rel="canonical" href="https://learn.surajks.com/lessons/go-concurrency/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Go: doing many things at once · TechPath">
+<meta property="og:description" content="Servers handle thousands of users at the same time. Go makes this easy with goroutines (light, cheap tasks) and channels (pipes that carry results between them).">
+<meta property="og:url" content="https://learn.surajks.com/lessons/go-concurrency/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=8">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/web/">Web</a>
+    <a href="/paths/mobile/">Mobile</a>
+    <a href="/paths/ai/">AI &amp; ML</a>
+    <a href="/paths/systems/">Systems</a>
+    <a href="/languages/">Languages</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--sys)"><div class="wrap"><p class="crumb"><a href="/paths/systems/">Systems and speed</a> / Step 4: Go: simple cloud code</p><h1>Go: doing many things at once</h1><p class="lede">Servers handle thousands of users at the same time. Go makes this easy with goroutines (light, cheap tasks) and channels (pipes that carry results between them).</p><p class="meta">15 min · Lesson 8 of 8 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--sys)"><section><h2>The idea</h2><p><b>Concurrency</b> means several jobs are in progress at the same time. A server talks to many users at once; an app downloads three files at once instead of one after another.</p>
+<ul><li>A <b>goroutine</b> is a function running alongside the rest of the program. Just write <code>go</code> before the call. They are so cheap that a program can run thousands of them.</li>
+<li>A <b>channel</b> is a pipe between goroutines: <code>done := make(chan string)</code>. Send with <code>done &lt;- "finished"</code>, receive with <code>msg := &lt;-done</code>.</li>
+<li>Receiving waits until a message arrives, which keeps goroutines in step without extra code.</li></ul>
+<p>In the example, three downloads take 0.3, 0.1 and 0.5 seconds. One after another that is 0.9 seconds; at the same time, it takes as long as the slowest, about 0.5 seconds.</p>
+<p>Go's built-in <code>net/http</code> package makes a web server in a few lines, and it gives every visitor their own goroutine. That is a big reason Go is popular for back ends.</p></section><section class="analogy"><h2>Real-life example: Cooking a meal</h2><p>You put the rice on, start the dal, and chop the salad while both cook. Each dish is a goroutine. The timer that rings when a dish is ready is the channel: you only stop and serve when it tells you something is done.</p></section><section><h2>Remember</h2><ul class="keys"><li><code>go doWork()</code> starts a goroutine that runs alongside your code.</li><li>Channels carry values between goroutines; receiving waits for the next value.</li><li>Jobs running together finish in about the time of the slowest one.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Go: three downloads at once</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">package</i> main
+
+<i class="k">import</i> (
+    <i class="s">&quot;fmt&quot;</i>
+    <i class="s">&quot;time&quot;</i>
+)
+
+<i class="c">// Pretend to download a file: a bigger number takes longer</i>
+<i class="k">func</i> download(name string, size int, done chan string) {
+    time.Sleep(time.Duration(size) * <i class="n">100</i> * time.Millisecond)
+    done &lt;- name + <i class="s">&quot; finished&quot;</i> <i class="c">// send a message into the channel</i>
+}
+
+<i class="k">func</i> main() {
+    start := time.Now()
+    done := make(chan string)
+
+    go download(<i class="s">&quot;photo.jpg&quot;</i>, <i class="n">3</i>, done) <i class="c">// all three start at once</i>
+    go download(<i class="s">&quot;song.mp3&quot;</i>, <i class="n">1</i>, done)
+    go download(<i class="s">&quot;video.mp4&quot;</i>, <i class="n">5</i>, done)
+
+    <i class="k">for</i> i := <i class="n">0</i>; i &lt; <i class="n">3</i>; i++ {
+        fmt.Println(&lt;-done) <i class="c">// wait for the next message</i>
+    }
+    fmt.Println(<i class="s">&quot;All done in about&quot;</i>, time.Since(start).Round(<i class="n">100</i>*time.Millisecond))
+}</code></pre></div><div class="out"><span>Output</span><pre><code>song.mp3 finished
+photo.jpg finished
+video.mp4 finished
+All done in about 500ms</code></pre></div><div class="code"><div class="codebar"><span>Go: a small web server</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">package</i> main
+
+<i class="k">import</i> (
+    <i class="s">&quot;fmt&quot;</i>
+    <i class="s">&quot;net/http&quot;</i>
+)
+
+<i class="k">func</i> main() {
+    http.HandleFunc(<i class="s">&quot;/hello&quot;</i>, <i class="k">func</i>(w http.ResponseWriter, r *http.Request) {
+        name := r.URL.Query().Get(<i class="s">&quot;name&quot;</i>)
+        <i class="k">if</i> name == <i class="s">&quot;&quot;</i> {
+            name = <i class="s">&quot;friend&quot;</i>
+        }
+        fmt.Fprintf(w, <i class="s">&quot;Hello, %s!\n&quot;</i>, name)
+    })
+    fmt.Println(<i class="s">&quot;Listening on http://localhost:8080&quot;</i>)
+    http.ListenAndServe(<i class="s">&quot;:8080&quot;</i>, <i class="k">nil</i>) <i class="c">// every visitor gets its own goroutine</i>
+}</code></pre></div><div class="out"><span>What a browser gets from localhost:8080/hello?name=Riya</span><pre><code>Hello, Riya!</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Run the downloads example in the Go Playground. Add a fourth download, &quot;notes.pdf&quot; with size 2, and wait for 4 messages. Guess the order before you press Run.</p><p>Go needs its own tools, so it cannot run on this page. The official playground is free and runs in your browser.</p><div class="ext"><button class="btn line copyall" type="button">Copy the code</button><a class="btn" href="https://go.dev/play/" target="_blank" rel="noopener">Open Go Playground</a></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What does writing go before a function call do?</legend><div class="opts"><button type="button" data-j="0">Runs it as a goroutine, alongside the rest of the program</button><button type="button" data-j="1">Deletes it</button><button type="button" data-j="2">Runs it twice</button><button type="button" data-j="3">Makes it a server</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What is a channel for?</legend><div class="opts"><button type="button" data-j="0">Watching videos</button><button type="button" data-j="1">Passing values safely between goroutines</button><button type="button" data-j="2">Storing files</button><button type="button" data-j="3">Naming variables</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Downloads of 0.3, 0.1 and 0.5 seconds run at the same time. About how long does it take altogether?</legend><div class="opts"><button type="button" data-j="0">0.9 seconds</button><button type="button" data-j="1">0.5 seconds</button><button type="button" data-j="2">0.1 seconds</button><button type="button" data-j="3">1.5 seconds</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">This is the last lesson on this path for now.</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/go-basics/"><small>Previous</small>Go basics: simple and fast</a><a class="nx" href="/paths/systems/"><small>Finished</small>Back to the roadmap</a></nav></article><aside style="--c:var(--sys)"><div class="box"><h3>Systems and speed</h3><ol class="toc"><li class=""><a href="/lessons/c-basics/">C basics: close to the machine</a></li><li class=""><a href="/lessons/c-pointers/">Memory and pointers in C</a></li><li class=""><a href="/lessons/cpp-basics/">C++ basics: C with superpowers</a></li><li class=""><a href="/lessons/cpp-classes-stl/">Classes and the C++ toolbox</a></li><li class=""><a href="/lessons/java-basics/">Java basics: write once, run anywhere</a></li><li class=""><a href="/lessons/java-oop/">Classes and objects in Java</a></li><li class=""><a href="/lessons/go-basics/">Go basics: simple and fast</a></li><li class="cur"><a href="/lessons/go-concurrency/" aria-current="page">Go: doing many things at once</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI and machine learning, and systems programming. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=8"></script>
+<script src="/js/content/languages.js?v=8"></script>
+<script src="/js/content/lessons-start.js?v=8"></script>
+<script src="/js/content/lessons-html.js?v=8"></script>
+<script src="/js/content/lessons-css.js?v=8"></script>
+<script src="/js/content/lessons-js.js?v=8"></script>
+<script src="/js/content/lessons-python.js?v=8"></script>
+<script src="/js/content/lessons-sql.js?v=8"></script>
+<script src="/js/content/lessons-mobile.js?v=8"></script>
+<script src="/js/content/lessons-ai.js?v=8"></script>
+<script src="/js/content/lessons-web-tools.js?v=8"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=8"></script>
+<script src="/js/content/lessons-ai-tools.js?v=8"></script>
+<script src="/js/content/lessons-systems.js?v=8"></script>
+<script src="/js/core.js?v=8"></script>
+<script src="/js/runner.js?v=8"></script>
+<script src="/js/app.js?v=8"></script>
+</body>
+</html>

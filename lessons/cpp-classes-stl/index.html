@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classes and the C++ toolbox · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="A class bundles data with the functions that use it. The standard library adds ready-made tools for sorting, searching and counting.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/cpp-classes-stl/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Classes and the C++ toolbox · TechPath">
+<meta property="og:description" content="A class bundles data with the functions that use it. The standard library adds ready-made tools for sorting, searching and counting.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/cpp-classes-stl/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=8">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/web/">Web</a>
+    <a href="/paths/mobile/">Mobile</a>
+    <a href="/paths/ai/">AI &amp; ML</a>
+    <a href="/paths/systems/">Systems</a>
+    <a href="/languages/">Languages</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--sys)"><div class="wrap"><p class="crumb"><a href="/paths/systems/">Systems and speed</a> / Step 2: C++: speed with structure</p><h1>Classes and the C++ toolbox</h1><p class="lede">A class bundles data with the functions that use it. The standard library adds ready-made tools for sorting, searching and counting.</p><p class="meta">15 min · Lesson 4 of 8 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--sys)"><section><h2>The idea</h2><p>Big programs stay organised by grouping data with the code that uses it.</p>
+<ul><li>A <b>class</b> is a blueprint, such as Account. An <b>object</b> is one thing made from it, such as Riya's account.</li>
+<li><b>Members</b>: data (owner, balance) and <b>methods</b>, functions that belong to the class (withdraw, show).</li>
+<li><code>private</code> data can only be changed by the class's own methods; <code>public</code> methods are what everyone may use. This is <b>encapsulation</b>: nobody can set a balance to minus 1,000 by mistake.</li>
+<li>A <b>constructor</b> runs when an object is created and sets its starting values.</li></ul>
+<p>The <b>standard library</b> (often called the STL) gives you tested tools: <code>std::sort</code>, <code>std::map</code> (keys and values, like a Python dictionary, kept in sorted order) and many more. They are used everywhere in coding interviews and competitive programming.</p>
+<p>Objects also clean up after themselves when they are no longer needed, so modern C++ rarely needs <code>malloc</code> and <code>free</code>.</p></section><section class="analogy"><h2>Real-life example: A bank locker</h2><p>You cannot reach into the bank's vault and change your balance. You ask the cashier (a public method), who checks the rules first. The vault is private data; the cashier is the method that protects it.</p></section><section><h2>Remember</h2><ul class="keys"><li>Class = blueprint, object = one thing built from it.</li><li>Keep data <code>private</code>; change it only through <code>public</code> methods that check the rules.</li><li>Reach for the standard library first: <code>std::sort</code>, <code>std::map</code>, <code>std::vector</code>.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>C++</span><button class="copy" type="button">Copy</button></div><pre><code>#<i class="k">include</i> &lt;algorithm&gt;
+#<i class="k">include</i> &lt;iostream&gt;
+#<i class="k">include</i> &lt;map&gt;
+#<i class="k">include</i> &lt;string&gt;
+#<i class="k">include</i> &lt;vector&gt;
+
+class Account {
+private:
+    <i class="k">std</i>::string owner;
+    <i class="k">double</i> balance;  <i class="c">// hidden: only the class can change it</i>
+
+public:
+    <i class="c">// Constructor: runs when an account is created and sets the starting values</i>
+    Account(<i class="k">std</i>::string name, <i class="k">double</i> start) : owner(name), balance(start) {}
+
+    bool withdraw(<i class="k">double</i> amount) {
+        <i class="k">if</i> (amount &gt; balance) {
+            <i class="k">return</i> false;  <i class="c">// the class protects its own data</i>
+        }
+        balance -= amount;
+        <i class="k">return</i> true;
+    }
+
+    <i class="k">void</i> show() const {
+        <i class="k">std</i>::<i class="k">cout</i> &lt;&lt; owner &lt;&lt; <i class="s">&quot;: Rs &quot;</i> &lt;&lt; balance &lt;&lt; <i class="s">&quot;\n&quot;</i>;
+    }
+};
+
+<i class="k">int</i> main() {
+    Account riya(<i class="s">&quot;Riya&quot;</i>, <i class="n">500</i>);
+    riya.withdraw(<i class="n">200</i>);
+    <i class="k">if</i> (!riya.withdraw(<i class="n">1000</i>)) {
+        <i class="k">std</i>::<i class="k">cout</i> &lt;&lt; <i class="s">&quot;Not enough money\n&quot;</i>;
+    }
+    riya.show();
+
+    <i class="c">// The standard library: sort a list, count with a map</i>
+    <i class="k">std</i>::vector&lt;<i class="k">int</i>&gt; marks = {<i class="n">72</i>, <i class="n">85</i>, <i class="n">90</i>, <i class="n">64</i>, <i class="n">79</i>};
+    <i class="k">std</i>::sort(marks.begin(), marks.end());
+    <i class="k">std</i>::<i class="k">cout</i> &lt;&lt; <i class="s">&quot;Lowest &quot;</i> &lt;&lt; marks.front() &lt;&lt; <i class="s">&quot;, highest &quot;</i> &lt;&lt; marks.back() &lt;&lt; <i class="s">&quot;\n&quot;</i>;
+
+    <i class="k">std</i>::map&lt;<i class="k">std</i>::string, <i class="k">int</i>&gt; votes;
+    <i class="k">for</i> (<i class="k">std</i>::string fruit : {<i class="s">&quot;mango&quot;</i>, <i class="s">&quot;apple&quot;</i>, <i class="s">&quot;mango&quot;</i>}) {
+        votes[fruit]++;
+    }
+    <i class="k">for</i> (const auto &amp;[fruit, count] : votes) {
+        <i class="k">std</i>::<i class="k">cout</i> &lt;&lt; fruit &lt;&lt; <i class="s">&quot;: &quot;</i> &lt;&lt; count &lt;&lt; <i class="s">&quot;\n&quot;</i>;
+    }
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div><div class="out"><span>Output</span><pre><code>Not enough money
+Riya: Rs 300
+Lowest 64, highest 90
+apple: 1
+mango: 2</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Add a deposit(double amount) method that refuses amounts of 0 or less, and use it. Then add &quot;banana&quot; twice to the votes and run it again.</p><p>C++ needs a compiler, so it cannot run on this page. The button opens the free Compiler Explorer with this lesson's code already loaded: the code is on the left and what it prints appears on the right. Change the code and the result updates.</p><div class="ext"><a class="btn" href="https://godbolt.org/clientstate/eyJzZXNzaW9ucyI6W3siaWQiOjEsImxhbmd1YWdlIjoiYysrIiwic291cmNlIjoiI2luY2x1ZGUgPGFsZ29yaXRobT5cbiNpbmNsdWRlIDxpb3N0cmVhbT5cbiNpbmNsdWRlIDxtYXA-XG4jaW5jbHVkZSA8c3RyaW5nPlxuI2luY2x1ZGUgPHZlY3Rvcj5cblxuY2xhc3MgQWNjb3VudCB7XG5wcml2YXRlOlxuICAgIHN0ZDo6c3RyaW5nIG93bmVyO1xuICAgIGRvdWJsZSBiYWxhbmNlOyAgLy8gaGlkZGVuOiBvbmx5IHRoZSBjbGFzcyBjYW4gY2hhbmdlIGl0XG5cbnB1YmxpYzpcbiAgICAvLyBDb25zdHJ1Y3RvcjogcnVucyB3aGVuIGFuIGFjY291bnQgaXMgY3JlYXRlZCBhbmQgc2V0cyB0aGUgc3RhcnRpbmcgdmFsdWVzXG4gICAgQWNjb3VudChzdGQ6OnN0cmluZyBuYW1lLCBkb3VibGUgc3RhcnQpIDogb3duZXIobmFtZSksIGJhbGFuY2Uoc3RhcnQpIHt9XG5cbiAgICBib29sIHdpdGhkcmF3KGRvdWJsZSBhbW91bnQpIHtcbiAgICAgICAgaWYgKGFtb3VudCA-IGJhbGFuY2UpIHtcbiAgICAgICAgICAgIHJldHVybiBmYWxzZTsgIC8vIHRoZSBjbGFzcyBwcm90ZWN0cyBpdHMgb3duIGRhdGFcbiAgICAgICAgfVxuICAgICAgICBiYWxhbmNlIC09IGFtb3VudDtcbiAgICAgICAgcmV0dXJuIHRydWU7XG4gICAgfVxuXG4gICAgdm9pZCBzaG93KCkgY29uc3Qge1xuICAgICAgICBzdGQ6OmNvdXQgPDwgb3duZXIgPDwgXCI6IFJzIFwiIDw8IGJhbGFuY2UgPDwgXCJcXG5cIjtcbiAgICB9XG59O1xuXG5pbnQgbWFpbigpIHtcbiAgICBBY2NvdW50IHJpeWEoXCJSaXlhXCIsIDUwMCk7XG4gICAgcml5YS53aXRoZHJhdygyMDApO1xuICAgIGlmICghcml5YS53aXRoZHJhdygxMDAwKSkge1xuICAgICAgICBzdGQ6OmNvdXQgPDwgXCJOb3QgZW5vdWdoIG1vbmV5XFxuXCI7XG4gICAgfVxuICAgIHJpeWEuc2hvdygpO1xuXG4gICAgLy8gVGhlIHN0YW5kYXJkIGxpYnJhcnk6IHNvcnQgYSBsaXN0LCBjb3VudCB3aXRoIGEgbWFwXG4gICAgc3RkOjp2ZWN0b3I8aW50PiBtYXJrcyA9IHs3MiwgODUsIDkwLCA2NCwgNzl9O1xuICAgIHN0ZDo6c29ydChtYXJrcy5iZWdpbigpLCBtYXJrcy5lbmQoKSk7XG4gICAgc3RkOjpjb3V0IDw8IFwiTG93ZXN0IFwiIDw8IG1hcmtzLmZyb250KCkgPDwgXCIsIGhpZ2hlc3QgXCIgPDwgbWFya3MuYmFjaygpIDw8IFwiXFxuXCI7XG5cbiAgICBzdGQ6Om1hcDxzdGQ6OnN0cmluZywgaW50PiB2b3RlcztcbiAgICBmb3IgKHN0ZDo6c3RyaW5nIGZydWl0IDoge1wibWFuZ29cIiwgXCJhcHBsZVwiLCBcIm1hbmdvXCJ9KSB7XG4gICAgICAgIHZvdGVzW2ZydWl0XSsrO1xuICAgIH1cbiAgICBmb3IgKGNvbnN0IGF1dG8gJltmcnVpdCwgY291bnRdIDogdm90ZXMpIHtcbiAgICAgICAgc3RkOjpjb3V0IDw8IGZydWl0IDw8IFwiOiBcIiA8PCBjb3VudCA8PCBcIlxcblwiO1xuICAgIH1cbiAgICByZXR1cm4gMDtcbn1cbiIsImNvbXBpbGVycyI6W10sImV4ZWN1dG9ycyI6W3siYXJndW1lbnRzIjoiIiwiYXJndW1lbnRzVmlzaWJsZSI6ZmFsc2UsInN0ZGluIjoiIiwic3RkaW5WaXNpYmxlIjpmYWxzZSwiY29tcGlsZXIiOnsiaWQiOiJnMTYyIiwibGlicyI6W10sIm9wdGlvbnMiOiIifSwiY29tcGlsZXJPdXRwdXRWaXNpYmxlIjp0cnVlLCJ3cmFwIjp0cnVlfV19XX0" target="_blank" rel="noopener">Open the code in Compiler Explorer</a><button class="btn line copyall" type="button">Copy the code</button></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What is a class?</legend><div class="opts"><button type="button" data-j="0">A blueprint that bundles data with the functions that use it</button><button type="button" data-j="1">A kind of loop</button><button type="button" data-j="2">A compiler setting</button><button type="button" data-j="3">A file name</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Why is balance private?</legend><div class="opts"><button type="button" data-j="0">To hide it from the compiler</button><button type="button" data-j="1">So only the class&#39;s own methods can change it, keeping it valid</button><button type="button" data-j="2">Private data is faster</button><button type="button" data-j="3">It is a C++ rule for numbers</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What does std::map store?</legend><div class="opts"><button type="button" data-j="0">Only numbers</button><button type="button" data-j="1">Key and value pairs, sorted by key</button><button type="button" data-j="2">Pictures</button><button type="button" data-j="3">Functions</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Java basics: write once, run anywhere</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/cpp-basics/"><small>Previous</small>C++ basics: C with superpowers</a><a class="nx" href="/lessons/java-basics/"><small>Next</small>Java basics: write once, run anywhere</a></nav></article><aside style="--c:var(--sys)"><div class="box"><h3>Systems and speed</h3><ol class="toc"><li class=""><a href="/lessons/c-basics/">C basics: close to the machine</a></li><li class=""><a href="/lessons/c-pointers/">Memory and pointers in C</a></li><li class=""><a href="/lessons/cpp-basics/">C++ basics: C with superpowers</a></li><li class="cur"><a href="/lessons/cpp-classes-stl/" aria-current="page">Classes and the C++ toolbox</a></li><li class=""><a href="/lessons/java-basics/">Java basics: write once, run anywhere</a></li><li class=""><a href="/lessons/java-oop/">Classes and objects in Java</a></li><li class=""><a href="/lessons/go-basics/">Go basics: simple and fast</a></li><li class=""><a href="/lessons/go-concurrency/">Go: doing many things at once</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI and machine learning, and systems programming. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=8"></script>
+<script src="/js/content/languages.js?v=8"></script>
+<script src="/js/content/lessons-start.js?v=8"></script>
+<script src="/js/content/lessons-html.js?v=8"></script>
+<script src="/js/content/lessons-css.js?v=8"></script>
+<script src="/js/content/lessons-js.js?v=8"></script>
+<script src="/js/content/lessons-python.js?v=8"></script>
+<script src="/js/content/lessons-sql.js?v=8"></script>
+<script src="/js/content/lessons-mobile.js?v=8"></script>
+<script src="/js/content/lessons-ai.js?v=8"></script>
+<script src="/js/content/lessons-web-tools.js?v=8"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=8"></script>
+<script src="/js/content/lessons-ai-tools.js?v=8"></script>
+<script src="/js/content/lessons-systems.js?v=8"></script>
+<script src="/js/core.js?v=8"></script>
+<script src="/js/runner.js?v=8"></script>
+<script src="/js/app.js?v=8"></script>
+</body>
+</html>

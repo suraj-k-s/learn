@@ -51,6 +51,23 @@ var TP = window.TP = window.TP || { tracks: [], langs: [], lessons: [] };
     return { view: 'notfound', id: h };
   }
 
+  // Real addresses. Views write links in the short form (#lesson-x); linkify turns them into /lessons/x/.
+  var DIRS = { lesson: 'lessons', track: 'paths', lang: 'languages' };
+  function url(hash) {
+    var h = String(hash).replace(/^#/, ''), m = h.match(/^(track|lang|lesson)-([a-z0-9-]+)$/);
+    return m ? '/' + DIRS[m[1]] + '/' + m[2] + '/' : h === 'languages' ? '/languages/' : '/';
+  }
+  function linkify(html) {
+    return html.replace(/href="#(home|languages|(?:track|lang|lesson)-[a-z0-9-]+)"/g, function (_, h) { return 'href="' + url(h) + '"'; });
+  }
+  function parsePath(path) {
+    var p = String(path || '/').replace(/index\.html$/, '').replace(/^\/+|\/+$/g, '');
+    if (!p) return { view: 'home' };
+    if (p === 'languages') return { view: 'languages' };
+    for (var k in DIRS) if (p.indexOf(DIRS[k] + '/') === 0) return parseRoute(k + '-' + p.slice(DIRS[k].length + 1));
+    return { view: 'notfound', id: p };
+  }
+
   // ---- Syntax highlighting (small and safe: every piece is escaped) ----
   var KW = {
     js: 'const let var function return if else for while do break continue new class extends import export from of in typeof instanceof try catch finally throw switch case default true false null undefined this async await',
@@ -154,6 +171,6 @@ var TP = window.TP = window.TP || { tracks: [], langs: [], lessons: [] };
 
   TP.core = {
     esc: esc, track: track, lang: lang, lesson: lesson, trackLessons: trackLessons, primaryTrack: primaryTrack,
-    stepOf: stepOf, neighbours: neighbours, langLessons: langLessons, parseRoute: parseRoute, highlight: highlight, search: search
+    stepOf: stepOf, neighbours: neighbours, langLessons: langLessons, parseRoute: parseRoute, parsePath: parsePath, url: url, linkify: linkify, highlight: highlight, search: search
   };
 })();

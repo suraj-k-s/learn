@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a computer really does · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="A computer takes input, follows instructions, remembers things and gives output. That is all, done very fast.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/start-computer/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="What a computer really does · TechPath">
+<meta property="og:description" content="A computer takes input, follows instructions, remembers things and gives output. That is all, done very fast.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/start-computer/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=8">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/web/">Web</a>
+    <a href="/paths/mobile/">Mobile</a>
+    <a href="/paths/ai/">AI &amp; ML</a>
+    <a href="/paths/systems/">Systems</a>
+    <a href="/languages/">Languages</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--start)"><div class="wrap"><p class="crumb"><a href="/paths/start/">Start here</a> / Step 1: What a computer really does</p><h1>What a computer really does</h1><p class="lede">A computer takes input, follows instructions, remembers things and gives output. That is all, done very fast.</p><p class="meta">8 min · Lesson 1 of 5 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--start)"><section><h2>The idea</h2><p>Every computer, whether a phone, a laptop or a smart TV, does the same four jobs. It <b>takes input</b> (taps, keys, sound), <b>processes</b> it by following instructions, <b>stores</b> things in memory, and <b>gives output</b> (screen, sound, vibration).</p>
+<p>The part that follows instructions is the <b>CPU</b>, or processor. It can only do tiny, simple things: add two numbers, compare two numbers, move a number. But it does billions of them every second, and that speed is what makes it look smart.</p>
+<p>A <b>program</b> is a list of those instructions. When you write code, you are writing that list.</p></section><section class="analogy"><h2>Real-life example: A kitchen</h2><p>The <b>recipe</b> is the program. The <b>cook</b> is the CPU, following each line in order. The <b>counter</b> is RAM: fast and close, but cleared when the kitchen closes. The <b>fridge</b> is storage: slower to reach, but food stays there overnight. Ingredients going in are input; the finished dish is output.</p></section><section><h2>Remember</h2><ul class="keys"><li>Input → process → output, with memory in between.</li><li><b>RAM</b> is short-term memory: fast, and emptied when the power goes off.</li><li><b>Storage</b> (SSD or disk) is long-term memory: your files and apps.</li><li>A program is a list of very small, exact instructions.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Python</span><button class="copy" type="button">Copy</button></div><pre><code><i class="c"># Input: two numbers</i>
+price = <i class="n">120</i>
+quantity = <i class="n">3</i>
+
+<i class="c"># Process: the CPU multiplies them</i>
+total = price * quantity
+
+<i class="c"># Output: show the result</i>
+<i class="k">print</i>(<i class="s">&quot;Total to pay:&quot;</i>, total)</code></pre></div><div class="out"><span>Output</span><pre><code>Total to pay: 360</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Change the price and the quantity, then press Run. Then add a line that prints the total after a 10% discount (total * 0.9).</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Which part of a computer follows the instructions?</legend><div class="opts"><button type="button" data-j="0">The screen</button><button type="button" data-j="1">The CPU (processor)</button><button type="button" data-j="2">The keyboard</button><button type="button" data-j="3">The charger</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. You switch off your laptop. What is lost?</legend><div class="opts"><button type="button" data-j="0">Files saved on the disk</button><button type="button" data-j="1">Things that were only in RAM</button><button type="button" data-j="2">Installed apps</button><button type="button" data-j="3">Your photos</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. In the kitchen example, what is the recipe?</legend><div class="opts"><button type="button" data-j="0">The program</button><button type="button" data-j="1">The CPU</button><button type="button" data-j="2">The output</button><button type="button" data-j="3">The storage</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: How the internet works</span></div><nav class="pn" aria-label="Lesson navigation"><a class="nx" href="/lessons/start-internet/"><small>Next</small>How the internet works</a></nav></article><aside style="--c:var(--start)"><div class="box"><h3>Start here</h3><ol class="toc"><li class="cur"><a href="/lessons/start-computer/" aria-current="page">What a computer really does</a></li><li class=""><a href="/lessons/start-internet/">How the internet works</a></li><li class=""><a href="/lessons/start-code/">What code is</a></li><li class=""><a href="/lessons/start-thinking/">Thinking like a programmer</a></li><li class=""><a href="/lessons/start-logic/">The four building blocks</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI and machine learning, and systems programming. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=8"></script>
+<script src="/js/content/languages.js?v=8"></script>
+<script src="/js/content/lessons-start.js?v=8"></script>
+<script src="/js/content/lessons-html.js?v=8"></script>
+<script src="/js/content/lessons-css.js?v=8"></script>
+<script src="/js/content/lessons-js.js?v=8"></script>
+<script src="/js/content/lessons-python.js?v=8"></script>
+<script src="/js/content/lessons-sql.js?v=8"></script>
+<script src="/js/content/lessons-mobile.js?v=8"></script>
+<script src="/js/content/lessons-ai.js?v=8"></script>
+<script src="/js/content/lessons-web-tools.js?v=8"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=8"></script>
+<script src="/js/content/lessons-ai-tools.js?v=8"></script>
+<script src="/js/content/lessons-systems.js?v=8"></script>
+<script src="/js/core.js?v=8"></script>
+<script src="/js/runner.js?v=8"></script>
+<script src="/js/app.js?v=8"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the internet works · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="When you open a website, your device sends a request to another computer, a server, and the server sends the page back.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/start-internet/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="How the internet works · TechPath">
+<meta property="og:description" content="When you open a website, your device sends a request to another computer, a server, and the server sends the page back.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/start-internet/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=8">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/web/">Web</a>
+    <a href="/paths/mobile/">Mobile</a>
+    <a href="/paths/ai/">AI &amp; ML</a>
+    <a href="/paths/systems/">Systems</a>
+    <a href="/languages/">Languages</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--start)"><div class="wrap"><p class="crumb"><a href="/paths/start/">Start here</a> / Step 2: How the internet works</p><h1>How the internet works</h1><p class="lede">When you open a website, your device sends a request to another computer, a server, and the server sends the page back.</p><p class="meta">10 min · Lesson 2 of 5 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--start)"><section><h2>The idea</h2><p>The internet is millions of computers joined by cables, Wi-Fi and mobile towers, all following the same rules, called <b>protocols</b>, so they can talk to each other.</p>
+<p>When you type <code>https://example.com</code>:</p>
+<ol><li>Your device asks <b>DNS</b>, the internet's phone book, for the server's number: its <b>IP address</b>, such as 93.184.215.14.</li>
+<li>Your browser sends a <b>request</b> to that server: "please send me the home page".</li>
+<li>The server sends back a <b>response</b>: HTML, CSS, JavaScript and images.</li>
+<li>Your browser reads them and draws the page.</li></ol>
+<p>The device asking is the <b>client</b>. The computer answering is the <b>server</b>. Mobile apps work the same way: the app is the client.</p></section><section class="analogy"><h2>Real-life example: Posting a letter</h2><p>You want a book from a library in another city. You look up the library's address (DNS), write a letter asking for the book (request), post it, and the library posts the book back (response). <b>HTTPS</b> is a sealed envelope: nobody on the way can read what is inside.</p></section><section><h2>Remember</h2><ul class="keys"><li>The client asks; the server answers.</li><li>DNS turns names like <code>example.com</code> into IP addresses.</li><li>A URL has parts: protocol, domain, path and sometimes a query.</li><li>HTTPS means the trip is encrypted.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>JavaScript</span><button class="copy" type="button">Copy</button></div><pre><code><i class="c">// A URL has parts. JavaScript can split it for us.</i>
+<i class="k">const</i> address = <i class="k">new</i> URL(<i class="s">&quot;https://shop.example.com/products/shoes?size=9&quot;</i>);
+
+console.log(<i class="s">&quot;Protocol:&quot;</i>, address.protocol);
+console.log(<i class="s">&quot;Domain:&quot;</i>, address.hostname);
+console.log(<i class="s">&quot;Path:&quot;</i>, address.pathname);
+console.log(<i class="s">&quot;Size asked for:&quot;</i>, address.searchParams.get(<i class="s">&quot;size&quot;</i>));</code></pre></div><div class="out"><span>Output</span><pre><code>Protocol: https:
+Domain: shop.example.com
+Path: /products/shoes
+Size asked for: 9</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Change the URL to a website you know, with a different path and query, and run it again.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (JavaScript)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Your result appears below. Ctrl + Enter also runs the code.</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What does DNS do?</legend><div class="opts"><button type="button" data-j="0">Makes the internet faster</button><button type="button" data-j="1">Turns a name like example.com into an IP address</button><button type="button" data-j="2">Stores your passwords</button><button type="button" data-j="3">Draws the web page</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. You open a weather app and it shows today&#39;s forecast. The app is the...</legend><div class="opts"><button type="button" data-j="0">Server</button><button type="button" data-j="1">Client</button><button type="button" data-j="2">DNS</button><button type="button" data-j="3">Router</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. In https://site.com/about, what is /about?</legend><div class="opts"><button type="button" data-j="0">The protocol</button><button type="button" data-j="1">The domain</button><button type="button" data-j="2">The path</button><button type="button" data-j="3">The query</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: What code is</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/start-computer/"><small>Previous</small>What a computer really does</a><a class="nx" href="/lessons/start-code/"><small>Next</small>What code is</a></nav></article><aside style="--c:var(--start)"><div class="box"><h3>Start here</h3><ol class="toc"><li class=""><a href="/lessons/start-computer/">What a computer really does</a></li><li class="cur"><a href="/lessons/start-internet/" aria-current="page">How the internet works</a></li><li class=""><a href="/lessons/start-code/">What code is</a></li><li class=""><a href="/lessons/start-thinking/">Thinking like a programmer</a></li><li class=""><a href="/lessons/start-logic/">The four building blocks</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI and machine learning, and systems programming. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=8"></script>
+<script src="/js/content/languages.js?v=8"></script>
+<script src="/js/content/lessons-start.js?v=8"></script>
+<script src="/js/content/lessons-html.js?v=8"></script>
+<script src="/js/content/lessons-css.js?v=8"></script>
+<script src="/js/content/lessons-js.js?v=8"></script>
+<script src="/js/content/lessons-python.js?v=8"></script>
+<script src="/js/content/lessons-sql.js?v=8"></script>
+<script src="/js/content/lessons-mobile.js?v=8"></script>
+<script src="/js/content/lessons-ai.js?v=8"></script>
+<script src="/js/content/lessons-web-tools.js?v=8"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=8"></script>
+<script src="/js/content/lessons-ai-tools.js?v=8"></script>
+<script src="/js/content/lessons-systems.js?v=8"></script>
+<script src="/js/core.js?v=8"></script>
+<script src="/js/runner.js?v=8"></script>
+<script src="/js/app.js?v=8"></script>
+</body>
+</html>

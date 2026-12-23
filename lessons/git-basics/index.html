@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git: saving versions of your code · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Git takes snapshots of your project, so you can go back in time, try ideas safely and work with others. GitHub keeps those snapshots online.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/git-basics/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Git: saving versions of your code · TechPath">
+<meta property="og:description" content="Git takes snapshots of your project, so you can go back in time, try ideas safely and work with others. GitHub keeps those snapshots online.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/git-basics/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=8">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/web/">Web</a>
+    <a href="/paths/mobile/">Mobile</a>
+    <a href="/paths/ai/">AI &amp; ML</a>
+    <a href="/paths/systems/">Systems</a>
+    <a href="/languages/">Languages</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--web)"><div class="wrap"><p class="crumb"><a href="/paths/web/">Web development</a> / Step 4: Git and GitHub</p><h1>Git: saving versions of your code</h1><p class="lede">Git takes snapshots of your project, so you can go back in time, try ideas safely and work with others. GitHub keeps those snapshots online.</p><p class="meta">15 min · Lesson 14 of 20 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--web)"><section><h2>The idea</h2><p>Without Git, projects end up full of files like <i>final.html</i>, <i>final-2.html</i> and <i>final-REALLY.html</i>. <b>Git</b> fixes this: it keeps the full history of your project in a hidden <code>.git</code> folder.</p>
+<p>Five words to know:</p>
+<ul><li><b>Repository</b> (repo): a project folder that Git is tracking.</li>
+<li><b>Commit</b>: a saved snapshot of the project, with a message saying what changed.</li>
+<li><b>Staging</b>: choosing which changes go into the next commit, with <code>git add</code>.</li>
+<li><b>Branch</b>: a separate line of work for trying an idea without touching the working version.</li>
+<li><b>GitHub</b>: a website that stores repos online (free). <code>git push</code> uploads your commits; <code>git clone</code> copies a repo to your computer.</li></ul>
+<p>Your daily loop: edit files → <code>git status</code> → <code>git add</code> → <code>git commit</code> → <code>git push</code>. You type these commands in a <b>terminal</b>, the text window where you give your computer commands.</p></section><section class="analogy"><h2>Real-life example: Save points in a game</h2><p>Before a hard level, you save the game. If it goes badly, you load the save and try again. A commit is a save point for your code. A branch is a second save slot where you try a risky route; if it works, you keep it (merge).</p></section><section><h2>Remember</h2><ul class="keys"><li>A <b>commit</b> is a snapshot plus a message. Commit small and often.</li><li><code>git add</code> picks changes, <code>git commit</code> saves them, <code>git push</code> uploads them.</li><li>Use a <b>branch</b> to try an idea; <b>merge</b> it when it works.</li><li>Good messages say what changed: "Add contact form", not "stuff".</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Terminal: your first commit</span><button class="copy" type="button">Copy</button></div><pre><code><i class="c"># One-time setup on a new computer</i>
+<i class="k">git</i> config --global user.name <i class="s">&quot;Riya Menon&quot;</i>
+<i class="k">git</i> config --global user.email <i class="s">&quot;riya@example.com&quot;</i>
+<i class="k">git</i> config --global init.defaultBranch main
+
+<i class="c"># Start tracking your project folder</i>
+<i class="k">cd</i> portfolio
+<i class="k">git</i> init
+
+<i class="c"># Save a snapshot (a commit) with a message</i>
+<i class="k">git</i> add index.html
+<i class="k">git</i> commit -m <i class="s">&quot;Add home page&quot;</i></code></pre></div><div class="out"><span>Output (your folder and commit code will differ)</span><pre><code>Initialized empty Git repository in /home/riya/portfolio/.git/
+[main (root-commit) 03e1600] Add home page
+ 1 file changed, 11 insertions(+)
+ create mode 100644 index.html</code></pre></div><div class="code"><div class="codebar"><span>Terminal: the daily loop</span><button class="copy" type="button">Copy</button></div><pre><code><i class="c"># You edited index.html and made style.css. What changed?</i>
+<i class="k">git</i> status
+
+<i class="c"># Pick everything, save it, then look at the history</i>
+<i class="k">git</i> add .
+<i class="k">git</i> commit -m <i class="s">&quot;Add styles and an email link&quot;</i>
+<i class="k">git</i> log --oneline</code></pre></div><div class="out"><span>Output</span><pre><code>On branch main
+Changes not staged for commit:
+  (use &quot;git add &lt;file&gt;...&quot; to update what will be committed)
+  (use &quot;git restore &lt;file&gt;...&quot; to discard changes in working directory)
+	modified:   index.html
+
+Untracked files:
+  (use &quot;git add &lt;file&gt;...&quot; to include in what will be committed)
+	style.css
+
+no changes added to commit (use &quot;git add&quot; and/or &quot;git commit -a&quot;)
+
+[main c71bd43] Add styles and an email link
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+ create mode 100644 style.css
+
+c71bd43 (HEAD -&gt; main) Add styles and an email link
+03e1600 Add home page</code></pre></div><div class="code"><div class="codebar"><span>Terminal: trying an idea on a branch</span><button class="copy" type="button">Copy</button></div><pre><code><i class="c"># Try an idea on its own branch</i>
+<i class="k">git</i> switch -c dark-mode
+
+<i class="c"># ...edit style.css, then save it on this branch</i>
+<i class="k">git</i> commit -am <i class="s">&quot;Add dark mode&quot;</i>
+
+<i class="c"># Happy with it? Go back to main and bring the idea in</i>
+<i class="k">git</i> switch main
+<i class="k">git</i> merge dark-mode</code></pre></div><div class="out"><span>Output</span><pre><code>Switched to a new branch &#39;dark-mode&#39;
+[dark-mode d8a3b3f] Add dark mode
+ 1 file changed, 1 insertion(+)
+Switched to branch &#39;main&#39;
+Updating c71bd43..d8a3b3f
+Fast-forward
+ style.css | 1 +
+ 1 file changed, 1 insertion(+)</code></pre></div><div class="code"><div class="codebar"><span>Terminal: putting it on GitHub</span><button class="copy" type="button">Copy</button></div><pre><code><i class="c"># Once: connect your folder to an empty repository on GitHub</i>
+<i class="k">git</i> remote add origin https://github.com/riya/portfolio.<i class="k">git</i>
+<i class="k">git</i> push -u origin main
+
+<i class="c"># After that, every time you commit</i>
+<i class="k">git</i> push</code></pre></div><div class="out"><span>What happens</span><pre><code>Your commits are uploaded. Open the repository page on GitHub and you will see your files and every commit message.</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Practise Git right in your browser, with no install and no sign-up.</p><ol class="steps"><li>Open Learn Git Branching with the button below.</li><li>Type <code>git commit</code> and watch a new snapshot appear in the picture.</li><li>Finish the first two levels: "Introduction to Git Commits" and "Branching in Git".</li><li>Later, on your computer: install Git from <b>git-scm.com</b>, open a terminal in your project folder and run the commands from this lesson.</li></ol><div class="ext"><a class="btn" href="https://learngitbranching.js.org/" target="_blank" rel="noopener">Open Learn Git Branching</a><span class="muted">Free. Opens in a new tab.</span></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What is a commit?</legend><div class="opts"><button type="button" data-j="0">A saved snapshot of your project with a message</button><button type="button" data-j="1">A website</button><button type="button" data-j="2">A type of file</button><button type="button" data-j="3">A deleted change</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Which command uploads your commits to GitHub?</legend><div class="opts"><button type="button" data-j="0">git add</button><button type="button" data-j="1">git init</button><button type="button" data-j="2">git push</button><button type="button" data-j="3">git log</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Why make a branch?</legend><div class="opts"><button type="button" data-j="0">To delete old code</button><button type="button" data-j="1">To try an idea without breaking the working version</button><button type="button" data-j="2">To make the site faster</button><button type="button" data-j="3">Git needs one per file</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: TypeScript: catching mistakes early</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/js-dom/"><small>Previous</small>Changing the page with JavaScript</a><a class="nx" href="/lessons/ts-basics/"><small>Next</small>TypeScript: catching mistakes early</a></nav></article><aside style="--c:var(--web)"><div class="box"><h3>Web development</h3><ol class="toc"><li class=""><a href="/lessons/html-first-page/">Your first web page</a></li><li class=""><a href="/lessons/html-text-links/">Text, links and images</a></li><li class=""><a href="/lessons/html-lists-tables/">Lists and tables</a></li><li class=""><a href="/lessons/html-forms/">Forms and inputs</a></li><li class=""><a href="/lessons/css-basics/">CSS: making it look good</a></li><li class=""><a href="/lessons/css-box-model/">The box model: spacing</a></li><li class=""><a href="/lessons/css-flexbox/">Flexbox: things side by side</a></li><li class=""><a href="/lessons/css-responsive/">Responsive design: phones and laptops</a></li><li class=""><a href="/lessons/js-basics/">JavaScript basics: values and variables</a></li><li class=""><a href="/lessons/js-decisions-loops/">Decisions and loops</a></li><li class=""><a href="/lessons/js-functions/">Functions: reusable code</a></li><li class=""><a href="/lessons/js-arrays-objects/">Arrays and objects</a></li><li class=""><a href="/lessons/js-dom/">Changing the page with JavaScript</a></li><li class="cur"><a href="/lessons/git-basics/" aria-current="page">Git: saving versions of your code</a></li><li class=""><a href="/lessons/ts-basics/">TypeScript: catching mistakes early</a></li><li class=""><a href="/lessons/react-components/">React: building with components</a></li><li class=""><a href="/lessons/sql-select/">Databases and SQL: asking questions</a></li><li class=""><a href="/lessons/sql-filter-group/">Sorting, counting and grouping</a></li><li class=""><a href="/lessons/backend-apis/">Backend: servers and APIs</a></li><li class=""><a href="/lessons/deploy-site/">Put your website online for free</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI and machine learning, and systems programming. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=8"></script>
+<script src="/js/content/languages.js?v=8"></script>
+<script src="/js/content/lessons-start.js?v=8"></script>
+<script src="/js/content/lessons-html.js?v=8"></script>
+<script src="/js/content/lessons-css.js?v=8"></script>
+<script src="/js/content/lessons-js.js?v=8"></script>
+<script src="/js/content/lessons-python.js?v=8"></script>
+<script src="/js/content/lessons-sql.js?v=8"></script>
+<script src="/js/content/lessons-mobile.js?v=8"></script>
+<script src="/js/content/lessons-ai.js?v=8"></script>
+<script src="/js/content/lessons-web-tools.js?v=8"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=8"></script>
+<script src="/js/content/lessons-ai-tools.js?v=8"></script>
+<script src="/js/content/lessons-systems.js?v=8"></script>
+<script src="/js/core.js?v=8"></script>
+<script src="/js/runner.js?v=8"></script>
+<script src="/js/app.js?v=8"></script>
+</body>
+</html>

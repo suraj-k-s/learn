@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flutter: your first app (Dart) · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="In Flutter everything on screen is a widget. You build screens by putting widgets inside widgets.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/mobile-flutter-first-app/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Flutter: your first app (Dart) · TechPath">
+<meta property="og:description" content="In Flutter everything on screen is a widget. You build screens by putting widgets inside widgets.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/mobile-flutter-first-app/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=8">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/web/">Web</a>
+    <a href="/paths/mobile/">Mobile</a>
+    <a href="/paths/ai/">AI &amp; ML</a>
+    <a href="/paths/systems/">Systems</a>
+    <a href="/languages/">Languages</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--mob)"><div class="wrap"><p class="crumb"><a href="/paths/mobile/">Mobile apps</a> / Step 4: Flutter: one app, two phones</p><h1>Flutter: your first app</h1><p class="lede">In Flutter everything on screen is a widget. You build screens by putting widgets inside widgets.</p><p class="meta">15 min · Lesson 6 of 9 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--mob)"><section><h2>The idea</h2><p>In <b>Flutter</b>, everything you see is a <b>widget</b>: text, buttons, padding, even the whole screen. You build an app by nesting widgets, like boxes inside boxes.</p>
+<ul><li><b>StatelessWidget</b>: never changes, like a title.</li>
+<li><b>StatefulWidget</b>: changes over time, like a counter or a form. When its data changes you call <code>setState()</code> and Flutter redraws that part.</li>
+<li><code>Scaffold</code> gives a basic screen: an app bar on top, a body and a floating button.</li>
+<li><code>Column</code> and <code>Row</code> arrange children, like CSS flexbox.</li></ul>
+<p>To build on your computer, install Flutter (free) and an editor such as VS Code. To try it right now, paste the code into DartPad, which can run Flutter in the browser.</p></section><section class="analogy"><h2>Real-life example: Building blocks</h2><p>Widgets are toy building bricks. A Text brick goes inside a Center brick, which goes inside a Scaffold brick. Change one brick's state and Flutter rebuilds just that part of the model.</p></section><section><h2>Remember</h2><ul class="keys"><li>Everything is a widget, nested inside other widgets.</li><li>Use a StatefulWidget for anything that changes.</li><li>Call <code>setState()</code> after changing data so the screen updates.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Flutter (Dart)</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> <i class="s">&#39;package:flutter/material.dart&#39;</i>;
+
+<i class="k">void</i> <i class="k">main</i>() =&gt; runApp(<i class="k">const</i> MaterialApp(home: CounterPage()));
+
+<i class="k">class</i> CounterPage <i class="k">extends</i> StatefulWidget {
+  <i class="k">const</i> CounterPage({<i class="k">super</i>.key});
+  @<i class="k">override</i>
+  State&lt;CounterPage&gt; createState() =&gt; _CounterPageState();
+}
+
+<i class="k">class</i> _CounterPageState <i class="k">extends</i> State&lt;CounterPage&gt; {
+  <i class="k">int</i> count = <i class="n">0</i>;
+
+  @<i class="k">override</i>
+  Widget build(BuildContext context) {
+    <i class="k">return</i> Scaffold(
+      appBar: AppBar(title: <i class="k">const</i> Text(<i class="s">&#39;My first app&#39;</i>)),
+      body: Center(
+        child: Text(<i class="s">&#39;Tapped $count times&#39;</i>, style: <i class="k">const</i> TextStyle(fontSize: <i class="n">28</i>)),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () =&gt; setState(() =&gt; count++),
+        child: <i class="k">const</i> Icon(Icons.add),
+      ),
+    );
+  }
+}</code></pre></div><div class="out"><span>What you see</span><pre><code>A screen titled &quot;My first app&quot; with &quot;Tapped 0 times&quot; in the middle and a round + button. Each tap adds 1.</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Paste the code into DartPad and run it. Change the title, then add a second button that sets count back to 0.</p><p>Dart needs its own tools, so it cannot run on this page. The official playground is free and runs in your browser.</p><div class="ext"><button class="btn line copyall" type="button">Copy the code</button><a class="btn" href="https://dartpad.dev/" target="_blank" rel="noopener">Open DartPad</a></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. In Flutter, what is a widget?</legend><div class="opts"><button type="button" data-j="0">A database</button><button type="button" data-j="1">Any piece of the screen: text, a button, a layout, even the whole page</button><button type="button" data-j="2">A phone</button><button type="button" data-j="3">A server</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What does setState() do?</legend><div class="opts"><button type="button" data-j="0">Deletes the app</button><button type="button" data-j="1">Tells Flutter the data changed so it redraws the screen</button><button type="button" data-j="2">Saves to a file</button><button type="button" data-j="3">Opens the camera</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Which widget arranges children from top to bottom?</legend><div class="opts"><button type="button" data-j="0">Row</button><button type="button" data-j="1">Column</button><button type="button" data-j="2">Text</button><button type="button" data-j="3">AppBar</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Kotlin and Swift side by side</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/mobile-dart-basics/"><small>Previous</small>Dart basics</a><a class="nx" href="/lessons/mobile-kotlin-swift/"><small>Next</small>Kotlin and Swift side by side</a></nav></article><aside style="--c:var(--mob)"><div class="box"><h3>Mobile apps</h3><ol class="toc"><li class=""><a href="/lessons/mobile-how-apps-work/">How mobile apps work</a></li><li class=""><a href="/lessons/js-basics/">JavaScript basics: values and variables</a></li><li class=""><a href="/lessons/js-decisions-loops/">Decisions and loops</a></li><li class=""><a href="/lessons/js-functions/">Functions: reusable code</a></li><li class=""><a href="/lessons/mobile-dart-basics/">Dart basics</a></li><li class="cur"><a href="/lessons/mobile-flutter-first-app/" aria-current="page">Flutter: your first app</a></li><li class=""><a href="/lessons/mobile-kotlin-swift/">Kotlin and Swift side by side</a></li><li class=""><a href="/lessons/mobile-data/">Apps and data: APIs and saving on the phone</a></li><li class=""><a href="/lessons/mobile-publish/">Publishing your app</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI and machine learning, and systems programming. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=8"></script>
+<script src="/js/content/languages.js?v=8"></script>
+<script src="/js/content/lessons-start.js?v=8"></script>
+<script src="/js/content/lessons-html.js?v=8"></script>
+<script src="/js/content/lessons-css.js?v=8"></script>
+<script src="/js/content/lessons-js.js?v=8"></script>
+<script src="/js/content/lessons-python.js?v=8"></script>
+<script src="/js/content/lessons-sql.js?v=8"></script>
+<script src="/js/content/lessons-mobile.js?v=8"></script>
+<script src="/js/content/lessons-ai.js?v=8"></script>
+<script src="/js/content/lessons-web-tools.js?v=8"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=8"></script>
+<script src="/js/content/lessons-ai-tools.js?v=8"></script>
+<script src="/js/content/lessons-systems.js?v=8"></script>
+<script src="/js/core.js?v=8"></script>
+<script src="/js/runner.js?v=8"></script>
+<script src="/js/app.js?v=8"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first web page (HTML) · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="HTML is the structure of every web page. You write tags like h1 and p to say what each piece of content is.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/html-first-page/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Your first web page (HTML) · TechPath">
+<meta property="og:description" content="HTML is the structure of every web page. You write tags like h1 and p to say what each piece of content is.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/html-first-page/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=8">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/web/">Web</a>
+    <a href="/paths/mobile/">Mobile</a>
+    <a href="/paths/ai/">AI &amp; ML</a>
+    <a href="/paths/systems/">Systems</a>
+    <a href="/languages/">Languages</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--web)"><div class="wrap"><p class="crumb"><a href="/paths/web/">Web development</a> / Step 1: HTML: the structure</p><h1>Your first web page</h1><p class="lede">HTML is the structure of every web page. You write tags like h1 and p to say what each piece of content is.</p><p class="meta">10 min · Lesson 1 of 20 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--web)"><section><h2>The idea</h2><p><b>HTML</b> (HyperText Markup Language) tells the browser <i>what</i> is on a page: this is a heading, this is a paragraph, this is a link. It does not calculate or decide; it describes content.</p>
+<p>You write HTML with <b>tags</b>. Most come in pairs: an opening tag <code>&lt;p&gt;</code> and a closing tag <code>&lt;/p&gt;</code>. Everything from the opening to the closing tag is one <b>element</b>.</p>
+<p>Every page has the same skeleton. <code>&lt;html&gt;</code> wraps everything, <code>&lt;head&gt;</code> holds information about the page such as its title, and <code>&lt;body&gt;</code> holds what people see.</p></section><section class="analogy"><h2>Real-life example: A letter</h2><p>A letter has parts: the address at the top, a greeting, paragraphs and a signature. HTML labels the parts of a page the same way, so browsers, search engines and screen readers for blind users all know what each part is.</p></section><section><h2>Remember</h2><ul class="keys"><li>Tags come in pairs: <code>&lt;p&gt;</code> ... <code>&lt;/p&gt;</code>.</li><li><code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code> are headings, from biggest to smallest.</li><li><code>&lt;head&gt;</code> is information about the page; <code>&lt;body&gt;</code> is what people see.</li><li>Save a file as <code>index.html</code> and open it in any browser to see it.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>HTML</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;<i class="k">!DOCTYPE</i> html&gt;
+&lt;<i class="k">html</i>&gt;
+  &lt;<i class="k">head</i>&gt;
+    &lt;<i class="k">title</i>&gt;My first page&lt;/<i class="k">title</i>&gt;
+  &lt;/<i class="k">head</i>&gt;
+  &lt;<i class="k">body</i>&gt;
+    &lt;<i class="k">h1</i>&gt;Hello, world!&lt;/<i class="k">h1</i>&gt;
+    &lt;<i class="k">p</i>&gt;This is my first web page.&lt;/<i class="k">p</i>&gt;
+    &lt;<i class="k">p</i>&gt;I am learning HTML on TechPath.&lt;/<i class="k">p</i>&gt;
+  &lt;/<i class="k">body</i>&gt;
+&lt;/<i class="k">html</i>&gt;</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Change the heading to your name. Add an h2 that says &quot;My hobbies&quot; and a paragraph about one hobby.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (HTML)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Your result appears below. Ctrl + Enter also runs the code.</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What does HTML describe?</legend><div class="opts"><button type="button" data-j="0">The colours of a page</button><button type="button" data-j="1">The structure and content of a page</button><button type="button" data-j="2">The server&#39;s address</button><button type="button" data-j="3">Database tables</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Which one is a closing tag?</legend><div class="opts"><button type="button" data-j="0">&lt;p&gt;</button><button type="button" data-j="1">&lt;/p&gt;</button><button type="button" data-j="2">&lt;p/&gt;</button><button type="button" data-j="3">(p)</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Where does the visible content go?</legend><div class="opts"><button type="button" data-j="0">Inside &lt;head&gt;</button><button type="button" data-j="1">Inside &lt;body&gt;</button><button type="button" data-j="2">Inside &lt;title&gt;</button><button type="button" data-j="3">Before &lt;html&gt;</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Text, links and images</span></div><nav class="pn" aria-label="Lesson navigation"><a class="nx" href="/lessons/html-text-links/"><small>Next</small>Text, links and images</a></nav></article><aside style="--c:var(--web)"><div class="box"><h3>Web development</h3><ol class="toc"><li class="cur"><a href="/lessons/html-first-page/" aria-current="page">Your first web page</a></li><li class=""><a href="/lessons/html-text-links/">Text, links and images</a></li><li class=""><a href="/lessons/html-lists-tables/">Lists and tables</a></li><li class=""><a href="/lessons/html-forms/">Forms and inputs</a></li><li class=""><a href="/lessons/css-basics/">CSS: making it look good</a></li><li class=""><a href="/lessons/css-box-model/">The box model: spacing</a></li><li class=""><a href="/lessons/css-flexbox/">Flexbox: things side by side</a></li><li class=""><a href="/lessons/css-responsive/">Responsive design: phones and laptops</a></li><li class=""><a href="/lessons/js-basics/">JavaScript basics: values and variables</a></li><li class=""><a href="/lessons/js-decisions-loops/">Decisions and loops</a></li><li class=""><a href="/lessons/js-functions/">Functions: reusable code</a></li><li class=""><a href="/lessons/js-arrays-objects/">Arrays and objects</a></li><li class=""><a href="/lessons/js-dom/">Changing the page with JavaScript</a></li><li class=""><a href="/lessons/git-basics/">Git: saving versions of your code</a></li><li class=""><a href="/lessons/ts-basics/">TypeScript: catching mistakes early</a></li><li class=""><a href="/lessons/react-components/">React: building with components</a></li><li class=""><a href="/lessons/sql-select/">Databases and SQL: asking questions</a></li><li class=""><a href="/lessons/sql-filter-group/">Sorting, counting and grouping</a></li><li class=""><a href="/lessons/backend-apis/">Backend: servers and APIs</a></li><li class=""><a href="/lessons/deploy-site/">Put your website online for free</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI and machine learning, and systems programming. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=8"></script>
+<script src="/js/content/languages.js?v=8"></script>
+<script src="/js/content/lessons-start.js?v=8"></script>
+<script src="/js/content/lessons-html.js?v=8"></script>
+<script src="/js/content/lessons-css.js?v=8"></script>
+<script src="/js/content/lessons-js.js?v=8"></script>
+<script src="/js/content/lessons-python.js?v=8"></script>
+<script src="/js/content/lessons-sql.js?v=8"></script>
+<script src="/js/content/lessons-mobile.js?v=8"></script>
+<script src="/js/content/lessons-ai.js?v=8"></script>
+<script src="/js/content/lessons-web-tools.js?v=8"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=8"></script>
+<script src="/js/content/lessons-ai-tools.js?v=8"></script>
+<script src="/js/content/lessons-systems.js?v=8"></script>
+<script src="/js/core.js?v=8"></script>
+<script src="/js/runner.js?v=8"></script>
+<script src="/js/app.js?v=8"></script>
+</body>
+</html>

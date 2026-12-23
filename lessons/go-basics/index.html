@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go basics: simple and fast · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Go is a small, clean language from Google for servers and tools. It compiles to one fast program and reads almost like plain steps.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/go-basics/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Go basics: simple and fast · TechPath">
+<meta property="og:description" content="Go is a small, clean language from Google for servers and tools. It compiles to one fast program and reads almost like plain steps.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/go-basics/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=8">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/web/">Web</a>
+    <a href="/paths/mobile/">Mobile</a>
+    <a href="/paths/ai/">AI &amp; ML</a>
+    <a href="/paths/systems/">Systems</a>
+    <a href="/languages/">Languages</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--sys)"><div class="wrap"><p class="crumb"><a href="/paths/systems/">Systems and speed</a> / Step 4: Go: simple cloud code</p><h1>Go basics: simple and fast</h1><p class="lede">Go is a small, clean language from Google for servers and tools. It compiles to one fast program and reads almost like plain steps.</p><p class="meta">15 min · Lesson 7 of 8 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--sys)"><section><h2>The idea</h2><p><b>Go</b> (also called Golang) was made at Google in 2009. One of its designers, Ken Thompson, also helped create Unix. Docker and Kubernetes, the tools that run much of the cloud, are written in Go.</p>
+<ul><li>Every program starts with <code>package main</code> and runs <code>func main()</code>.</li>
+<li><code>name := "Riya"</code> creates a variable; Go works out the type. Unused variables are an error, which keeps code tidy.</li>
+<li>There is only one loop keyword: <code>for</code>. It also does the job of while.</li>
+<li><b>Slices</b> (<code>[]int</code>) are lists that grow with <code>append</code>. <b>Maps</b> hold keys and values.</li>
+<li>Functions can return several values, usually a result and an <b>error</b>. You check errors with <code>if err != nil</code> instead of using exceptions.</li></ul>
+<p>Run code with <code>go run main.go</code>. <code>go build</code> makes one program file you can copy straight to a server.</p></section><section class="analogy"><h2>Real-life example: A well-run kitchen</h2><p>Go is a kitchen with only a few tools, each with one clear job, and a rule that every dish is checked before it leaves. Fewer choices means anyone can walk in and understand how the kitchen works.</p></section><section><h2>Remember</h2><ul class="keys"><li><code>:=</code> makes a variable; <code>for</code> is the only loop.</li><li>Return an error as a second value and check it with <code>if err != nil</code>.</li><li>Slices grow with <code>append</code>; maps store keys and values.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Go</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">package</i> main
+
+<i class="k">import</i> (
+    <i class="s">&quot;errors&quot;</i>
+    <i class="s">&quot;fmt&quot;</i>
+)
+
+<i class="c">// Functions can return two values: a result and an error</i>
+<i class="k">func</i> average(marks []int) (float64, error) {
+    <i class="k">if</i> len(marks) == <i class="n">0</i> {
+        <i class="k">return</i> <i class="n">0</i>, errors.New(<i class="s">&quot;no marks given&quot;</i>)
+    }
+    total := <i class="n">0</i>
+    <i class="k">for</i> _, m := <i class="k">range</i> marks {
+        total += m
+    }
+    <i class="k">return</i> float64(total) / float64(len(marks)), <i class="k">nil</i>
+}
+
+<i class="k">func</i> main() {
+    name := <i class="s">&quot;Riya&quot;</i> <i class="c">// := makes a variable; Go works out the type</i>
+    marks := []int{<i class="n">72</i>, <i class="n">85</i>, <i class="n">90</i>}
+    marks = append(marks, <i class="n">64</i>, <i class="n">79</i>) <i class="c">// the slice grows</i>
+
+    avg, err := average(marks)
+    <i class="k">if</i> err != <i class="k">nil</i> {
+        fmt.Println(<i class="s">&quot;Error:&quot;</i>, err)
+        <i class="k">return</i>
+    }
+    fmt.Printf(<i class="s">&quot;%s: %d marks, average %.1f\n&quot;</i>, name, len(marks), avg)
+
+    _, err = average([]int{})
+    fmt.Println(<i class="s">&quot;Empty list:&quot;</i>, err)
+
+    students := map[string]int{<i class="s">&quot;Kochi&quot;</i>: <i class="n">2</i>, <i class="s">&quot;Chennai&quot;</i>: <i class="n">2</i>}
+    students[<i class="s">&quot;Mumbai&quot;</i>] = <i class="n">1</i>
+    fmt.Println(<i class="s">&quot;Students in Kochi:&quot;</i>, students[<i class="s">&quot;Kochi&quot;</i>])
+
+    <i class="k">for</i> i := <i class="n">3</i>; i &gt; <i class="n">0</i>; i-- { <i class="c">// Go&#39;s only loop is for</i>
+        fmt.Println(<i class="s">&quot;Countdown&quot;</i>, i)
+    }
+}</code></pre></div><div class="out"><span>Output</span><pre><code>Riya: 5 marks, average 78.0
+Empty list: no marks given
+Students in Kochi: 2
+Countdown 3
+Countdown 2
+Countdown 1</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Write func highest(marks []int) int and print the highest mark. Then add a variable you never use and read the error Go gives you.</p><p>Go needs its own tools, so it cannot run on this page. The official playground is free and runs in your browser.</p><div class="ext"><button class="btn line copyall" type="button">Copy the code</button><a class="btn" href="https://go.dev/play/" target="_blank" rel="noopener">Open Go Playground</a></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. How many loop keywords does Go have?</legend><div class="opts"><button type="button" data-j="0">One: for</button><button type="button" data-j="1">Three: for, while and do</button><button type="button" data-j="2">None</button><button type="button" data-j="3">Two: for and loop</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. How does Go usually report that something went wrong?</legend><div class="opts"><button type="button" data-j="0">By crashing</button><button type="button" data-j="1">By returning an error value you check with if err != nil</button><button type="button" data-j="2">By printing in red</button><button type="button" data-j="3">It never reports errors</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What does append do to a slice?</legend><div class="opts"><button type="button" data-j="0">Sorts it</button><button type="button" data-j="1">Adds items to the end</button><button type="button" data-j="2">Deletes it</button><button type="button" data-j="3">Prints it</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Go: doing many things at once</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/java-oop/"><small>Previous</small>Classes and objects in Java</a><a class="nx" href="/lessons/go-concurrency/"><small>Next</small>Go: doing many things at once</a></nav></article><aside style="--c:var(--sys)"><div class="box"><h3>Systems and speed</h3><ol class="toc"><li class=""><a href="/lessons/c-basics/">C basics: close to the machine</a></li><li class=""><a href="/lessons/c-pointers/">Memory and pointers in C</a></li><li class=""><a href="/lessons/cpp-basics/">C++ basics: C with superpowers</a></li><li class=""><a href="/lessons/cpp-classes-stl/">Classes and the C++ toolbox</a></li><li class=""><a href="/lessons/java-basics/">Java basics: write once, run anywhere</a></li><li class=""><a href="/lessons/java-oop/">Classes and objects in Java</a></li><li class="cur"><a href="/lessons/go-basics/" aria-current="page">Go basics: simple and fast</a></li><li class=""><a href="/lessons/go-concurrency/">Go: doing many things at once</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI and machine learning, and systems programming. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=8"></script>
+<script src="/js/content/languages.js?v=8"></script>
+<script src="/js/content/lessons-start.js?v=8"></script>
+<script src="/js/content/lessons-html.js?v=8"></script>
+<script src="/js/content/lessons-css.js?v=8"></script>
+<script src="/js/content/lessons-js.js?v=8"></script>
+<script src="/js/content/lessons-python.js?v=8"></script>
+<script src="/js/content/lessons-sql.js?v=8"></script>
+<script src="/js/content/lessons-mobile.js?v=8"></script>
+<script src="/js/content/lessons-ai.js?v=8"></script>
+<script src="/js/content/lessons-web-tools.js?v=8"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=8"></script>
+<script src="/js/content/lessons-ai-tools.js?v=8"></script>
+<script src="/js/content/lessons-systems.js?v=8"></script>
+<script src="/js/core.js?v=8"></script>
+<script src="/js/runner.js?v=8"></script>
+<script src="/js/app.js?v=8"></script>
+</body>
+</html>

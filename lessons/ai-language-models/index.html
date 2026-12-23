@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How ChatGPT-style models work · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Large language models predict the next word, again and again. Trained on huge amounts of text, they get very good at it.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/ai-language-models/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="How ChatGPT-style models work · TechPath">
+<meta property="og:description" content="Large language models predict the next word, again and again. Trained on huge amounts of text, they get very good at it.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/ai-language-models/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=8">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/web/">Web</a>
+    <a href="/paths/mobile/">Mobile</a>
+    <a href="/paths/ai/">AI &amp; ML</a>
+    <a href="/paths/systems/">Systems</a>
+    <a href="/languages/">Languages</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--ai)"><div class="wrap"><p class="crumb"><a href="/paths/ai/">AI and machine learning</a> / Step 8: Language models and prompts</p><h1>How ChatGPT-style models work</h1><p class="lede">Large language models predict the next word, again and again. Trained on huge amounts of text, they get very good at it.</p><p class="meta">15 min · Lesson 13 of 14 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--ai)"><section><h2>The idea</h2><p>A <b>large language model (LLM)</b>, like the ones behind ChatGPT, Claude or Gemini, does one thing at its core: given some text, it <b>predicts the next token</b> (a word or part of a word), adds it, and predicts again. A whole answer is built one token at a time.</p>
+<p>How they get good:</p>
+<ol><li><b>Pre-training</b>: read a huge amount of text and learn which words tend to follow which, using a neural network called a <b>transformer</b> with billions of weights.</li>
+<li><b>Fine-tuning</b>: learn from human feedback to be helpful, honest and safe.</li></ol>
+<p>They do not look facts up like a search engine; they generate from patterns. That is why they can sound confident and still be wrong, so always check important facts.</p>
+<p>The code below is a baby version: it counts which word follows which in a few sentences, then predicts. Real LLMs look at the whole conversation, not just the last word, and learn from far more text.</p>
+<p><b>Prompting tips:</b> say who the answer is for, give context and an example, ask for a format, and ask it to explain its steps.</p></section><section class="analogy"><h2>Real-life example: Phone keyboard suggestions</h2><p>Type "good" and your phone suggests "morning". It learned that from what people type. An LLM is that idea scaled up enormously, and it considers the whole conversation, not just the last word.</p></section><section><h2>Remember</h2><ul class="keys"><li>An LLM predicts the next token, over and over.</li><li>More context and more training text give better predictions.</li><li>Fluent is not the same as correct: check important facts.</li><li>A clear prompt says who it is for, gives context, and asks for a format.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Python</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">from</i> collections <i class="k">import</i> defaultdict, Counter
+
+text = <i class="s">&quot;&quot;</i>&quot;i love to learn python . i love to build apps .
+i like to learn ai . python <i class="k">is</i> easy to learn .<i class="s">&quot;&quot;</i>&quot;
+
+<i class="c"># Count which word follows which (a &quot;bigram&quot; model)</i>
+follows = defaultdict(Counter)
+words = text.split()
+<i class="k">for</i> current, nxt <i class="k">in</i> zip(words, words[<i class="n">1</i>:]):
+    follows[current][nxt] += <i class="n">1</i>
+
+<i class="k">def</i> predict_next(word):
+    options = follows.get(word)
+    <i class="k">return</i> options.most_common(<i class="n">1</i>)[<i class="n">0</i>][<i class="n">0</i>] <i class="k">if</i> options <i class="k">else</i> <i class="s">&quot;.&quot;</i>
+
+<i class="k">print</i>(<i class="s">&quot;After &#39;love&#39; comes:&quot;</i>, dict(follows[<i class="s">&quot;love&quot;</i>]))
+<i class="k">print</i>(<i class="s">&quot;After &#39;to&#39; comes:&quot;</i>, dict(follows[<i class="s">&quot;to&quot;</i>]))
+
+<i class="c"># Generate a sentence one word at a time</i>
+word, sentence = <i class="s">&quot;i&quot;</i>, [<i class="s">&quot;i&quot;</i>]
+<i class="k">for</i> _ <i class="k">in</i> <i class="k">range</i>(<i class="n">6</i>):
+    word = predict_next(word)
+    sentence.append(word)
+<i class="k">print</i>(<i class="s">&quot;Generated:&quot;</i>, <i class="s">&quot; &quot;</i>.join(sentence))</code></pre></div><div class="out"><span>Output</span><pre><code>After &#39;love&#39; comes: {&#39;to&#39;: 2}
+After &#39;to&#39; comes: {&#39;learn&#39;: 3, &#39;build&#39;: 1}
+Generated: i love to learn python . i</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Add your own sentences to text, then generate from a different starting word, such as &quot;python&quot;.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. At its core, what does an LLM do?</legend><div class="opts"><button type="button" data-j="0">Searches Google</button><button type="button" data-j="1">Predicts the next word (token), over and over</button><button type="button" data-j="2">Copies answers from a database</button><button type="button" data-j="3">Runs SQL</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Why can an LLM be confidently wrong?</legend><div class="opts"><button type="button" data-j="0">It generates from patterns, not from checked facts</button><button type="button" data-j="1">It is lazy</button><button type="button" data-j="2">It has no internet cable</button><button type="button" data-j="3">It never is</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Which is the better prompt?</legend><div class="opts"><button type="button" data-j="0">Explain</button><button type="button" data-j="1">Explain loops to a 12-year-old in 5 short lines with one Python example</button><button type="button" data-j="2">loops??</button><button type="button" data-j="3">WRITING IN CAPITALS</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Real ML tools: NumPy, pandas and scikit-learn</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/ml-neural-network/"><small>Previous</small>A neuron that learns</a><a class="nx" href="/lessons/ai-libraries/"><small>Next</small>Real ML tools: NumPy, pandas and scikit-learn</a></nav></article><aside style="--c:var(--ai)"><div class="box"><h3>AI and machine learning</h3><ol class="toc"><li class=""><a href="/lessons/py-basics/">Python basics</a></li><li class=""><a href="/lessons/py-decisions-loops/">Decisions and loops in Python</a></li><li class=""><a href="/lessons/py-functions/">Functions in Python</a></li><li class=""><a href="/lessons/py-lists-dicts/">Lists and dictionaries</a></li><li class=""><a href="/lessons/py-project/">Mini project: a marks report</a></li><li class=""><a href="/lessons/ai-what-is-ai/">What AI really is</a></li><li class=""><a href="/lessons/sql-select/">Databases and SQL: asking questions</a></li><li class=""><a href="/lessons/sql-filter-group/">Sorting, counting and grouping</a></li><li class=""><a href="/lessons/ai-math/">The math you need for ML</a></li><li class=""><a href="/lessons/ml-how-machines-learn/">How machines learn</a></li><li class=""><a href="/lessons/ml-first-model/">Your first model: nearest neighbours</a></li><li class=""><a href="/lessons/ml-neural-network/">A neuron that learns</a></li><li class="cur"><a href="/lessons/ai-language-models/" aria-current="page">How ChatGPT-style models work</a></li><li class=""><a href="/lessons/ai-libraries/">Real ML tools: NumPy, pandas and scikit-learn</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI and machine learning, and systems programming. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=8"></script>
+<script src="/js/content/languages.js?v=8"></script>
+<script src="/js/content/lessons-start.js?v=8"></script>
+<script src="/js/content/lessons-html.js?v=8"></script>
+<script src="/js/content/lessons-css.js?v=8"></script>
+<script src="/js/content/lessons-js.js?v=8"></script>
+<script src="/js/content/lessons-python.js?v=8"></script>
+<script src="/js/content/lessons-sql.js?v=8"></script>
+<script src="/js/content/lessons-mobile.js?v=8"></script>
+<script src="/js/content/lessons-ai.js?v=8"></script>
+<script src="/js/content/lessons-web-tools.js?v=8"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=8"></script>
+<script src="/js/content/lessons-ai-tools.js?v=8"></script>
+<script src="/js/content/lessons-systems.js?v=8"></script>
+<script src="/js/core.js?v=8"></script>
+<script src="/js/runner.js?v=8"></script>
+<script src="/js/app.js?v=8"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apps and data: APIs and saving on the phone · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Apps get fresh data from servers through APIs, as JSON, and keep small things on the phone so they still work offline.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/mobile-data/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Apps and data: APIs and saving on the phone · TechPath">
+<meta property="og:description" content="Apps get fresh data from servers through APIs, as JSON, and keep small things on the phone so they still work offline.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/mobile-data/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=8">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/web/">Web</a>
+    <a href="/paths/mobile/">Mobile</a>
+    <a href="/paths/ai/">AI &amp; ML</a>
+    <a href="/paths/systems/">Systems</a>
+    <a href="/languages/">Languages</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--mob)"><div class="wrap"><p class="crumb"><a href="/paths/mobile/">Mobile apps</a> / Step 6: Saving data and calling APIs</p><h1>Apps and data: APIs and saving on the phone</h1><p class="lede">Apps get fresh data from servers through APIs, as JSON, and keep small things on the phone so they still work offline.</p><p class="meta">15 min · Lesson 8 of 9 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--mob)"><section><h2>The idea</h2><p>Apps deal with two kinds of data:</p>
+<ol><li><b>Data from the internet</b>: weather, cricket scores, messages. The app sends a request to an <b>API</b> (you met these in the backend lesson) and gets <b>JSON</b> back. JSON is text shaped like JavaScript objects and lists.</li>
+<li><b>Data on the phone</b>: settings, the logged-in user, drafts, an offline copy of the last data. Small key and value pairs go in simple storage: <code>shared_preferences</code> in Flutter, DataStore on Android, UserDefaults on iPhone. Bigger, structured data goes in a small <b>SQLite</b> database on the phone, which uses the SQL you already know.</li></ol>
+<p>Network requests take time and can fail, so the code is <b>asynchronous</b>: the app keeps working while it waits. In Dart you write <code>await</code> to wait for the answer. Every screen that loads data should handle three states: <b>loading</b> (show a spinner), <b>data</b> (show it) and <b>error</b> (show a friendly message, maybe with the saved copy).</p></section><section class="analogy"><h2>Real-life example: The canteen menu</h2><p>You ask the canteen (the API) for today's menu. It takes a moment (loading). You note the menu in your notebook (saving on the phone), so you can check it again without walking back. If the canteen is closed (no internet), you read your notes from this morning.</p></section><section><h2>Remember</h2><ul class="keys"><li>APIs send data as <b>JSON</b>. Turn it into objects with <code>jsonDecode</code> (Dart) or <code>JSON.parse</code> (JavaScript).</li><li>Network calls take time: handle <b>loading</b>, <b>data</b> and <b>error</b>.</li><li>Save small settings with <code>shared_preferences</code>; use SQLite for bigger data. Never store passwords in plain storage.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Flutter (Dart): getting data from an API</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> <i class="s">&#39;dart:convert&#39;</i>;
+<i class="k">import</i> <i class="s">&#39;package:http/http.dart&#39;</i> as http;
+
+Future&lt;<i class="k">void</i>&gt; <i class="k">main</i>() async {
+  <i class="k">final</i> url = Uri.parse(<i class="s">&#39;https://api.example.com/forecast?city=Kochi&#39;</i>);
+  try {
+    <i class="k">final</i> response = await http.get(url); <i class="c">// wait for the server</i>
+    <i class="k">if</i> (response.statusCode == <i class="n">200</i>) {
+      <i class="k">final</i> data = jsonDecode(response.body); <i class="c">// JSON text -&gt; objects</i>
+      <i class="k">for</i> (<i class="k">final</i> day <i class="k">in</i> data[<i class="s">&#39;days&#39;</i>]) {
+        <i class="k">print</i>(<i class="s">&#39;${day[&#39;</i>name<i class="s">&#39;]}: ${day[&#39;</i>max<i class="s">&#39;]}°C, ${day[&#39;</i>sky<i class="s">&#39;]}&#39;</i>);
+      }
+    } <i class="k">else</i> {
+      <i class="k">print</i>(<i class="s">&#39;Server error: ${response.statusCode}&#39;</i>);
+    }
+  } catch (e) {
+    <i class="k">print</i>(<i class="s">&#39;No internet connection. Showing the saved forecast.&#39;</i>);
+  }
+}</code></pre></div><div class="out"><span>Output (when the server sends the forecast shown in Try it)</span><pre><code>Mon: 31°C, Sunny
+Tue: 29°C, Rain
+Wed: 30°C, Cloudy</code></pre></div><div class="code"><div class="codebar"><span>Flutter (Dart): remembering a setting</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> <i class="s">&#39;package:shared_preferences/shared_preferences.dart&#39;</i>;
+
+Future&lt;<i class="k">void</i>&gt; saveCity(<i class="k">String</i> city) async {
+  <i class="k">final</i> prefs = await SharedPreferences.getInstance();
+  await prefs.setString(<i class="s">&#39;city&#39;</i>, city);
+}
+
+Future&lt;<i class="k">String</i>&gt; loadCity() async {
+  <i class="k">final</i> prefs = await SharedPreferences.getInstance();
+  <i class="k">return</i> prefs.getString(<i class="s">&#39;city&#39;</i>) ?? <i class="s">&#39;Kochi&#39;</i>; <i class="c">// ?? gives a default</i>
+}</code></pre></div><div class="out"><span>What it does</span><pre><code>The chosen city is still there after the app is closed and opened again. The very first time, loadCity() gives the default, Kochi.</code></pre></div><div class="code"><div class="codebar"><span>The same steps in JavaScript, which you can run here</span><button class="copy" type="button">Copy</button></div><pre><code><i class="c">// The text a weather API sends back (JSON)</i>
+<i class="k">const</i> response = <i class="s">`{
+  &quot;city&quot;: &quot;Kochi&quot;,
+  &quot;days&quot;: [
+    { &quot;name&quot;: &quot;Mon&quot;, &quot;max&quot;: 31, &quot;sky&quot;: &quot;Sunny&quot; },
+    { &quot;name&quot;: &quot;Tue&quot;, &quot;max&quot;: 29, &quot;sky&quot;: &quot;Rain&quot; },
+    { &quot;name&quot;: &quot;Wed&quot;, &quot;max&quot;: 30, &quot;sky&quot;: &quot;Cloudy&quot; }
+  ]
+}`</i>;
+
+<i class="c">// 1. Turn the text into objects (in Dart: jsonDecode)</i>
+<i class="k">const</i> data = JSON.parse(response);
+
+<i class="c">// 2. Show it on the &quot;screen&quot;</i>
+console.log(<i class="s">&quot;Forecast for &quot;</i> + data.city);
+<i class="k">for</i> (<i class="k">const</i> day <i class="k">of</i> data.days) {
+  console.log(day.name + <i class="s">&quot;: &quot;</i> + day.max + <i class="s">&quot;°C, &quot;</i> + day.sky);
+}
+
+<i class="c">// 3. Remember the city for next time (in Flutter: shared_preferences)</i>
+<i class="k">const</i> saved = <i class="k">new</i> Map();
+saved.set(<i class="s">&quot;city&quot;</i>, data.city);
+console.log(<i class="s">&quot;Saved city: &quot;</i> + saved.get(<i class="s">&quot;city&quot;</i>));</code></pre></div><div class="out"><span>Output</span><pre><code>Forecast for Kochi
+Mon: 31°C, Sunny
+Tue: 29°C, Rain
+Wed: 30°C, Cloudy
+Saved city: Kochi</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Add Thursday (33, Sunny) to the JSON and print which day is hottest. Then delete a comma from the JSON, run it, and wrap JSON.parse in try { ... } catch (e) { ... } so the app prints &quot;Could not read the forecast&quot; instead of crashing.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (JavaScript)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Your result appears below. Ctrl + Enter also runs the code.</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What format do most APIs use to send data?</legend><div class="opts"><button type="button" data-j="0">JSON</button><button type="button" data-j="1">MP3</button><button type="button" data-j="2">PDF</button><button type="button" data-j="3">Word documents</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Why should an app show a loading spinner?</legend><div class="opts"><button type="button" data-j="0">It looks fancy</button><button type="button" data-j="1">Network requests take time, and users should know the app is working</button><button type="button" data-j="2">Spinners save battery</button><button type="button" data-j="3">The stores require one</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Where should an app keep a small setting like the chosen city?</legend><div class="opts"><button type="button" data-j="0">In a key and value store on the phone, such as shared_preferences</button><button type="button" data-j="1">In the app icon</button><button type="button" data-j="2">In a screenshot</button><button type="button" data-j="3">Nowhere, ask every time</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Publishing your app</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/mobile-kotlin-swift/"><small>Previous</small>Kotlin and Swift side by side</a><a class="nx" href="/lessons/mobile-publish/"><small>Next</small>Publishing your app</a></nav></article><aside style="--c:var(--mob)"><div class="box"><h3>Mobile apps</h3><ol class="toc"><li class=""><a href="/lessons/mobile-how-apps-work/">How mobile apps work</a></li><li class=""><a href="/lessons/js-basics/">JavaScript basics: values and variables</a></li><li class=""><a href="/lessons/js-decisions-loops/">Decisions and loops</a></li><li class=""><a href="/lessons/js-functions/">Functions: reusable code</a></li><li class=""><a href="/lessons/mobile-dart-basics/">Dart basics</a></li><li class=""><a href="/lessons/mobile-flutter-first-app/">Flutter: your first app</a></li><li class=""><a href="/lessons/mobile-kotlin-swift/">Kotlin and Swift side by side</a></li><li class="cur"><a href="/lessons/mobile-data/" aria-current="page">Apps and data: APIs and saving on the phone</a></li><li class=""><a href="/lessons/mobile-publish/">Publishing your app</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI and machine learning, and systems programming. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=8"></script>
+<script src="/js/content/languages.js?v=8"></script>
+<script src="/js/content/lessons-start.js?v=8"></script>
+<script src="/js/content/lessons-html.js?v=8"></script>
+<script src="/js/content/lessons-css.js?v=8"></script>
+<script src="/js/content/lessons-js.js?v=8"></script>
+<script src="/js/content/lessons-python.js?v=8"></script>
+<script src="/js/content/lessons-sql.js?v=8"></script>
+<script src="/js/content/lessons-mobile.js?v=8"></script>
+<script src="/js/content/lessons-ai.js?v=8"></script>
+<script src="/js/content/lessons-web-tools.js?v=8"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=8"></script>
+<script src="/js/content/lessons-ai-tools.js?v=8"></script>
+<script src="/js/content/lessons-systems.js?v=8"></script>
+<script src="/js/core.js?v=8"></script>
+<script src="/js/runner.js?v=8"></script>
+<script src="/js/app.js?v=8"></script>
+</body>
+</html>

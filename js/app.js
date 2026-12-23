@@ -1,4 +1,5 @@
-// Pages, map, quizzes, progress and search. Routes come from location.hash (see TP.core.parseRoute).
+// Pages, map, quizzes, progress and search. Every page has its own address (see TP.core.parsePath);
+// tools/build.mjs writes the same views into HTML files, so run it after changing lessons or views.
 (function () {
   'use strict';
   var TP = window.TP, C = TP.core, esc = C.esc;
@@ -131,7 +132,7 @@
     s.setAttribute('width', W);
     s.setAttribute('height', H);
     s.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    s.innerHTML = out;
+    s.innerHTML = C.linkify(out);
   }
 
   function drawMap(box) {
@@ -162,7 +163,7 @@
       out += '<a class="ml" href="#track-' + id + '" aria-label="' + esc(t.name) + ' path">' + linePath(dd, c) + g + '<text class="nm" x="' + (xI + d + 8) + '" y="' + (y + 32) + '">' + esc(SHORT[id]) + '</text></a>';
     });
     out += '<circle cx="' + xI + '" cy="' + yM + '" r="14" fill="var(--bg)" stroke="var(--start)" stroke-width="5"/>';
-    s.innerHTML = out;
+    s.innerHTML = C.linkify(out);
   }
 
   // ---- Track page ----
@@ -183,7 +184,7 @@
       '<div class="box"><h3>By the end you can build</h3><ul>' + t.build.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul></div>' +
       '<div class="box"><h3>Languages on this path</h3><div class="chips">' + t.langs.map(function (l) { return '<a class="chip" href="#lang-' + l + '">' + esc(C.lang(l).name) + '</a>'; }).join('') + '</div></div>' +
       (id === 'start'
-        ? '<div class="box"><h3>After this</h3><p style="margin:0">Pick a path: <a href="#track-web">Web</a>, <a href="#track-mobile">Mobile</a> or <a href="#track-ai">AI &amp; ML</a>.</p></div>'
+        ? '<div class="box"><h3>After this</h3><p style="margin:0">Pick a path: <a href="#track-web">Web</a>, <a href="#track-mobile">Mobile</a>, <a href="#track-ai">AI &amp; ML</a> or <a href="#track-systems">Systems</a>.</p></div>'
         : '<div class="box"><h3>New to tech?</h3><p style="margin:0">Do <a href="#track-start">Start here</a> first. It takes about an hour.</p></div>') +
       '</aside>';
     return { title: t.name, nav: id, html: head + '<section class="band"><div class="wrap tgrid">' + route + side + '</div></section>' };
@@ -210,7 +211,7 @@
       (l.play ? '<li><a href="' + esc(l.play.url) + '" target="_blank" rel="noopener">' + esc(l.play.label) + '</a>: run code online</li>' : '') + '</ul></div>' +
       (paths.length ? '<div class="box"><h3>Paths that use it</h3><div class="chips">' + paths.map(function (x) { return '<a class="chip" href="#track-' + x.id + '">' + esc(x.name) + '</a>'; }).join('') + '</div></div>' : '') +
       '</aside></div></section>';
-    return { title: l.name, nav: 'languages', html: head + body };
+    return { title: 'Learn ' + l.name, nav: 'languages', html: head + body };
   }
 
   var CHOOSE = [
@@ -223,7 +224,7 @@
     var head = '<section class="band hero"><div class="wrap"><p class="crumb"><a href="#home">Home</a> / Languages</p><h1>Which language should I learn first?</h1>' +
       '<p class="lede">Pick by what you want to build. Every language uses the same four building blocks, so your second language is always easier than your first.</p>' +
       '<div class="choose">' + CHOOSE.map(function (x) { return '<a href="' + x[2] + '"><b>' + x[0] + '</b><span>' + x[1] + ' →</span></a>'; }).join('') + '</div></div></section>';
-    return { title: 'Languages', nav: 'languages', html: head + '<section class="band"><div class="wrap"><h2>All 13 languages</h2>' + groupsHtml() + '</div></section>' };
+    return { title: 'Programming languages', nav: 'languages', html: head + '<section class="band"><div class="wrap"><h2>All 13 languages</h2>' + groupsHtml() + '</div></section>' };
   }
 
   // ---- Lesson page ----
@@ -297,7 +298,8 @@
       '<section><h2>Remember</h2><ul class="keys">' + L.points.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul></section>' +
       '<section><h2>The code</h2>' + code + '</section>' +
       '<section>' + tryHtml(L) + '</section>' + quiz + finish + pn + '</article>';
-    return { title: L.title, nav: t.id, html: head + '<div class="band"><div class="wrap lessongrid">' + body + toc + '</div></div>', after: function () { bindLesson(L); } };
+    var lg = C.lang(L.topic); // name the language in the page title when the lesson title does not
+    return { title: L.title + (lg && L.title.indexOf(lg.name) < 0 ? ' (' + lg.name + ')' : ''), nav: t.id, html: head + '<div class="band"><div class="wrap lessongrid">' + body + toc + '</div></div>', after: function () { bindLesson(L); } };
   }
 
   function bindLesson(L) {
@@ -397,22 +399,32 @@
   }
 
   // ---- Router ----
+  function view(r) {
+    return r.view === 'home' ? home() : r.view === 'track' ? trackView(r.id) : r.view === 'lang' ? langView(r.id)
+        : r.view === 'lesson' ? lessonView(r.id) : r.view === 'languages' ? langsView() : notFound(r.id);
+  }
+  function pageTitle(v) { return v.title ? v.title + ' · TechPath' : 'TechPath: learn web, mobile, AI and coding for free'; }
+  if (TP.build) { TP.view = view; TP.pageTitle = pageTitle; return; } // used by tools/build.mjs
+
   var first = true;
   function render() {
     if (mapObs) { mapObs.disconnect(); mapObs = null; }
-    var r = C.parseRoute(location.hash), v;
+    // Links from before the site had real addresses, such as /#lesson-py-basics, move to the new page.
+    if (location.hash.length > 1 && C.parseRoute(location.hash).view !== 'notfound') history.replaceState(null, '', C.url(location.hash));
+    var v;
     try {
-      v = r.view === 'home' ? home() : r.view === 'track' ? trackView(r.id) : r.view === 'lang' ? langView(r.id)
-        : r.view === 'lesson' ? lessonView(r.id) : r.view === 'languages' ? langsView() : notFound(r.id);
+      v = view(C.parsePath(location.pathname));
     } catch (e) {
       if (window.console) console.error(e);
       v = { title: 'Error', html: '<section class="band"><div class="wrap"><h1>Something went wrong</h1><p>Please go back to the <a href="#home">home page</a>.</p></div></section>' };
     }
-    main.innerHTML = v.html;
-    document.title = v.title ? v.title + ' · TechPath' : 'TechPath';
+    main.innerHTML = C.linkify(v.html);
+    document.title = pageTitle(v);
+    var canon = $('link[rel="canonical"]');
+    if (canon) canon.href = new URL(location.pathname, canon.href).href;
     $$('.nav a').forEach(function (a) {
       var href = a.getAttribute('href');
-      var on = v.nav && (href === '#track-' + v.nav || (v.nav === 'languages' && href === '#languages'));
+      var on = v.nav && href === C.url(v.nav === 'languages' ? '#languages' : '#track-' + v.nav);
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     bindCopy();
@@ -421,7 +433,16 @@
     if (!first) main.focus({ preventScroll: true });
     first = false;
   }
-  window.addEventListener('hashchange', render);
+  function go(href) { history.pushState(null, '', href); render(); }
+  window.addEventListener('popstate', render);
+  // Open our own pages without a full reload, so Python stays loaded between lessons.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="/"]');
+    if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.getAttribute('target')) return;
+    if (C.parsePath(a.getAttribute('href')).view === 'notfound') return;
+    e.preventDefault();
+    go(a.getAttribute('href'));
+  });
 
   // ---- Search ----
   var q = $('#q'), res = $('#results'), sel = -1;
@@ -431,7 +452,7 @@
     if (!q.value.trim()) { res.hidden = true; return; }
     var items = C.search(q.value);
     res.innerHTML = items.length
-      ? items.map(function (it) { return '<a href="' + it.href + '"><span>' + esc(it.title) + '</span><span class="k">' + it.kind + '</span></a>'; }).join('')
+      ? items.map(function (it) { return '<a href="' + C.url(it.href) + '"><span>' + esc(it.title) + '</span><span class="k">' + it.kind + '</span></a>'; }).join('')
       : '<p>No matches. Try a language like Python, or a topic like loops.</p>';
     res.hidden = false;
   });
@@ -444,7 +465,7 @@
       links.forEach(function (a, i) { a.classList.toggle('sel', i === sel); });
     } else if (e.key === 'Enter') {
       var a = links[sel >= 0 ? sel : 0];
-      if (a) { location.hash = a.getAttribute('href'); closeSearch(); q.blur(); }
+      if (a) { go(a.getAttribute('href')); closeSearch(); q.blur(); }
     } else if (e.key === 'Escape') { closeSearch(); }
   });
   res.addEventListener('click', function (e) { if (e.target.closest('a')) closeSearch(); });
