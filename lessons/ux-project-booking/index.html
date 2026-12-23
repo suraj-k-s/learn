@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master project: design, build and test a booking screen · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Bring it all together in a working prototype that measures itself, and turn it into a portfolio case.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/ux-project-booking/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Master project: design, build and test a booking screen · TechPath">
+<meta property="og:description" content="Bring it all together in a working prototype that measures itself, and turn it into a portfolio case.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/ux-project-booking/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=12">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--ux)"><div class="wrap"><p class="crumb"><a href="/paths/design/">UI and UX design</a> / Step 7: A complete design project</p><h1>Master project: design, build and test a booking screen</h1><p class="lede">Bring it all together in a working prototype that measures itself, and turn it into a portfolio case.</p><p class="meta">25 min · Lesson 11 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--ux)"><section><h2>The idea</h2><p>Your research said: <i>"A busy parent needs a way to book in the evening, because the phone line closes at five."</i> Now design the answer:</p>
+<ol><li><b>Flow</b>: choose a time, confirm, done. Three steps.</li><li><b>Layout</b>: evening times first, because that is the real need.</li><li><b>States</b>: chosen, taken, error, success, undo.</li><li><b>Access</b>: keyboard, labels, contrast, large targets.</li><li><b>Measure</b>: time, presses and changes of mind.</li></ol>
+<p>A <b>portfolio case</b> tells this story: the problem, what you learned, what you tried, what failed, what changed after testing, and the result. Employers want to see your thinking, not only the final picture.</p></section><section class="analogy"><h2>Real-life example: A chef&#39;s tasting</h2><p>The dish on the plate looks simple. Behind it are the market, five failed sauces and the guest who said "too salty". In an interview, tell the story of the sauces.</p></section><section><h2>Remember</h2><ul class="keys"><li>Show the ideas that you rejected, and why.</li><li>One honest number from a test is better than ten adjectives.</li><li>Offer "undo" instead of "Are you sure?" where you can.</li><li>Check the result against <a href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener">the WCAG quick reference</a> and <a href="https://lawsofux.com/" target="_blank" rel="noopener">the Laws of UX</a>.</li><li>Three good cases are enough for a first portfolio.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>A prototype that measures itself</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;<i class="k">style</i>&gt;
+  :root { --text: #1d2433; --soft: #5b6475; --line: #c9cfda; --action: #0b6b4a; --tint: #e3f4ec }
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 16px; color: var(--text); background: #fff }
+  main { max-width: 360px } h1 { font-size: 24px; line-height: 1.2; margin: 0 0 4px } .soft { color: var(--soft); margin: 0 0 16px }
+  fieldset { border: 0; padding: 0; margin: 0 0 16px } legend { font-weight: 600; margin-bottom: 8px }
+  .times { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px }
+  .times button { font: inherit; min-height: 48px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; color: inherit }
+  .times button[aria-pressed=&quot;true&quot;] { border-color: var(--action); background: var(--tint); font-weight: 700 }
+  .times button:disabled { text-decoration: line-through; color: var(--soft); background: #f1f3f6 }
+  button:focus-visible { outline: 3px solid var(--action); outline-offset: 2px }
+  .main { font: inherit; font-weight: 600; width: 100%; min-height: 48px; border: 0; border-radius: 8px; background: var(--action); color: #fff }
+  #say { min-height: 48px; margin: 12px 0 }
+&lt;/<i class="k">style</i>&gt;
+
+&lt;<i class="k">main</i>&gt;
+  &lt;<i class="k">h1</i>&gt;Book Dr Rao&lt;/<i class="k">h1</i>&gt;
+  &lt;<i class="k">p</i> <i class="a">class</i>=<i class="s">&quot;soft&quot;</i>&gt;Tuesday, 14 July. You can cancel for free.&lt;/<i class="k">p</i>&gt;
+  &lt;<i class="k">div</i> <i class="a">id</i>=<i class="s">&quot;groups&quot;</i>&gt;&lt;/<i class="k">div</i>&gt;
+  &lt;<i class="k">button</i> <i class="a">class</i>=<i class="s">&quot;main&quot;</i> <i class="a">id</i>=<i class="s">&quot;book&quot;</i>&gt;Book this time&lt;/<i class="k">button</i>&gt;
+  &lt;<i class="k">div</i> <i class="a">id</i>=<i class="s">&quot;say&quot;</i> <i class="a">role</i>=<i class="s">&quot;status&quot;</i>&gt;&lt;/<i class="k">div</i>&gt;
+&lt;/<i class="k">main</i>&gt;
+
+&lt;<i class="k">script</i>&gt;
+  const slots = { &#39;Evening&#39;: { &#39;18:00&#39;: 1, &#39;18:30&#39;: 1, &#39;19:00&#39;: 0 }, &#39;Daytime&#39;: { &#39;09:00&#39;: 1, &#39;11:30&#39;: 1, &#39;15:00&#39;: 1 } };
+  const log = { start: performance.now(), presses: 0, changes: 0 };
+  const say = document.getElementById(&#39;say&#39;), book = document.getElementById(&#39;book&#39;);
+  let chosen = null, booked = false;
+
+  for (const [part, times] of Object.entries(slots)) {
+    const set = document.createElement(&#39;fieldset&#39;);
+    set.innerHTML = &#39;&lt;<i class="k">legend</i>&gt;&#39; + part + &#39;&lt;/<i class="k">legend</i>&gt;&lt;<i class="k">div</i> <i class="a">class</i>=<i class="s">&quot;times&quot;</i>&gt;&lt;/<i class="k">div</i>&gt;&#39;;
+    for (const [time, free] of Object.entries(times)) {
+      const b = document.createElement(&#39;button&#39;);
+      b.textContent = time; b.disabled = !free; b.setAttribute(&#39;aria-pressed&#39;, &#39;false&#39;);
+      if (!free) b.setAttribute(&#39;aria-label&#39;, time + &#39;, taken&#39;);
+      b.onclick = () =&gt; {
+        if (booked) return;
+        if (chosen &amp;&amp; chosen !== time) log.changes++;
+        chosen = time; say.textContent = &#39;&#39;;
+        document.querySelectorAll(&#39;.times button&#39;).forEach(x =&gt; x.setAttribute(&#39;aria-pressed&#39;, x === b));
+        book.textContent = &#39;Book &#39; + time;                          // the button says what will happen
+      };
+      set.lastChild.append(b);
+    }
+    document.getElementById(&#39;groups&#39;).append(set);
+  }
+
+  book.onclick = () =&gt; {
+    if (!chosen) { say.textContent = &#39;Please choose a time first.&#39;; return; }
+    booked = !booked;
+    book.textContent = booked ? &#39;Undo&#39; : &#39;Book &#39; + chosen;
+    say.textContent = booked ? &#39;Booked for &#39; + chosen + &#39;. We will remind you one day before.&#39; : &#39;Cancelled. Nothing was booked.&#39;;
+    if (booked) console.log(&#39;Seconds: &#39; + ((performance.now() - log.start) / 1000).toFixed(1) + &#39;, presses: &#39; + log.presses + &#39;, changes: &#39; + log.changes);
+  };
+  document.addEventListener(&#39;click&#39;, e =&gt; { if (e.target.tagName === &#39;BUTTON&#39;) log.presses++; }, true);
+&lt;/<i class="k">script</i>&gt;</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Challenge 1: let three people book a time, and write down seconds, presses and one comment each. Challenge 2: add a field for a short note to the doctor, with a label and a limit of 100 letters. Challenge 3: add dark mode with tokens. Master check: write the case on one page: problem, research, three ideas, test result, what you changed.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (HTML)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Your result appears below. Ctrl + Enter also runs the code.</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Why are the evening times at the top?</legend><div class="opts"><button type="button" data-j="0">The alphabet</button><button type="button" data-j="1">Research showed that this is what people need</button><button type="button" data-j="2">They are shorter</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Why does the button say &quot;Book 18:30&quot;?</legend><div class="opts"><button type="button" data-j="0">It is longer</button><button type="button" data-j="1">It tells people exactly what will happen</button><button type="button" data-j="2">It is a legal rule</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What do employers want to see most in a portfolio?</legend><div class="opts"><button type="button" data-j="0">Only final screens</button><button type="button" data-j="1">How you think and what you learned</button><button type="button" data-j="2">A long list of tools</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">This is the last lesson on this path for now.</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/ux-honest-design/"><small>Previous</small>Honest design: no dark patterns</a><a class="nx" href="/paths/design/"><small>Finished</small>Back to the roadmap</a></nav></article><aside style="--c:var(--ux)"><div class="box"><h3>UI and UX design</h3><ol class="toc"><li class=""><a href="/lessons/ux-basics/">What UX and UI design really mean</a></li><li class=""><a href="/lessons/ux-research/">User research: find out what people need</a></li><li class=""><a href="/lessons/ux-wireframes/">User flows and wireframes</a></li><li class=""><a href="/lessons/ux-layout/">Layout: guide the eye</a></li><li class=""><a href="/lessons/ux-color-type/">Colour and typography</a></li><li class=""><a href="/lessons/ux-forms/">Forms and messages that help</a></li><li class=""><a href="/lessons/ux-design-systems/">Components, states and design systems</a></li><li class=""><a href="/lessons/ux-mobile-motion/">Touch, screens and motion</a></li><li class=""><a href="/lessons/ux-usability-testing/">Usability testing</a></li><li class=""><a href="/lessons/ux-honest-design/">Honest design: no dark patterns</a></li><li class="cur"><a href="/lessons/ux-project-booking/" aria-current="page">Master project: design, build and test a booking screen</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=12"></script>
+<script src="/js/content/languages.js?v=12"></script>
+<script src="/js/content/lessons-start.js?v=12"></script>
+<script src="/js/content/lessons-html.js?v=12"></script>
+<script src="/js/content/lessons-css.js?v=12"></script>
+<script src="/js/content/lessons-js.js?v=12"></script>
+<script src="/js/content/lessons-python.js?v=12"></script>
+<script src="/js/content/lessons-sql.js?v=12"></script>
+<script src="/js/content/lessons-mobile.js?v=12"></script>
+<script src="/js/content/lessons-ai.js?v=12"></script>
+<script src="/js/content/lessons-web-tools.js?v=12"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=12"></script>
+<script src="/js/content/lessons-ai-tools.js?v=12"></script>
+<script src="/js/content/lessons-systems.js?v=12"></script>
+<script src="/js/content/lessons-cs.js?v=12"></script>
+<script src="/js/content/lessons-net.js?v=12"></script>
+<script src="/js/content/lessons-linux.js?v=12"></script>
+<script src="/js/content/lessons-sec.js?v=12"></script>
+<script src="/js/content/lessons-cloud.js?v=12"></script>
+<script src="/js/content/lessons-devops.js?v=12"></script>
+<script src="/js/content/lessons-db.js?v=12"></script>
+<script src="/js/content/lessons-data.js?v=12"></script>
+<script src="/js/content/lessons-test.js?v=12"></script>
+<script src="/js/content/lessons-ux.js?v=12"></script>
+<script src="/js/content/lessons-game.js?v=12"></script>
+<script src="/js/content/lessons-iot.js?v=12"></script>
+<script src="/js/content/lessons-chain.js?v=12"></script>
+<script src="/js/content/az.js?v=12"></script>
+<script src="/js/core.js?v=12"></script>
+<script src="/js/runner.js?v=12"></script>
+<script src="/js/app.js?v=12"></script>
+</body>
+</html>

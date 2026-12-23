@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master project: a complete arcade game · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Menu, waves, power-ups, particles, pause and a fixed time step: a whole game in one file.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/game-project-space/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Master project: a complete arcade game · TechPath">
+<meta property="og:description" content="Menu, waves, power-ups, particles, pause and a fixed time step: a whole game in one file.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/game-project-space/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=12">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--game)"><div class="wrap"><p class="crumb"><a href="/paths/games/">Game development</a> / Step 7: A complete arcade game</p><h1>Master project: a complete arcade game</h1><p class="lede">Menu, waves, power-ups, particles, pause and a fixed time step: a whole game in one file.</p><p class="meta">30 min · Lesson 12 of 12 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--game)"><section><h2>The idea</h2><p>This game joins all parts of the path:</p>
+<ul><li><b>Fixed time step</b> for fair physics</li><li><b>States</b>: menu, play, pause, over</li><li><b>Waves</b> that slowly get harder</li><li><b>Collision</b> with circles, and a kinder one for the player</li><li><b>Juice</b>: particles, a short shake, a flash after a hit</li><li><b>Keys and touch</b></li></ul>
+<p>Read it from the bottom to the top: first the loop, then <code>update</code>, then <code>draw</code>. All important numbers are in one place, <code>RULES</code>, so that you can balance the game without searching.</p>
+<p>Real projects would split this into files, one for each part. The structure stays the same.</p></section><section class="analogy"><h2>Real-life example: A small theatre</h2><p>The stage manager (the loop) gives the beat. The director (the states) decides which scene is on. The actors (ships and rocks) only know their own part. If each keeps to their job, the evening works.</p></section><section><h2>Remember</h2><ul class="keys"><li>Keep all tuning values in one place.</li><li>Pause when the player leaves the window.</li><li>Give a moment of protection after a hit.</li><li>Learn how professionals structure code with the free book <a href="https://gameprogrammingpatterns.com/" target="_blank" rel="noopener">Game Programming Patterns</a>.</li><li>Ideas and guides for browser games: <a href="https://developer.mozilla.org/en-US/docs/Games" target="_blank" rel="noopener">MDN Games</a>.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Rock Storm (arrows and space, or drag with a finger)</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;<i class="k">style</i>&gt;body { margin: 12px; font: 15px system-ui; background: #fff; color: #222 } canvas { width: 100%; max-width: 420px; background: #0b0d17; border-radius: 10px; touch-action: none }&lt;/<i class="k">style</i>&gt;
+&lt;<i class="k">canvas</i> <i class="a">id</i>=<i class="s">&quot;c&quot;</i> <i class="a">width</i>=<i class="s">&quot;420&quot;</i> <i class="a">height</i>=<i class="s">&quot;360&quot;</i> <i class="a">tabindex</i>=<i class="s">&quot;0&quot;</i>&gt;&lt;/<i class="k">canvas</i>&gt;
+&lt;<i class="k">p</i>&gt;Click to start. Arrows move, space shoots, P pauses. On a phone, drag: the ship shoots by itself.&lt;/<i class="k">p</i>&gt;
+
+&lt;<i class="k">script</i>&gt;
+  const RULES = { speed: 260, reload: 0.22, bullet: 480, rockSpeed: 60, perWave: 4, lives: 3, safe: 1.5, power: 0.12 };
+  const canvas = document.getElementById(&#39;c&#39;), pen = canvas.getContext(&#39;2d&#39;), W = canvas.width, H = canvas.height, keys = {};
+  const calm = matchMedia(&#39;(prefers-reduced-motion: reduce)&#39;).matches;
+  let state = &#39;menu&#39;, ship, rocks, bullets, bits, gifts, score, wave, shake = 0, best = 0, drag = null;
+
+  // ---- Start and waves ----
+  function start() { ship = { x: W / 2, y: H - 40, r: 13, reload: 0, safe: RULES.safe, lives: RULES.lives, triple: 0 }; rocks = []; bullets = []; bits = []; gifts = []; score = 0; wave = 0; state = &#39;play&#39;; }
+  function nextWave() { wave++; for (let i = 0; i &lt; RULES.perWave + wave * 2; i++) addRock(Math.random() * W, -30 - Math.random() * 260, 26); }
+  function addRock(x, y, r) { const s = RULES.rockSpeed + wave * 8; rocks.push({ x, y, r, vx: (Math.random() - 0.5) * 80, vy: s * (0.7 + Math.random() * 0.6), turn: Math.random() * 6 }); }
+
+  // ---- Input ----
+  addEventListener(&#39;keydown&#39;, e =&gt; {
+    keys[e.key] = true;
+    if (e.key === &#39; &#39; || e.key.startsWith(&#39;Arrow&#39;)) e.preventDefault();
+    if (e.key === &#39;p&#39; &amp;&amp; (state === &#39;play&#39; || state === &#39;pause&#39;)) state = state === &#39;play&#39; ? &#39;pause&#39; : &#39;play&#39;;
+    if (e.key === &#39;Enter&#39; &amp;&amp; (state === &#39;menu&#39; || state === &#39;over&#39;)) start();
+  });
+  addEventListener(&#39;keyup&#39;, e =&gt; keys[e.key] = false);
+  addEventListener(&#39;blur&#39;, () =&gt; { if (state === &#39;play&#39;) state = &#39;pause&#39;; });
+  const spot = e =&gt; ({ x: e.offsetX * W / canvas.clientWidth, y: e.offsetY * H / canvas.clientHeight });
+  canvas.onpointerdown = e =&gt; { canvas.focus(); if (state === &#39;pause&#39;) state = &#39;play&#39;; else if (state !== &#39;play&#39;) start(); else drag = spot(e); };
+  canvas.onpointermove = e =&gt; { if (!drag) return; const p = spot(e); ship.x += p.x - drag.x; ship.y += p.y - drag.y; drag = p; };
+  addEventListener(&#39;pointerup&#39;, () =&gt; drag = null);
+
+  // ---- Rules of the game ----
+  const near = (a, b, kind) =&gt; Math.hypot(a.x - b.x, a.y - b.y) &lt; (a.r + b.r) * (kind || 1);
+  function burst(x, y, colour, count) { for (let i = 0; i &lt; count; i++) { const a = Math.random() * 6.28, s = 40 + Math.random() * 180; bits.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 0.6, colour }); } }
+
+  function update(dt) {
+    if (state !== &#39;play&#39;) return;
+    if (!rocks.length) nextWave();
+    ship.x += ((keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0)) * RULES.speed * dt;
+    ship.y += ((keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0)) * RULES.speed * dt;
+    ship.x = Math.max(14, Math.min(W - 14, ship.x)); ship.y = Math.max(H / 3, Math.min(H - 16, ship.y));
+    ship.reload -= dt; ship.safe -= dt; ship.triple -= dt; shake = Math.max(0, shake - 25 * dt);
+
+    if ((keys[&#39; &#39;] || drag) &amp;&amp; ship.reload &lt;= 0) {
+      ship.reload = RULES.reload;
+      for (const vx of ship.triple &gt; 0 ? [-90, 0, 90] : [0]) bullets.push({ x: ship.x, y: ship.y - 14, vx, r: 3 });
+    }
+    for (const b of bullets) { b.y -= RULES.bullet * dt; b.x += b.vx * dt; if (b.y &lt; -5) b.gone = true; }
+    for (const g of gifts) { g.y += 90 * dt; if (near(g, ship, 1.3)) { g.gone = true; ship.triple = 6; } if (g.y &gt; H + 20) g.gone = true; }
+    for (const p of bits) { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; }
+
+    for (const r of [...rocks]) {
+      r.x += r.vx * dt; r.y += r.vy * dt; r.turn += dt;
+      if (r.x &lt; r.r || r.x &gt; W - r.r) { r.vx = -r.vx; r.x = Math.max(r.r, Math.min(W - r.r, r.x)); }
+      if (r.y &gt; H + r.r) r.y = -r.r;                                                    // comes back at the top
+      const shot = bullets.find(b =&gt; !b.gone &amp;&amp; near(b, r));
+      if (shot) {
+        shot.gone = r.gone = true; score += r.r &gt; 20 ? 10 : 25; burst(r.x, r.y, &#39;#c9a27e&#39;, 14);
+        if (r.r &gt; 20) { addRock(r.x, r.y, 14); addRock(r.x, r.y, 14); }
+        else if (Math.random() &lt; RULES.power) gifts.push({ x: r.x, y: r.y, r: 9 });
+      } else if (ship.safe &lt;= 0 &amp;&amp; near(r, ship, 0.8)) {                                // 0.8: kind to the player
+        ship.lives--; ship.safe = RULES.safe; burst(ship.x, ship.y, &#39;#7bdff2&#39;, 30); if (!calm) shake = 8;
+        if (ship.lives &lt;= 0) { state = &#39;over&#39;; best = Math.max(best, score); console.log(&#39;Score &#39; + score + &#39;, wave &#39; + wave + &#39;, best &#39; + best); }
+      }
+    }
+    const alive = list =&gt; list.filter(x =&gt; !x.gone &amp;&amp; (x.life === undefined || x.life &gt; 0));
+    rocks = alive(rocks); bullets = alive(bullets); gifts = alive(gifts); bits = alive(bits);
+  }
+
+  // ---- Picture ----
+  function dot(o, colour) { pen.fillStyle = colour; pen.beginPath(); pen.arc(o.x, o.y, o.r, 0, 7); pen.fill(); }
+  function words(text, y, size) { pen.fillStyle = &#39;#fff&#39;; pen.font = &#39;600 &#39; + size + &#39;px system-ui&#39;; pen.textAlign = &#39;center&#39;; pen.fillText(text, W / 2, y); }
+  function draw() {
+    pen.clearRect(0, 0, W, H);
+    pen.fillStyle = &#39;#ffffff55&#39;; for (let i = 0; i &lt; 40; i++) pen.fillRect(i * 97 % W, (i * 53 + performance.now() / 40 * (1 + i % 3)) % H, 1.5, 1.5);
+    if (state === &#39;menu&#39;) { words(&#39;ROCK STORM&#39;, 150, 34); words(&#39;Click or press Enter&#39;, 190, 16); return; }
+    pen.save(); pen.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
+    for (const r of rocks) {
+      pen.fillStyle = &#39;#8d7462&#39;; pen.beginPath();
+      for (let i = 0; i &lt; 9; i++) { const a = r.turn + i * 0.698, d = r.r * (i % 2 ? 0.85 : 1.05); pen.lineTo(r.x + Math.cos(a) * d, r.y + Math.sin(a) * d); }
+      pen.fill();
+    }
+    for (const b of bullets) dot(b, &#39;#ffd166&#39;);
+    for (const g of gifts) dot(g, &#39;#06d6a0&#39;);
+    for (const p of bits) { pen.globalAlpha = Math.max(0, p.life / 0.6); pen.fillStyle = p.colour; pen.fillRect(p.x, p.y, 4, 4); } pen.globalAlpha = 1;
+    if (state !== &#39;over&#39; &amp;&amp; (ship.safe &lt;= 0 || Math.floor(ship.safe * 10) % 2)) { pen.fillStyle = &#39;#7bdff2&#39;; pen.beginPath(); pen.moveTo(ship.x, ship.y - 16); pen.lineTo(ship.x + 13, ship.y + 12); pen.lineTo(ship.x - 13, ship.y + 12); pen.fill(); }
+    pen.restore();
+    words(&#39;Score &#39; + score + &#39;    Wave &#39; + wave + &#39;    Lives &#39; + ship.lives, 24, 15);
+    if (state === &#39;pause&#39;) words(&#39;Paused. Click or press P&#39;, H / 2, 20);
+    if (state === &#39;over&#39;) { words(&#39;Game over&#39;, H / 2 - 10, 30); words(&#39;Best &#39; + best + &#39;. Click or press Enter&#39;, H / 2 + 22, 16); }
+  }
+
+  // ---- Loop with a fixed time step ----
+  const STEP = 1 / 120; let last = performance.now(), saved = 0;
+  requestAnimationFrame(function loop(now) {
+    saved += Math.min((now - last) / 1000, 0.1); last = now;
+    while (saved &gt;= STEP) { update(STEP); saved -= STEP; }
+    draw(); requestAnimationFrame(loop);
+  });
+&lt;/<i class="k">script</i>&gt;</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Challenge 1: add a boss in every fifth wave that needs 20 hits. Challenge 2: add sounds with Web Audio, and a switch to turn them off. Challenge 3: watch three people play and change only RULES until each survives for two to three minutes. Master check: build a second small game with a different core loop, and publish it.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (HTML)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Your result appears below. Ctrl + Enter also runs the code.</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Why are the tuning values in RULES?</legend><div class="opts"><button type="button" data-j="0">You can balance the game in one place</button><button type="button" data-j="1">The game runs faster</button><button type="button" data-j="2">JavaScript demands it</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Why does the ship blink after a hit?</legend><div class="opts"><button type="button" data-j="0">A drawing mistake</button><button type="button" data-j="1">It shows a short protection, so that one hit does not take three lives</button><button type="button" data-j="2">It saves power</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What does the while loop at the end do?</legend><div class="opts"><button type="button" data-j="0">It runs physics in equal steps, at any frame rate</button><button type="button" data-j="1">It waits for input</button><button type="button" data-j="2">It loads pictures</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">This is the last lesson on this path for now.</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/game-publish/"><small>Previous</small>Finish it and publish it</a><a class="nx" href="/paths/games/"><small>Finished</small>Back to the roadmap</a></nav></article><aside style="--c:var(--game)"><div class="box"><h3>Game development</h3><ol class="toc"><li class=""><a href="/lessons/game-loop/">The game loop: your first moving thing</a></li><li class=""><a href="/lessons/game-input-collision/">Control and collision: a complete mini game</a></li><li class=""><a href="/lessons/game-physics/">Jumping: gravity and platforms</a></li><li class=""><a href="/lessons/game-design/">Game design: why is it fun?</a></li><li class=""><a href="/lessons/game-feel/">Game feel: juice, particles and sound</a></li><li class=""><a href="/lessons/game-ai/">Enemies that think: states and path finding</a></li><li class=""><a href="/lessons/game-3d/">The maths behind 3D</a></li><li class=""><a href="/lessons/game-engines/">Game engines: Godot, Unity and Unreal</a></li><li class=""><a href="/lessons/game-fixed-timestep/">Fair physics and smooth speed</a></li><li class=""><a href="/lessons/game-multiplayer/">Multiplayer: everyone lives in the past</a></li><li class=""><a href="/lessons/game-publish/">Finish it and publish it</a></li><li class="cur"><a href="/lessons/game-project-space/" aria-current="page">Master project: a complete arcade game</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=12"></script>
+<script src="/js/content/languages.js?v=12"></script>
+<script src="/js/content/lessons-start.js?v=12"></script>
+<script src="/js/content/lessons-html.js?v=12"></script>
+<script src="/js/content/lessons-css.js?v=12"></script>
+<script src="/js/content/lessons-js.js?v=12"></script>
+<script src="/js/content/lessons-python.js?v=12"></script>
+<script src="/js/content/lessons-sql.js?v=12"></script>
+<script src="/js/content/lessons-mobile.js?v=12"></script>
+<script src="/js/content/lessons-ai.js?v=12"></script>
+<script src="/js/content/lessons-web-tools.js?v=12"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=12"></script>
+<script src="/js/content/lessons-ai-tools.js?v=12"></script>
+<script src="/js/content/lessons-systems.js?v=12"></script>
+<script src="/js/content/lessons-cs.js?v=12"></script>
+<script src="/js/content/lessons-net.js?v=12"></script>
+<script src="/js/content/lessons-linux.js?v=12"></script>
+<script src="/js/content/lessons-sec.js?v=12"></script>
+<script src="/js/content/lessons-cloud.js?v=12"></script>
+<script src="/js/content/lessons-devops.js?v=12"></script>
+<script src="/js/content/lessons-db.js?v=12"></script>
+<script src="/js/content/lessons-data.js?v=12"></script>
+<script src="/js/content/lessons-test.js?v=12"></script>
+<script src="/js/content/lessons-ux.js?v=12"></script>
+<script src="/js/content/lessons-game.js?v=12"></script>
+<script src="/js/content/lessons-iot.js?v=12"></script>
+<script src="/js/content/lessons-chain.js?v=12"></script>
+<script src="/js/content/az.js?v=12"></script>
+<script src="/js/core.js?v=12"></script>
+<script src="/js/runner.js?v=12"></script>
+<script src="/js/app.js?v=12"></script>
+</body>
+</html>

@@ -236,5 +236,72 @@ TP.tracks.push(
       { level: 3, short: 'Quality', title: 'Speed, access and hidden bugs', why: 'Correct is not enough: it must be fast, usable for everyone, and strong against strange input.', lessons: ['test-performance', 'test-accessibility', 'test-advanced'] },
       { level: 4, short: 'Master', title: 'A test strategy', why: 'Decide what matters most, and when it is safe to release.', lessons: ['test-project-strategy'] }
     ]
+  },
+  {
+    id: 'design', name: 'UI and UX design', badge: 'UX', color: 'ux', group: 'make', end: 'Product designer',
+    short: 'Design things people love to use, from zero to master',
+    goal: 'Find out what people need, design clear screens, test them with real users, and defend honest design.',
+    forWho: 'Future designers, developers who want better screens, and founders. You do not need to draw. HTML and CSS basics help you to change the examples.',
+    build: ['A clickable wireframe', 'A small design system with dark mode', 'A tested booking screen for your portfolio'],
+    langs: ['html', 'css', 'javascript'],
+    steps: [
+      { level: 1, short: 'People', title: 'Understand people first', why: 'Good design starts with a real need, not with a colour.', lessons: ['ux-basics', 'ux-research'] },
+      { level: 1, short: 'Sketch', title: 'Plan the way', why: 'Grey boxes let you try five ideas in an hour.', lessons: ['ux-wireframes'] },
+      { level: 2, short: 'Look', title: 'Layout, colour and type', why: 'These basics make every screen clear and calm.', lessons: ['ux-layout', 'ux-color-type'] },
+      { level: 2, short: 'Forms', title: 'Forms that help', why: 'This is where people give up, so this is where you can help most.', lessons: ['ux-forms'] },
+      { level: 3, short: 'System', title: 'Design systems and touch', why: 'Keep a large product consistent, on every screen.', lessons: ['ux-design-systems', 'ux-mobile-motion'] },
+      { level: 3, short: 'Test', title: 'Test it, and stay honest', why: 'See with your own eyes what works, and refuse the tricks.', lessons: ['ux-usability-testing', 'ux-honest-design'] },
+      { level: 4, short: 'Master', title: 'A complete design project', why: 'From the need to a tested prototype, told as a portfolio case.', lessons: ['ux-project-booking'] }
+    ]
+  },
+  {
+    id: 'games', name: 'Game development', badge: 'XP', color: 'game', group: 'make', end: 'Game developer',
+    short: 'Build real games that run in your browser, from zero to master',
+    goal: 'Understand the game loop, physics, enemies, 3D and multiplayer, and finish a complete game.',
+    forWho: 'Everyone who has ever wanted to make a game. Do JavaScript basics first. The lessons need no game engine.',
+    build: ['A star-catching game', 'A platform game with your own levels', 'A complete arcade game with waves and power-ups'],
+    langs: ['javascript', 'html', 'python'],
+    steps: [
+      { level: 1, short: 'Move', title: 'Your first game', why: 'After two lessons, you have something to play.', lessons: ['game-loop', 'game-input-collision'] },
+      { level: 2, short: 'Jump', title: 'Physics and platforms', why: 'Gravity is two lines of code. Good feeling takes a few more.', lessons: ['game-physics'] },
+      { level: 2, short: 'Fun', title: 'Make it fun', why: 'Rules and reactions decide if people want to play again.', lessons: ['game-design', 'game-feel'] },
+      { level: 3, short: 'Enemies', title: 'Enemies and 3D', why: 'Give your world opponents, and depth.', lessons: ['game-ai', 'game-3d'] },
+      { level: 3, short: 'Engine', title: 'Engines and speed', why: 'Use the tools of the professionals, and keep the game fair and smooth.', lessons: ['game-engines', 'game-fixed-timestep'] },
+      { level: 3, short: 'Online', title: 'Together, and out into the world', why: 'Play over the network, and bring a game to its players.', lessons: ['game-multiplayer', 'game-publish'] },
+      { level: 4, short: 'Master', title: 'A complete arcade game', why: 'All parts of the path in one finished game.', lessons: ['game-project-space'] }
+    ]
+  },
+  {
+    id: 'iot', name: 'IoT and electronics', badge: 'IoT', color: 'iot', group: 'make', end: 'IoT engineer',
+    short: 'Connect sensors and machines to the internet, from zero to master',
+    goal: 'Understand circuits, program small chips, send data safely, and run thousands of devices.',
+    forWho: 'Curious people who like to build things. You need no hardware: everything is simulated here, and free simulators do the rest. Python basics help.',
+    build: ['A blinking light and a sensor with a filter', 'Your own small message broker', 'A smart greenhouse that survives faults'],
+    langs: ['python', 'cpp'],
+    steps: [
+      { level: 1, short: 'Power', title: 'Electricity and your first chip', why: 'A little theory, and then the light blinks.', lessons: ['iot-electricity', 'iot-first-circuit'] },
+      { level: 2, short: 'Sense', title: 'Sensors and quick reactions', why: 'Measure reliably, and never miss a button press.', lessons: ['iot-sensors', 'iot-responsive-code'] },
+      { level: 2, short: 'Connect', title: 'Wires and networks', why: 'Let chips talk to each other, and to the world.', lessons: ['iot-buses', 'iot-mqtt'] },
+      { level: 3, short: 'Control', title: 'Control and power', why: 'Keep things steady, and make a battery last for years.', lessons: ['iot-control', 'iot-power-radio'] },
+      { level: 3, short: 'Fleet', title: 'Safe, and in large numbers', why: 'Protect devices, update them, and look after thousands.', lessons: ['iot-security', 'iot-fleet'] },
+      { level: 4, short: 'Master', title: 'A smart greenhouse', why: 'Sensors, control and safety, tested against a simulated world.', lessons: ['iot-project-greenhouse'] }
+    ]
+  },
+  {
+    id: 'blockchain', name: 'Blockchain', badge: '#', color: 'chain', group: 'make', end: 'Blockchain developer',
+    short: 'Understand how it works and where it fails, from zero to master',
+    goal: 'Build the main parts of a blockchain yourself, write safer contracts, and judge honestly when the technology makes sense.',
+    forWho: 'Developers and curious people who want facts instead of promises. Do Python basics and the cryptography lesson first. This is not investment advice.',
+    build: ['A tiny blockchain with mining', 'An escrow contract, tested against misuse', 'A certificate system that anyone can check'],
+    langs: ['python'],
+    steps: [
+      { level: 1, short: 'Chain', title: 'What it is, and when you need it', why: 'See through the noise with 25 lines of code.', lessons: ['chain-basics'] },
+      { level: 1, short: 'Keys', title: 'Keys and wallets', why: 'Learn what a signature is, and how to avoid the common scams.', lessons: ['chain-keys-wallets'] },
+      { level: 2, short: 'Money', title: 'Transactions and agreement', why: 'How strangers agree on one list without a boss.', lessons: ['chain-transactions', 'chain-consensus'] },
+      { level: 2, short: 'Proof', title: 'Merkle trees', why: 'A small, clever idea that is useful far beyond blockchains.', lessons: ['chain-merkle'] },
+      { level: 3, short: 'Contracts', title: 'Smart contracts and tokens', why: 'Programs that hold money need special care.', lessons: ['chain-smart-contracts', 'chain-tokens'] },
+      { level: 3, short: 'Risk', title: 'Security and finance', why: 'Learn from famous attacks, and understand the risks behind the returns.', lessons: ['chain-security', 'chain-defi', 'chain-scaling-privacy'] },
+      { level: 4, short: 'Master', title: 'Certificates that nobody can fake', why: 'Design a complete system, and decide what does not belong on a chain.', lessons: ['chain-project-certificates'] }
+    ]
   }
 );

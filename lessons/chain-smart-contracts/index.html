@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart contracts · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="A program that nobody can stop or bend. Write an escrow that protects buyer and seller.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/chain-smart-contracts/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Smart contracts · TechPath">
+<meta property="og:description" content="A program that nobody can stop or bend. Write an escrow that protects buyer and seller.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/chain-smart-contracts/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=12">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--chain)"><div class="wrap"><p class="crumb"><a href="/paths/blockchain/">Blockchain</a> / Step 5: Smart contracts and tokens</p><h1>Smart contracts</h1><p class="lede">A program that nobody can stop or bend. Write an escrow that protects buyer and seller.</p><p class="meta">16 min · Lesson 6 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--chain)"><section><h2>The idea</h2><p>A <b>smart contract</b> is a program on a blockchain. All nodes run it and must get the same result. It has its own storage and can hold money. The best-known language is <b>Solidity</b> on Ethereum.</p>
+<p>Important differences from normal programs:</p>
+<ul><li><b>It cannot simply be changed</b>. A mistake stays, and may be expensive.</li><li><b>Everything is public</b>, including variables that are called "private".</li><li><b>Every step costs gas</b>. If it runs out, all changes are undone.</li><li><b>It does not know the outside world</b>. Prices or weather must be brought in by an <b>oracle</b>.</li><li><b>Errors undo everything</b>: with <code>require</code>, the whole transaction is taken back.</li></ul>
+<p>"Smart contract" is a technical name. Whether it is also a legal contract depends on the law of your country.</p></section><section class="analogy"><h2>Real-life example: A vending machine</h2><p>Coin in, button pressed, drink out. No seller, no discussion, the same rules for everyone. But if it was built wrongly and gives out two drinks for each coin, it does that for everyone until it is empty.</p></section><section><h2>Remember</h2><ul class="keys"><li>Keep contracts small. Less code, fewer mistakes.</li><li>Think of each function: who may call it, when, and with which values?</li><li>Write tests for forbidden actions, too.</li><li>Practise in the browser with <a href="https://remix.ethereum.org/" target="_blank" rel="noopener">Remix</a>, using its built-in test network. No real money is needed.</li><li>Learn more: <a href="https://docs.soliditylang.org/en/latest/" target="_blank" rel="noopener">Solidity documentation</a> and the game <a href="https://cryptozombies.io/" target="_blank" rel="noopener">CryptoZombies</a>.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>An escrow as a model</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">class</i> Refused(Exception):
+    <i class="k">pass</i>
+<i class="k">def</i> require(condition, message):
+    <i class="k">if</i> <i class="k">not</i> condition:
+        <i class="k">raise</i> Refused(message)
+
+<i class="k">class</i> Escrow:
+    <i class="s">&quot;&quot;</i><i class="s">&quot;Holds the money until the buyer confirms, or gives it back after a deadline.&quot;</i><i class="s">&quot;&quot;</i>
+    <i class="k">def</i> __init__(self, chain, seller, price, days):
+        self.chain, self.seller, self.price, self.days = chain, seller, price, days
+        self.buyer, self.state, self.paid_on = <i class="k">None</i>, <i class="s">&quot;open&quot;</i>, <i class="k">None</i>
+    <i class="k">def</i> pay(self, sender, value):
+        require(self.state == <i class="s">&quot;open&quot;</i>, <i class="s">&quot;already paid&quot;</i>)
+        require(value == self.price, f<i class="s">&quot;please pay exactly {self.price}&quot;</i>)
+        self.buyer, self.state, self.paid_on = sender, <i class="s">&quot;paid&quot;</i>, self.chain.day
+    <i class="k">def</i> confirm(self, sender, value):
+        require(self.state == <i class="s">&quot;paid&quot;</i>, <i class="s">&quot;nothing to confirm&quot;</i>)
+        require(sender == self.buyer, <i class="s">&quot;only the buyer may confirm&quot;</i>)
+        self.state = <i class="s">&quot;done&quot;</i>
+        self.chain.send(self, self.seller, self.price)
+    <i class="k">def</i> refund(self, sender, value):
+        require(self.state == <i class="s">&quot;paid&quot;</i>, <i class="s">&quot;nothing to refund&quot;</i>)
+        require(sender == self.buyer, <i class="s">&quot;only the buyer&quot;</i>)
+        require(self.chain.day &gt;= self.paid_on + self.days, <i class="s">&quot;the seller still has time&quot;</i>)
+        self.state = <i class="s">&quot;refunded&quot;</i>
+        self.chain.send(self, self.buyer, self.price)
+
+<i class="k">class</i> Chain:
+    <i class="k">def</i> __init__(self, balances):
+        self.balance, self.day = dict(balances), <i class="n">0</i>
+    <i class="k">def</i> send(self, sender, receiver, amount):
+        require(self.balance.get(sender, <i class="n">0</i>) &gt;= amount, <i class="s">&quot;not enough money&quot;</i>)
+        self.balance[sender] -= amount
+        self.balance[receiver] = self.balance.get(receiver, <i class="n">0</i>) + amount
+    <i class="k">def</i> call(self, sender, contract, function, value=<i class="n">0</i>):
+        before, state = dict(self.balance), dict(vars(contract))
+        <i class="k">try</i>:
+            self.send(sender, contract, value)
+            getattr(contract, function)(sender, value)
+            result = <i class="s">&quot;ok&quot;</i>
+        <i class="k">except</i> Refused <i class="k">as</i> error:                                  <i class="c"># undo everything</i>
+            self.balance = before
+            vars(contract).update(state)
+            result = f<i class="s">&quot;refused: {error}&quot;</i>
+        <i class="k">print</i>(f<i class="s">&quot;  day {self.day}: {sender} {function}({value or &#39;&#39;}) -&gt; {result}&quot;</i>)
+
+chain = Chain({<i class="s">&quot;Anu&quot;</i>: <i class="n">100</i>, <i class="s">&quot;Ben&quot;</i>: <i class="n">0</i>})
+<i class="k">print</i>(<i class="s">&quot;A good deal&quot;</i>)
+deal = Escrow(chain, seller=<i class="s">&quot;Ben&quot;</i>, price=<i class="n">40</i>, days=<i class="n">7</i>)
+chain.call(<i class="s">&quot;Anu&quot;</i>, deal, <i class="s">&quot;pay&quot;</i>, <i class="n">30</i>)
+chain.call(<i class="s">&quot;Anu&quot;</i>, deal, <i class="s">&quot;pay&quot;</i>, <i class="n">40</i>)
+chain.call(<i class="s">&quot;Ben&quot;</i>, deal, <i class="s">&quot;confirm&quot;</i>)
+chain.call(<i class="s">&quot;Anu&quot;</i>, deal, <i class="s">&quot;confirm&quot;</i>)
+<i class="k">print</i>(<i class="s">&quot;  Anu&quot;</i>, chain.balance[<i class="s">&quot;Anu&quot;</i>], <i class="s">&quot;Ben&quot;</i>, chain.balance[<i class="s">&quot;Ben&quot;</i>])
+
+<i class="k">print</i>(<i class="s">&quot;The seller never delivers&quot;</i>)
+deal = Escrow(chain, seller=<i class="s">&quot;Ben&quot;</i>, price=<i class="n">40</i>, days=<i class="n">7</i>)
+chain.call(<i class="s">&quot;Anu&quot;</i>, deal, <i class="s">&quot;pay&quot;</i>, <i class="n">40</i>)
+chain.call(<i class="s">&quot;Anu&quot;</i>, deal, <i class="s">&quot;refund&quot;</i>)
+chain.day = <i class="n">7</i>
+chain.call(<i class="s">&quot;Anu&quot;</i>, deal, <i class="s">&quot;refund&quot;</i>)
+<i class="k">print</i>(<i class="s">&quot;  Anu&quot;</i>, chain.balance[<i class="s">&quot;Anu&quot;</i>], <i class="s">&quot;Ben&quot;</i>, chain.balance[<i class="s">&quot;Ben&quot;</i>])</code></pre></div><div class="out"><span>Output</span><pre><code>A good deal
+  day 0: Anu pay(30) -&gt; refused: please pay exactly 40
+  day 0: Anu pay(40) -&gt; ok
+  day 0: Ben confirm() -&gt; refused: only the buyer may confirm
+  day 0: Anu confirm() -&gt; ok
+  Anu 60 Ben 40
+The seller never delivers
+  day 0: Anu pay(40) -&gt; ok
+  day 0: Anu refund() -&gt; refused: the seller still has time
+  day 7: Anu refund() -&gt; ok
+  Anu 60 Ben 40</code></pre></div><div class="code"><div class="codebar"><span>Escrow.sol: the same idea in Solidity (for practice, not audited)</span><button class="copy" type="button">Copy</button></div><pre><code><i class="c">// SPDX-License-Identifier: MIT</i>
+pragma solidity ^<i class="n">0.8</i>.<i class="n">20</i>;
+
+contract Escrow {
+    enum State { Open, Paid, Done, Refunded }
+    address payable public seller;
+    address payable public buyer;
+    uint256 public price;
+    uint256 public deadline;
+    State public state;
+
+    <i class="k">constructor</i>(address payable _seller, uint256 _price) {
+        seller = _seller;
+        price = _price;
+    }
+
+    <i class="k">function</i> pay() external payable {
+        require(state == State.Open, <i class="s">&quot;already paid&quot;</i>);
+        require(msg.value == price, <i class="s">&quot;wrong amount&quot;</i>);
+        buyer = payable(msg.sender);
+        deadline = block.timestamp + <i class="n">7</i> days;
+        state = State.Paid;
+    }
+
+    <i class="k">function</i> confirm() external {
+        require(state == State.Paid &amp;&amp; msg.sender == buyer, <i class="s">&quot;not allowed&quot;</i>);
+        state = State.Done;                                  <i class="c">// first the state, then the money</i>
+        (bool ok, ) = seller.call{value: price}(<i class="s">&quot;&quot;</i>);
+        require(ok, <i class="s">&quot;payment failed&quot;</i>);
+    }
+
+    <i class="k">function</i> refund() external {
+        require(state == State.Paid &amp;&amp; msg.sender == buyer, <i class="s">&quot;not allowed&quot;</i>);
+        require(block.timestamp &gt;= deadline, <i class="s">&quot;too early&quot;</i>);
+        state = State.Refunded;
+        (bool ok, ) = buyer.call{value: price}(<i class="s">&quot;&quot;</i>);
+        require(ok, <i class="s">&quot;payment failed&quot;</i>);
+    }
+}</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">There is a gap: Ben delivers, but Anu never confirms and takes the money back after 7 days. Add a neutral judge who may decide in a dispute. What new risk does this bring?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What happens if a require fails?</legend><div class="opts"><button type="button" data-j="0">The program continues</button><button type="button" data-j="1">All changes of the transaction are undone</button><button type="button" data-j="2">The chain stops</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. May you store a secret in a &quot;private&quot; variable?</legend><div class="opts"><button type="button" data-j="0">Yes</button><button type="button" data-j="1">No, everyone can read the storage of a chain</button><button type="button" data-j="2">Only at night</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. How does a contract learn the current weather?</legend><div class="opts"><button type="button" data-j="0">It looks out of the window</button><button type="button" data-j="1">Through an oracle that brings in the data</button><button type="button" data-j="2">It downloads a website</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Tokens, NFTs and stablecoins</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/chain-merkle/"><small>Previous</small>Merkle trees: proof without the whole list</a><a class="nx" href="/lessons/chain-tokens/"><small>Next</small>Tokens, NFTs and stablecoins</a></nav></article><aside style="--c:var(--chain)"><div class="box"><h3>Blockchain</h3><ol class="toc"><li class=""><a href="/lessons/chain-basics/">What a blockchain is, and when you do not need one</a></li><li class=""><a href="/lessons/chain-keys-wallets/">Keys, signatures and wallets</a></li><li class=""><a href="/lessons/chain-transactions/">Transactions, fees and double spending</a></li><li class=""><a href="/lessons/chain-consensus/">Consensus: mining and staking</a></li><li class=""><a href="/lessons/chain-merkle/">Merkle trees: proof without the whole list</a></li><li class="cur"><a href="/lessons/chain-smart-contracts/" aria-current="page">Smart contracts</a></li><li class=""><a href="/lessons/chain-tokens/">Tokens, NFTs and stablecoins</a></li><li class=""><a href="/lessons/chain-security/">Contract security: learn from famous attacks</a></li><li class=""><a href="/lessons/chain-defi/">DeFi: exchanges and loans as programs</a></li><li class=""><a href="/lessons/chain-scaling-privacy/">Scaling and zero-knowledge proofs</a></li><li class=""><a href="/lessons/chain-project-certificates/">Master project: certificates that nobody can fake</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=12"></script>
+<script src="/js/content/languages.js?v=12"></script>
+<script src="/js/content/lessons-start.js?v=12"></script>
+<script src="/js/content/lessons-html.js?v=12"></script>
+<script src="/js/content/lessons-css.js?v=12"></script>
+<script src="/js/content/lessons-js.js?v=12"></script>
+<script src="/js/content/lessons-python.js?v=12"></script>
+<script src="/js/content/lessons-sql.js?v=12"></script>
+<script src="/js/content/lessons-mobile.js?v=12"></script>
+<script src="/js/content/lessons-ai.js?v=12"></script>
+<script src="/js/content/lessons-web-tools.js?v=12"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=12"></script>
+<script src="/js/content/lessons-ai-tools.js?v=12"></script>
+<script src="/js/content/lessons-systems.js?v=12"></script>
+<script src="/js/content/lessons-cs.js?v=12"></script>
+<script src="/js/content/lessons-net.js?v=12"></script>
+<script src="/js/content/lessons-linux.js?v=12"></script>
+<script src="/js/content/lessons-sec.js?v=12"></script>
+<script src="/js/content/lessons-cloud.js?v=12"></script>
+<script src="/js/content/lessons-devops.js?v=12"></script>
+<script src="/js/content/lessons-db.js?v=12"></script>
+<script src="/js/content/lessons-data.js?v=12"></script>
+<script src="/js/content/lessons-test.js?v=12"></script>
+<script src="/js/content/lessons-ux.js?v=12"></script>
+<script src="/js/content/lessons-game.js?v=12"></script>
+<script src="/js/content/lessons-iot.js?v=12"></script>
+<script src="/js/content/lessons-chain.js?v=12"></script>
+<script src="/js/content/az.js?v=12"></script>
+<script src="/js/core.js?v=12"></script>
+<script src="/js/runner.js?v=12"></script>
+<script src="/js/app.js?v=12"></script>
+</body>
+</html>

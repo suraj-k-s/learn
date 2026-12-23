@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=11">
+<link rel="stylesheet" href="/css/style.css?v=12">
 </head>
 <body>
 <header class="top">
@@ -79,36 +79,40 @@ Day 20:  700 failed,  -7% of the budget left -&gt; stop releases, fix stability
 Last hour 5 of 4,000 failed, burn rate 1.2 -&gt; no alarm
 Last hour 80 of 4,000 failed, burn rate 20.0 -&gt; WAKE SOMEONE</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Your boss wants 99.99%. How large is the error budget now, and on which day is it used up? Write one sentence that explains to your boss what this goal would cost.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. The average is 200 ms, but some users wait 3 seconds. Which number shows it?</legend><div class="opts"><button type="button" data-j="0">The average</button><button type="button" data-j="1">p99</button><button type="button" data-j="2">The total</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. The error budget is used up. What now?</legend><div class="opts"><button type="button" data-j="0">Release faster</button><button type="button" data-j="1">Stop new features for a while and improve stability</button><button type="button" data-j="2">Hide the numbers</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Which alert is worth waking someone for?</legend><div class="opts"><button type="button" data-j="0">Processor at 70%</button><button type="button" data-j="1">10% of payments are failing</button><button type="button" data-j="2">A log file has grown</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: DevSecOps: secrets and the supply chain</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/devops-release-strategies/"><small>Previous</small>Releasing without fear</a><a class="nx" href="/lessons/devops-security/"><small>Next</small>DevSecOps: secrets and the supply chain</a></nav></article><aside style="--c:var(--ops)"><div class="box"><h3>DevOps</h3><ol class="toc"><li class=""><a href="/lessons/devops-basics/">What DevOps really means</a></li><li class=""><a href="/lessons/devops-git-teamwork/">Git for teams: branches, reviews and conflicts</a></li><li class=""><a href="/lessons/devops-containers/">Containers and Docker</a></li><li class=""><a href="/lessons/devops-compose/">Many containers together: Docker Compose</a></li><li class=""><a href="/lessons/devops-ci-cd/">CI/CD: test and publish automatically</a></li><li class=""><a href="/lessons/devops-iac/">Infrastructure as code: Terraform and Ansible</a></li><li class=""><a href="/lessons/devops-kubernetes/">Kubernetes: a manager for containers</a></li><li class=""><a href="/lessons/devops-release-strategies/">Releasing without fear</a></li><li class="cur"><a href="/lessons/devops-monitoring/" aria-current="page">Monitoring, SLOs and error budgets</a></li><li class=""><a href="/lessons/devops-security/">DevSecOps: secrets and the supply chain</a></li><li class=""><a href="/lessons/devops-project-pipeline/">Master project: a complete delivery pipeline</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
-  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, DevOps, databases and testing. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
-  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=11"></script>
-<script src="/js/content/languages.js?v=11"></script>
-<script src="/js/content/lessons-start.js?v=11"></script>
-<script src="/js/content/lessons-html.js?v=11"></script>
-<script src="/js/content/lessons-css.js?v=11"></script>
-<script src="/js/content/lessons-js.js?v=11"></script>
-<script src="/js/content/lessons-python.js?v=11"></script>
-<script src="/js/content/lessons-sql.js?v=11"></script>
-<script src="/js/content/lessons-mobile.js?v=11"></script>
-<script src="/js/content/lessons-ai.js?v=11"></script>
-<script src="/js/content/lessons-web-tools.js?v=11"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=11"></script>
-<script src="/js/content/lessons-ai-tools.js?v=11"></script>
-<script src="/js/content/lessons-systems.js?v=11"></script>
-<script src="/js/content/lessons-cs.js?v=11"></script>
-<script src="/js/content/lessons-net.js?v=11"></script>
-<script src="/js/content/lessons-linux.js?v=11"></script>
-<script src="/js/content/lessons-sec.js?v=11"></script>
-<script src="/js/content/lessons-cloud.js?v=11"></script>
-<script src="/js/content/lessons-devops.js?v=11"></script>
-<script src="/js/content/lessons-db.js?v=11"></script>
-<script src="/js/content/lessons-data.js?v=11"></script>
-<script src="/js/content/lessons-test.js?v=11"></script>
-<script src="/js/content/az.js?v=11"></script>
-<script src="/js/core.js?v=11"></script>
-<script src="/js/runner.js?v=11"></script>
-<script src="/js/app.js?v=11"></script>
+<script src="/js/content/tracks.js?v=12"></script>
+<script src="/js/content/languages.js?v=12"></script>
+<script src="/js/content/lessons-start.js?v=12"></script>
+<script src="/js/content/lessons-html.js?v=12"></script>
+<script src="/js/content/lessons-css.js?v=12"></script>
+<script src="/js/content/lessons-js.js?v=12"></script>
+<script src="/js/content/lessons-python.js?v=12"></script>
+<script src="/js/content/lessons-sql.js?v=12"></script>
+<script src="/js/content/lessons-mobile.js?v=12"></script>
+<script src="/js/content/lessons-ai.js?v=12"></script>
+<script src="/js/content/lessons-web-tools.js?v=12"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=12"></script>
+<script src="/js/content/lessons-ai-tools.js?v=12"></script>
+<script src="/js/content/lessons-systems.js?v=12"></script>
+<script src="/js/content/lessons-cs.js?v=12"></script>
+<script src="/js/content/lessons-net.js?v=12"></script>
+<script src="/js/content/lessons-linux.js?v=12"></script>
+<script src="/js/content/lessons-sec.js?v=12"></script>
+<script src="/js/content/lessons-cloud.js?v=12"></script>
+<script src="/js/content/lessons-devops.js?v=12"></script>
+<script src="/js/content/lessons-db.js?v=12"></script>
+<script src="/js/content/lessons-data.js?v=12"></script>
+<script src="/js/content/lessons-test.js?v=12"></script>
+<script src="/js/content/lessons-ux.js?v=12"></script>
+<script src="/js/content/lessons-game.js?v=12"></script>
+<script src="/js/content/lessons-iot.js?v=12"></script>
+<script src="/js/content/lessons-chain.js?v=12"></script>
+<script src="/js/content/az.js?v=12"></script>
+<script src="/js/core.js?v=12"></script>
+<script src="/js/runner.js?v=12"></script>
+<script src="/js/app.js?v=12"></script>
 </body>
 </html>

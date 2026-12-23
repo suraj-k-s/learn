@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layout: guide the eye · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Size, space and alignment tell people what matters, before they read a single word.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/ux-layout/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Layout: guide the eye · TechPath">
+<meta property="og:description" content="Size, space and alignment tell people what matters, before they read a single word.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/ux-layout/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=12">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--ux)"><div class="wrap"><p class="crumb"><a href="/paths/design/">UI and UX design</a> / Step 3: Layout, colour and type</p><h1>Layout: guide the eye</h1><p class="lede">Size, space and alignment tell people what matters, before they read a single word.</p><p class="meta">14 min · Lesson 4 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--ux)"><section><h2>The idea</h2><p>People do not read screens. They <b>scan</b> them. <b>Visual hierarchy</b> decides what they see first.</p>
+<p>Four tools do most of the work:</p>
+<ul><li><b>Size and weight</b>: the important thing is bigger or bolder.</li>
+<li><b>Proximity</b>: things that belong together stand close together. This is the strongest tool of all.</li>
+<li><b>Alignment</b>: use few invisible lines, and put everything on them.</li>
+<li><b>White space</b>: empty space is not wasted. It makes things clear.</li></ul>
+<p>Use a <b>spacing scale</b>, such as 4, 8, 16, 24, 32, 48 pixels, instead of random numbers. The result looks calm at once.</p>
+<p>A simple check: squint, or step back three metres. What do you still see? That is your real hierarchy.</p></section><section class="analogy"><h2>Real-life example: A newspaper</h2><p>A huge headline, a smaller subtitle, then small text in neat columns. You know within a second which story is the main one, even in a language that you cannot read.</p></section><section><h2>Remember</h2><ul class="keys"><li>A label must stand closer to its own field than to the one above it.</li><li>If everything is bold, nothing is bold.</li><li>Left-aligned text is easier to read than centred text.</li><li>Remove lines and boxes. Space often does the job better.</li><li>Keep lines of text at about 45 to 75 letters.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>The same words, with and without hierarchy</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;<i class="k">style</i>&gt;
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 16px; color: #1d2433; background: #fff }
+  .flat { border: 1px solid #ccc; padding: 7px; text-align: center }
+  .flat div { margin: 9px 0 }
+
+  .clear { max-width: 340px; padding: 24px; border: 1px solid #dfe3ea; border-radius: 12px }
+  .clear .kind  { font-size: 14px; color: #5b6475 }
+  .clear .title { font-size: 26px; font-weight: 700; line-height: 1.2; margin: 4px 0 16px }
+  .clear .row   { display: flex; gap: 32px; margin-bottom: 24px }
+  .clear .label { font-size: 14px; color: #5b6475 }
+  .clear .value { font-weight: 600 }
+  .clear button { font: inherit; font-weight: 600; background: #0b7a53; color: #fff; border: 0; border-radius: 8px; padding: 12px 24px }
+&lt;/<i class="k">style</i>&gt;
+
+&lt;<i class="k">p</i>&gt;Flat&lt;/<i class="k">p</i>&gt;
+&lt;<i class="k">div</i> <i class="a">class</i>=<i class="s">&quot;flat&quot;</i>&gt;
+  &lt;<i class="k">div</i>&gt;Workshop&lt;/<i class="k">div</i>&gt;&lt;<i class="k">div</i>&gt;Bake your first bread&lt;/<i class="k">div</i>&gt;&lt;<i class="k">div</i>&gt;Date&lt;/<i class="k">div</i>&gt;&lt;<i class="k">div</i>&gt;Sat 12 June&lt;/<i class="k">div</i>&gt;
+  &lt;<i class="k">div</i>&gt;Price&lt;/<i class="k">div</i>&gt;&lt;<i class="k">div</i>&gt;₹450&lt;/<i class="k">div</i>&gt;&lt;<i class="k">button</i>&gt;Book a place&lt;/<i class="k">button</i>&gt;
+&lt;/<i class="k">div</i>&gt;
+
+&lt;<i class="k">p</i>&gt;Clear&lt;/<i class="k">p</i>&gt;
+&lt;<i class="k">div</i> <i class="a">class</i>=<i class="s">&quot;clear&quot;</i>&gt;
+  &lt;<i class="k">div</i> <i class="a">class</i>=<i class="s">&quot;kind&quot;</i>&gt;Workshop&lt;/<i class="k">div</i>&gt;
+  &lt;<i class="k">div</i> <i class="a">class</i>=<i class="s">&quot;title&quot;</i>&gt;Bake your first bread&lt;/<i class="k">div</i>&gt;
+  &lt;<i class="k">div</i> <i class="a">class</i>=<i class="s">&quot;row&quot;</i>&gt;
+    &lt;<i class="k">div</i>&gt;&lt;<i class="k">div</i> <i class="a">class</i>=<i class="s">&quot;label&quot;</i>&gt;Date&lt;/<i class="k">div</i>&gt;&lt;<i class="k">div</i> <i class="a">class</i>=<i class="s">&quot;value&quot;</i>&gt;Sat 12 June&lt;/<i class="k">div</i>&gt;&lt;/<i class="k">div</i>&gt;
+    &lt;<i class="k">div</i>&gt;&lt;<i class="k">div</i> <i class="a">class</i>=<i class="s">&quot;label&quot;</i>&gt;Price&lt;/<i class="k">div</i>&gt;&lt;<i class="k">div</i> <i class="a">class</i>=<i class="s">&quot;value&quot;</i>&gt;₹450&lt;/<i class="k">div</i>&gt;&lt;/<i class="k">div</i>&gt;
+  &lt;/<i class="k">div</i>&gt;
+  &lt;<i class="k">button</i>&gt;Book a place&lt;/<i class="k">button</i>&gt;
+&lt;/<i class="k">div</i>&gt;</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Add &quot;Only 3 places left&quot; to the clear card. Where does it help, and how strong should it be? Try it in two places and squint at both.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (HTML)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Your result appears below. Ctrl + Enter also runs the code.</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. How do you show that two things belong together?</legend><div class="opts"><button type="button" data-j="0">Put them close together</button><button type="button" data-j="1">Make both red</button><button type="button" data-j="2">Draw an arrow</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Why use a spacing scale?</legend><div class="opts"><button type="button" data-j="0">Browsers demand it</button><button type="button" data-j="1">Repeated distances look calm and save decisions</button><button type="button" data-j="2">It loads faster</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Everything on the page is bold. What happens?</legend><div class="opts"><button type="button" data-j="0">Everything is important</button><button type="button" data-j="1">Nothing stands out</button><button type="button" data-j="2">It is easier to read</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Colour and typography</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/ux-wireframes/"><small>Previous</small>User flows and wireframes</a><a class="nx" href="/lessons/ux-color-type/"><small>Next</small>Colour and typography</a></nav></article><aside style="--c:var(--ux)"><div class="box"><h3>UI and UX design</h3><ol class="toc"><li class=""><a href="/lessons/ux-basics/">What UX and UI design really mean</a></li><li class=""><a href="/lessons/ux-research/">User research: find out what people need</a></li><li class=""><a href="/lessons/ux-wireframes/">User flows and wireframes</a></li><li class="cur"><a href="/lessons/ux-layout/" aria-current="page">Layout: guide the eye</a></li><li class=""><a href="/lessons/ux-color-type/">Colour and typography</a></li><li class=""><a href="/lessons/ux-forms/">Forms and messages that help</a></li><li class=""><a href="/lessons/ux-design-systems/">Components, states and design systems</a></li><li class=""><a href="/lessons/ux-mobile-motion/">Touch, screens and motion</a></li><li class=""><a href="/lessons/ux-usability-testing/">Usability testing</a></li><li class=""><a href="/lessons/ux-honest-design/">Honest design: no dark patterns</a></li><li class=""><a href="/lessons/ux-project-booking/">Master project: design, build and test a booking screen</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=12"></script>
+<script src="/js/content/languages.js?v=12"></script>
+<script src="/js/content/lessons-start.js?v=12"></script>
+<script src="/js/content/lessons-html.js?v=12"></script>
+<script src="/js/content/lessons-css.js?v=12"></script>
+<script src="/js/content/lessons-js.js?v=12"></script>
+<script src="/js/content/lessons-python.js?v=12"></script>
+<script src="/js/content/lessons-sql.js?v=12"></script>
+<script src="/js/content/lessons-mobile.js?v=12"></script>
+<script src="/js/content/lessons-ai.js?v=12"></script>
+<script src="/js/content/lessons-web-tools.js?v=12"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=12"></script>
+<script src="/js/content/lessons-ai-tools.js?v=12"></script>
+<script src="/js/content/lessons-systems.js?v=12"></script>
+<script src="/js/content/lessons-cs.js?v=12"></script>
+<script src="/js/content/lessons-net.js?v=12"></script>
+<script src="/js/content/lessons-linux.js?v=12"></script>
+<script src="/js/content/lessons-sec.js?v=12"></script>
+<script src="/js/content/lessons-cloud.js?v=12"></script>
+<script src="/js/content/lessons-devops.js?v=12"></script>
+<script src="/js/content/lessons-db.js?v=12"></script>
+<script src="/js/content/lessons-data.js?v=12"></script>
+<script src="/js/content/lessons-test.js?v=12"></script>
+<script src="/js/content/lessons-ux.js?v=12"></script>
+<script src="/js/content/lessons-game.js?v=12"></script>
+<script src="/js/content/lessons-iot.js?v=12"></script>
+<script src="/js/content/lessons-chain.js?v=12"></script>
+<script src="/js/content/az.js?v=12"></script>
+<script src="/js/core.js?v=12"></script>
+<script src="/js/runner.js?v=12"></script>
+<script src="/js/app.js?v=12"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scaling and zero-knowledge proofs · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Do the work outside and prove it inside. And prove that you know a secret without telling it.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/chain-scaling-privacy/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Scaling and zero-knowledge proofs · TechPath">
+<meta property="og:description" content="Do the work outside and prove it inside. And prove that you know a secret without telling it.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/chain-scaling-privacy/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=12">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--chain)"><div class="wrap"><p class="crumb"><a href="/paths/blockchain/">Blockchain</a> / Step 6: Security and finance</p><h1>Scaling and zero-knowledge proofs</h1><p class="lede">Do the work outside and prove it inside. And prove that you know a secret without telling it.</p><p class="meta">17 min · Lesson 10 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--chain)"><section><h2>The idea</h2><p>If every node checks everything, the network is as slow as a single computer. Bitcoin manages about 7 transactions a second. More speed usually costs security or independence. This is called the <b>blockchain trilemma</b>.</p>
+<p>The common solution is a <b>second layer</b>:</p>
+<ul><li><b>Payment channel</b> (such as Lightning): two people settle a thousand times between themselves. Only the beginning and the end go on the chain.</li>
+<li><b>Rollup</b>: calculates thousands of transactions outside, and writes a compact summary on the chain. An <b>optimistic</b> rollup is considered correct until someone proves a mistake in time. A <b>ZK rollup</b> delivers a mathematical proof at once.</li></ul>
+<p>A <b>zero-knowledge proof</b> shows that something is true, <b>without revealing why</b>. For example: "I am over 18", without showing the date of birth. Our example proves knowledge of a secret number with the method of Schnorr.</p></section><section class="analogy"><h2>Real-life example: Where is Wally?</h2><p>You have found Wally in a huge picture. To prove it, you cover everything with a large cardboard sheet that has one small hole, exactly over Wally. The other person sees him, but does not learn where in the picture he is.</p></section><section><h2>Remember</h2><ul class="keys"><li>Transactions on a public chain are visible to all for ever. An address is not a name, but it can often be linked to one.</li><li>Bridges between chains have been the target of some of the largest thefts.</li><li>A rollup is only as open as its operator. Read who may stop it or change it.</li><li>Zero-knowledge proofs are useful without blockchains too, for example for digital IDs.</li><li>Read further in the <a href="https://ethereum.org/en/developers/docs/" target="_blank" rel="noopener">Ethereum documentation</a>.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>A payment channel, a rollup and a real zero-knowledge proof</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> hashlib, json, random
+
+<i class="c"># 1. Payment channel: a thousand coffees, two entries on the chain</i>
+anu, cafe, on_chain = <i class="n">5000</i>, <i class="n">0</i>, <i class="n">1</i>                           <i class="c"># the opening</i>
+<i class="k">for</i> number <i class="k">in</i> <i class="k">range</i>(<i class="n">1000</i>):
+    anu, cafe = anu - <i class="n">3</i>, cafe + <i class="n">3</i>                          <i class="c"># both sign the newest state, nothing on the chain</i>
+on_chain += <i class="n">1</i>                                              <i class="c"># the closing</i>
+<i class="k">print</i>(f<i class="s">&quot;Channel: 1,000 payments, {on_chain} entries on the chain, final state {anu} and {cafe}&quot;</i>)
+
+<i class="c"># 2. Optimistic rollup: publish the result, and let others check it</i>
+<i class="k">def</i> run(balances, payments):
+    balances = dict(balances)
+    <i class="k">for</i> sender, receiver, amount <i class="k">in</i> payments:
+        <i class="k">if</i> balances.get(sender, <i class="n">0</i>) &gt;= amount:
+            balances[sender] -= amount
+            balances[receiver] = balances.get(receiver, <i class="n">0</i>) + amount
+    <i class="k">return</i> balances
+<i class="k">def</i> root(balances):
+    <i class="k">return</i> hashlib.sha256(json.dumps(balances, sort_keys=<i class="k">True</i>).encode()).hexdigest()[:<i class="n">12</i>]
+
+start = {<i class="s">&quot;Anu&quot;</i>: <i class="n">50</i>, <i class="s">&quot;Ben&quot;</i>: <i class="n">50</i>}
+payments = [(<i class="s">&quot;Anu&quot;</i>, <i class="s">&quot;Ben&quot;</i>, <i class="n">20</i>), (<i class="s">&quot;Ben&quot;</i>, <i class="s">&quot;Chitra&quot;</i>, <i class="n">60</i>)]
+honest = root(run(start, payments))
+lie = root({<i class="s">&quot;Anu&quot;</i>: <i class="n">30</i>, <i class="s">&quot;Ben&quot;</i>: <i class="n">0</i>, <i class="s">&quot;Chitra&quot;</i>: <i class="n">70</i>})
+<i class="k">for</i> claimed <i class="k">in</i> (honest, lie):
+    ok = claimed == root(run(start, payments))             <i class="c"># any observer can do this</i>
+    <i class="k">print</i>(<i class="s">&quot;Rollup claims&quot;</i>, claimed, <i class="s">&quot;-&gt;&quot;</i>, <i class="s">&quot;accepted after the waiting time&quot;</i> <i class="k">if</i> ok <i class="k">else</i> <i class="s">&quot;fraud proven, deposit lost&quot;</i>)
+
+<i class="c"># 3. Zero knowledge (Schnorr): &quot;I know x with g^x = y&quot;, without revealing x</i>
+p, q, g = <i class="n">2039</i>, <i class="n">1019</i>, <i class="n">4</i>                                    <i class="c"># tiny numbers. Real ones have hundreds of digits</i>
+rng = random.Random(<i class="n">8</i>)
+secret = <i class="n">777</i>
+y = pow(g, secret, p)
+
+<i class="k">def</i> round_of_proof(knows):
+    r = rng.randrange(q)
+    <i class="k">if</i> knows:
+        t = pow(g, r, p)                                   <i class="c"># 1. promise</i>
+        challenge = rng.randrange(q)                       <i class="c"># 2. a random question</i>
+        s = (r + challenge * secret) % q                   <i class="c"># 3. the answer</i>
+    <i class="k">else</i>:
+        guess = rng.randrange(q)                           <i class="c"># a cheater must guess the question in advance</i>
+        t = pow(g, r, p) * pow(y, -guess, p) % p
+        challenge, s = rng.randrange(q), r
+    <i class="k">return</i> pow(g, s, p) == t * pow(y, challenge, p) % p
+
+<i class="k">print</i>(<i class="s">&quot;\nKnows the secret:&quot;</i>, sum(round_of_proof(<i class="k">True</i>) <i class="k">for</i> _ <i class="k">in</i> <i class="k">range</i>(<i class="n">1000</i>)), <i class="s">&quot;of 1,000 rounds passed&quot;</i>)
+<i class="k">print</i>(<i class="s">&quot;Cheater:         &quot;</i>, sum(round_of_proof(<i class="k">False</i>) <i class="k">for</i> _ <i class="k">in</i> <i class="k">range</i>(<i class="n">1000</i>)), <i class="s">&quot;of 1,000 rounds passed&quot;</i>)</code></pre></div><div class="out"><span>Output</span><pre><code>Channel: 1,000 payments, 2 entries on the chain, final state 2000 and 3000
+Rollup claims aea4a2da70d3 -&gt; accepted after the waiting time
+Rollup claims 3f33615de909 -&gt; fraud proven, deposit lost
+
+Knows the secret: 1000 of 1,000 rounds passed
+Cheater:          1 of 1,000 rounds passed</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">In a real proof, the secret must stay secret. What goes wrong if someone uses the same r twice with two different questions? (Tip: subtract the two answers. Then calculate the secret.)</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What does a rollup write on the main chain?</legend><div class="opts"><button type="button" data-j="0">Nothing at all</button><button type="button" data-j="1">A compact summary of many transactions</button><button type="button" data-j="2">A video</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What does a zero-knowledge proof reveal?</legend><div class="opts"><button type="button" data-j="0">The secret</button><button type="button" data-j="1">Only that the statement is true</button><button type="button" data-j="2">Half of the secret</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Are payments on a public blockchain anonymous?</legend><div class="opts"><button type="button" data-j="0">Yes, completely</button><button type="button" data-j="1">No, they are visible and can often be linked to people</button><button type="button" data-j="2">Only on weekends</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Master project: certificates that nobody can fake</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/chain-defi/"><small>Previous</small>DeFi: exchanges and loans as programs</a><a class="nx" href="/lessons/chain-project-certificates/"><small>Next</small>Master project: certificates that nobody can fake</a></nav></article><aside style="--c:var(--chain)"><div class="box"><h3>Blockchain</h3><ol class="toc"><li class=""><a href="/lessons/chain-basics/">What a blockchain is, and when you do not need one</a></li><li class=""><a href="/lessons/chain-keys-wallets/">Keys, signatures and wallets</a></li><li class=""><a href="/lessons/chain-transactions/">Transactions, fees and double spending</a></li><li class=""><a href="/lessons/chain-consensus/">Consensus: mining and staking</a></li><li class=""><a href="/lessons/chain-merkle/">Merkle trees: proof without the whole list</a></li><li class=""><a href="/lessons/chain-smart-contracts/">Smart contracts</a></li><li class=""><a href="/lessons/chain-tokens/">Tokens, NFTs and stablecoins</a></li><li class=""><a href="/lessons/chain-security/">Contract security: learn from famous attacks</a></li><li class=""><a href="/lessons/chain-defi/">DeFi: exchanges and loans as programs</a></li><li class="cur"><a href="/lessons/chain-scaling-privacy/" aria-current="page">Scaling and zero-knowledge proofs</a></li><li class=""><a href="/lessons/chain-project-certificates/">Master project: certificates that nobody can fake</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=12"></script>
+<script src="/js/content/languages.js?v=12"></script>
+<script src="/js/content/lessons-start.js?v=12"></script>
+<script src="/js/content/lessons-html.js?v=12"></script>
+<script src="/js/content/lessons-css.js?v=12"></script>
+<script src="/js/content/lessons-js.js?v=12"></script>
+<script src="/js/content/lessons-python.js?v=12"></script>
+<script src="/js/content/lessons-sql.js?v=12"></script>
+<script src="/js/content/lessons-mobile.js?v=12"></script>
+<script src="/js/content/lessons-ai.js?v=12"></script>
+<script src="/js/content/lessons-web-tools.js?v=12"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=12"></script>
+<script src="/js/content/lessons-ai-tools.js?v=12"></script>
+<script src="/js/content/lessons-systems.js?v=12"></script>
+<script src="/js/content/lessons-cs.js?v=12"></script>
+<script src="/js/content/lessons-net.js?v=12"></script>
+<script src="/js/content/lessons-linux.js?v=12"></script>
+<script src="/js/content/lessons-sec.js?v=12"></script>
+<script src="/js/content/lessons-cloud.js?v=12"></script>
+<script src="/js/content/lessons-devops.js?v=12"></script>
+<script src="/js/content/lessons-db.js?v=12"></script>
+<script src="/js/content/lessons-data.js?v=12"></script>
+<script src="/js/content/lessons-test.js?v=12"></script>
+<script src="/js/content/lessons-ux.js?v=12"></script>
+<script src="/js/content/lessons-game.js?v=12"></script>
+<script src="/js/content/lessons-iot.js?v=12"></script>
+<script src="/js/content/lessons-chain.js?v=12"></script>
+<script src="/js/content/az.js?v=12"></script>
+<script src="/js/core.js?v=12"></script>
+<script src="/js/runner.js?v=12"></script>
+<script src="/js/app.js?v=12"></script>
+</body>
+</html>

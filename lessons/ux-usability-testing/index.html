@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usability testing · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Watch five people try your design. It hurts a little, and it is the best hour of the project.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/ux-usability-testing/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Usability testing · TechPath">
+<meta property="og:description" content="Watch five people try your design. It hurts a little, and it is the best hour of the project.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/ux-usability-testing/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=12">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--ux)"><div class="wrap"><p class="crumb"><a href="/paths/design/">UI and UX design</a> / Step 6: Test it, and stay honest</p><h1>Usability testing</h1><p class="lede">Watch five people try your design. It hurts a little, and it is the best hour of the project.</p><p class="meta">15 min · Lesson 9 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--ux)"><section><h2>The idea</h2><p>Give a person a realistic <b>task</b>: "You want to visit the doctor next week in the evening. Please book it." Do not say which button to press. Ask them to <b>think aloud</b>. Then be quiet, and watch.</p>
+<p>Measure three things: did they succeed, how long did it take, and where did they hesitate?</p>
+<p>How many people? If each person runs into a certain problem with a chance of 31% (a well-known average), five people find about 84% of such problems. So test with five, fix, and test again with five others.</p>
+<p>Without users you can still do a <b>heuristic review</b>: check the design against known principles, such as <a href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank" rel="noopener">Nielsen's ten heuristics</a>. The <b>SUS</b> questionnaire gives a score from 0 to 100, and 68 is about average.</p></section><section class="analogy"><h2>Real-life example: Reading your own letter</h2><p>You read it five times and find no mistake, because you know what it should say. A friend stops at the second line: "What do you mean here?" You need their eyes, not your own.</p></section><section><h2>Remember</h2><ul class="keys"><li>Say at the start: "We test the design, not you."</li><li>If they ask "Should I press this?", ask back: "What would you expect?"</li><li>Note what they do, not only what they say.</li><li>Rank problems by how often they occur and how much they hurt.</li><li>Do not fix everything. Fix the three worst, and test again.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>How many users, which problem first, and the SUS score</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">print</i>(<i class="s">&quot;People and share of problems found (chance 31% each)&quot;</i>)
+<i class="k">for</i> people <i class="k">in</i> (<i class="n">1</i>, <i class="n">3</i>, <i class="n">5</i>, <i class="n">10</i>, <i class="n">15</i>):
+    found = <i class="n">1</i> - (<i class="n">1</i> - <i class="n">0.31</i>) ** people
+    <i class="k">print</i>(f<i class="s">&quot;  {people:&gt;2} {&#39;█&#39; * round(found * 30)} {found:.0%}&quot;</i>)
+
+<i class="c"># What we saw: problem, how many of 5 people, how bad (1 small, 3 cannot continue)</i>
+seen = [(<i class="s">&quot;did not see the evening times&quot;</i>, <i class="n">4</i>, <i class="n">3</i>), (<i class="s">&quot;wanted to change the date later&quot;</i>, <i class="n">2</i>, <i class="n">2</i>),
+        (<i class="s">&quot;found the logo ugly&quot;</i>, <i class="n">1</i>, <i class="n">1</i>), (<i class="s">&quot;unsure whether the booking worked&quot;</i>, <i class="n">3</i>, <i class="n">2</i>)]
+<i class="k">print</i>(<i class="s">&quot;\nFix in this order&quot;</i>)
+<i class="k">for</i> problem, people, harm <i class="k">in</i> sorted(seen, key=<i class="k">lambda</i> p: -p[<i class="n">1</i>] * p[<i class="n">2</i>]):
+    <i class="k">print</i>(f<i class="s">&quot;  {people * harm:&gt;2}  {problem} ({people} of 5)&quot;</i>)
+
+<i class="k">def</i> sus(answers):
+    <i class="s">&quot;&quot;</i><i class="s">&quot;Ten answers from 1 (disagree) to 5 (agree). Odd questions are positive, even ones negative.&quot;</i><i class="s">&quot;&quot;</i>
+    points = [a - <i class="n">1</i> <i class="k">if</i> i % <i class="n">2</i> == <i class="n">0</i> <i class="k">else</i> <i class="n">5</i> - a <i class="k">for</i> i, a <i class="k">in</i> enumerate(answers)]
+    <i class="k">return</i> sum(points) * <i class="n">2.5</i>
+
+before = [sus(a) <i class="k">for</i> a <i class="k">in</i> ([<i class="n">3</i>, <i class="n">3</i>, <i class="n">3</i>, <i class="n">2</i>, <i class="n">3</i>, <i class="n">3</i>, <i class="n">3</i>, <i class="n">3</i>, <i class="n">3</i>, <i class="n">3</i>], [<i class="n">2</i>, <i class="n">4</i>, <i class="n">3</i>, <i class="n">3</i>, <i class="n">3</i>, <i class="n">3</i>, <i class="n">2</i>, <i class="n">4</i>, <i class="n">2</i>, <i class="n">3</i>], [<i class="n">4</i>, <i class="n">2</i>, <i class="n">4</i>, <i class="n">2</i>, <i class="n">3</i>, <i class="n">2</i>, <i class="n">4</i>, <i class="n">3</i>, <i class="n">3</i>, <i class="n">2</i>])]
+after = [sus(a) <i class="k">for</i> a <i class="k">in</i> ([<i class="n">4</i>, <i class="n">2</i>, <i class="n">5</i>, <i class="n">1</i>, <i class="n">4</i>, <i class="n">2</i>, <i class="n">5</i>, <i class="n">2</i>, <i class="n">4</i>, <i class="n">2</i>], [<i class="n">4</i>, <i class="n">2</i>, <i class="n">4</i>, <i class="n">2</i>, <i class="n">4</i>, <i class="n">2</i>, <i class="n">4</i>, <i class="n">2</i>, <i class="n">4</i>, <i class="n">1</i>], [<i class="n">5</i>, <i class="n">1</i>, <i class="n">5</i>, <i class="n">1</i>, <i class="n">4</i>, <i class="n">1</i>, <i class="n">5</i>, <i class="n">1</i>, <i class="n">5</i>, <i class="n">1</i>])]
+<i class="k">for</i> label, scores <i class="k">in</i> ((<i class="s">&quot;before&quot;</i>, before), (<i class="s">&quot;after&quot;</i>, after)):
+    average = sum(scores) / <i class="k">len</i>(scores)
+    <i class="k">print</i>(f<i class="s">&quot;\nSUS {label}: {average:.0f}&quot;</i>, <i class="s">&quot;(above the usual 68)&quot;</i> <i class="k">if</i> average &gt; <i class="n">68</i> <i class="k">else</i> <i class="s">&quot;(below the usual 68)&quot;</i>)</code></pre></div><div class="out"><span>Output</span><pre><code>People and share of problems found (chance 31% each)
+   1 █████████ 31%
+   3 ████████████████████ 67%
+   5 █████████████████████████ 84%
+  10 █████████████████████████████ 98%
+  15 ██████████████████████████████ 100%
+
+Fix in this order
+  12  did not see the evening times (4 of 5)
+   6  unsure whether the booking worked (3 of 5)
+   4  wanted to change the date later (2 of 5)
+   1  found the logo ugly (1 of 5)
+
+SUS before: 52 (below the usual 68)
+
+SUS after: 86 (above the usual 68)</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">A rare problem hits only 10% of people. How many testers do you need to find it with a chance of 85%? Then test an app of your choice with one friend, and write down three moments of hesitation.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Which task text is best?</legend><div class="opts"><button type="button" data-j="0">&quot;Press the green button at the top&quot;</button><button type="button" data-j="1">&quot;You want an evening appointment next week. Please book it.&quot;</button><button type="button" data-j="2">&quot;Do you like the page?&quot;</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. A tester is stuck for a moment. What do you do?</legend><div class="opts"><button type="button" data-j="0">Help immediately</button><button type="button" data-j="1">Wait and watch</button><button type="button" data-j="2">Laugh</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Why several rounds with five people, and not one with fifteen?</legend><div class="opts"><button type="button" data-j="0">You can fix problems in between</button><button type="button" data-j="1">Fifteen is not allowed</button><button type="button" data-j="2">It is a tradition</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Honest design: no dark patterns</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/ux-mobile-motion/"><small>Previous</small>Touch, screens and motion</a><a class="nx" href="/lessons/ux-honest-design/"><small>Next</small>Honest design: no dark patterns</a></nav></article><aside style="--c:var(--ux)"><div class="box"><h3>UI and UX design</h3><ol class="toc"><li class=""><a href="/lessons/ux-basics/">What UX and UI design really mean</a></li><li class=""><a href="/lessons/ux-research/">User research: find out what people need</a></li><li class=""><a href="/lessons/ux-wireframes/">User flows and wireframes</a></li><li class=""><a href="/lessons/ux-layout/">Layout: guide the eye</a></li><li class=""><a href="/lessons/ux-color-type/">Colour and typography</a></li><li class=""><a href="/lessons/ux-forms/">Forms and messages that help</a></li><li class=""><a href="/lessons/ux-design-systems/">Components, states and design systems</a></li><li class=""><a href="/lessons/ux-mobile-motion/">Touch, screens and motion</a></li><li class="cur"><a href="/lessons/ux-usability-testing/" aria-current="page">Usability testing</a></li><li class=""><a href="/lessons/ux-honest-design/">Honest design: no dark patterns</a></li><li class=""><a href="/lessons/ux-project-booking/">Master project: design, build and test a booking screen</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=12"></script>
+<script src="/js/content/languages.js?v=12"></script>
+<script src="/js/content/lessons-start.js?v=12"></script>
+<script src="/js/content/lessons-html.js?v=12"></script>
+<script src="/js/content/lessons-css.js?v=12"></script>
+<script src="/js/content/lessons-js.js?v=12"></script>
+<script src="/js/content/lessons-python.js?v=12"></script>
+<script src="/js/content/lessons-sql.js?v=12"></script>
+<script src="/js/content/lessons-mobile.js?v=12"></script>
+<script src="/js/content/lessons-ai.js?v=12"></script>
+<script src="/js/content/lessons-web-tools.js?v=12"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=12"></script>
+<script src="/js/content/lessons-ai-tools.js?v=12"></script>
+<script src="/js/content/lessons-systems.js?v=12"></script>
+<script src="/js/content/lessons-cs.js?v=12"></script>
+<script src="/js/content/lessons-net.js?v=12"></script>
+<script src="/js/content/lessons-linux.js?v=12"></script>
+<script src="/js/content/lessons-sec.js?v=12"></script>
+<script src="/js/content/lessons-cloud.js?v=12"></script>
+<script src="/js/content/lessons-devops.js?v=12"></script>
+<script src="/js/content/lessons-db.js?v=12"></script>
+<script src="/js/content/lessons-data.js?v=12"></script>
+<script src="/js/content/lessons-test.js?v=12"></script>
+<script src="/js/content/lessons-ux.js?v=12"></script>
+<script src="/js/content/lessons-game.js?v=12"></script>
+<script src="/js/content/lessons-iot.js?v=12"></script>
+<script src="/js/content/lessons-chain.js?v=12"></script>
+<script src="/js/content/az.js?v=12"></script>
+<script src="/js/core.js?v=12"></script>
+<script src="/js/runner.js?v=12"></script>
+<script src="/js/app.js?v=12"></script>
+</body>
+</html>

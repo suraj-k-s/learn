@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master project: certificates that nobody can fake · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Choose honestly between a database and a chain, and build a system for course certificates that anyone can check.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/chain-project-certificates/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Master project: certificates that nobody can fake · TechPath">
+<meta property="og:description" content="Choose honestly between a database and a chain, and build a system for course certificates that anyone can check.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/chain-project-certificates/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=12">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--chain)"><div class="wrap"><p class="crumb"><a href="/paths/blockchain/">Blockchain</a> / Step 7: Certificates that nobody can fake</p><h1>Master project: certificates that nobody can fake</h1><p class="lede">Choose honestly between a database and a chain, and build a system for course certificates that anyone can check.</p><p class="meta">30 min · Lesson 11 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--chain)"><section><h2>The idea</h2><p>A school issues 2,000 certificates a year. Employers want to check whether one is real, even if the school's website no longer exists. Several schools take part, and none of them should be in control of the others.</p>
+<p>Your design uses the parts of this path sparingly:</p>
+<ul><li><b>Not on the chain</b>: names and grades. They are personal data.</li><li><b>On the chain</b>: only one <b>Merkle root</b> for each year, entered by a registered school. One entry for 2,000 certificates.</li><li><b>With the student</b>: the certificate, a random <b>salt</b> and the proof.</li><li><b>Revocation</b>: a public list of withdrawn certificates, only as hashes.</li></ul>
+<p>Why the salt? Without it, someone could try out names and grades until the hash fits.</p>
+<p>A master also says when <b>not</b> to use a technology. For a single school, a signed PDF would be enough.</p></section><section class="analogy"><h2>Real-life example: A notary with a very short book</h2><p>The notary does not keep your documents. They only write one line: "On this day there was a sealed pile with this fingerprint." You keep your document at home. With the line and the seal, you can later prove that it was in the pile.</p></section><section><h2>Remember</h2><ul class="keys"><li>Put as little as possible on the chain: roots, not contents.</li><li>A hash of guessable personal data still needs protection. Use a long random salt.</li><li>Think of the lost key: a school needs a way to change it, for example with several people signing together.</li><li>Test the attacks as well as the good case.</li><li>For a portfolio: build it on a test network, and write down why you decided for or against a chain.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Issue, check and revoke</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> hashlib, json, random
+
+<i class="k">def</i> h(kind, text):
+    <i class="k">return</i> hashlib.sha256(f<i class="s">&quot;{kind}|{text}&quot;</i>.encode()).hexdigest()
+<i class="k">def</i> leaf(certificate, salt):
+    <i class="k">return</i> h(<i class="s">&quot;leaf&quot;</i>, json.dumps(certificate, sort_keys=<i class="k">True</i>) + salt)
+
+<i class="k">def</i> tree(row):
+    rows = [row]
+    <i class="k">while</i> <i class="k">len</i>(rows[-<i class="n">1</i>]) &gt; <i class="n">1</i>:
+        r = rows[-<i class="n">1</i>]
+        rows.append([h(<i class="s">&quot;node&quot;</i>, r[i] + r[i + <i class="n">1</i>]) <i class="k">if</i> i + <i class="n">1</i> &lt; <i class="k">len</i>(r) <i class="k">else</i> r[i] <i class="k">for</i> i <i class="k">in</i> <i class="k">range</i>(<i class="n">0</i>, <i class="k">len</i>(r), <i class="n">2</i>)])
+    <i class="k">return</i> rows
+<i class="k">def</i> proof(rows, i):
+    steps = []
+    <i class="k">for</i> row <i class="k">in</i> rows[:-<i class="n">1</i>]:
+        <i class="k">if</i> i ^ <i class="n">1</i> &lt; <i class="k">len</i>(row):
+            steps.append((i ^ <i class="n">1</i> &lt; i, row[i ^ <i class="n">1</i>]))
+        i //= <i class="n">2</i>
+    <i class="k">return</i> steps
+
+<i class="k">class</i> Registry:
+    <i class="s">&quot;&quot;</i><i class="s">&quot;The contract: small, public, without names.&quot;</i><i class="s">&quot;&quot;</i>
+    <i class="k">def</i> __init__(self, founders):
+        self.schools, self.roots, self.revoked, self.votes = set(founders), {}, {}, {}
+    <i class="k">def</i> vote_in(self, sender, new_school):
+        <i class="k">if</i> sender <i class="k">in</i> self.schools:
+            self.votes.setdefault(new_school, set()).add(sender)
+            <i class="k">if</i> <i class="k">len</i>(self.votes[new_school]) * <i class="n">2</i> &gt; <i class="k">len</i>(self.schools):          <i class="c"># more than half</i>
+                self.schools.add(new_school)
+    <i class="k">def</i> publish(self, sender, year, root):
+        <i class="k">if</i> sender <i class="k">not</i> <i class="k">in</i> self.schools:
+            <i class="k">return</i> <i class="s">&quot;refused: not a registered school&quot;</i>
+        <i class="k">if</i> (sender, year) <i class="k">in</i> self.roots:
+            <i class="k">return</i> <i class="s">&quot;refused: this year is already published&quot;</i>
+        self.roots[(sender, year)] = root
+        <i class="k">return</i> <i class="s">&quot;ok&quot;</i>
+    <i class="k">def</i> revoke(self, sender, fingerprint):
+        self.revoked.setdefault(sender, set()).add(fingerprint)              <i class="c"># counts only for the sender&#39;s own certificates</i>
+    <i class="k">def</i> check(self, paper):
+        c = paper[<i class="s">&quot;certificate&quot;</i>]
+        value = first = leaf(c, paper[<i class="s">&quot;salt&quot;</i>])
+        <i class="k">for</i> left, neighbour <i class="k">in</i> paper[<i class="s">&quot;proof&quot;</i>]:
+            value = h(<i class="s">&quot;node&quot;</i>, neighbour + value <i class="k">if</i> left <i class="k">else</i> value + neighbour)
+        <i class="k">if</i> self.roots.get((c[<i class="s">&quot;school&quot;</i>], c[<i class="s">&quot;year&quot;</i>])) != value:
+            <i class="k">return</i> <i class="s">&quot;NOT GENUINE&quot;</i>
+        <i class="k">return</i> <i class="s">&quot;genuine, but WITHDRAWN&quot;</i> <i class="k">if</i> first <i class="k">in</i> self.revoked.get(c[<i class="s">&quot;school&quot;</i>], ()) <i class="k">else</i> <i class="s">&quot;genuine&quot;</i>
+
+<i class="k">def</i> issue(registry, school, year, results):
+    rng = random.Random(year)                       <i class="c"># for a repeatable lesson. Real salts: secrets.token_hex(16)</i>
+    papers = [{<i class="s">&quot;certificate&quot;</i>: {<i class="s">&quot;school&quot;</i>: school, <i class="s">&quot;year&quot;</i>: year, <i class="s">&quot;name&quot;</i>: n, <i class="s">&quot;course&quot;</i>: c}, <i class="s">&quot;salt&quot;</i>: rng.randbytes(<i class="n">16</i>).hex()} <i class="k">for</i> n, c <i class="k">in</i> results]
+    rows = tree([leaf(p[<i class="s">&quot;certificate&quot;</i>], p[<i class="s">&quot;salt&quot;</i>]) <i class="k">for</i> p <i class="k">in</i> papers])
+    <i class="k">for</i> i, paper <i class="k">in</i> enumerate(papers):
+        paper[<i class="s">&quot;proof&quot;</i>] = proof(rows, i)
+    <i class="k">return</i> registry.publish(school, year, rows[-<i class="n">1</i>][<i class="n">0</i>]), papers
+
+registry = Registry([<i class="s">&quot;North School&quot;</i>, <i class="s">&quot;River School&quot;</i>])
+result, papers = issue(registry, <i class="s">&quot;North School&quot;</i>, <i class="n">2026</i>, [(<i class="s">&quot;Anu&quot;</i>, <i class="s">&quot;Data&quot;</i>), (<i class="s">&quot;Ben&quot;</i>, <i class="s">&quot;Testing&quot;</i>)] + [(f<i class="s">&quot;Student {i}&quot;</i>, <i class="s">&quot;Python&quot;</i>) <i class="k">for</i> i <i class="k">in</i> <i class="k">range</i>(<i class="n">1998</i>)])
+<i class="k">print</i>(<i class="s">&quot;Published:&quot;</i>, result, <i class="s">&quot;|&quot;</i>, <i class="k">len</i>(papers), <i class="s">&quot;certificates, entries on the chain:&quot;</i>, <i class="k">len</i>(registry.roots))
+anu, ben = papers[<i class="n">0</i>], papers[<i class="n">1</i>]
+<i class="k">print</i>(<i class="s">&quot;Anu:             &quot;</i>, registry.check(anu), f<i class="s">&quot;(proof with {len(anu[&#39;proof&#39;])} hashes)&quot;</i>)
+
+fake = json.loads(json.dumps(anu)); fake[<i class="s">&quot;certificate&quot;</i>][<i class="s">&quot;course&quot;</i>] = <i class="s">&quot;Medicine&quot;</i>
+<i class="k">print</i>(<i class="s">&quot;Anu, &#39;Medicine&#39;: &quot;</i>, registry.check(fake))
+registry.revoke(<i class="s">&quot;River School&quot;</i>, leaf(ben[<i class="s">&quot;certificate&quot;</i>], ben[<i class="s">&quot;salt&quot;</i>]))
+<i class="k">print</i>(<i class="s">&quot;Another school tries to withdraw Ben&#39;s:&quot;</i>, registry.check(ben))
+registry.revoke(<i class="s">&quot;North School&quot;</i>, leaf(ben[<i class="s">&quot;certificate&quot;</i>], ben[<i class="s">&quot;salt&quot;</i>]))
+<i class="k">print</i>(<i class="s">&quot;The right school withdraws it:         &quot;</i>, registry.check(ben))
+
+<i class="k">print</i>(<i class="s">&quot;\nFake School publishes:&quot;</i>, issue(registry, <i class="s">&quot;Fake School&quot;</i>, <i class="n">2026</i>, [(<i class="s">&quot;Zed&quot;</i>, <i class="s">&quot;Everything&quot;</i>)])[<i class="n">0</i>])
+registry.vote_in(<i class="s">&quot;North School&quot;</i>, <i class="s">&quot;Hill School&quot;</i>)
+<i class="k">print</i>(<i class="s">&quot;Hill School, 1 vote:  &quot;</i>, <i class="s">&quot;Hill School&quot;</i> <i class="k">in</i> registry.schools)
+registry.vote_in(<i class="s">&quot;River School&quot;</i>, <i class="s">&quot;Hill School&quot;</i>)
+<i class="k">print</i>(<i class="s">&quot;Hill School, 2 votes: &quot;</i>, <i class="s">&quot;Hill School&quot;</i> <i class="k">in</i> registry.schools)</code></pre></div><div class="out"><span>Output</span><pre><code>Published: ok | 2000 certificates, entries on the chain: 1
+Anu:              genuine (proof with 11 hashes)
+Anu, &#39;Medicine&#39;:  NOT GENUINE
+Another school tries to withdraw Ben&#39;s: genuine
+The right school withdraws it:          genuine, but WITHDRAWN
+
+Fake School publishes: refused: not a registered school
+Hill School, 1 vote:   False
+Hill School, 2 votes:  True</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Challenge 1: a school loses its key. Let the other schools replace it by a vote, without making old certificates invalid. Challenge 2: show an employer only the course and not the name (tip: one leaf for each field). Challenge 3: write the Registry in Solidity and try it in Remix. Master check: write half a page on when a signed PDF would be the better solution.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Why are names not on the chain?</legend><div class="opts"><button type="button" data-j="0">They are too long</button><button type="button" data-j="1">Personal data must stay protected and deletable</button><button type="button" data-j="2">Chains know only numbers</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What is the salt for?</legend><div class="opts"><button type="button" data-j="0">Nobody can find the content by trying out names and courses</button><button type="button" data-j="1">It makes the file smaller</button><button type="button" data-j="2">Taste</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. One single school wants to issue certificates. What do you recommend?</legend><div class="opts"><button type="button" data-j="0">Its own blockchain</button><button type="button" data-j="1">A signed PDF or a simple website for checking</button><button type="button" data-j="2">An NFT for each student</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">This is the last lesson on this path for now.</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/chain-scaling-privacy/"><small>Previous</small>Scaling and zero-knowledge proofs</a><a class="nx" href="/paths/blockchain/"><small>Finished</small>Back to the roadmap</a></nav></article><aside style="--c:var(--chain)"><div class="box"><h3>Blockchain</h3><ol class="toc"><li class=""><a href="/lessons/chain-basics/">What a blockchain is, and when you do not need one</a></li><li class=""><a href="/lessons/chain-keys-wallets/">Keys, signatures and wallets</a></li><li class=""><a href="/lessons/chain-transactions/">Transactions, fees and double spending</a></li><li class=""><a href="/lessons/chain-consensus/">Consensus: mining and staking</a></li><li class=""><a href="/lessons/chain-merkle/">Merkle trees: proof without the whole list</a></li><li class=""><a href="/lessons/chain-smart-contracts/">Smart contracts</a></li><li class=""><a href="/lessons/chain-tokens/">Tokens, NFTs and stablecoins</a></li><li class=""><a href="/lessons/chain-security/">Contract security: learn from famous attacks</a></li><li class=""><a href="/lessons/chain-defi/">DeFi: exchanges and loans as programs</a></li><li class=""><a href="/lessons/chain-scaling-privacy/">Scaling and zero-knowledge proofs</a></li><li class="cur"><a href="/lessons/chain-project-certificates/" aria-current="page">Master project: certificates that nobody can fake</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=12"></script>
+<script src="/js/content/languages.js?v=12"></script>
+<script src="/js/content/lessons-start.js?v=12"></script>
+<script src="/js/content/lessons-html.js?v=12"></script>
+<script src="/js/content/lessons-css.js?v=12"></script>
+<script src="/js/content/lessons-js.js?v=12"></script>
+<script src="/js/content/lessons-python.js?v=12"></script>
+<script src="/js/content/lessons-sql.js?v=12"></script>
+<script src="/js/content/lessons-mobile.js?v=12"></script>
+<script src="/js/content/lessons-ai.js?v=12"></script>
+<script src="/js/content/lessons-web-tools.js?v=12"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=12"></script>
+<script src="/js/content/lessons-ai-tools.js?v=12"></script>
+<script src="/js/content/lessons-systems.js?v=12"></script>
+<script src="/js/content/lessons-cs.js?v=12"></script>
+<script src="/js/content/lessons-net.js?v=12"></script>
+<script src="/js/content/lessons-linux.js?v=12"></script>
+<script src="/js/content/lessons-sec.js?v=12"></script>
+<script src="/js/content/lessons-cloud.js?v=12"></script>
+<script src="/js/content/lessons-devops.js?v=12"></script>
+<script src="/js/content/lessons-db.js?v=12"></script>
+<script src="/js/content/lessons-data.js?v=12"></script>
+<script src="/js/content/lessons-test.js?v=12"></script>
+<script src="/js/content/lessons-ux.js?v=12"></script>
+<script src="/js/content/lessons-game.js?v=12"></script>
+<script src="/js/content/lessons-iot.js?v=12"></script>
+<script src="/js/content/lessons-chain.js?v=12"></script>
+<script src="/js/content/az.js?v=12"></script>
+<script src="/js/core.js?v=12"></script>
+<script src="/js/runner.js?v=12"></script>
+<script src="/js/app.js?v=12"></script>
+</body>
+</html>

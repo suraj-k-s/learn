@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour and typography · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Build a small palette and a type scale, and check them so that everyone can read your work.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/ux-color-type/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Colour and typography · TechPath">
+<meta property="og:description" content="Build a small palette and a type scale, and check them so that everyone can read your work.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/ux-color-type/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=12">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--ux)"><div class="wrap"><p class="crumb"><a href="/paths/design/">UI and UX design</a> / Step 3: Layout, colour and type</p><h1>Colour and typography</h1><p class="lede">Build a small palette and a type scale, and check them so that everyone can read your work.</p><p class="meta">15 min · Lesson 5 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--ux)"><section><h2>The idea</h2><p>Most good interfaces use very few colours: many <b>neutral</b> tones (nearly white to nearly black), <b>one main colour</b> for actions, and small signals for success, warning and error.</p>
+<p>In CSS, <code>hsl(220 70% 45%)</code> is easy to think in: <b>hue</b> (the angle on the colour wheel), <b>saturation</b> and <b>lightness</b>. Keep the hue and change the lightness, and you get a family.</p>
+<p>For type, one family is enough. Make a <b>scale</b> of a few sizes, for example 14, 16, 20, 25, 31. Body text needs at least 16 pixels and a line height of about 1.5. Large headings need less, around 1.2.</p>
+<p>Text needs a contrast of at least 4.5 to 1. See <a href="/lessons/test-accessibility/">Accessibility</a>.</p></section><section class="analogy"><h2>Real-life example: Clothes for a job interview</h2><p>Calm basics, and one thing that stands out, perhaps a red scarf. With a red scarf, a green hat and yellow shoes, nobody remembers what you said.</p></section><section><h2>Remember</h2><ul class="keys"><li>Use the main colour only for things that people can press.</li><li>Never show meaning by colour alone. Add a word or a symbol.</li><li>Dark mode is not simply reversed. Use dark grey, and softer colours.</li><li>Check that a font has the letters you need, such as Malayalam, Hindi or Arabic.</li><li>Free fonts: <a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a>.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>A palette with a contrast check</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;<i class="k">style</i>&gt;
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 16px; background: #fff; color: #1d2433 }
+  .row { display: flex; margin: 8px 0 16px } .sw { flex: 1; padding: 14px 4px; text-align: center; font-size: 13px; font-weight: 600 }
+  h1 { font-size: 31px; line-height: 1.2; margin: 0 } h2 { font-size: 20px; line-height: 1.3; margin: 12px 0 0 } p { max-width: 60ch }
+&lt;/<i class="k">style</i>&gt;
+
+&lt;<i class="k">label</i>&gt;Hue &lt;<i class="k">input</i> <i class="a">id</i>=<i class="s">&quot;hue&quot;</i> <i class="a">type</i>=<i class="s">&quot;range&quot;</i> <i class="a">min</i>=<i class="s">&quot;0&quot;</i> <i class="a">max</i>=<i class="s">&quot;360&quot;</i> <i class="a">value</i>=<i class="s">&quot;220&quot;</i>&gt;&lt;/<i class="k">label</i>&gt;
+&lt;<i class="k">div</i> <i class="a">class</i>=<i class="s">&quot;row&quot;</i> <i class="a">id</i>=<i class="s">&quot;row&quot;</i>&gt;&lt;/<i class="k">div</i>&gt;
+&lt;<i class="k">h1</i>&gt;Main heading, 31&lt;/<i class="k">h1</i>&gt;
+&lt;<i class="k">h2</i>&gt;Smaller heading, 20&lt;/<i class="k">h2</i>&gt;
+&lt;<i class="k">p</i>&gt;Body text at 16 pixels with a line height of 1.5. Short lines are easier to follow than long ones.&lt;/<i class="k">p</i>&gt;
+
+&lt;<i class="k">script</i>&gt;
+  // Read a colour from the browser, then use the WCAG formula
+  function rgb(css) { const c = document.createElement(&#39;canvas&#39;).getContext(&#39;2d&#39;); c.fillStyle = css; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3); }
+  function light(css) {
+    const [r, g, b] = rgb(css).map(v =&gt; v / 255).map(v =&gt; v &lt;= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  }
+  function contrast(a, b) { const [x, y] = [light(a), light(b)].sort((p, q) =&gt; q - p); return (x + 0.05) / (y + 0.05); }
+
+  function draw() {
+    const hue = document.getElementById(&#39;hue&#39;).value;
+    document.getElementById(&#39;row&#39;).innerHTML = [95, 80, 60, 45, 30, 15].map(l =&gt; {
+      const back = &#39;hsl(&#39; + hue + &#39; 65% &#39; + l + &#39;%)&#39;;
+      const text = contrast(&#39;white&#39;, back) &gt;= 4.5 ? &#39;white&#39; : &#39;black&#39;;
+      return &#39;&lt;<i class="k">div</i> <i class="a">class</i>=<i class="s">&quot;sw&quot;</i> <i class="a">style</i>=<i class="s">&quot;background:&#39; + back + &#39;;color:&#39; + text + &#39;&quot;</i>&gt;&#39; + l + &#39;%&lt;<i class="k">br</i>&gt;&#39; + contrast(text, back).toFixed(1) + &#39;&lt;/<i class="k">div</i>&gt;&#39;;
+    }).join(&#39;&#39;);
+  }
+  document.getElementById(&#39;hue&#39;).oninput = draw;
+  draw();
+&lt;/<i class="k">script</i>&gt;</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Move the slider to yellow (60) and then to blue (240). At 45% lightness the text colour changes. Why? Then change the heading sizes to 40 and 25 and compare.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (HTML)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Your result appears below. Ctrl + Enter also runs the code.</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. How many main colours does a simple interface need?</legend><div class="opts"><button type="button" data-j="0">One</button><button type="button" data-j="1">Seven</button><button type="button" data-j="2">Twelve</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What line height suits body text?</legend><div class="opts"><button type="button" data-j="0">1.0</button><button type="button" data-j="1">About 1.5</button><button type="button" data-j="2">3</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. An error is shown only by a red border. What is missing?</legend><div class="opts"><button type="button" data-j="0">A stronger red</button><button type="button" data-j="1">A message or symbol</button><button type="button" data-j="2">An animation</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Forms and messages that help</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/ux-layout/"><small>Previous</small>Layout: guide the eye</a><a class="nx" href="/lessons/ux-forms/"><small>Next</small>Forms and messages that help</a></nav></article><aside style="--c:var(--ux)"><div class="box"><h3>UI and UX design</h3><ol class="toc"><li class=""><a href="/lessons/ux-basics/">What UX and UI design really mean</a></li><li class=""><a href="/lessons/ux-research/">User research: find out what people need</a></li><li class=""><a href="/lessons/ux-wireframes/">User flows and wireframes</a></li><li class=""><a href="/lessons/ux-layout/">Layout: guide the eye</a></li><li class="cur"><a href="/lessons/ux-color-type/" aria-current="page">Colour and typography</a></li><li class=""><a href="/lessons/ux-forms/">Forms and messages that help</a></li><li class=""><a href="/lessons/ux-design-systems/">Components, states and design systems</a></li><li class=""><a href="/lessons/ux-mobile-motion/">Touch, screens and motion</a></li><li class=""><a href="/lessons/ux-usability-testing/">Usability testing</a></li><li class=""><a href="/lessons/ux-honest-design/">Honest design: no dark patterns</a></li><li class=""><a href="/lessons/ux-project-booking/">Master project: design, build and test a booking screen</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=12"></script>
+<script src="/js/content/languages.js?v=12"></script>
+<script src="/js/content/lessons-start.js?v=12"></script>
+<script src="/js/content/lessons-html.js?v=12"></script>
+<script src="/js/content/lessons-css.js?v=12"></script>
+<script src="/js/content/lessons-js.js?v=12"></script>
+<script src="/js/content/lessons-python.js?v=12"></script>
+<script src="/js/content/lessons-sql.js?v=12"></script>
+<script src="/js/content/lessons-mobile.js?v=12"></script>
+<script src="/js/content/lessons-ai.js?v=12"></script>
+<script src="/js/content/lessons-web-tools.js?v=12"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=12"></script>
+<script src="/js/content/lessons-ai-tools.js?v=12"></script>
+<script src="/js/content/lessons-systems.js?v=12"></script>
+<script src="/js/content/lessons-cs.js?v=12"></script>
+<script src="/js/content/lessons-net.js?v=12"></script>
+<script src="/js/content/lessons-linux.js?v=12"></script>
+<script src="/js/content/lessons-sec.js?v=12"></script>
+<script src="/js/content/lessons-cloud.js?v=12"></script>
+<script src="/js/content/lessons-devops.js?v=12"></script>
+<script src="/js/content/lessons-db.js?v=12"></script>
+<script src="/js/content/lessons-data.js?v=12"></script>
+<script src="/js/content/lessons-test.js?v=12"></script>
+<script src="/js/content/lessons-ux.js?v=12"></script>
+<script src="/js/content/lessons-game.js?v=12"></script>
+<script src="/js/content/lessons-iot.js?v=12"></script>
+<script src="/js/content/lessons-chain.js?v=12"></script>
+<script src="/js/content/az.js?v=12"></script>
+<script src="/js/core.js?v=12"></script>
+<script src="/js/runner.js?v=12"></script>
+<script src="/js/app.js?v=12"></script>
+</body>
+</html>

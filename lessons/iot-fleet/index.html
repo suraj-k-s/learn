@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From one device to ten thousand · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Networks fail, clocks are wrong, devices go silent. Design a system that copes with all of it.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/iot-fleet/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="From one device to ten thousand · TechPath">
+<meta property="og:description" content="Networks fail, clocks are wrong, devices go silent. Design a system that copes with all of it.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/iot-fleet/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=12">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--iot)"><div class="wrap"><p class="crumb"><a href="/paths/iot/">IoT and electronics</a> / Step 5: Safe, and in large numbers</p><h1>From one device to ten thousand</h1><p class="lede">Networks fail, clocks are wrong, devices go silent. Design a system that copes with all of it.</p><p class="meta">16 min · Lesson 10 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--iot)"><section><h2>The idea</h2><p>One sensor on your desk is a hobby. Thousands in the field are a <b>system</b>, and there something is always broken.</p>
+<ul><li><b>Edge computing</b>: the device or a gateway nearby decides for itself. It reacts at once, sends less, and keeps working offline.</li>
+<li><b>Store and forward</b>: without a network, it saves the values with their time and sends them later.</li>
+<li><b>Digital twin</b>: the cloud keeps a copy of the state of each device: <i>wanted</i> and <i>reported</i>. If they differ, the device gets the difference as soon as it is awake.</li>
+<li><b>Time series database</b>: made for many values with a time, such as InfluxDB or TimescaleDB. Old data is condensed to averages.</li>
+<li><b>Monitoring</b>: a silent device is also a message.</li></ul></section><section class="analogy"><h2>Real-life example: A school trip</h2><p>The teacher does not hold every child by the hand. There are clear rules (edge), meeting times (reports), a list with ticks (the twin), and one question at every stop: who is missing?</p></section><section><h2>Remember</h2><ul class="keys"><li>Put the time of the measurement in the message, not the time of arrival.</li><li>Give each message a number, so that repeats can be ignored.</li><li>Limit the memory for offline times, and decide what to drop first.</li><li>Spread the sending times. If 10,000 devices report at midnight exactly, the server may fall over.</li><li>Collect as little as possible. Sensors in homes tell a lot about people.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Offline buffer, digital twin and silent devices</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">from</i> collections <i class="k">import</i> deque
+
+<i class="k">class</i> Cloud:
+    <i class="k">def</i> __init__(self):
+        self.values, self.wanted, self.reported, self.heard = {}, {}, {}, {}
+    <i class="k">def</i> receive(self, device, minute, batch, state):
+        <i class="k">for</i> number, value <i class="k">in</i> batch:
+            self.values[(device, number)] = value              <i class="c"># the same number twice changes nothing</i>
+        self.reported[device], self.heard[device] = dict(state), minute
+        <i class="k">return</i> {k: v <i class="k">for</i> k, v <i class="k">in</i> self.wanted.get(device, {}).items() <i class="k">if</i> state.get(k) != v}     <i class="c"># only the difference</i>
+    <i class="k">def</i> silent(self, now, limit=<i class="n">30</i>):
+        <i class="k">return</i> [d <i class="k">for</i> d, minute <i class="k">in</i> self.heard.items() <i class="k">if</i> now - minute &gt; limit]
+
+<i class="k">class</i> Device:
+    <i class="k">def</i> __init__(self, name, cloud):
+        self.name, self.cloud, self.state = name, cloud, {<i class="s">&quot;alarm at&quot;</i>: <i class="n">90</i>}
+        self.buffer, self.dropped = deque(maxlen=<i class="n">6</i>), <i class="n">0</i>          <i class="c"># little memory: the oldest value goes first</i>
+    <i class="k">def</i> measure(self, minute, value, online, answer_lost=<i class="k">False</i>):
+        <i class="k">if</i> value &gt; self.state[<i class="s">&quot;alarm at&quot;</i>]:
+            <i class="k">print</i>(f<i class="s">&quot;  {minute:&gt;3} min {self.name}: {value} degrees! Stopped at once, without asking the cloud&quot;</i>)
+        self.dropped += <i class="k">len</i>(self.buffer) == self.buffer.maxlen
+        self.buffer.append((minute, value))
+        <i class="k">if</i> online:
+            change = self.cloud.receive(self.name, minute, list(self.buffer), self.state)
+            <i class="k">if</i> answer_lost:
+                <i class="k">return</i>                                          <i class="c"># not sure if it arrived: keep and send again</i>
+            self.buffer.clear()
+            <i class="k">if</i> change:
+                <i class="k">print</i>(f<i class="s">&quot;  {minute:&gt;3} min {self.name}: new settings {change}&quot;</i>)
+                self.state.update(change)
+
+cloud = Cloud()
+pump, press = Device(<i class="s">&quot;pump&quot;</i>, cloud), Device(<i class="s">&quot;press&quot;</i>, cloud)
+
+<i class="k">print</i>(<i class="s">&quot;What happens:&quot;</i>)
+<i class="k">for</i> minute <i class="k">in</i> <i class="k">range</i>(<i class="n">0</i>, <i class="n">130</i>, <i class="n">10</i>):
+    offline = <i class="n">30</i> &lt;= minute &lt; <i class="n">70</i>
+    <i class="k">if</i> minute == <i class="n">50</i>:
+        cloud.wanted[<i class="s">&quot;pump&quot;</i>] = {<i class="s">&quot;alarm at&quot;</i>: <i class="n">80</i>}                 <i class="c"># set while the pump is offline</i>
+    pump.measure(minute, <i class="n">60</i> + minute // <i class="n">10</i>, online=<i class="k">not</i> offline, answer_lost=minute == <i class="n">80</i>)
+    <i class="k">if</i> minute &lt;= <i class="n">70</i>:
+        press.measure(minute, <i class="n">95</i> <i class="k">if</i> minute == <i class="n">40</i> <i class="k">else</i> <i class="n">70</i>, online=<i class="k">not</i> offline)
+
+stored = sorted(n <i class="k">for</i> d, n <i class="k">in</i> cloud.values <i class="k">if</i> d == <i class="s">&quot;pump&quot;</i>)
+<i class="k">print</i>(<i class="s">&quot;Values of the pump:&quot;</i>, <i class="k">len</i>(stored), <i class="s">&quot;of 13, dropped:&quot;</i>, pump.dropped)
+<i class="k">print</i>(<i class="s">&quot;Twin of the pump:&quot;</i>, cloud.reported[<i class="s">&quot;pump&quot;</i>])
+<i class="k">print</i>(<i class="s">&quot;Silent for more than 30 min:&quot;</i>, cloud.silent(now=<i class="n">120</i>))
+
+<i class="c"># Condense old values: 1 average for each hour</i>
+hours = {}
+<i class="k">for</i> (device, minute), value <i class="k">in</i> cloud.values.items():
+    hours.setdefault((device, minute // <i class="n">60</i>), []).append(value)
+<i class="k">print</i>(<i class="s">&quot;Hourly averages:&quot;</i>, {f<i class="s">&quot;{d} h{h}&quot;</i>: round(sum(v) / <i class="k">len</i>(v), <i class="n">1</i>) <i class="k">for</i> (d, h), v <i class="k">in</i> sorted(hours.items())})</code></pre></div><div class="out"><span>Output</span><pre><code>What happens:
+   40 min press: 95 degrees! Stopped at once, without asking the cloud
+   70 min pump: new settings {&#39;alarm at&#39;: 80}
+Values of the pump: 13 of 13, dropped: 0
+Twin of the pump: {&#39;alarm at&#39;: 80}
+Silent for more than 30 min: [&#39;press&#39;]
+Hourly averages: {&#39;press h0&#39;: 74.2, &#39;press h1&#39;: 70.0, &#39;pump h0&#39;: 62.5, &#39;pump h1&#39;: 68.5, &#39;pump h2&#39;: 72.0}</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Make the offline time longer, from minute 30 to 110. How many values are lost? Change the buffer so that it keeps every second value instead of dropping the oldest.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Why should the machine stop without asking the cloud?</legend><div class="opts"><button type="button" data-j="0">The connection could be slow or gone</button><button type="button" data-j="1">The cloud is too expensive</button><button type="button" data-j="2">It looks better</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What does a digital twin store?</legend><div class="opts"><button type="button" data-j="0">A photo</button><button type="button" data-j="1">The wanted and the reported state of a device</button><button type="button" data-j="2">A second battery</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Which time belongs to a measurement?</legend><div class="opts"><button type="button" data-j="0">The arrival at the server</button><button type="button" data-j="1">The moment of measuring</button><button type="button" data-j="2">Midnight</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Master project: a smart greenhouse</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/iot-security/"><small>Previous</small>Secure devices and updates</a><a class="nx" href="/lessons/iot-project-greenhouse/"><small>Next</small>Master project: a smart greenhouse</a></nav></article><aside style="--c:var(--iot)"><div class="box"><h3>IoT and electronics</h3><ol class="toc"><li class=""><a href="/lessons/iot-electricity/">Electricity in one lesson</a></li><li class=""><a href="/lessons/iot-first-circuit/">Your first microcontroller</a></li><li class=""><a href="/lessons/iot-sensors/">Sensors: measuring the world</a></li><li class=""><a href="/lessons/iot-responsive-code/">Code that never sleeps</a></li><li class=""><a href="/lessons/iot-buses/">How chips talk: I2C, SPI and UART</a></li><li class=""><a href="/lessons/iot-mqtt/">Going online with MQTT</a></li><li class=""><a href="/lessons/iot-control/">Control: keep it warm, keep it steady</a></li><li class=""><a href="/lessons/iot-power-radio/">Years on one battery: power and radio</a></li><li class=""><a href="/lessons/iot-security/">Secure devices and updates</a></li><li class="cur"><a href="/lessons/iot-fleet/" aria-current="page">From one device to ten thousand</a></li><li class=""><a href="/lessons/iot-project-greenhouse/">Master project: a smart greenhouse</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=12"></script>
+<script src="/js/content/languages.js?v=12"></script>
+<script src="/js/content/lessons-start.js?v=12"></script>
+<script src="/js/content/lessons-html.js?v=12"></script>
+<script src="/js/content/lessons-css.js?v=12"></script>
+<script src="/js/content/lessons-js.js?v=12"></script>
+<script src="/js/content/lessons-python.js?v=12"></script>
+<script src="/js/content/lessons-sql.js?v=12"></script>
+<script src="/js/content/lessons-mobile.js?v=12"></script>
+<script src="/js/content/lessons-ai.js?v=12"></script>
+<script src="/js/content/lessons-web-tools.js?v=12"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=12"></script>
+<script src="/js/content/lessons-ai-tools.js?v=12"></script>
+<script src="/js/content/lessons-systems.js?v=12"></script>
+<script src="/js/content/lessons-cs.js?v=12"></script>
+<script src="/js/content/lessons-net.js?v=12"></script>
+<script src="/js/content/lessons-linux.js?v=12"></script>
+<script src="/js/content/lessons-sec.js?v=12"></script>
+<script src="/js/content/lessons-cloud.js?v=12"></script>
+<script src="/js/content/lessons-devops.js?v=12"></script>
+<script src="/js/content/lessons-db.js?v=12"></script>
+<script src="/js/content/lessons-data.js?v=12"></script>
+<script src="/js/content/lessons-test.js?v=12"></script>
+<script src="/js/content/lessons-ux.js?v=12"></script>
+<script src="/js/content/lessons-game.js?v=12"></script>
+<script src="/js/content/lessons-iot.js?v=12"></script>
+<script src="/js/content/lessons-chain.js?v=12"></script>
+<script src="/js/content/az.js?v=12"></script>
+<script src="/js/core.js?v=12"></script>
+<script src="/js/runner.js?v=12"></script>
+<script src="/js/app.js?v=12"></script>
+</body>
+</html>

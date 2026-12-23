@@ -48,7 +48,7 @@ var TP = window.TP = window.TP || { tracks: [], langs: [], lessons: [] };
       frame.title = 'Result of your code';
       box.appendChild(frame);
     }
-    frame.className = lang === 'js' ? '' : 'preview';
+    frame.className = lang === 'js' ? '' : /<canvas/i.test(code) ? 'preview tall' : 'preview';
     frame.style.display = lang === 'js' ? 'none' : '';
     var con = ensure(box, 'console', 'pre');
     con.textContent = '';
@@ -171,6 +171,21 @@ var TP = window.TP = window.TP || { tracks: [], langs: [], lessons: [] };
     });
   }
 
+  // Collects printed text and shows whole lines. end() shows a last line without a line break.
+  function lineWriter(show) {
+    var dec = new TextDecoder(), rest = '';
+    return {
+      write: function (bytes) {
+        rest += dec.decode(bytes, { stream: true });
+        var parts = rest.split('\n');
+        rest = parts.pop();
+        parts.forEach(show);
+        return bytes.length;
+      },
+      end: function () { if (rest) show(rest); rest = ''; }
+    };
+  }
+
   function runPython(code, ui, sql, setup) {
     var box = ui.result, t0 = Date.now(), ready = false;
     var con = ensure(box, 'console', 'pre');
@@ -186,15 +201,23 @@ var TP = window.TP = window.TP || { tracks: [], langs: [], lessons: [] };
       clearInterval(tick);
       ui.status.textContent = 'Running…';
       return (sql ? py.loadPackage('sqlite3') : loadLibs(py, code, ui)).then(function () {
-        py.setStdout({ batched: function (s) { line(con, s); } });
-        py.setStderr({ batched: function (s) { line(con, s, 'err'); } });
+        var out = lineWriter(function (s) { line(con, s); }), errs = lineWriter(function (s) { line(con, s, 'err'); });
+        py.setStdout({ write: out.write });
+        py.setStderr({ write: errs.write });
+        function finish() {
+          py.runPython('import sys; sys.stdout.flush(); sys.stderr.flush()');
+          out.end();
+          errs.end();
+        }
         var ns = py.globals.get('dict')();
         if (sql) { ns.set('setup_sql', setup || ''); ns.set('user_sql', code); }
         return py.runPythonAsync(sql ? SQL_PY : code, { globals: ns }).then(function () {
+          finish();
           if (sql) renderSql(JSON.parse(ns.get('result_json')), box);
           else if (!con.childNodes.length) line(con, 'Nothing was printed. Use print() to show a value.', 'hint');
           ui.status.textContent = 'Done at ' + time();
         }, function (err) {
+          finish();
           line(con, pyError(err), 'err');
           ui.status.textContent = 'There is an error: see the message below.';
         }).finally(function () { try { ns.destroy(); } catch (e) { /* already gone */ } });

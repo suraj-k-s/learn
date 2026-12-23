@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensors: measuring the world · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Turn voltage into degrees, remove the noise, and calibrate, so that you can trust the number.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/iot-sensors/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Sensors: measuring the world · TechPath">
+<meta property="og:description" content="Turn voltage into degrees, remove the noise, and calibrate, so that you can trust the number.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/iot-sensors/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=12">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--iot)"><div class="wrap"><p class="crumb"><a href="/paths/iot/">IoT and electronics</a> / Step 2: Sensors and quick reactions</p><h1>Sensors: measuring the world</h1><p class="lede">Turn voltage into degrees, remove the noise, and calibrate, so that you can trust the number.</p><p class="meta">15 min · Lesson 3 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--iot)"><section><h2>The idea</h2><p>The world is <b>analog</b>: temperature changes smoothly. A computer is <b>digital</b>: it knows only steps. An <b>ADC</b> (analog-to-digital converter) measures a voltage and gives a whole number. With 10 bits, that is 0 to 1023.</p>
+<p>In the other direction, many boards cheat. <b>PWM</b> switches a pin on and off very quickly. If it is on for 30% of the time, an LED gets 30% of the full power and looks dimmer.</p>
+<p>Real measurements <b>wobble</b> and sometimes <b>jump</b>. Two simple remedies:</p>
+<ul><li><b>Average</b> of the last values: smooths the wobble, but one crazy value pulls it away.</li><li><b>Median</b> (the middle value): throws out single jumps.</li></ul>
+<p><b>Calibration</b> compares your sensor with a good one at two points, and corrects the rest.</p></section><section class="analogy"><h2>Real-life example: A bathroom scale</h2><p>It shows 71.2, then 70.8, then 71.0. You take the middle. If it shows 12 once, you were not standing on it properly, and you ignore that. And if it shows 2 kg with nobody on it, you subtract 2 from now on. Filter, outlier, calibration.</p></section><section><h2>Remember</h2><ul class="keys"><li>Read the data sheet: range, accuracy and voltage.</li><li>Many decimal places do not mean accuracy.</li><li>Place the sensor well. Next to the warm chip, every room is hot.</li><li>Throw away impossible values, and count them. Many of them mean a loose wire.</li><li>Measure only as often as you need.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>From raw values to a trustworthy temperature</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> random
+<i class="k">from</i> statistics <i class="k">import</i> mean, median
+
+random.seed(<i class="n">3</i>)
+
+<i class="k">def</i> raw_reading(celsius):
+    <i class="s">&quot;&quot;</i><i class="s">&quot;A TMP36-like sensor: 0.5 V at 0 degrees, plus 0.01 V per degree. 5 V, 10-bit ADC.&quot;</i><i class="s">&quot;&quot;</i>
+    volts = <i class="n">0.5</i> + celsius * <i class="n">0.01</i> + random.gauss(<i class="n">0</i>, <i class="n">0.006</i>)          <i class="c"># wobble</i>
+    <i class="k">if</i> random.random() &lt; <i class="n">0.08</i>:
+        volts = random.choice([<i class="n">0.0</i>, <i class="n">2.2</i>])                          <i class="c"># loose wire: a wild jump</i>
+    <i class="k">return</i> max(<i class="n">0</i>, min(<i class="n">1023</i>, round(volts / <i class="n">5</i> * <i class="n">1023</i>)))
+
+<i class="k">def</i> to_celsius(raw):
+    <i class="k">return</i> (raw / <i class="n">1023</i> * <i class="n">5</i> - <i class="n">0.5</i>) / <i class="n">0.01</i>
+
+<i class="k">print</i>(<i class="s">&quot;One step of the ADC is&quot;</i>, round(<i class="n">5</i> / <i class="n">1023</i> / <i class="n">0.01</i>, <i class="n">2</i>), <i class="s">&quot;degrees&quot;</i>)
+
+readings = [to_celsius(raw_reading(<i class="n">24</i>)) <i class="k">for</i> _ <i class="k">in</i> <i class="k">range</i>(<i class="n">300</i>)]
+<i class="k">def</i> worst(values):
+    <i class="k">return</i> max(abs(v - <i class="n">24</i>) <i class="k">for</i> v <i class="k">in</i> values)
+<i class="k">def</i> moving(values, size, method):
+    <i class="k">return</i> [method(values[i - size:i]) <i class="k">for</i> i <i class="k">in</i> <i class="k">range</i>(size, <i class="k">len</i>(values) + <i class="n">1</i>)]
+
+<i class="k">print</i>(f<i class="s">&quot;Raw:              worst error {worst(readings):6.1f}&quot;</i>)
+<i class="k">print</i>(f<i class="s">&quot;Average of 9:     worst error {worst(moving(readings, 9, mean)):6.1f}&quot;</i>)
+<i class="k">print</i>(f<i class="s">&quot;Median of 9:      worst error {worst(moving(readings, 9, median)):6.1f}&quot;</i>)
+
+<i class="c"># Calibrate with two known points: ice water and a good thermometer</i>
+<i class="k">def</i> calibrate(seen_low, true_low, seen_high, true_high):
+    slope = (true_high - true_low) / (seen_high - seen_low)
+    <i class="k">return</i> <i class="k">lambda</i> seen: true_low + (seen - seen_low) * slope
+fix = calibrate(<i class="n">1.5</i>, <i class="n">0.0</i>, <i class="n">41.0</i>, <i class="n">40.0</i>)
+<i class="k">print</i>(<i class="s">&quot;\nSensor says 1.5, 21.3, 41.0 -&gt; corrected&quot;</i>, [round(fix(v), <i class="n">1</i>) <i class="k">for</i> v <i class="k">in</i> (<i class="n">1.5</i>, <i class="n">21.3</i>, <i class="n">41.0</i>)])
+
+<i class="k">def</i> pwm(percent, width=<i class="n">40</i>):
+    <i class="k">return</i> <i class="s">&quot;&quot;</i>.join(<i class="s">&quot;▀&quot;</i> <i class="k">if</i> i % <i class="n">10</i> &lt; percent / <i class="n">10</i> <i class="k">else</i> <i class="s">&quot;▁&quot;</i> <i class="k">for</i> i <i class="k">in</i> <i class="k">range</i>(width))
+<i class="k">for</i> percent <i class="k">in</i> (<i class="n">10</i>, <i class="n">50</i>, <i class="n">90</i>):
+    <i class="k">print</i>(f<i class="s">&quot;{percent:&gt;3}% {pwm(percent)}&quot;</i>)</code></pre></div><div class="out"><span>Output</span><pre><code>One step of the ADC is 0.49 degrees
+Raw:              worst error  145.9
+Average of 9:     worst error   48.7
+Median of 9:      worst error    0.8
+
+Sensor says 1.5, 21.3, 41.0 -&gt; corrected [0.0, 20.1, 40.0]
+ 10% ▀▁▁▁▁▁▁▁▁▁▀▁▁▁▁▁▁▁▁▁▀▁▁▁▁▁▁▁▁▁▀▁▁▁▁▁▁▁▁▁
+ 50% ▀▀▀▀▀▁▁▁▁▁▀▀▀▀▀▁▁▁▁▁▀▀▀▀▀▁▁▁▁▁▀▀▀▀▀▁▁▁▁▁
+ 90% ▀▀▀▀▀▀▀▀▀▁▀▀▀▀▀▀▀▀▀▁▀▀▀▀▀▀▀▀▀▁▀▀▀▀▀▀▀▀▀▁</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Throw away impossible values (below -20 or above 60) before you calculate the average. Is it now as good as the median? What size of window reacts fastest when a door opens?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What does an ADC do?</legend><div class="opts"><button type="button" data-j="0">It turns a voltage into a number</button><button type="button" data-j="1">It charges the battery</button><button type="button" data-j="2">It connects to Wi-Fi</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. One reading suddenly shows 170 degrees. Which filter handles it better?</legend><div class="opts"><button type="button" data-j="0">The average</button><button type="button" data-j="1">The median</button><button type="button" data-j="2">None</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. How does PWM dim an LED?</legend><div class="opts"><button type="button" data-j="0">With less voltage</button><button type="button" data-j="1">By switching it on and off very quickly</button><button type="button" data-j="2">With another colour</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Code that never sleeps</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/iot-first-circuit/"><small>Previous</small>Your first microcontroller</a><a class="nx" href="/lessons/iot-responsive-code/"><small>Next</small>Code that never sleeps</a></nav></article><aside style="--c:var(--iot)"><div class="box"><h3>IoT and electronics</h3><ol class="toc"><li class=""><a href="/lessons/iot-electricity/">Electricity in one lesson</a></li><li class=""><a href="/lessons/iot-first-circuit/">Your first microcontroller</a></li><li class="cur"><a href="/lessons/iot-sensors/" aria-current="page">Sensors: measuring the world</a></li><li class=""><a href="/lessons/iot-responsive-code/">Code that never sleeps</a></li><li class=""><a href="/lessons/iot-buses/">How chips talk: I2C, SPI and UART</a></li><li class=""><a href="/lessons/iot-mqtt/">Going online with MQTT</a></li><li class=""><a href="/lessons/iot-control/">Control: keep it warm, keep it steady</a></li><li class=""><a href="/lessons/iot-power-radio/">Years on one battery: power and radio</a></li><li class=""><a href="/lessons/iot-security/">Secure devices and updates</a></li><li class=""><a href="/lessons/iot-fleet/">From one device to ten thousand</a></li><li class=""><a href="/lessons/iot-project-greenhouse/">Master project: a smart greenhouse</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=12"></script>
+<script src="/js/content/languages.js?v=12"></script>
+<script src="/js/content/lessons-start.js?v=12"></script>
+<script src="/js/content/lessons-html.js?v=12"></script>
+<script src="/js/content/lessons-css.js?v=12"></script>
+<script src="/js/content/lessons-js.js?v=12"></script>
+<script src="/js/content/lessons-python.js?v=12"></script>
+<script src="/js/content/lessons-sql.js?v=12"></script>
+<script src="/js/content/lessons-mobile.js?v=12"></script>
+<script src="/js/content/lessons-ai.js?v=12"></script>
+<script src="/js/content/lessons-web-tools.js?v=12"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=12"></script>
+<script src="/js/content/lessons-ai-tools.js?v=12"></script>
+<script src="/js/content/lessons-systems.js?v=12"></script>
+<script src="/js/content/lessons-cs.js?v=12"></script>
+<script src="/js/content/lessons-net.js?v=12"></script>
+<script src="/js/content/lessons-linux.js?v=12"></script>
+<script src="/js/content/lessons-sec.js?v=12"></script>
+<script src="/js/content/lessons-cloud.js?v=12"></script>
+<script src="/js/content/lessons-devops.js?v=12"></script>
+<script src="/js/content/lessons-db.js?v=12"></script>
+<script src="/js/content/lessons-data.js?v=12"></script>
+<script src="/js/content/lessons-test.js?v=12"></script>
+<script src="/js/content/lessons-ux.js?v=12"></script>
+<script src="/js/content/lessons-game.js?v=12"></script>
+<script src="/js/content/lessons-iot.js?v=12"></script>
+<script src="/js/content/lessons-chain.js?v=12"></script>
+<script src="/js/content/az.js?v=12"></script>
+<script src="/js/core.js?v=12"></script>
+<script src="/js/runner.js?v=12"></script>
+<script src="/js/app.js?v=12"></script>
+</body>
+</html>

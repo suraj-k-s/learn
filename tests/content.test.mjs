@@ -27,8 +27,8 @@ const ID = /^[a-z0-9-]+$/;
 
 test('every content file is loaded and core exists', () => {
   assert.ok(C, 'TP.core missing');
-  assert.equal(TP.tracks.length, 14);
-  assert.deepEqual(plain(TP.tracks.map((t) => t.id)), ['start', 'web', 'mobile', 'ai', 'systems', 'cs', 'net', 'linux', 'security', 'cloud', 'devops', 'databases', 'data', 'testing']);
+  assert.equal(TP.tracks.length, 18);
+  assert.deepEqual(plain(TP.tracks.map((t) => t.id)), ['start', 'web', 'mobile', 'ai', 'systems', 'cs', 'net', 'linux', 'security', 'cloud', 'devops', 'databases', 'data', 'testing', 'design', 'games', 'iot', 'blockchain']);
 });
 
 test('there are at least 30 lessons with unique, hash-safe ids', () => {
@@ -96,7 +96,7 @@ test('the 13 languages are all there and complete', () => {
     assert.ok([1, 2, 3].includes(l.level), `lang ${l.id}: level`);
   }
   for (const les of TP.lessons) {
-    assert.ok(['start', 'web', 'mobile', 'ai', 'cs', 'net', 'linux', 'sec', 'cloud', 'devops', 'db', 'data', 'test'].includes(les.topic) || C.lang(les.topic), `lesson ${les.id}: topic ${les.topic}`);
+    assert.ok(['start', 'web', 'mobile', 'ai', 'cs', 'net', 'linux', 'sec', 'cloud', 'devops', 'db', 'data', 'test', 'ux', 'game', 'iot', 'chain'].includes(les.topic) || C.lang(les.topic), `lesson ${les.id}: topic ${les.topic}`);
   }
 });
 

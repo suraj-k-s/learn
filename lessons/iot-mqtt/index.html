@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Going online with MQTT · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Devices whisper to a broker, and everyone who is interested hears it. Build your own small broker.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/iot-mqtt/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Going online with MQTT · TechPath">
+<meta property="og:description" content="Devices whisper to a broker, and everyone who is interested hears it. Build your own small broker.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/iot-mqtt/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=12">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--iot)"><div class="wrap"><p class="crumb"><a href="/paths/iot/">IoT and electronics</a> / Step 3: Wires and networks</p><h1>Going online with MQTT</h1><p class="lede">Devices whisper to a broker, and everyone who is interested hears it. Build your own small broker.</p><p class="meta">15 min · Lesson 6 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--iot)"><section><h2>The idea</h2><p>A web server answers when somebody asks. But a door sensor wants to speak up when something <b>happens</b>, using little power. For this, there is <b>MQTT</b>.</p>
+<p>In the middle stands a <b>broker</b>. Devices <b>publish</b> messages on a <b>topic</b>, such as <code>home/kitchen/temperature</code>. Whoever has <b>subscribed</b> to it gets them. Sender and receiver do not need to know each other.</p>
+<ul><li>Wildcards: <code>home/+/temperature</code> matches one level, and <code>home/#</code> everything below.</li>
+<li><b>Retained</b>: the broker keeps the last value for newcomers.</li>
+<li><b>QoS</b>: 0 = at most once, 1 = at least once (may be doubled), 2 = exactly once.</li>
+<li><b>Last will</b>: "If I disappear, please say this for me."</li></ul>
+<p>More at <a href="https://mqtt.org/" target="_blank" rel="noopener">mqtt.org</a>. A popular free broker is Mosquitto.</p></section><section class="analogy"><h2>Real-life example: A notice board in a stairwell</h2><p>Whoever has news pins it up in the right column. Whoever is interested in "Lift" reads only that column. The writer does not ring at every door, and the note is still there for the neighbour who comes home late.</p></section><section><h2>Remember</h2><ul class="keys"><li>Plan the topics from general to special: place/room/value.</li><li>Always use a login and TLS. An open broker on the internet is read by strangers.</li><li>With QoS 1, a message can come twice. Make sure that this does no harm.</li><li>Never send Wi-Fi passwords or personal data in clear text.</li><li>Reconnect after a failure with growing pauses.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>A broker in 50 lines</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">def</i> matches(pattern, topic):
+    p, t = pattern.split(<i class="s">&quot;/&quot;</i>), topic.split(<i class="s">&quot;/&quot;</i>)
+    <i class="k">for</i> i, part <i class="k">in</i> enumerate(p):
+        <i class="k">if</i> part == <i class="s">&quot;#&quot;</i>:
+            <i class="k">return</i> <i class="k">True</i>
+        <i class="k">if</i> i &gt;= <i class="k">len</i>(t) <i class="k">or</i> part <i class="k">not</i> <i class="k">in</i> (<i class="s">&quot;+&quot;</i>, t[i]):
+            <i class="k">return</i> <i class="k">False</i>
+    <i class="k">return</i> <i class="k">len</i>(p) == <i class="k">len</i>(t)
+
+<i class="k">class</i> Broker:
+    <i class="k">def</i> __init__(self):
+        self.subscribers, self.kept, self.wills = [], {}, {}
+    <i class="k">def</i> subscribe(self, pattern, action):
+        self.subscribers.append((pattern, action))
+        <i class="k">for</i> topic, text <i class="k">in</i> self.kept.items():                 <i class="c"># newcomers get the kept values</i>
+            <i class="k">if</i> matches(pattern, topic):
+                action(topic, text)
+    <i class="k">def</i> publish(self, topic, text, retain=<i class="k">False</i>):
+        <i class="k">if</i> retain:
+            self.kept[topic] = text
+        <i class="k">for</i> pattern, action <i class="k">in</i> self.subscribers:
+            <i class="k">if</i> matches(pattern, topic):
+                action(topic, text)
+    <i class="k">def</i> connect(self, device, will):
+        self.wills[device] = will
+    <i class="k">def</i> lost(self, device):                                    <i class="c"># the connection broke</i>
+        self.publish(*self.wills.pop(device), retain=<i class="k">True</i>)
+
+broker = Broker()
+broker.connect(<i class="s">&quot;kitchen-1&quot;</i>, will=(<i class="s">&quot;home/kitchen/status&quot;</i>, <i class="s">&quot;offline&quot;</i>))
+broker.publish(<i class="s">&quot;home/kitchen/status&quot;</i>, <i class="s">&quot;online&quot;</i>, retain=<i class="k">True</i>)
+broker.publish(<i class="s">&quot;home/kitchen/temperature&quot;</i>, <i class="s">&quot;22.5&quot;</i>, retain=<i class="k">True</i>)
+
+<i class="k">print</i>(<i class="s">&quot;The app starts later and still knows the last values:&quot;</i>)
+broker.subscribe(<i class="s">&quot;home/+/temperature&quot;</i>, <i class="k">lambda</i> t, x: <i class="k">print</i>(<i class="s">&quot;  app:&quot;</i>, t, x))
+broker.subscribe(<i class="s">&quot;home/#&quot;</i>, <i class="k">lambda</i> t, x: <i class="k">print</i>(<i class="s">&quot;  log:&quot;</i>, t, x))
+
+<i class="k">def</i> fan(topic, text):
+    <i class="k">if</i> float(text) &gt; <i class="n">26</i>:
+        broker.publish(<i class="s">&quot;home/kitchen/fan&quot;</i>, <i class="s">&quot;on&quot;</i>)
+broker.subscribe(<i class="s">&quot;home/kitchen/temperature&quot;</i>, fan)
+
+<i class="k">print</i>(<i class="s">&quot;It gets warm:&quot;</i>)
+broker.publish(<i class="s">&quot;home/kitchen/temperature&quot;</i>, <i class="s">&quot;27.1&quot;</i>, retain=<i class="k">True</i>)
+<i class="k">print</i>(<i class="s">&quot;The sensor loses power:&quot;</i>)
+broker.lost(<i class="s">&quot;kitchen-1&quot;</i>)
+
+<i class="k">print</i>()
+<i class="k">for</i> pattern <i class="k">in</i> (<i class="s">&quot;home/+/temperature&quot;</i>, <i class="s">&quot;home/+&quot;</i>, <i class="s">&quot;home/#&quot;</i>):
+    <i class="k">print</i>(f<i class="s">&quot;{pattern:&lt;20} matches home/bath/temperature: {matches(pattern, &#39;home/bath/temperature&#39;)}&quot;</i>)</code></pre></div><div class="out"><span>Output</span><pre><code>The app starts later and still knows the last values:
+  app: home/kitchen/temperature 22.5
+  log: home/kitchen/status online
+  log: home/kitchen/temperature 22.5
+It gets warm:
+  app: home/kitchen/temperature 27.1
+  log: home/kitchen/temperature 27.1
+  log: home/kitchen/fan on
+The sensor loses power:
+  log: home/kitchen/status offline
+
+home/+/temperature   matches home/bath/temperature: True
+home/+               matches home/bath/temperature: False
+home/#               matches home/bath/temperature: True</code></pre></div><div class="code"><div class="codebar"><span>main.py: a sketch for a real sensor with MicroPython</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> network, time
+<i class="k">from</i> umqtt.simple <i class="k">import</i> MQTTClient
+<i class="k">import</i> secrets                       <i class="c"># your own file. It never goes to GitHub</i>
+
+wifi = network.WLAN(network.STA_IF)
+wifi.active(<i class="k">True</i>)
+wifi.connect(secrets.WIFI_NAME, secrets.WIFI_KEY)
+<i class="k">while</i> <i class="k">not</i> wifi.isconnected():
+    time.sleep(<i class="n">0.5</i>)
+
+client = MQTTClient(<i class="s">&quot;kitchen-1&quot;</i>, secrets.BROKER, user=secrets.USER, password=secrets.KEY, keepalive=<i class="n">120</i>, ssl=<i class="k">True</i>)
+client.set_last_will(<i class="s">&quot;home/kitchen/status&quot;</i>, <i class="s">&quot;offline&quot;</i>, retain=<i class="k">True</i>)
+client.connect()
+client.publish(<i class="s">&quot;home/kitchen/status&quot;</i>, <i class="s">&quot;online&quot;</i>, retain=<i class="k">True</i>)
+
+<i class="k">while</i> <i class="k">True</i>:                          <i class="c"># read_temperature() is your own sensor function</i>
+    client.publish(<i class="s">&quot;home/kitchen/temperature&quot;</i>, str(read_temperature()), retain=<i class="k">True</i>)
+    time.sleep(<i class="n">60</i>)</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Add an alarm: if any room reports a status &quot;offline&quot;, print a warning with the name of the room. Which wildcard do you need?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Who passes on the messages?</legend><div class="opts"><button type="button" data-j="0">Each device to every other</button><button type="button" data-j="1">The broker</button><button type="button" data-j="2">The router</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. You open the app and see the last temperature at once. Why?</legend><div class="opts"><button type="button" data-j="0">The message was retained</button><button type="button" data-j="1">The app guesses</button><button type="button" data-j="2">The sensor sends without a break</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Which pattern matches home/bath/light and home/bath/fan?</legend><div class="opts"><button type="button" data-j="0">home/+</button><button type="button" data-j="1">home/bath/+</button><button type="button" data-j="2">home/bath</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Control: keep it warm, keep it steady</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/iot-buses/"><small>Previous</small>How chips talk: I2C, SPI and UART</a><a class="nx" href="/lessons/iot-control/"><small>Next</small>Control: keep it warm, keep it steady</a></nav></article><aside style="--c:var(--iot)"><div class="box"><h3>IoT and electronics</h3><ol class="toc"><li class=""><a href="/lessons/iot-electricity/">Electricity in one lesson</a></li><li class=""><a href="/lessons/iot-first-circuit/">Your first microcontroller</a></li><li class=""><a href="/lessons/iot-sensors/">Sensors: measuring the world</a></li><li class=""><a href="/lessons/iot-responsive-code/">Code that never sleeps</a></li><li class=""><a href="/lessons/iot-buses/">How chips talk: I2C, SPI and UART</a></li><li class="cur"><a href="/lessons/iot-mqtt/" aria-current="page">Going online with MQTT</a></li><li class=""><a href="/lessons/iot-control/">Control: keep it warm, keep it steady</a></li><li class=""><a href="/lessons/iot-power-radio/">Years on one battery: power and radio</a></li><li class=""><a href="/lessons/iot-security/">Secure devices and updates</a></li><li class=""><a href="/lessons/iot-fleet/">From one device to ten thousand</a></li><li class=""><a href="/lessons/iot-project-greenhouse/">Master project: a smart greenhouse</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=12"></script>
+<script src="/js/content/languages.js?v=12"></script>
+<script src="/js/content/lessons-start.js?v=12"></script>
+<script src="/js/content/lessons-html.js?v=12"></script>
+<script src="/js/content/lessons-css.js?v=12"></script>
+<script src="/js/content/lessons-js.js?v=12"></script>
+<script src="/js/content/lessons-python.js?v=12"></script>
+<script src="/js/content/lessons-sql.js?v=12"></script>
+<script src="/js/content/lessons-mobile.js?v=12"></script>
+<script src="/js/content/lessons-ai.js?v=12"></script>
+<script src="/js/content/lessons-web-tools.js?v=12"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=12"></script>
+<script src="/js/content/lessons-ai-tools.js?v=12"></script>
+<script src="/js/content/lessons-systems.js?v=12"></script>
+<script src="/js/content/lessons-cs.js?v=12"></script>
+<script src="/js/content/lessons-net.js?v=12"></script>
+<script src="/js/content/lessons-linux.js?v=12"></script>
+<script src="/js/content/lessons-sec.js?v=12"></script>
+<script src="/js/content/lessons-cloud.js?v=12"></script>
+<script src="/js/content/lessons-devops.js?v=12"></script>
+<script src="/js/content/lessons-db.js?v=12"></script>
+<script src="/js/content/lessons-data.js?v=12"></script>
+<script src="/js/content/lessons-test.js?v=12"></script>
+<script src="/js/content/lessons-ux.js?v=12"></script>
+<script src="/js/content/lessons-game.js?v=12"></script>
+<script src="/js/content/lessons-iot.js?v=12"></script>
+<script src="/js/content/lessons-chain.js?v=12"></script>
+<script src="/js/content/az.js?v=12"></script>
+<script src="/js/core.js?v=12"></script>
+<script src="/js/runner.js?v=12"></script>
+<script src="/js/app.js?v=12"></script>
+</body>
+</html>

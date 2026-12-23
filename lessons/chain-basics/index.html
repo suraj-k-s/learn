@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a blockchain is, and when you do not need one · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="A shared list that nobody can secretly change. Build one in 25 lines, and learn when a normal database is better.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/chain-basics/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="What a blockchain is, and when you do not need one · TechPath">
+<meta property="og:description" content="A shared list that nobody can secretly change. Build one in 25 lines, and learn when a normal database is better.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/chain-basics/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=12">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--chain)"><div class="wrap"><p class="crumb"><a href="/paths/blockchain/">Blockchain</a> / Step 1: What it is, and when you need it</p><h1>What a blockchain is, and when you do not need one</h1><p class="lede">A shared list that nobody can secretly change. Build one in 25 lines, and learn when a normal database is better.</p><p class="meta">14 min · Lesson 1 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--chain)"><section><h2>The idea</h2><p>A <b>blockchain</b> is a list of records that many computers keep together, without one of them being the boss. New records are added in <b>blocks</b>.</p>
+<p>Each block contains the <b>hash</b> (a digital fingerprint, see <a href="/lessons/sec-cryptography/">Cryptography</a>) of the block before it. If you change an old record, its fingerprint changes, and the chain no longer fits together. Everybody can see that.</p>
+<p>This is useful if <b>several parties who do not fully trust each other</b> need one shared list, and nobody should run it alone. In most other cases, a normal <a href="/lessons/db-tables-keys/">database</a> is faster, cheaper and simpler.</p>
+<p>This path explains the technology. It is <b>not investment advice</b>. Prices of cryptocurrencies swing wildly, and scams are common.</p></section><section class="analogy"><h2>Real-life example: A class diary with many copies</h2><p>Every pupil has a copy of the diary. Each page starts with a short summary of the page before. If one pupil secretly changes page 3 at home, page 4 no longer fits, and thirty other copies say something different.</p></section><section><h2>Remember</h2><ul class="keys"><li>A hash chain shows changes. Only the many independent copies make them hard.</li><li>A blockchain cannot check whether something entered from outside is true. Wrong data stays wrong, only for ever.</li><li>Never store personal data on a public chain. It can hardly be deleted.</li><li>If one trusted organisation runs everything, a database is usually the better choice.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>A tiny blockchain, and someone who cheats</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> hashlib, json
+
+<i class="k">def</i> fingerprint(block):
+    text = json.dumps([block[<i class="s">&quot;number&quot;</i>], block[<i class="s">&quot;data&quot;</i>], block[<i class="s">&quot;before&quot;</i>]])
+    <i class="k">return</i> hashlib.sha256(text.encode()).hexdigest()
+
+<i class="k">def</i> add(chain, data):
+    block = {<i class="s">&quot;number&quot;</i>: <i class="k">len</i>(chain), <i class="s">&quot;data&quot;</i>: data, <i class="s">&quot;before&quot;</i>: chain[-<i class="n">1</i>][<i class="s">&quot;hash&quot;</i>] <i class="k">if</i> chain <i class="k">else</i> <i class="s">&quot;0&quot;</i> * <i class="n">64</i>}
+    block[<i class="s">&quot;hash&quot;</i>] = fingerprint(block)
+    chain.append(block)
+
+<i class="k">def</i> problem(chain):
+    <i class="k">for</i> i, block <i class="k">in</i> enumerate(chain):
+        <i class="k">if</i> block[<i class="s">&quot;hash&quot;</i>] != fingerprint(block):
+            <i class="k">return</i> f<i class="s">&quot;block {i} was changed&quot;</i>
+        <i class="k">if</i> i <i class="k">and</i> block[<i class="s">&quot;before&quot;</i>] != chain[i - <i class="n">1</i>][<i class="s">&quot;hash&quot;</i>]:
+            <i class="k">return</i> f<i class="s">&quot;block {i} does not fit to block {i - 1}&quot;</i>
+    <i class="k">return</i> <i class="k">None</i>
+
+chain = []
+<i class="k">for</i> data <i class="k">in</i> [<i class="s">&quot;Anu gives Ben 5&quot;</i>, <i class="s">&quot;Ben gives Chitra 2&quot;</i>, <i class="s">&quot;Chitra gives Dev 1&quot;</i>]:
+    add(chain, data)
+<i class="k">for</i> block <i class="k">in</i> chain:
+    <i class="k">print</i>(block[<i class="s">&quot;number&quot;</i>], block[<i class="s">&quot;data&quot;</i>], <i class="s">&quot;| before&quot;</i>, block[<i class="s">&quot;before&quot;</i>][:<i class="n">8</i>], <i class="s">&quot;| hash&quot;</i>, block[<i class="s">&quot;hash&quot;</i>][:<i class="n">8</i>])
+<i class="k">print</i>(<i class="s">&quot;Problem:&quot;</i>, problem(chain))
+
+chain[<i class="n">1</i>][<i class="s">&quot;data&quot;</i>] = <i class="s">&quot;Ben gives Chitra 200&quot;</i>
+<i class="k">print</i>(<i class="s">&quot;\nChanged:           &quot;</i>, problem(chain))
+chain[<i class="n">1</i>][<i class="s">&quot;hash&quot;</i>] = fingerprint(chain[<i class="n">1</i>])
+<i class="k">print</i>(<i class="s">&quot;New hash as well:  &quot;</i>, problem(chain))
+chain[<i class="n">2</i>][<i class="s">&quot;before&quot;</i>] = chain[<i class="n">1</i>][<i class="s">&quot;hash&quot;</i>]
+chain[<i class="n">2</i>][<i class="s">&quot;hash&quot;</i>] = fingerprint(chain[<i class="n">2</i>])
+<i class="k">print</i>(<i class="s">&quot;Everything redone: &quot;</i>, problem(chain), <i class="s">&quot;- so one copy alone proves nothing. The other copies do&quot;</i>)
+
+<i class="k">def</i> need_blockchain(many_writers, trust_each_other, trusted_middle, public_ok):
+    <i class="k">if</i> <i class="k">not</i> many_writers <i class="k">or</i> trust_each_other <i class="k">or</i> trusted_middle:
+        <i class="k">return</i> <i class="s">&quot;use a database&quot;</i>
+    <i class="k">return</i> <i class="s">&quot;a blockchain may help&quot;</i> <i class="k">if</i> public_ok <i class="k">else</i> <i class="s">&quot;look at a private shared ledger, or a neutral operator&quot;</i>
+<i class="k">print</i>(<i class="s">&quot;\nShop orders:         &quot;</i>, need_blockchain(<i class="k">False</i>, <i class="k">True</i>, <i class="k">True</i>, <i class="k">False</i>))
+<i class="k">print</i>(<i class="s">&quot;Money without a bank:&quot;</i>, need_blockchain(<i class="k">True</i>, <i class="k">False</i>, <i class="k">False</i>, <i class="k">True</i>))</code></pre></div><div class="out"><span>Output</span><pre><code>0 Anu gives Ben 5 | before 00000000 | hash 17ef4e9b
+1 Ben gives Chitra 2 | before 17ef4e9b | hash a4d9f271
+2 Chitra gives Dev 1 | before a4d9f271 | hash f2a312e3
+Problem: None
+
+Changed:            block 1 was changed
+New hash as well:   block 2 does not fit to block 1
+Everything redone:  None - so one copy alone proves nothing. The other copies do
+
+Shop orders:          use a database
+Money without a bank: a blockchain may help</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Give three friends a copy of the chain (use copy.deepcopy). One of them cheats and redoes everything. Write a function that finds the copy that differs from the majority.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. How does the chain show that an old block was changed?</legend><div class="opts"><button type="button" data-j="0">Its hash no longer fits</button><button type="button" data-j="1">It turns red</button><button type="button" data-j="2">The owner gets a call</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. A shop wants to store its own orders. What fits?</legend><div class="opts"><button type="button" data-j="0">A blockchain</button><button type="button" data-j="1">A database</button><button type="button" data-j="2">Both together</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Someone enters a false fact. What does the blockchain do?</legend><div class="opts"><button type="button" data-j="0">It corrects it</button><button type="button" data-j="1">It keeps it like any other record</button><button type="button" data-j="2">It deletes the person</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Keys, signatures and wallets</span></div><nav class="pn" aria-label="Lesson navigation"><a class="nx" href="/lessons/chain-keys-wallets/"><small>Next</small>Keys, signatures and wallets</a></nav></article><aside style="--c:var(--chain)"><div class="box"><h3>Blockchain</h3><ol class="toc"><li class="cur"><a href="/lessons/chain-basics/" aria-current="page">What a blockchain is, and when you do not need one</a></li><li class=""><a href="/lessons/chain-keys-wallets/">Keys, signatures and wallets</a></li><li class=""><a href="/lessons/chain-transactions/">Transactions, fees and double spending</a></li><li class=""><a href="/lessons/chain-consensus/">Consensus: mining and staking</a></li><li class=""><a href="/lessons/chain-merkle/">Merkle trees: proof without the whole list</a></li><li class=""><a href="/lessons/chain-smart-contracts/">Smart contracts</a></li><li class=""><a href="/lessons/chain-tokens/">Tokens, NFTs and stablecoins</a></li><li class=""><a href="/lessons/chain-security/">Contract security: learn from famous attacks</a></li><li class=""><a href="/lessons/chain-defi/">DeFi: exchanges and loans as programs</a></li><li class=""><a href="/lessons/chain-scaling-privacy/">Scaling and zero-knowledge proofs</a></li><li class=""><a href="/lessons/chain-project-certificates/">Master project: certificates that nobody can fake</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=12"></script>
+<script src="/js/content/languages.js?v=12"></script>
+<script src="/js/content/lessons-start.js?v=12"></script>
+<script src="/js/content/lessons-html.js?v=12"></script>
+<script src="/js/content/lessons-css.js?v=12"></script>
+<script src="/js/content/lessons-js.js?v=12"></script>
+<script src="/js/content/lessons-python.js?v=12"></script>
+<script src="/js/content/lessons-sql.js?v=12"></script>
+<script src="/js/content/lessons-mobile.js?v=12"></script>
+<script src="/js/content/lessons-ai.js?v=12"></script>
+<script src="/js/content/lessons-web-tools.js?v=12"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=12"></script>
+<script src="/js/content/lessons-ai-tools.js?v=12"></script>
+<script src="/js/content/lessons-systems.js?v=12"></script>
+<script src="/js/content/lessons-cs.js?v=12"></script>
+<script src="/js/content/lessons-net.js?v=12"></script>
+<script src="/js/content/lessons-linux.js?v=12"></script>
+<script src="/js/content/lessons-sec.js?v=12"></script>
+<script src="/js/content/lessons-cloud.js?v=12"></script>
+<script src="/js/content/lessons-devops.js?v=12"></script>
+<script src="/js/content/lessons-db.js?v=12"></script>
+<script src="/js/content/lessons-data.js?v=12"></script>
+<script src="/js/content/lessons-test.js?v=12"></script>
+<script src="/js/content/lessons-ux.js?v=12"></script>
+<script src="/js/content/lessons-game.js?v=12"></script>
+<script src="/js/content/lessons-iot.js?v=12"></script>
+<script src="/js/content/lessons-chain.js?v=12"></script>
+<script src="/js/content/az.js?v=12"></script>
+<script src="/js/core.js?v=12"></script>
+<script src="/js/runner.js?v=12"></script>
+<script src="/js/app.js?v=12"></script>
+</body>
+</html>

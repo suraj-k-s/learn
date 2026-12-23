@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fair physics and smooth speed · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Why a jump can be higher on a faster computer, and how games check thousands of objects in time.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/game-fixed-timestep/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Fair physics and smooth speed · TechPath">
+<meta property="og:description" content="Why a jump can be higher on a faster computer, and how games check thousands of objects in time.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/game-fixed-timestep/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=12">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--game)"><div class="wrap"><p class="crumb"><a href="/paths/games/">Game development</a> / Step 5: Engines and speed</p><h1>Fair physics and smooth speed</h1><p class="lede">Why a jump can be higher on a faster computer, and how games check thousands of objects in time.</p><p class="meta">16 min · Lesson 9 of 12 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--game)"><section><h2>The idea</h2><p>Multiplying by dt is good, but not perfect. With large steps, the physics is calculated more roughly, so a jump gets a <b>different height</b> at 30 FPS than at 144 FPS. In a race or online, that is unfair.</p>
+<p>The solution is the <b>fixed time step</b>: physics always runs in equal steps, such as 1/60 of a second. A counter saves up the real time and runs as many steps as fit. Drawing runs as fast as it likes. Read the famous article <a href="https://gafferongames.com/post/fix_your_timestep/" target="_blank" rel="noopener">Fix Your Timestep</a>.</p>
+<p>At 60 FPS you have only <b>16.7 milliseconds</b> for everything. Typical savers of time:</p>
+<ul><li><b>Grid</b>: check collisions only with neighbours, not with everyone.</li><li><b>Object pool</b>: use old bullets again instead of creating new ones.</li><li>Do not draw what the camera cannot see.</li></ul></section><section class="analogy"><h2>Real-life example: Paying by the hour</h2><p>One worker reports each minute, another every four hours. If you round up each report, you pay very different sums for the same day. With one fixed rhythm for everyone, the pay is fair.</p></section><section><h2>Remember</h2><ul class="keys"><li>Fixed steps make a game repeatable: the same inputs give the same result. Replays need this.</li><li>Limit the number of steps per frame, or a slow computer falls further and further behind.</li><li>Measure with a profiler before you optimise.</li><li>Test on the weakest device that you want to support.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Unfair jumps, and a grid that saves work</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> random
+
+<i class="k">def</i> step(y, v, dt, gravity=-<i class="n">30</i>):
+    v += gravity * dt
+    <i class="k">return</i> y + v * dt, v
+
+<i class="k">def</i> jump_height(fps, fixed=<i class="k">None</i>):
+    y, v, best, saved = <i class="n">0.0</i>, <i class="n">12.0</i>, <i class="n">0.0</i>, <i class="n">0.0</i>
+    <i class="k">for</i> _ <i class="k">in</i> <i class="k">range</i>(fps):                                    <i class="c"># one second of play</i>
+        <i class="k">if</i> fixed <i class="k">is</i> <i class="k">None</i>:
+            y, v = step(y, v, <i class="n">1</i> / fps)
+            best = max(best, y)
+        <i class="k">else</i>:
+            saved += <i class="n">1</i> / fps                                <i class="c"># save up the real time ...</i>
+            <i class="k">while</i> saved &gt;= fixed - 1e-<i class="n">9</i>:                    <i class="c"># ... and spend it in equal steps</i>
+                y, v = step(y, v, fixed)
+                best = max(best, y)
+                saved -= fixed
+    <i class="k">return</i> best
+
+<i class="k">print</i>(<i class="s">&quot;FPS    changing step   fixed step&quot;</i>)
+<i class="k">for</i> fps <i class="k">in</i> (<i class="n">20</i>, <i class="n">30</i>, <i class="n">60</i>, <i class="n">144</i>):
+    <i class="k">print</i>(f<i class="s">&quot;{fps:&gt;3} {jump_height(fps):&gt;13.2f} m {jump_height(fps, fixed=1 / 60):&gt;10.2f} m&quot;</i>)
+
+<i class="c"># Which of 1,000 things touch each other?</i>
+random.seed(<i class="n">2</i>)
+things = [(random.uniform(<i class="n">0</i>, <i class="n">1000</i>), random.uniform(<i class="n">0</i>, <i class="n">1000</i>)) <i class="k">for</i> _ <i class="k">in</i> <i class="k">range</i>(<i class="n">1000</i>)]
+R = <i class="n">10</i>
+<i class="k">def</i> near(a, b):
+    <i class="k">return</i> (a[<i class="n">0</i>] - b[<i class="n">0</i>]) ** <i class="n">2</i> + (a[<i class="n">1</i>] - b[<i class="n">1</i>]) ** <i class="n">2</i> &lt; R * R
+
+checks = pairs = <i class="n">0</i>
+<i class="k">for</i> i <i class="k">in</i> <i class="k">range</i>(<i class="k">len</i>(things)):
+    <i class="k">for</i> j <i class="k">in</i> <i class="k">range</i>(i):
+        checks += <i class="n">1</i>
+        pairs += near(things[i], things[j])
+<i class="k">print</i>(f<i class="s">&quot;\nEveryone with everyone: {checks:,} checks, {pairs} pairs&quot;</i>)
+
+grid = {}
+<i class="k">for</i> i, (x, y) <i class="k">in</i> enumerate(things):
+    grid.setdefault((int(x // R), int(y // R)), []).append(i)
+checks = pairs = <i class="n">0</i>
+<i class="k">for</i> (cx, cy), here <i class="k">in</i> grid.items():
+    around = [j <i class="k">for</i> dx <i class="k">in</i> (-<i class="n">1</i>, <i class="n">0</i>, <i class="n">1</i>) <i class="k">for</i> dy <i class="k">in</i> (-<i class="n">1</i>, <i class="n">0</i>, <i class="n">1</i>) <i class="k">for</i> j <i class="k">in</i> grid.get((cx + dx, cy + dy), [])]
+    <i class="k">for</i> i <i class="k">in</i> here:
+        <i class="k">for</i> j <i class="k">in</i> around:
+            <i class="k">if</i> j &lt; i:
+                checks += <i class="n">1</i>
+                pairs += near(things[i], things[j])
+<i class="k">print</i>(f<i class="s">&quot;Only neighbours in a grid: {checks:,} checks, {pairs} pairs&quot;</i>)</code></pre></div><div class="out"><span>Output</span><pre><code>FPS    changing step   fixed step
+ 20          2.10 m       2.30 m
+ 30          2.20 m       2.30 m
+ 60          2.30 m       2.30 m
+144          2.36 m       2.30 m
+
+Everyone with everyone: 499,500 checks, 156 pairs
+Only neighbours in a grid: 491 checks, 156 pairs</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Try 1,000 things in a smaller world of 200 by 200. How much does the grid still help? What happens if you make the cells 100 wide?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Why use a fixed time step?</legend><div class="opts"><button type="button" data-j="0">Physics behaves the same at every frame rate</button><button type="button" data-j="1">It looks brighter</button><button type="button" data-j="2">It needs no maths</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. How much time does one frame have at 60 FPS?</legend><div class="opts"><button type="button" data-j="0">About 17 milliseconds</button><button type="button" data-j="1">One second</button><button type="button" data-j="2">60 milliseconds</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Why does a grid help with collisions?</legend><div class="opts"><button type="button" data-j="0">Things far apart are never compared</button><button type="button" data-j="1">It makes things smaller</button><button type="button" data-j="2">It skips real collisions</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Multiplayer: everyone lives in the past</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/game-engines/"><small>Previous</small>Game engines: Godot, Unity and Unreal</a><a class="nx" href="/lessons/game-multiplayer/"><small>Next</small>Multiplayer: everyone lives in the past</a></nav></article><aside style="--c:var(--game)"><div class="box"><h3>Game development</h3><ol class="toc"><li class=""><a href="/lessons/game-loop/">The game loop: your first moving thing</a></li><li class=""><a href="/lessons/game-input-collision/">Control and collision: a complete mini game</a></li><li class=""><a href="/lessons/game-physics/">Jumping: gravity and platforms</a></li><li class=""><a href="/lessons/game-design/">Game design: why is it fun?</a></li><li class=""><a href="/lessons/game-feel/">Game feel: juice, particles and sound</a></li><li class=""><a href="/lessons/game-ai/">Enemies that think: states and path finding</a></li><li class=""><a href="/lessons/game-3d/">The maths behind 3D</a></li><li class=""><a href="/lessons/game-engines/">Game engines: Godot, Unity and Unreal</a></li><li class="cur"><a href="/lessons/game-fixed-timestep/" aria-current="page">Fair physics and smooth speed</a></li><li class=""><a href="/lessons/game-multiplayer/">Multiplayer: everyone lives in the past</a></li><li class=""><a href="/lessons/game-publish/">Finish it and publish it</a></li><li class=""><a href="/lessons/game-project-space/">Master project: a complete arcade game</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=12"></script>
+<script src="/js/content/languages.js?v=12"></script>
+<script src="/js/content/lessons-start.js?v=12"></script>
+<script src="/js/content/lessons-html.js?v=12"></script>
+<script src="/js/content/lessons-css.js?v=12"></script>
+<script src="/js/content/lessons-js.js?v=12"></script>
+<script src="/js/content/lessons-python.js?v=12"></script>
+<script src="/js/content/lessons-sql.js?v=12"></script>
+<script src="/js/content/lessons-mobile.js?v=12"></script>
+<script src="/js/content/lessons-ai.js?v=12"></script>
+<script src="/js/content/lessons-web-tools.js?v=12"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=12"></script>
+<script src="/js/content/lessons-ai-tools.js?v=12"></script>
+<script src="/js/content/lessons-systems.js?v=12"></script>
+<script src="/js/content/lessons-cs.js?v=12"></script>
+<script src="/js/content/lessons-net.js?v=12"></script>
+<script src="/js/content/lessons-linux.js?v=12"></script>
+<script src="/js/content/lessons-sec.js?v=12"></script>
+<script src="/js/content/lessons-cloud.js?v=12"></script>
+<script src="/js/content/lessons-devops.js?v=12"></script>
+<script src="/js/content/lessons-db.js?v=12"></script>
+<script src="/js/content/lessons-data.js?v=12"></script>
+<script src="/js/content/lessons-test.js?v=12"></script>
+<script src="/js/content/lessons-ux.js?v=12"></script>
+<script src="/js/content/lessons-game.js?v=12"></script>
+<script src="/js/content/lessons-iot.js?v=12"></script>
+<script src="/js/content/lessons-chain.js?v=12"></script>
+<script src="/js/content/az.js?v=12"></script>
+<script src="/js/core.js?v=12"></script>
+<script src="/js/runner.js?v=12"></script>
+<script src="/js/app.js?v=12"></script>
+</body>
+</html>

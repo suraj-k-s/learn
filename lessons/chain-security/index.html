@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contract security: learn from famous attacks · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="A few lines in the wrong order once cost tens of millions. Rebuild the mistake in a model, and fix it.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/chain-security/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Contract security: learn from famous attacks · TechPath">
+<meta property="og:description" content="A few lines in the wrong order once cost tens of millions. Rebuild the mistake in a model, and fix it.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/chain-security/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=12">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--chain)"><div class="wrap"><p class="crumb"><a href="/paths/blockchain/">Blockchain</a> / Step 6: Security and finance</p><h1>Contract security: learn from famous attacks</h1><p class="lede">A few lines in the wrong order once cost tens of millions. Rebuild the mistake in a model, and fix it.</p><p class="meta">17 min · Lesson 8 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--chain)"><section><h2>The idea</h2><p>A contract is like a safe in the marketplace, with the building plan on the door. Anyone may read it and try things out, day and night.</p>
+<p>The most famous mistake is <b>reentrancy</b>. In 2016 it hit "The DAO", with a loss of about 60 million dollars at the time. The contract sent out money <b>first</b> and wrote it down <b>afterwards</b>. The receiver was a contract itself, and during the payment it called "withdraw" again, and again.</p>
+<p>The cure is an order: <b>checks → effects → interactions</b>. Check the conditions, change your own books, and only then call others.</p>
+<p>Other frequent causes: functions that <b>anyone</b> may call, prices from a <b>single</b> source that can be pushed around, and stolen keys.</p>
+<p>This lesson is about protection. Attacking other people's contracts is a crime.</p></section><section class="analogy"><h2>Real-life example: A cash machine with a slow notebook</h2><p>The machine first gives out the money and then writes it in its book. If you press the button again while the notes are still coming out, the book still says "100 available". The right order: write it down first, then pay out.</p></section><section><h2>Remember</h2><ul class="keys"><li>Checks, effects, interactions. Always in this order.</li><li>Use tested building blocks such as <a href="https://docs.openzeppelin.com/contracts" target="_blank" rel="noopener">OpenZeppelin Contracts</a>. Do not invent your own.</li><li>Every function that changes something needs an answer to the question "Who may do this?"</li><li>An audit finds many mistakes, but gives no guarantee. Plan an emergency stop and limits.</li><li>Tests with random inputs find what you did not think of. See <a href="/lessons/test-advanced/">Advanced testing</a>.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Reentrancy in a safe model, and the fix</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">class</i> Bank:
+    <i class="s">&quot;&quot;</i><i class="s">&quot;A model of a contract. safe=True uses the right order.&quot;</i><i class="s">&quot;&quot;</i>
+    <i class="k">def</i> __init__(self, safe):
+        self.safe, self.books, self.cash = safe, {}, <i class="n">0</i>
+    <i class="k">def</i> deposit(self, user, amount):
+        self.books[user] = self.books.get(user, <i class="n">0</i>) + amount
+        self.cash += amount
+    <i class="k">def</i> withdraw(self, user):
+        amount = self.books.get(user, <i class="n">0</i>)
+        <i class="k">if</i> amount == <i class="n">0</i> <i class="k">or</i> self.cash &lt; amount:                <i class="c"># check</i>
+            <i class="k">return</i>
+        <i class="k">if</i> self.safe:
+            self.books[user] = <i class="n">0</i>                             <i class="c"># effect first ...</i>
+        self.cash -= amount
+        user.receive(self, amount)                           <i class="c"># ... then the call to the outside</i>
+        <i class="k">if</i> <i class="k">not</i> self.safe:
+            self.books[user] = <i class="n">0</i>                             <i class="c"># too late!</i>
+
+<i class="k">class</i> Person:
+    <i class="k">def</i> __init__(self):
+        self.purse = <i class="n">0</i>
+    <i class="k">def</i> receive(self, bank, amount):
+        self.purse += amount
+
+<i class="k">class</i> Greedy(Person):
+    <i class="k">def</i> receive(self, bank, amount):
+        self.purse += amount
+        bank.withdraw(self)                                  <i class="c"># call again during the payment</i>
+
+<i class="k">for</i> safe <i class="k">in</i> (<i class="k">False</i>, <i class="k">True</i>):
+    bank, anu, greedy = Bank(safe), Person(), Greedy()
+    bank.deposit(anu, <i class="n">90</i>)
+    bank.deposit(greedy, <i class="n">10</i>)
+    bank.withdraw(greedy)
+    <i class="k">print</i>(f<i class="s">&quot;{&#39;Fixed: &#39; if safe else &#39;Faulty:&#39;} put in 10, took out {greedy.purse}, left for Anu: {bank.cash}&quot;</i>)
+
+<i class="c"># A rule that must always hold finds such mistakes automatically</i>
+<i class="k">def</i> healthy(bank):
+    <i class="k">return</i> bank.cash == sum(bank.books.values())
+<i class="k">for</i> safe <i class="k">in</i> (<i class="k">False</i>, <i class="k">True</i>):
+    bank, greedy = Bank(safe), Greedy()
+    bank.deposit(Person(), <i class="n">90</i>); bank.deposit(greedy, <i class="n">10</i>)
+    bank.withdraw(greedy)
+    <i class="k">print</i>(<i class="s">&quot;Cash equals the books:&quot;</i>, healthy(bank))
+
+<i class="c"># One price source can be pushed around. The middle of several is much harder to move</i>
+<i class="k">from</i> statistics <i class="k">import</i> median
+prices = {<i class="s">&quot;market A&quot;</i>: <i class="n">100</i>, <i class="s">&quot;market B&quot;</i>: <i class="n">101</i>, <i class="s">&quot;market C&quot;</i>: <i class="n">99</i>}
+prices[<i class="s">&quot;market A&quot;</i>] = <i class="n">900</i>                                     <i class="c"># someone pushes one small market</i>
+<i class="k">print</i>(<i class="s">&quot;\nPrice from A alone:&quot;</i>, prices[<i class="s">&quot;market A&quot;</i>], <i class="s">&quot;| middle of three:&quot;</i>, median(prices.values()))</code></pre></div><div class="out"><span>Output</span><pre><code>Faulty: put in 10, took out 100, left for Anu: 0
+Fixed:  put in 10, took out 10, left for Anu: 90
+Cash equals the books: False
+Cash equals the books: True
+
+Price from A alone: 900 | middle of three: 101</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Add an emergency stop: a guardian can pause the bank, and then withdraw does nothing. Test that a stranger cannot pause it. What power does the guardian now have over the users?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Which order is safe?</legend><div class="opts"><button type="button" data-j="0">Pay, then update the books</button><button type="button" data-j="1">Check, update the books, then pay</button><button type="button" data-j="2">Pay, check, update</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. A contract was audited. What does that mean?</legend><div class="opts"><button type="button" data-j="0">It has no mistakes</button><button type="button" data-j="1">Experts looked for mistakes, but some may remain</button><button type="button" data-j="2">It belongs to the state</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Why use the middle of several price sources?</legend><div class="opts"><button type="button" data-j="0">One manipulated source has little effect</button><button type="button" data-j="1">It is cheaper</button><button type="button" data-j="2">It looks more precise</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: DeFi: exchanges and loans as programs</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/chain-tokens/"><small>Previous</small>Tokens, NFTs and stablecoins</a><a class="nx" href="/lessons/chain-defi/"><small>Next</small>DeFi: exchanges and loans as programs</a></nav></article><aside style="--c:var(--chain)"><div class="box"><h3>Blockchain</h3><ol class="toc"><li class=""><a href="/lessons/chain-basics/">What a blockchain is, and when you do not need one</a></li><li class=""><a href="/lessons/chain-keys-wallets/">Keys, signatures and wallets</a></li><li class=""><a href="/lessons/chain-transactions/">Transactions, fees and double spending</a></li><li class=""><a href="/lessons/chain-consensus/">Consensus: mining and staking</a></li><li class=""><a href="/lessons/chain-merkle/">Merkle trees: proof without the whole list</a></li><li class=""><a href="/lessons/chain-smart-contracts/">Smart contracts</a></li><li class=""><a href="/lessons/chain-tokens/">Tokens, NFTs and stablecoins</a></li><li class="cur"><a href="/lessons/chain-security/" aria-current="page">Contract security: learn from famous attacks</a></li><li class=""><a href="/lessons/chain-defi/">DeFi: exchanges and loans as programs</a></li><li class=""><a href="/lessons/chain-scaling-privacy/">Scaling and zero-knowledge proofs</a></li><li class=""><a href="/lessons/chain-project-certificates/">Master project: certificates that nobody can fake</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=12"></script>
+<script src="/js/content/languages.js?v=12"></script>
+<script src="/js/content/lessons-start.js?v=12"></script>
+<script src="/js/content/lessons-html.js?v=12"></script>
+<script src="/js/content/lessons-css.js?v=12"></script>
+<script src="/js/content/lessons-js.js?v=12"></script>
+<script src="/js/content/lessons-python.js?v=12"></script>
+<script src="/js/content/lessons-sql.js?v=12"></script>
+<script src="/js/content/lessons-mobile.js?v=12"></script>
+<script src="/js/content/lessons-ai.js?v=12"></script>
+<script src="/js/content/lessons-web-tools.js?v=12"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=12"></script>
+<script src="/js/content/lessons-ai-tools.js?v=12"></script>
+<script src="/js/content/lessons-systems.js?v=12"></script>
+<script src="/js/content/lessons-cs.js?v=12"></script>
+<script src="/js/content/lessons-net.js?v=12"></script>
+<script src="/js/content/lessons-linux.js?v=12"></script>
+<script src="/js/content/lessons-sec.js?v=12"></script>
+<script src="/js/content/lessons-cloud.js?v=12"></script>
+<script src="/js/content/lessons-devops.js?v=12"></script>
+<script src="/js/content/lessons-db.js?v=12"></script>
+<script src="/js/content/lessons-data.js?v=12"></script>
+<script src="/js/content/lessons-test.js?v=12"></script>
+<script src="/js/content/lessons-ux.js?v=12"></script>
+<script src="/js/content/lessons-game.js?v=12"></script>
+<script src="/js/content/lessons-iot.js?v=12"></script>
+<script src="/js/content/lessons-chain.js?v=12"></script>
+<script src="/js/content/az.js?v=12"></script>
+<script src="/js/core.js?v=12"></script>
+<script src="/js/runner.js?v=12"></script>
+<script src="/js/app.js?v=12"></script>
+</body>
+</html>
