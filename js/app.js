@@ -102,10 +102,10 @@
   function linePath(dd, c) { return '<path class="ln" pathLength="1" d="' + dd + '" stroke="' + c + '" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'; }
   var SHORT = { web: 'Web', mobile: 'Mobile', ai: 'AI & ML', systems: 'Systems' };
 
-  // Phones: the same map drawn top to bottom, three lines side by side, labels to the right of each stop.
+  // Phones and small tablets: the same map drawn top to bottom, three lines side by side, labels to the right of each stop.
   // Systems runs beside the AI line, then turns in below the shorter Mobile line, so labels keep their room.
   function drawMapV(box, s) {
-    var W = box.clientWidth, cw = (W - 8) / 3, xc = [18, 18 + cw, 18 + 2 * cw], gap = 30, y0 = 34;
+    var W = box.clientWidth, cw = Math.min((W - 8) / 3, 150), xl = 18 + (W - 8 - 3 * cw) / 2, xc = [xl, xl + cw, xl + 2 * cw], gap = 30, y0 = 34;
     var st = C.track('start'), n0 = st.steps.length, yI = y0 + n0 * gap, yB = yI + cw, yMax = 0, yMob = 0, lines = '', out = '', g0 = '';
     function lab(x, y, txt) { return '<text x="' + (x + 14).toFixed(1) + '" y="' + (y + 4.5).toFixed(1) + '">' + esc(txt) + '</text>'; }
     for (var i = 0; i < n0; i++) g0 += station(xc[1], y0 + i * gap, col(st), stepState(st.steps[i])) + lab(xc[1], y0 + i * gap, st.steps[i].short);
@@ -138,8 +138,8 @@
     var s = box.querySelector('svg');
     s.classList.toggle('anim', !mapAnimated);
     mapAnimated = true;
-    if (box.clientWidth < 600) return drawMapV(box, s);
-    var W = Math.max(box.clientWidth, 720), H = 540;
+    if (box.clientWidth < 720) return drawMapV(box, s);
+    var W = box.clientWidth, H = 540;
     s.setAttribute('width', W);
     s.setAttribute('height', H);
     s.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
