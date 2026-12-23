@@ -39,10 +39,11 @@ var TP = window.TP = window.TP || { tracks: [], langs: [], lessons: [] };
   }
   function langLessons(id) { return TP.lessons.filter(function (l) { return l.topic === id || (l.langs || []).indexOf(id) >= 0; }).map(function (l) { return l.id; }); }
 
+  var PAGES = { languages: '/languages/', paths: '/paths/', az: '/a-z/' }; // single pages
   function parseRoute(hash) {
     var h = String(hash || '').replace(/^#/, '').trim();
     if (!h || h === 'home') return { view: 'home' };
-    if (h === 'languages') return { view: 'languages' };
+    if (PAGES[h]) return { view: h };
     var m = h.match(/^(track|lang|lesson)-([a-z0-9-]+)$/);
     if (m) {
       var finder = { track: track, lang: lang, lesson: lesson }[m[1]];
@@ -55,15 +56,15 @@ var TP = window.TP = window.TP || { tracks: [], langs: [], lessons: [] };
   var DIRS = { lesson: 'lessons', track: 'paths', lang: 'languages' };
   function url(hash) {
     var h = String(hash).replace(/^#/, ''), m = h.match(/^(track|lang|lesson)-([a-z0-9-]+)$/);
-    return m ? '/' + DIRS[m[1]] + '/' + m[2] + '/' : h === 'languages' ? '/languages/' : '/';
+    return m ? '/' + DIRS[m[1]] + '/' + m[2] + '/' : PAGES[h] || (h.indexOf('az-') === 0 ? '/a-z/#' + h : '/');
   }
   function linkify(html) {
-    return html.replace(/href="#(home|languages|(?:track|lang|lesson)-[a-z0-9-]+)"/g, function (_, h) { return 'href="' + url(h) + '"'; });
+    return html.replace(/href="#(home|languages|paths|az|(?:track|lang|lesson)-[a-z0-9-]+)"/g, function (_, h) { return 'href="' + url(h) + '"'; });
   }
   function parsePath(path) {
-    var p = String(path || '/').replace(/index\.html$/, '').replace(/^\/+|\/+$/g, '');
+    var p = String(path || '/').replace(/[?#].*$/, '').replace(/index\.html$/, '').replace(/^\/+|\/+$/g, '');
     if (!p) return { view: 'home' };
-    if (p === 'languages') return { view: 'languages' };
+    for (var g in PAGES) if (PAGES[g] === '/' + p + '/') return { view: g };
     for (var k in DIRS) if (p.indexOf(DIRS[k] + '/') === 0) return parseRoute(k + '-' + p.slice(DIRS[k].length + 1));
     return { view: 'notfound', id: p };
   }
@@ -80,7 +81,7 @@ var TP = window.TP = window.TP || { tracks: [], langs: [], lessons: [] };
     java: 'public private static void class int double String boolean if else for while return new import true false null',
     c: 'int char float double void return if else for while include struct std cout using namespace',
     go: 'package import func var const if else for return range true false nil',
-    bash: 'git cd npm npx node flutter pip python',
+    bash: 'git cd npm npx node flutter pip python if then else fi for in do done while echo exit set sudo ls cat grep mkdir cp mv rm find awk sed sort uniq cut head tail wc ssh chmod chown kill ps df free systemctl apt curl ping nslookup',
     yaml: 'true false'
   };
   var ALIAS = { javascript: 'js', typescript: 'ts', cpp: 'c', py: 'python', jsx: 'js', node: 'js', shell: 'bash' };
@@ -143,6 +144,10 @@ var TP = window.TP = window.TP || { tracks: [], langs: [], lessons: [] };
 
   // ---- Search ----
   var index = null;
+  // Address part for an A-Z entry: "C++" -> az-c-plus-plus, ".NET" -> az-dot-net
+  function azId(name) {
+    return 'az-' + name.toLowerCase().replace(/\+/g, '-plus').replace(/#/g, '-sharp').replace(/^\./, 'dot-').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
   function searchIndex() {
     if (index) return index;
     index = [];
@@ -152,6 +157,7 @@ var TP = window.TP = window.TP || { tracks: [], langs: [], lessons: [] };
       var topic = lang(l.topic) ? lang(l.topic).name : l.topic;
       index.push({ kind: 'Lesson', title: l.title, text: (l.summary + ' ' + topic + ' ' + (l.tags || '')).toLowerCase(), href: '#lesson-' + l.id });
     });
+    (TP.az || []).forEach(function (e) { if (!lang(e.link.replace('#lang-', ''))) index.push({ kind: 'A–Z', title: e.name, text: e.text.toLowerCase(), href: '#' + azId(e.name) }); });
     return index;
   }
   function search(q, max) {
@@ -161,7 +167,7 @@ var TP = window.TP = window.TP || { tracks: [], langs: [], lessons: [] };
     return searchIndex().map(function (e) {
       var t = e.title.toLowerCase(), s = 0;
       if (t === q) s += 100; else if (t.indexOf(q) === 0) s += 50; else if (t.indexOf(q) >= 0) s += 30;
-      words.forEach(function (w) { if (t.indexOf(w) >= 0) s += 10; else if (e.text.indexOf(w) >= 0) s += 4; else s -= 1000; });
+      words.forEach(function (w) { if (t.indexOf(w) >= 0) s += 10; else if (e.text.indexOf(w) >= 0) s += e.kind === 'A–Z' ? 1 : 4; else s -= 1000; });
       return { e: e, s: s };
     }).filter(function (x) { return x.s > 0; })
       .sort(function (a, b) { return b.s - a.s; })
@@ -171,6 +177,6 @@ var TP = window.TP = window.TP || { tracks: [], langs: [], lessons: [] };
 
   TP.core = {
     esc: esc, track: track, lang: lang, lesson: lesson, trackLessons: trackLessons, primaryTrack: primaryTrack,
-    stepOf: stepOf, neighbours: neighbours, langLessons: langLessons, parseRoute: parseRoute, parsePath: parsePath, url: url, linkify: linkify, highlight: highlight, search: search
+    stepOf: stepOf, neighbours: neighbours, langLessons: langLessons, parseRoute: parseRoute, parsePath: parsePath, url: url, azId: azId, linkify: linkify, highlight: highlight, search: search
   };
 })();

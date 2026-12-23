@@ -27,8 +27,8 @@ const ID = /^[a-z0-9-]+$/;
 
 test('every content file is loaded and core exists', () => {
   assert.ok(C, 'TP.core missing');
-  assert.equal(TP.tracks.length, 5);
-  assert.deepEqual(plain(TP.tracks.map((t) => t.id)), ['start', 'web', 'mobile', 'ai', 'systems']);
+  assert.equal(TP.tracks.length, 8);
+  assert.deepEqual(plain(TP.tracks.map((t) => t.id)), ['start', 'web', 'mobile', 'ai', 'systems', 'cs', 'net', 'linux']);
 });
 
 test('there are at least 30 lessons with unique, hash-safe ids', () => {
@@ -96,7 +96,7 @@ test('the 13 languages are all there and complete', () => {
     assert.ok([1, 2, 3].includes(l.level), `lang ${l.id}: level`);
   }
   for (const les of TP.lessons) {
-    assert.ok(['start', 'web', 'mobile', 'ai'].includes(les.topic) || C.lang(les.topic), `lesson ${les.id}: topic ${les.topic}`);
+    assert.ok(['start', 'web', 'mobile', 'ai', 'cs', 'net', 'linux'].includes(les.topic) || C.lang(les.topic), `lesson ${les.id}: topic ${les.topic}`);
   }
 });
 
@@ -112,8 +112,8 @@ test('parseRoute maps hashes to views and rejects unknown ids', () => {
   assert.equal(C.parseRoute('#/weird/path').view, 'notfound');
 });
 
-test('every step of the four main paths has a ready lesson', () => {
-  for (const id of ['web', 'mobile', 'ai', 'systems']) {
+test('every step of every path has a ready lesson', () => {
+  for (const { id } of TP.tracks) {
     for (const s of C.track(id).steps) assert.ok((s.lessons || []).some((l) => C.lesson(l)), `${id} step ${s.title} has no lesson`);
   }
 });
@@ -153,7 +153,7 @@ test('search finds the language page first and ignores empty queries', () => {
 });
 
 test('every page has its own address, and the address leads back to it', () => {
-  const all = ['#home', '#languages', ...TP.tracks.map((t) => '#track-' + t.id), ...TP.langs.map((l) => '#lang-' + l.id), ...TP.lessons.map((l) => '#lesson-' + l.id)];
+  const all = ['#home', '#languages', '#paths', '#az', ...TP.tracks.map((t) => '#track-' + t.id), ...TP.langs.map((l) => '#lang-' + l.id), ...TP.lessons.map((l) => '#lesson-' + l.id)];
   assert.equal(new Set(all.map(C.url)).size, all.length);
   for (const h of all) assert.deepEqual(plain(C.parsePath(C.url(h))), plain(C.parseRoute(h)), h);
   assert.equal(C.url('#lesson-py-basics'), '/lessons/py-basics/');
@@ -172,10 +172,30 @@ test('generated pages are up to date, unique, and link only to pages that exist'
     descs.add(html.match(/name="description" content="([^"]*)/)[1]);
     assert.equal((html.match(/<h1/g) || []).length, 1, `${f}: one h1`);
     for (const [, h] of html.matchAll(/<a [^>]*href="(\/[^"]*)"/g)) assert.ok(files.has((h.slice(1) || '') + 'index.html'), `${f} links to ${h}`);
-    assert.ok(!/<a [^>]*href="#[a-z]/.test(html.replace(/<pre>[\s\S]*?<\/pre>/g, '')), `${f}: old-style link`);
+    assert.ok(!/<a [^>]*href="#(?!letter-)[a-z]/.test(html.replace(/<pre>[\s\S]*?<\/pre>/g, '')), `${f}: old-style link`);
   }
-  const n = 2 + TP.tracks.length + TP.langs.length + TP.lessons.length;
+  const n = 4 + TP.tracks.length + TP.langs.length + TP.lessons.length;
   assert.equal(titles.size, n);
   assert.equal(descs.size, n);
   assert.equal((files.get('sitemap.xml').match(/<loc>/g) || []).length, n);
+});
+
+test('core paths go from beginner to master in order', () => {
+  for (const t of TP.tracks.filter((x) => x.group === 'core')) {
+    const levels = plain(t.steps.map((s) => s.level));
+    assert.deepEqual([...levels].sort(), levels, t.id);
+    assert.deepEqual([...new Set(levels)], [1, 2, 3, 4], t.id);
+  }
+});
+
+test('A-Z covers every letter, with unique words and working links', () => {
+  assert.ok(TP.az.length >= 300);
+  const ids = TP.az.map((e) => C.azId(e.name));
+  assert.equal(new Set(ids).size, ids.length, 'duplicate word');
+  for (const ch of 'abcdefghijklmnopqrstuvwxyz') assert.ok(TP.az.some((e) => e.name.toLowerCase().startsWith(ch)), `no word for ${ch}`);
+  for (const e of TP.az) {
+    assert.ok(e.name && e.area && e.text.length > 15, e.name);
+    if (e.link) assert.notEqual(C.parseRoute(e.link).view, 'notfound', `${e.name}: ${e.link}`);
+  }
+  assert.equal(C.url(C.search('kubernetes')[0].href), '/a-z/#az-kubernetes');
 });

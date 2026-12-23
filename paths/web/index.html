@@ -22,18 +22,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=8">
+<link rel="stylesheet" href="/css/style.css?v=9">
 </head>
 <body>
 <header class="top">
   <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
   <nav class="nav scroll" aria-label="Main">
     <a href="/paths/start/">Start here</a>
-    <a href="/paths/web/">Web</a>
-    <a href="/paths/mobile/">Mobile</a>
-    <a href="/paths/ai/">AI &amp; ML</a>
-    <a href="/paths/systems/">Systems</a>
+    <a href="/paths/">Paths</a>
     <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
   </nav>
   <div class="find" role="search">
     <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
@@ -42,26 +40,30 @@
 </header>
 <main id="main" tabindex="-1"><section class="band tband" style="--b:var(--webB)"><div class="wrap thead"><div><p class="crumb"><a href="/">Home</a> / Learning path</p><h1>Web development</h1><p class="lede">Build and publish your own websites, then add logic and data to make real web apps.</p><p style="margin:0"><b>Who it is for:</b> People who want to make websites, online shops or dashboards, or work as a web developer.</p></div><div class="tfacts"><div><strong>9</strong>steps</div><div><strong>20</strong>lessons ready</div><div><strong>0</strong>done</div><a class="btn" href="/lessons/html-first-page/">Start the first lesson</a></div></div></section><section class="band"><div class="wrap tgrid"><ol class="route" style="--c:var(--web)"><li class="stop open"><span class="dot" aria-hidden="true"></span><h2>1. HTML: the structure</h2><p class="why">Every web page starts as HTML. It says what is on the page: headings, text, links, images.</p><ul class="les"><li><a href="/lessons/html-first-page/"><span>Your first web page</span><span class="m">10 min</span></a></li><li><a href="/lessons/html-text-links/"><span>Text, links and images</span><span class="m">10 min</span></a></li><li><a href="/lessons/html-lists-tables/"><span>Lists and tables</span><span class="m">10 min</span></a></li><li><a href="/lessons/html-forms/"><span>Forms and inputs</span><span class="m">12 min</span></a></li></ul></li><li class="stop open"><span class="dot" aria-hidden="true"></span><h2>2. CSS: the look</h2><p class="why">Once you have content, CSS gives it colour, spacing and layout, and makes it fit phones.</p><ul class="les"><li><a href="/lessons/css-basics/"><span>CSS: making it look good</span><span class="m">10 min</span></a></li><li><a href="/lessons/css-box-model/"><span>The box model: spacing</span><span class="m">10 min</span></a></li><li><a href="/lessons/css-flexbox/"><span>Flexbox: things side by side</span><span class="m">12 min</span></a></li><li><a href="/lessons/css-responsive/"><span>Responsive design: phones and laptops</span><span class="m">12 min</span></a></li></ul></li><li class="stop open"><span class="dot" aria-hidden="true"></span><h2>3. JavaScript: the behaviour</h2><p class="why">With structure and style done, JavaScript makes the page react to clicks, typing and data.</p><ul class="les"><li><a href="/lessons/js-basics/"><span>JavaScript basics: values and variables</span><span class="m">12 min</span></a></li><li><a href="/lessons/js-decisions-loops/"><span>Decisions and loops</span><span class="m">12 min</span></a></li><li><a href="/lessons/js-functions/"><span>Functions: reusable code</span><span class="m">12 min</span></a></li><li><a href="/lessons/js-arrays-objects/"><span>Arrays and objects</span><span class="m">14 min</span></a></li><li><a href="/lessons/js-dom/"><span>Changing the page with JavaScript</span><span class="m">14 min</span></a></li></ul></li><li class="stop open"><span class="dot" aria-hidden="true"></span><h2>4. Git and GitHub</h2><p class="why">Real projects need saved history and teamwork. Git keeps every version of your code.</p><ul class="les"><li><a href="/lessons/git-basics/"><span>Git: saving versions of your code</span><span class="m">15 min</span></a></li></ul></li><li class="stop open"><span class="dot" aria-hidden="true"></span><h2>5. TypeScript</h2><p class="why">JavaScript with types catches mistakes before your users find them. Most big teams use it.</p><ul class="les"><li><a href="/lessons/ts-basics/"><span>TypeScript: catching mistakes early</span><span class="m">12 min</span></a></li></ul></li><li class="stop open"><span class="dot" aria-hidden="true"></span><h2>6. A framework: React</h2><p class="why">Frameworks help you build big apps from small reusable pieces called components.</p><ul class="les"><li><a href="/lessons/react-components/"><span>React: building with components</span><span class="m">15 min</span></a></li></ul></li><li class="stop open"><span class="dot" aria-hidden="true"></span><h2>7. Databases and SQL</h2><p class="why">Apps remember users, orders and posts in databases. SQL is how you ask them questions.</p><ul class="les"><li><a href="/lessons/sql-select/"><span>Databases and SQL: asking questions</span><span class="m">12 min</span></a></li><li><a href="/lessons/sql-filter-group/"><span>Sorting, counting and grouping</span><span class="m">14 min</span></a></li></ul></li><li class="stop open"><span class="dot" aria-hidden="true"></span><h2>8. Backend with Node.js</h2><p class="why">The server side: receive requests, check data, talk to the database, send answers back.</p><ul class="les"><li><a href="/lessons/backend-apis/"><span>Backend: servers and APIs</span><span class="m">15 min</span></a></li></ul></li><li class="stop open"><span class="dot" aria-hidden="true"></span><h2>9. Put it online</h2><p class="why">Finally, share your work with the world on free hosting.</p><ul class="les"><li><a href="/lessons/deploy-site/"><span>Put your website online for free</span><span class="m">12 min</span></a></li></ul></li></ol><aside class="side" style="--c:var(--web)"><div class="box"><h3>Your progress</h3><p style="margin:0">0 of 20 lessons done</p><div class="bar"><i style="width:0%"></i></div></div><div class="box"><h3>By the end you can build</h3><ul><li>A personal portfolio website</li><li>An interactive tracker that reacts to clicks</li><li>Reports pulled from a database with SQL</li><li>A small API server, and your site live online</li></ul></div><div class="box"><h3>Languages on this path</h3><div class="chips"><a class="chip" href="/languages/html/">HTML</a><a class="chip" href="/languages/css/">CSS</a><a class="chip" href="/languages/javascript/">JavaScript</a><a class="chip" href="/languages/typescript/">TypeScript</a><a class="chip" href="/languages/sql/">SQL</a></div></div><div class="box"><h3>New to tech?</h3><p style="margin:0">Do <a href="/paths/start/">Start here</a> first. It takes about an hour.</p></div></aside></div></section></main>
 <footer class="foot band"><div class="wrap fgrid">
-  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI and machine learning, and systems programming. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
-  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li></ul></div>
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, networking, Linux and computer science. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=8"></script>
-<script src="/js/content/languages.js?v=8"></script>
-<script src="/js/content/lessons-start.js?v=8"></script>
-<script src="/js/content/lessons-html.js?v=8"></script>
-<script src="/js/content/lessons-css.js?v=8"></script>
-<script src="/js/content/lessons-js.js?v=8"></script>
-<script src="/js/content/lessons-python.js?v=8"></script>
-<script src="/js/content/lessons-sql.js?v=8"></script>
-<script src="/js/content/lessons-mobile.js?v=8"></script>
-<script src="/js/content/lessons-ai.js?v=8"></script>
-<script src="/js/content/lessons-web-tools.js?v=8"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=8"></script>
-<script src="/js/content/lessons-ai-tools.js?v=8"></script>
-<script src="/js/content/lessons-systems.js?v=8"></script>
-<script src="/js/core.js?v=8"></script>
-<script src="/js/runner.js?v=8"></script>
-<script src="/js/app.js?v=8"></script>
+<script src="/js/content/tracks.js?v=9"></script>
+<script src="/js/content/languages.js?v=9"></script>
+<script src="/js/content/lessons-start.js?v=9"></script>
+<script src="/js/content/lessons-html.js?v=9"></script>
+<script src="/js/content/lessons-css.js?v=9"></script>
+<script src="/js/content/lessons-js.js?v=9"></script>
+<script src="/js/content/lessons-python.js?v=9"></script>
+<script src="/js/content/lessons-sql.js?v=9"></script>
+<script src="/js/content/lessons-mobile.js?v=9"></script>
+<script src="/js/content/lessons-ai.js?v=9"></script>
+<script src="/js/content/lessons-web-tools.js?v=9"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=9"></script>
+<script src="/js/content/lessons-ai-tools.js?v=9"></script>
+<script src="/js/content/lessons-systems.js?v=9"></script>
+<script src="/js/content/lessons-cs.js?v=9"></script>
+<script src="/js/content/lessons-net.js?v=9"></script>
+<script src="/js/content/lessons-linux.js?v=9"></script>
+<script src="/js/content/az.js?v=9"></script>
+<script src="/js/core.js?v=9"></script>
+<script src="/js/runner.js?v=9"></script>
+<script src="/js/app.js?v=9"></script>
 </body>
 </html>

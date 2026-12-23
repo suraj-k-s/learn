@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside an operating system · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="How one processor runs a hundred programs at once, and how memory is shared without fights.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/linux-os-inside/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Inside an operating system · TechPath">
+<meta property="og:description" content="How one processor runs a hundred programs at once, and how memory is shared without fights.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/linux-os-inside/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=9">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--lin)"><div class="wrap"><p class="crumb"><a href="/paths/linux/">Linux and operating systems</a> / Step 6: Inside the system, and out to servers</p><h1>Inside an operating system</h1><p class="lede">How one processor runs a hundred programs at once, and how memory is shared without fights.</p><p class="meta">17 min · Lesson 9 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--lin)"><section><h2>The idea</h2><p>Your computer runs hundreds of processes on a few processor cores. The kernel's <b>scheduler</b> gives each one a tiny turn (a <b>time slice</b>), then switches. It happens so fast that everything seems to run at the same time.</p>
+<p>Each process believes it has its own private memory. This is <b>virtual memory</b>: the kernel maps each process's addresses to real memory in blocks called <b>pages</b>. One program cannot read another's data.</p>
+<p>When real memory is full, pages that are not being used can move to disk (<b>swap</b>). It works, but disk is much slower.</p>
+<p>A <b>deadlock</b> happens when A waits for something B holds, while B waits for something A holds. Neither can ever continue.</p></section><section class="analogy"><h2>Real-life example: A chess master playing 20 games</h2><p>The master walks from board to board and makes one move at each. Every player feels they are in a real game with the master. The master is the processor, and the rule for who is next is the scheduler.</p></section><section><h2>Remember</h2><ul class="keys"><li>A context switch saves one process and loads another. It has a small cost.</li><li>Threads share the memory of their process. Processes do not share memory.</li><li>Virtual memory keeps programs apart and lets them use more than the real memory.</li><li>To prevent deadlocks, always take locks in the same order.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>A round-robin scheduler</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">from</i> collections <i class="k">import</i> deque
+
+<i class="k">def</i> round_robin(jobs, time_slice):
+    queue = deque(jobs.items())
+    clock, timeline, finished = <i class="n">0</i>, [], {}
+    <i class="k">while</i> queue:
+        name, left = queue.popleft()
+        work = min(time_slice, left)
+        clock += work
+        timeline.append(f<i class="s">&quot;{name}:{work}&quot;</i>)
+        <i class="k">if</i> left &gt; work:
+            queue.append((name, left - work))      <i class="c"># back of the line</i>
+        <i class="k">else</i>:
+            finished[name] = clock
+    <i class="k">return</i> timeline, finished
+
+jobs = {<i class="s">&quot;music&quot;</i>: <i class="n">3</i>, <i class="s">&quot;browser&quot;</i>: <i class="n">6</i>, <i class="s">&quot;backup&quot;</i>: <i class="n">9</i>}
+<i class="k">for</i> time_slice <i class="k">in</i> [<i class="n">2</i>, <i class="n">100</i>]:
+    timeline, finished = round_robin(jobs, time_slice)
+    <i class="k">print</i>(<i class="s">&quot;Slice&quot;</i>, time_slice, <i class="s">&quot;-&gt;&quot;</i>, <i class="s">&quot; &quot;</i>.join(timeline))
+    <i class="k">print</i>(<i class="s">&quot;  finished at&quot;</i>, finished)
+
+<i class="c"># Virtual memory: each process has its own page table</i>
+PAGE = <i class="n">4096</i>
+tables = {<i class="s">&quot;music&quot;</i>: {<i class="n">0</i>: <i class="n">7</i>, <i class="n">1</i>: <i class="n">3</i>}, <i class="s">&quot;browser&quot;</i>: {<i class="n">0</i>: <i class="n">5</i>}}
+
+<i class="k">def</i> real_address(process, address):
+    page, offset = divmod(address, PAGE)
+    <i class="k">if</i> page <i class="k">not</i> <i class="k">in</i> tables[process]:
+        <i class="k">return</i> <i class="s">&quot;page fault: the kernel must step in&quot;</i>
+    <i class="k">return</i> tables[process][page] * PAGE + offset
+
+<i class="k">print</i>(real_address(<i class="s">&quot;music&quot;</i>, <i class="n">100</i>), real_address(<i class="s">&quot;browser&quot;</i>, <i class="n">100</i>))
+<i class="k">print</i>(real_address(<i class="s">&quot;browser&quot;</i>, <i class="n">5000</i>))</code></pre></div><div class="out"><span>Output</span><pre><code>Slice 2 -&gt; music:2 browser:2 backup:2 music:1 browser:2 backup:2 browser:2 backup:2 backup:2 backup:1
+  finished at {&#39;music&#39;: 7, &#39;browser&#39;: 13, &#39;backup&#39;: 18}
+Slice 100 -&gt; music:3 browser:6 backup:9
+  finished at {&#39;music&#39;: 3, &#39;browser&#39;: 9, &#39;backup&#39;: 18}
+28772 20580
+page fault: the kernel must step in</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Try time slices of 1 and 5. When does &quot;music&quot; finish? Why would you not simply use a slice of 1 on a real computer?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What does the scheduler decide?</legend><div class="opts"><button type="button" data-j="0">Which process runs next</button><button type="button" data-j="1">Which website to open</button><button type="button" data-j="2">The screen colour</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Why can one program not read another program&#39;s memory?</legend><div class="opts"><button type="button" data-j="0">They are on different disks</button><button type="button" data-j="1">Each has its own virtual memory, mapped by the kernel</button><button type="button" data-j="2">Memory is encrypted by the screen</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. A waits for B and B waits for A. This is a…</legend><div class="opts"><button type="button" data-j="0">Deadlock</button><button type="button" data-j="1">Page fault</button><button type="button" data-j="2">Time slice</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Remote servers and SSH security</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/linux-text-tools/"><small>Previous</small>Text power tools: cut, sort, sed and awk</a><a class="nx" href="/lessons/linux-servers-ssh/"><small>Next</small>Remote servers and SSH security</a></nav></article><aside style="--c:var(--lin)"><div class="box"><h3>Linux and operating systems</h3><ol class="toc"><li class=""><a href="/lessons/linux-basics/">What Linux is, and your first commands</a></li><li class=""><a href="/lessons/linux-files/">Files and folders</a></li><li class=""><a href="/lessons/linux-reading-searching/">Reading, searching and joining commands</a></li><li class=""><a href="/lessons/linux-permissions/">Users and permissions</a></li><li class=""><a href="/lessons/linux-processes/">Processes: what is running right now</a></li><li class=""><a href="/lessons/linux-packages-services/">Installing software and running services</a></li><li class=""><a href="/lessons/linux-shell-scripts/">Shell scripts: let the computer do it</a></li><li class=""><a href="/lessons/linux-text-tools/">Text power tools: cut, sort, sed and awk</a></li><li class="cur"><a href="/lessons/linux-os-inside/" aria-current="page">Inside an operating system</a></li><li class=""><a href="/lessons/linux-servers-ssh/">Remote servers and SSH security</a></li><li class=""><a href="/lessons/linux-project-monitor/">Master project: a server health monitor</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, networking, Linux and computer science. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=9"></script>
+<script src="/js/content/languages.js?v=9"></script>
+<script src="/js/content/lessons-start.js?v=9"></script>
+<script src="/js/content/lessons-html.js?v=9"></script>
+<script src="/js/content/lessons-css.js?v=9"></script>
+<script src="/js/content/lessons-js.js?v=9"></script>
+<script src="/js/content/lessons-python.js?v=9"></script>
+<script src="/js/content/lessons-sql.js?v=9"></script>
+<script src="/js/content/lessons-mobile.js?v=9"></script>
+<script src="/js/content/lessons-ai.js?v=9"></script>
+<script src="/js/content/lessons-web-tools.js?v=9"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=9"></script>
+<script src="/js/content/lessons-ai-tools.js?v=9"></script>
+<script src="/js/content/lessons-systems.js?v=9"></script>
+<script src="/js/content/lessons-cs.js?v=9"></script>
+<script src="/js/content/lessons-net.js?v=9"></script>
+<script src="/js/content/lessons-linux.js?v=9"></script>
+<script src="/js/content/az.js?v=9"></script>
+<script src="/js/core.js?v=9"></script>
+<script src="/js/runner.js?v=9"></script>
+<script src="/js/app.js?v=9"></script>
+</body>
+</html>

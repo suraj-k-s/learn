@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big websites: load balancers, CDNs and VPNs · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="How a site serves millions of people, stays up when a server fails, and stays fast on the other side of the world.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/net-load-balancing/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Big websites: load balancers, CDNs and VPNs · TechPath">
+<meta property="og:description" content="How a site serves millions of people, stays up when a server fails, and stays fast on the other side of the world.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/net-load-balancing/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=9">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--net)"><div class="wrap"><p class="crumb"><a href="/paths/net/">Networking</a> / Step 6: Networks for millions of users</p><h1>Big websites: load balancers, CDNs and VPNs</h1><p class="lede">How a site serves millions of people, stays up when a server fails, and stays fast on the other side of the world.</p><p class="meta">15 min · Lesson 8 of 10 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--net)"><section><h2>The idea</h2><ul><li><b>Load balancer</b>: spreads visitors over several servers. It runs <b>health checks</b> and stops using a server that fails.</li>
+<li><b>Reverse proxy</b>: stands in front of your servers and handles HTTPS, caching and routing. Nginx is a popular one.</li>
+<li><b>CDN</b> (content delivery network): keeps copies of your files in many cities, so people download from a place near them.</li>
+<li><b>VPN</b>: an encrypted tunnel through the internet, often used to reach a company network from home.</li></ul>
+<p>The goal is <b>no single point of failure</b>: any one machine can break and the service keeps working.</p></section><section class="analogy"><h2>Real-life example: A busy supermarket</h2><p>A worker at the front sends you to a free till (load balancer). If a till breaks, nobody is sent there. The company also opens small shops in many towns, so you do not have to travel to the main store (CDN).</p></section><section><h2>Remember</h2><ul class="keys"><li>Round robin gives each server a turn. Least connections picks the least busy one.</li><li>Health checks remove broken servers automatically.</li><li>A CDN is best for things that are the same for everyone: images, CSS, videos.</li><li>Two of everything important, in different places, is called high availability.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>A load balancer with health checks</span><button class="copy" type="button">Copy</button></div><pre><code>servers = {<i class="s">&quot;server-1&quot;</i>: <i class="k">True</i>, <i class="s">&quot;server-2&quot;</i>: <i class="k">True</i>, <i class="s">&quot;server-3&quot;</i>: <i class="k">True</i>}   <i class="c"># True = healthy</i>
+turn = <i class="n">0</i>
+
+<i class="k">def</i> pick():
+    global turn
+    healthy = [name <i class="k">for</i> name, ok <i class="k">in</i> servers.items() <i class="k">if</i> ok]
+    <i class="k">if</i> <i class="k">not</i> healthy:
+        <i class="k">return</i> <i class="s">&quot;503 Service Unavailable&quot;</i>
+    chosen = healthy[turn % <i class="k">len</i>(healthy)]
+    turn += <i class="n">1</i>
+    <i class="k">return</i> chosen
+
+<i class="k">print</i>(<i class="s">&quot;All healthy: &quot;</i>, [pick() <i class="k">for</i> _ <i class="k">in</i> <i class="k">range</i>(<i class="n">6</i>)])
+
+servers[<i class="s">&quot;server-2&quot;</i>] = <i class="k">False</i>                   <i class="c"># the health check failed</i>
+<i class="k">print</i>(<i class="s">&quot;server-2 down:&quot;</i>, [pick() <i class="k">for</i> _ <i class="k">in</i> <i class="k">range</i>(<i class="n">6</i>)])
+
+<i class="k">for</i> name <i class="k">in</i> servers:
+    servers[name] = <i class="k">False</i>
+<i class="k">print</i>(<i class="s">&quot;All down:    &quot;</i>, pick())</code></pre></div><div class="out"><span>Output</span><pre><code>All healthy:  [&#39;server-1&#39;, &#39;server-2&#39;, &#39;server-3&#39;, &#39;server-1&#39;, &#39;server-2&#39;, &#39;server-3&#39;]
+server-2 down: [&#39;server-1&#39;, &#39;server-3&#39;, &#39;server-1&#39;, &#39;server-3&#39;, &#39;server-1&#39;, &#39;server-3&#39;]
+All down:     503 Service Unavailable</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">server-3 is twice as powerful. Change pick() so it gets twice as many visitors.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. A server stops answering health checks. What does the load balancer do?</legend><div class="opts"><button type="button" data-j="0">Sends it more visitors</button><button type="button" data-j="1">Stops sending visitors to it</button><button type="button" data-j="2">Turns off the website</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Why does a CDN make a site faster?</legend><div class="opts"><button type="button" data-j="0">It makes the code shorter</button><button type="button" data-j="1">Files come from a place near the visitor</button><button type="button" data-j="2">It removes images</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What is a single point of failure?</legend><div class="opts"><button type="button" data-j="0">One part that stops everything if it breaks</button><button type="button" data-j="1">The slowest server</button><button type="button" data-j="2">A wrong password</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Finding network problems like a professional</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/net-routing-nat/"><small>Previous</small>Routing, NAT and firewalls</a><a class="nx" href="/lessons/net-troubleshooting/"><small>Next</small>Finding network problems like a professional</a></nav></article><aside style="--c:var(--net)"><div class="box"><h3>Networking</h3><ol class="toc"><li class=""><a href="/lessons/net-basics/">What a network is: packets and layers</a></li><li class=""><a href="/lessons/net-ip-ports/">IP addresses, MAC addresses and ports</a></li><li class=""><a href="/lessons/net-dns/">DNS: the phone book of the internet</a></li><li class=""><a href="/lessons/net-subnets/">Subnets: dividing a network</a></li><li class=""><a href="/lessons/net-tcp-udp/">TCP and UDP: careful or fast</a></li><li class=""><a href="/lessons/net-http-tls/">HTTP and HTTPS: how the web talks</a></li><li class=""><a href="/lessons/net-routing-nat/">Routing, NAT and firewalls</a></li><li class="cur"><a href="/lessons/net-load-balancing/" aria-current="page">Big websites: load balancers, CDNs and VPNs</a></li><li class=""><a href="/lessons/net-troubleshooting/">Finding network problems like a professional</a></li><li class=""><a href="/lessons/net-project-office/">Master project: design an office network</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, networking, Linux and computer science. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=9"></script>
+<script src="/js/content/languages.js?v=9"></script>
+<script src="/js/content/lessons-start.js?v=9"></script>
+<script src="/js/content/lessons-html.js?v=9"></script>
+<script src="/js/content/lessons-css.js?v=9"></script>
+<script src="/js/content/lessons-js.js?v=9"></script>
+<script src="/js/content/lessons-python.js?v=9"></script>
+<script src="/js/content/lessons-sql.js?v=9"></script>
+<script src="/js/content/lessons-mobile.js?v=9"></script>
+<script src="/js/content/lessons-ai.js?v=9"></script>
+<script src="/js/content/lessons-web-tools.js?v=9"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=9"></script>
+<script src="/js/content/lessons-ai-tools.js?v=9"></script>
+<script src="/js/content/lessons-systems.js?v=9"></script>
+<script src="/js/content/lessons-cs.js?v=9"></script>
+<script src="/js/content/lessons-net.js?v=9"></script>
+<script src="/js/content/lessons-linux.js?v=9"></script>
+<script src="/js/content/az.js?v=9"></script>
+<script src="/js/core.js?v=9"></script>
+<script src="/js/runner.js?v=9"></script>
+<script src="/js/app.js?v=9"></script>
+</body>
+</html>

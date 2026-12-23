@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text power tools: cut, sort, sed and awk · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Turn a messy log or a CSV file into an answer with a single line.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/linux-text-tools/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Text power tools: cut, sort, sed and awk · TechPath">
+<meta property="og:description" content="Turn a messy log or a CSV file into an answer with a single line.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/linux-text-tools/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=9">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--lin)"><div class="wrap"><p class="crumb"><a href="/paths/linux/">Linux and operating systems</a> / Step 5: Scripts and text tools</p><h1>Text power tools: cut, sort, sed and awk</h1><p class="lede">Turn a messy log or a CSV file into an answer with a single line.</p><p class="meta">16 min · Lesson 8 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--lin)"><section><h2>The idea</h2><p>Logs, settings and data exports are plain text, so a few text tools take you a long way:</p>
+<ul><li><code>cut -d, -f2</code>: take column 2, where commas separate the columns</li>
+<li><code>sort</code> and <code>uniq -c</code>: put equal lines together and count them</li>
+<li><code>sed 's/old/new/g'</code>: find and replace</li>
+<li><code>awk '{print $1}'</code>: work with columns, and do sums</li></ul>
+<p>The most useful pattern of all is <code>sort | uniq -c | sort -rn</code>. It answers "what happens most often?"</p>
+<p><code>uniq</code> only joins equal lines that are next to each other. That is why <code>sort</code> comes first.</p></section><section class="analogy"><h2>Real-life example: Counting votes</h2><p>Put the ballot papers in piles by name (sort), count each pile (uniq -c), then line the piles up from tallest to shortest (sort -rn). You have an election result.</p></section><section><h2>Remember</h2><ul class="keys"><li>sort | uniq -c | sort -rn | head gives a top list from anything.</li><li>awk splits each line into columns: $1, $2 and so on. $0 is the whole line.</li><li>sed changes text as it flows past. sed -i changes the file itself, so test without -i first.</li><li>If a one-line command gets hard to read, move it to a script or to Python.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Questions for a web server log</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">cat</i> &gt; access.log &lt;&lt; <i class="s">&#39;END&#39;</i>
+<i class="n">203.0</i>.<i class="n">113.5</i> /home <i class="n">200</i> <i class="n">120</i>
+<i class="n">198.51</i>.<i class="n">100.7</i> /login <i class="n">401</i> <i class="n">80</i>
+<i class="n">203.0</i>.<i class="n">113.5</i> /products <i class="n">200</i> <i class="n">340</i>
+<i class="n">198.51</i>.<i class="n">100.7</i> /login <i class="n">401</i> <i class="n">75</i>
+<i class="n">192.0</i>.<i class="n">2.44</i> /home <i class="n">200</i> <i class="n">110</i>
+<i class="n">198.51</i>.<i class="n">100.7</i> /login <i class="n">401</i> <i class="n">90</i>
+END
+
+<i class="k">echo</i> <i class="s">&quot;Visits per address:&quot;</i>
+<i class="k">cut</i> -d<i class="s">&#39; &#39;</i> -f1 access.log | <i class="k">sort</i> | <i class="k">uniq</i> -c | <i class="k">sort</i> -rn | <i class="k">awk</i> <i class="s">&#39;{print $1, $2}&#39;</i>
+
+<i class="k">echo</i> <i class="s">&quot;Failed logins:&quot;</i>
+<i class="k">awk</i> <i class="s">&#39;$3 == 401 {print $1}&#39;</i> access.log | <i class="k">sort</i> -u
+
+<i class="k">echo</i> <i class="s">&quot;Average time:&quot;</i>
+<i class="k">awk</i> <i class="s">&#39;{sum += $4} END {printf &quot;%.1f ms\n&quot;, sum / NR}&#39;</i> access.log
+
+<i class="k">echo</i> <i class="s">&quot;Hide the addresses:&quot;</i>
+<i class="k">sed</i> -E <i class="s">&#39;s/^[0-9.]+/x.x.x.x/&#39;</i> access.log | <i class="k">head</i> -n <i class="n">2</i></code></pre></div><div class="out"><span>Output</span><pre><code>Visits per address:
+3 198.51.100.7
+2 203.0.113.5
+1 192.0.2.44
+Failed logins:
+198.51.100.7
+Average time:
+135.8 ms
+Hide the addresses:
+x.x.x.x /home 200 120
+x.x.x.x /login 401 80</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Find out which login shells are used on a real system, with one line.</p><ol class="steps"><li>Open WebVM with the button below and wait for the <code>$</code> prompt. It is a real Linux system running inside your browser tab, so you cannot break anything.</li><li>Run <code>cat /etc/passwd</code>. The parts of each line are separated by a colon.</li><li>Run <code>cut -d: -f7 /etc/passwd | sort | uniq -c | sort -rn</code> to count each shell.</li><li>Run <code>awk -F: '$3 &gt;= 1000 {print $1}' /etc/passwd</code> to list accounts with a user number of 1000 or more, which usually belong to people.</li></ol><div class="ext"><a class="btn" href="https://webvm.io/" target="_blank" rel="noopener">Open WebVM (Linux in your browser)</a><span class="muted">Free. Opens in a new tab.</span></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Why is sort used before uniq?</legend><div class="opts"><button type="button" data-j="0">uniq only joins equal lines that are next to each other</button><button type="button" data-j="1">sort deletes copies</button><button type="button" data-j="2">It is just tradition</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. In awk, what is $2?</legend><div class="opts"><button type="button" data-j="0">Two dollars</button><button type="button" data-j="1">The second column of the line</button><button type="button" data-j="2">The second file</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What does sed &#39;s/cat/dog/g&#39; do?</legend><div class="opts"><button type="button" data-j="0">Deletes cats</button><button type="button" data-j="1">Replaces every &quot;cat&quot; with &quot;dog&quot;</button><button type="button" data-j="2">Searches for files</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Inside an operating system</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/linux-shell-scripts/"><small>Previous</small>Shell scripts: let the computer do it</a><a class="nx" href="/lessons/linux-os-inside/"><small>Next</small>Inside an operating system</a></nav></article><aside style="--c:var(--lin)"><div class="box"><h3>Linux and operating systems</h3><ol class="toc"><li class=""><a href="/lessons/linux-basics/">What Linux is, and your first commands</a></li><li class=""><a href="/lessons/linux-files/">Files and folders</a></li><li class=""><a href="/lessons/linux-reading-searching/">Reading, searching and joining commands</a></li><li class=""><a href="/lessons/linux-permissions/">Users and permissions</a></li><li class=""><a href="/lessons/linux-processes/">Processes: what is running right now</a></li><li class=""><a href="/lessons/linux-packages-services/">Installing software and running services</a></li><li class=""><a href="/lessons/linux-shell-scripts/">Shell scripts: let the computer do it</a></li><li class="cur"><a href="/lessons/linux-text-tools/" aria-current="page">Text power tools: cut, sort, sed and awk</a></li><li class=""><a href="/lessons/linux-os-inside/">Inside an operating system</a></li><li class=""><a href="/lessons/linux-servers-ssh/">Remote servers and SSH security</a></li><li class=""><a href="/lessons/linux-project-monitor/">Master project: a server health monitor</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, networking, Linux and computer science. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=9"></script>
+<script src="/js/content/languages.js?v=9"></script>
+<script src="/js/content/lessons-start.js?v=9"></script>
+<script src="/js/content/lessons-html.js?v=9"></script>
+<script src="/js/content/lessons-css.js?v=9"></script>
+<script src="/js/content/lessons-js.js?v=9"></script>
+<script src="/js/content/lessons-python.js?v=9"></script>
+<script src="/js/content/lessons-sql.js?v=9"></script>
+<script src="/js/content/lessons-mobile.js?v=9"></script>
+<script src="/js/content/lessons-ai.js?v=9"></script>
+<script src="/js/content/lessons-web-tools.js?v=9"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=9"></script>
+<script src="/js/content/lessons-ai-tools.js?v=9"></script>
+<script src="/js/content/lessons-systems.js?v=9"></script>
+<script src="/js/content/lessons-cs.js?v=9"></script>
+<script src="/js/content/lessons-net.js?v=9"></script>
+<script src="/js/content/lessons-linux.js?v=9"></script>
+<script src="/js/content/az.js?v=9"></script>
+<script src="/js/core.js?v=9"></script>
+<script src="/js/runner.js?v=9"></script>
+<script src="/js/app.js?v=9"></script>
+</body>
+</html>

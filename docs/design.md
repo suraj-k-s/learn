@@ -3,7 +3,11 @@
 ## How it works now (updated 2026-12-23)
 The sections after this one are the original plan. These parts have changed since:
 - Live at https://learn.surajks.com on GitHub Pages. A push to `main` publishes the site.
-- 51 lessons, 13 languages and 5 paths (Systems and speed was added). No step is "coming soon".
+- 84 lessons, 13 languages and 8 paths. No step is "coming soon".
+- Core paths (`group: 'core'` in tracks.js: computer science, networking, Linux) have four levels: Beginner, Intermediate, Advanced, Master.
+- `/a-z/` explains more than 400 IT words (`js/content/az.js`, one line each). `/paths/` lists every path.
+- Linux tasks open WebVM, a free Linux in the browser. It has no `ps`, `top`, systemd or running cron.
+- Next batches, not started: 2 security, cloud, DevOps; 3 databases, data engineering, testing; 4 design, games, IoT, blockchain; 5 advanced levels for the older paths, plus C#, PHP, Rust, Ruby and R.
 - Every page has a real address (`/lessons/<id>/`, `/paths/<id>/`, `/languages/<id>/`). Old `#lesson-<id>` links still work.
 - There is a build step: `tools/build.mjs` writes the pages, `sitemap.xml` and `robots.txt`. Do not edit those files by hand.
 - SQL runs on Python's built-in sqlite3, not sql.js. C, C++ and Java open in Compiler Explorer.
@@ -12,7 +16,7 @@ The sections after this one are the original plan. These parts have changed sinc
 1. Edit lessons in `js/content/`, or the header and footer in `index.html`. A new lesson also needs its id in `js/content/tracks.js`.
 2. If a CSS or JS file changed, raise the `?v=` number everywhere in `index.html`.
 3. Run `node tools/build.mjs`, then `node --test tests`. The tests fail if the pages are out of date.
-4. If example code changed, run `node tests/check-outputs.mjs` (needs Python), and `node tests/check-compiled.mjs` for C, C++, Java and Go (sends the code to godbolt.org).
+4. If example code changed, run `node tests/check-outputs.mjs` (needs Python and Bash), and `node tests/check-compiled.mjs` for C, C++, Java and Go (sends the code to godbolt.org).
 5. Commit and push.
 
 Keep the `CNAME` and `google*.html` files: they hold the web address and Google's ownership check.

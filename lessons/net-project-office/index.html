@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master project: design an office network · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Plan a real network for a small company: addresses, rules, safety and growth.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/net-project-office/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Master project: design an office network · TechPath">
+<meta property="og:description" content="Plan a real network for a small company: addresses, rules, safety and growth.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/net-project-office/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=9">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--net)"><div class="wrap"><p class="crumb"><a href="/paths/net/">Networking</a> / Step 7: Repair and design</p><h1>Master project: design an office network</h1><p class="lede">Plan a real network for a small company: addresses, rules, safety and growth.</p><p class="meta">25 min · Lesson 10 of 10 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--net)"><section><h2>The idea</h2><p>A company with 120 people opens an office. They need Wi-Fi for staff and guests, a few servers, cameras, and safe access from home. Your job is the design.</p>
+<ol><li><b>Collect needs</b>: how many devices per group today, and in three years?</li>
+<li><b>Divide</b>: one subnet per group. On real switches this is done with <b>VLANs</b>, which split one switch into separate networks.</li>
+<li><b>Protect</b>: which group may talk to which? Deny the rest.</li>
+<li><b>Keep it alive</b>: a second internet line and a spare for each important device.</li>
+<li><b>Write it down</b>: a diagram and an address table. Future you will be grateful.</li></ol>
+<p>The program below does step 2 and checks step 3. Being able to explain <i>why</i> you chose each part is the master level.</p></section><section class="analogy"><h2>Real-life example: Planning a house before building</h2><p>You decide the rooms, the doors and which doors have locks before the first brick. Moving a wall later is expensive. Networks are the same.</p></section><section><h2>Remember</h2><ul class="keys"><li>Give the largest groups their addresses first, so nothing overlaps or gets wasted.</li><li>Leave room to grow: plan for at least double.</li><li>Guests should reach the internet and nothing else.</li><li>Free next steps: build it in Cisco Packet Tracer or GNS3, then study for Network+ or CCNA topics.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>An address plan with rules</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">from</i> ipaddress <i class="k">import</i> ip_network
+
+needs = {<i class="s">&quot;Staff&quot;</i>: <i class="n">240</i>, <i class="s">&quot;Guests&quot;</i>: <i class="n">100</i>, <i class="s">&quot;Cameras&quot;</i>: <i class="n">40</i>, <i class="s">&quot;Servers&quot;</i>: <i class="n">12</i>}
+block = ip_network(<i class="s">&quot;10.20.0.0/22&quot;</i>)
+
+<i class="k">def</i> plan(block, needs):
+    result, address = {}, int(block.network_address)
+    <i class="k">for</i> name, devices <i class="k">in</i> sorted(needs.items(), key=<i class="k">lambda</i> x: -x[<i class="n">1</i>]):   <i class="c"># largest first</i>
+        prefix = <i class="n">32</i>
+        <i class="k">while</i> <i class="n">2</i> ** (<i class="n">32</i> - prefix) - <i class="n">2</i> &lt; devices:
+            prefix -= <i class="n">1</i>
+        net = ip_network((address, prefix))
+        <i class="k">if</i> <i class="k">not</i> net.subnet_of(block):
+            <i class="k">raise</i> ValueError(<i class="s">&quot;The block is too small&quot;</i>)
+        result[name] = net
+        address += net.num_addresses
+    <i class="k">return</i> result
+
+networks = plan(block, needs)
+<i class="k">for</i> name, net <i class="k">in</i> networks.items():
+    <i class="k">print</i>(f<i class="s">&quot;{name:8} {str(net):16} fits {net.num_addresses - 2}, needs {needs[name]}&quot;</i>)
+
+allowed = {(<i class="s">&quot;Staff&quot;</i>, <i class="s">&quot;Servers&quot;</i>), (<i class="s">&quot;Staff&quot;</i>, <i class="s">&quot;Internet&quot;</i>), (<i class="s">&quot;Guests&quot;</i>, <i class="s">&quot;Internet&quot;</i>),
+           (<i class="s">&quot;Servers&quot;</i>, <i class="s">&quot;Internet&quot;</i>), (<i class="s">&quot;Cameras&quot;</i>, <i class="s">&quot;Servers&quot;</i>)}
+
+<i class="k">for</i> pair <i class="k">in</i> [(<i class="s">&quot;Staff&quot;</i>, <i class="s">&quot;Servers&quot;</i>), (<i class="s">&quot;Guests&quot;</i>, <i class="s">&quot;Servers&quot;</i>), (<i class="s">&quot;Cameras&quot;</i>, <i class="s">&quot;Internet&quot;</i>)]:
+    <i class="k">print</i>(pair[<i class="n">0</i>], <i class="s">&quot;-&gt;&quot;</i>, pair[<i class="n">1</i>], <i class="s">&quot;:&quot;</i>, <i class="s">&quot;allow&quot;</i> <i class="k">if</i> pair <i class="k">in</i> allowed <i class="k">else</i> <i class="s">&quot;deny&quot;</i>)
+
+nets = list(networks.values())
+overlap = any(a.overlaps(b) <i class="k">for</i> i, a <i class="k">in</i> enumerate(nets) <i class="k">for</i> b <i class="k">in</i> nets[i + <i class="n">1</i>:])
+<i class="k">print</i>(<i class="s">&quot;Any overlap?&quot;</i>, overlap)</code></pre></div><div class="out"><span>Output</span><pre><code>Staff    10.20.0.0/24     fits 254, needs 240
+Guests   10.20.1.0/25     fits 126, needs 100
+Cameras  10.20.1.128/26   fits 62, needs 40
+Servers  10.20.1.192/28   fits 14, needs 12
+Staff -&gt; Servers : allow
+Guests -&gt; Servers : deny
+Cameras -&gt; Internet : deny
+Any overlap? False</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Challenges: (1) add a &quot;Phones&quot; group with 60 devices, (2) decide what Phones may reach and add the rules, (3) grow Staff to 500 and choose a bigger block.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Why put guests in their own subnet?</legend><div class="opts"><button type="button" data-j="0">It looks tidy</button><button type="button" data-j="1">So they cannot reach company servers</button><button type="button" data-j="2">Guests need faster Wi-Fi</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Why should you place the largest subnet first?</legend><div class="opts"><button type="button" data-j="0">It avoids overlaps and wasted gaps</button><button type="button" data-j="1">It is alphabetical</button><button type="button" data-j="2">Routers require it</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What does a VLAN do?</legend><div class="opts"><button type="button" data-j="0">Splits one switch into separate networks</button><button type="button" data-j="1">Makes the internet free</button><button type="button" data-j="2">Replaces passwords</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">This is the last lesson on this path for now.</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/net-troubleshooting/"><small>Previous</small>Finding network problems like a professional</a><a class="nx" href="/paths/net/"><small>Finished</small>Back to the roadmap</a></nav></article><aside style="--c:var(--net)"><div class="box"><h3>Networking</h3><ol class="toc"><li class=""><a href="/lessons/net-basics/">What a network is: packets and layers</a></li><li class=""><a href="/lessons/net-ip-ports/">IP addresses, MAC addresses and ports</a></li><li class=""><a href="/lessons/net-dns/">DNS: the phone book of the internet</a></li><li class=""><a href="/lessons/net-subnets/">Subnets: dividing a network</a></li><li class=""><a href="/lessons/net-tcp-udp/">TCP and UDP: careful or fast</a></li><li class=""><a href="/lessons/net-http-tls/">HTTP and HTTPS: how the web talks</a></li><li class=""><a href="/lessons/net-routing-nat/">Routing, NAT and firewalls</a></li><li class=""><a href="/lessons/net-load-balancing/">Big websites: load balancers, CDNs and VPNs</a></li><li class=""><a href="/lessons/net-troubleshooting/">Finding network problems like a professional</a></li><li class="cur"><a href="/lessons/net-project-office/" aria-current="page">Master project: design an office network</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, networking, Linux and computer science. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=9"></script>
+<script src="/js/content/languages.js?v=9"></script>
+<script src="/js/content/lessons-start.js?v=9"></script>
+<script src="/js/content/lessons-html.js?v=9"></script>
+<script src="/js/content/lessons-css.js?v=9"></script>
+<script src="/js/content/lessons-js.js?v=9"></script>
+<script src="/js/content/lessons-python.js?v=9"></script>
+<script src="/js/content/lessons-sql.js?v=9"></script>
+<script src="/js/content/lessons-mobile.js?v=9"></script>
+<script src="/js/content/lessons-ai.js?v=9"></script>
+<script src="/js/content/lessons-web-tools.js?v=9"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=9"></script>
+<script src="/js/content/lessons-ai-tools.js?v=9"></script>
+<script src="/js/content/lessons-systems.js?v=9"></script>
+<script src="/js/content/lessons-cs.js?v=9"></script>
+<script src="/js/content/lessons-net.js?v=9"></script>
+<script src="/js/content/lessons-linux.js?v=9"></script>
+<script src="/js/content/az.js?v=9"></script>
+<script src="/js/core.js?v=9"></script>
+<script src="/js/runner.js?v=9"></script>
+<script src="/js/app.js?v=9"></script>
+</body>
+</html>

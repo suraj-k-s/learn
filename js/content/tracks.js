@@ -84,5 +84,57 @@ TP.tracks.push(
       { short: 'Java', title: 'Java: run anywhere', why: 'Java looks like C++ but cleans up memory for you and runs on any machine. Banks and big companies rely on it.', lessons: ['java-basics', 'java-oop'] },
       { short: 'Go', title: 'Go: simple cloud code', why: 'Go takes lessons from all three: easy to read, fast, and made for servers that serve many users at once.', lessons: ['go-basics', 'go-concurrency'] }
     ]
+  },
+  {
+    id: 'cs', name: 'Computer science basics', badge: '01', color: 'cs', group: 'core', end: 'Strong problem solver',
+    short: 'Data structures, algorithms and problem solving, from zero to master',
+    goal: 'Understand how computers store data and solve problems quickly, from binary numbers to your own search engine.',
+    forWho: 'Students, people preparing for coding interviews, and developers who want to know why some code is fast. Do Python basics first if you have never written code.',
+    build: ['Linked lists, trees and hash tables from scratch', 'A shortest-route finder for a map', 'A small search engine with autocomplete'],
+    langs: ['python'],
+    steps: [
+      { level: 1, short: 'Binary', title: 'How data is stored', why: 'Everything in a computer is made of bits, so we start there.', lessons: ['cs-binary'] },
+      { level: 1, short: 'Speed', title: 'Measuring speed', why: 'Big O is the language for comparing solutions. You will use it in every step that follows.', lessons: ['cs-big-o'] },
+      { level: 1, short: 'Lists', title: 'Keeping things in order', why: 'Arrays and linked lists are the base that other structures are built on.', lessons: ['cs-arrays-linked-lists'] },
+      { level: 2, short: 'Stacks', title: 'Stacks, queues and hash tables', why: 'With lists understood, these three solve a huge number of everyday problems.', lessons: ['cs-stacks-queues', 'cs-hash-tables'] },
+      { level: 2, short: 'Algorithms', title: 'Recursion, searching and sorting', why: 'Now use the structures: the classic methods that every programmer should know.', lessons: ['cs-recursion', 'cs-search-sort'] },
+      { level: 3, short: 'Trees', title: 'Trees and graphs', why: 'Real data branches and connects. Recursion and queues from the last steps let you walk through it.', lessons: ['cs-trees', 'cs-graphs'] },
+      { level: 3, short: 'DP', title: 'Dynamic programming', why: 'Recursion plus a memory: the technique that makes impossible problems quick.', lessons: ['cs-dynamic-programming'] },
+      { level: 4, short: 'Master', title: 'Solve and build', why: 'Recognise patterns in new problems, then join everything in one project.', lessons: ['cs-problem-patterns', 'cs-project-search'] }
+    ]
+  },
+  {
+    id: 'net', name: 'Networking', badge: 'IP', color: 'net', group: 'core', end: 'Network engineer',
+    short: 'How devices talk, from your Wi-Fi to the whole internet, from zero to master',
+    goal: 'Understand, design and repair networks: addresses, DNS, routing, firewalls and the tools professionals use.',
+    forWho: 'People aiming at IT support, networking, cloud or security jobs, and developers who want to know what happens behind a web request.',
+    build: ['A subnet plan for a real office', 'A working model of routing, DNS and a firewall', 'A step-by-step method for finding network faults'],
+    langs: ['python'],
+    steps: [
+      { level: 1, short: 'Packets', title: 'What a network is', why: 'Packets and layers explain everything that comes later.', lessons: ['net-basics'] },
+      { level: 1, short: 'Addresses', title: 'Addresses and names', why: 'A packet needs an address, and people need names. See how both work.', lessons: ['net-ip-ports', 'net-dns'] },
+      { level: 2, short: 'Subnets', title: 'Dividing networks', why: 'Once you can read an address, you can split a network into safe, tidy parts.', lessons: ['net-subnets'] },
+      { level: 2, short: 'Protocols', title: 'TCP, UDP and HTTP', why: 'Addresses find the computer. Protocols decide how the two sides talk.', lessons: ['net-tcp-udp', 'net-http-tls'] },
+      { level: 3, short: 'Routing', title: 'Routers and firewalls', why: 'Connect many networks together, and decide what may pass.', lessons: ['net-routing-nat'] },
+      { level: 3, short: 'Scale', title: 'Networks for millions of users', why: 'The same ideas, used to keep big websites fast and always online.', lessons: ['net-load-balancing'] },
+      { level: 4, short: 'Master', title: 'Repair and design', why: 'Find faults with a method, then design a complete network yourself.', lessons: ['net-troubleshooting', 'net-project-office'] }
+    ]
+  },
+  {
+    id: 'linux', name: 'Linux and operating systems', badge: '$_', color: 'lin', group: 'core', end: 'Linux administrator',
+    short: 'The system behind most servers, from first command to master',
+    goal: 'Use the terminal with confidence, run and protect servers, and automate the boring work.',
+    forWho: 'Anyone who wants to work with servers, cloud, DevOps or security, and developers who want to feel at home in a terminal.',
+    build: ['Scripts that make backups and reports', 'A server with safe logins and a firewall', 'A health monitor that runs by itself'],
+    langs: [],
+    steps: [
+      { level: 1, short: 'Terminal', title: 'Meet Linux and the terminal', why: 'The terminal is the tool for everything else on this path.', lessons: ['linux-basics'] },
+      { level: 1, short: 'Files', title: 'Files, searching and pipes', why: 'In Linux nearly everything is a file, so moving, reading and searching files comes first.', lessons: ['linux-files', 'linux-reading-searching'] },
+      { level: 2, short: 'Users', title: 'Permissions and processes', why: 'Now control who may do what, and what is running.', lessons: ['linux-permissions', 'linux-processes'] },
+      { level: 2, short: 'Services', title: 'Software and services', why: 'Install programs properly and keep them running after a restart.', lessons: ['linux-packages-services'] },
+      { level: 3, short: 'Scripts', title: 'Scripts and text tools', why: 'You know the commands. Join them and let the computer repeat the work.', lessons: ['linux-shell-scripts', 'linux-text-tools'] },
+      { level: 3, short: 'Inside', title: 'Inside the system, and out to servers', why: 'See how the system really works, then log in to remote machines safely.', lessons: ['linux-os-inside', 'linux-servers-ssh'] },
+      { level: 4, short: 'Master', title: 'Build a health monitor', why: 'One project that uses every step of this path.', lessons: ['linux-project-monitor'] }
+    ]
   }
 );

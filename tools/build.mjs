@@ -37,6 +37,8 @@ export function pages() {
   }
 
   const list = [['#home', homeDesc], ['#languages', 'Which programming language should you learn first? Compare 13 languages by what you want to build, in plain words.'],
+    ['#paths', `All ${TP.tracks.length} free learning paths, from your first lesson to building real projects: web, mobile, AI, systems, networking, Linux and computer science.`],
+    ['#az', `${TP.az.length} IT words from A to Z, each explained in simple English, with links to free lessons.`],
     ...TP.tracks.map((t) => ['#track-' + t.id, C.esc(t.goal)]),
     ...TP.langs.map((l) => ['#lang-' + l.id, C.esc(l.what)]),
     ...TP.lessons.map((l) => ['#lesson-' + l.id, C.esc(l.summary)])];
@@ -50,8 +52,8 @@ export function pages() {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const files = pages();
-  // These three folders hold only generated pages.
-  for (const d of ['lessons', 'paths', 'languages']) fs.rmSync(path.join(root, d), { recursive: true, force: true });
+  // These four folders hold only generated pages.
+  for (const d of ['lessons', 'paths', 'languages', 'a-z']) fs.rmSync(path.join(root, d), { recursive: true, force: true });
   for (const [f, html] of files) {
     fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true });
     fs.writeFileSync(path.join(root, f), html);

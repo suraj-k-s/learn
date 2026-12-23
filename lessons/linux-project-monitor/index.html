@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master project: a server health monitor · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Build a script that checks a server, warns you about problems, and runs by itself every five minutes.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/linux-project-monitor/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Master project: a server health monitor · TechPath">
+<meta property="og:description" content="Build a script that checks a server, warns you about problems, and runs by itself every five minutes.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/linux-project-monitor/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=9">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--lin)"><div class="wrap"><p class="crumb"><a href="/paths/linux/">Linux and operating systems</a> / Step 7: Build a health monitor</p><h1>Master project: a server health monitor</h1><p class="lede">Build a script that checks a server, warns you about problems, and runs by itself every five minutes.</p><p class="meta">25 min · Lesson 11 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--lin)"><section><h2>The idea</h2><p>System administrators do not stare at screens. They write small tools that watch for them. This project joins everything: files, permissions, pipes, awk, scripts and scheduling.</p>
+<p>The script reads the numbers, compares each with a <b>limit</b>, writes a line to a log, and ends with a useful exit code so other tools can react.</p>
+<p>To run it on a schedule, use <b>cron</b>. A cron line has five time fields and a command:</p>
+<p><code>*/5 * * * * /home/meera/health.sh</code> means every 5 minutes. The fields are minute, hour, day of the month, month and day of the week.</p></section><section class="analogy"><h2>Real-life example: A smoke alarm</h2><p>You do not walk around the house sniffing for smoke. A small device checks all the time, stays quiet when things are fine, and makes noise only when it matters. Good monitoring is the same.</p></section><section><h2>Remember</h2><ul class="keys"><li>Separate reading, checking and reporting. Each part is then easy to test.</li><li>Test with made-up data first, so you can see the warnings work before a real problem.</li><li>Warn only about things a person must act on. Too many alerts and people stop reading.</li><li>Use full paths in cron, because it runs with very few settings.</li><li>Next steps: Prometheus and Grafana do this for hundreds of servers, for free.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>health.sh, tested with sample data</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">cat</i> &gt; health.sh &lt;&lt; <i class="s">&#39;END&#39;</i>
+<i class="c">#!/bin/bash</i>
+<i class="c"># Reads lines of &quot;name value limit&quot; and reports anything over its limit.</i>
+<i class="k">set</i> -euo pipefail
+input=<i class="s">&quot;$1&quot;</i>
+log=<i class="s">&quot;$2&quot;</i>
+
+report=$(<i class="k">awk</i> &#39;
+  $<i class="n">2</i> &gt; $<i class="n">3</i> { print <i class="s">&quot;WARN &quot;</i> $<i class="n">1</i> <i class="s">&quot; is at &quot;</i> $<i class="n">2</i> <i class="s">&quot;% (limit &quot;</i> $<i class="n">3</i> <i class="s">&quot;%)&quot;</i>; next }
+          { print <i class="s">&quot;ok   &quot;</i> $<i class="n">1</i> <i class="s">&quot; &quot;</i> $<i class="n">2</i> <i class="s">&quot;%&quot;</i> }&#39; <i class="s">&quot;$input&quot;</i>)
+
+<i class="k">echo</i> <i class="s">&quot;$report&quot;</i>
+problems=$(<i class="k">echo</i> <i class="s">&quot;$report&quot;</i> | <i class="k">grep</i> -c <i class="s">&quot;^WARN&quot;</i> || true)
+<i class="k">echo</i> <i class="s">&quot;problems=$problems&quot;</i> &gt;&gt; <i class="s">&quot;$log&quot;</i>
+[ <i class="s">&quot;$problems&quot;</i> -eq <i class="n">0</i> ]                 <i class="c"># exit code 0 only if all is well</i>
+END
+
+printf <i class="s">&#39;cpu 35 80\nmemory 91 85\ndisk 62 90\n&#39;</i> &gt; bad.txt
+printf <i class="s">&#39;cpu 20 80\nmemory 40 85\ndisk 62 90\n&#39;</i> &gt; good.txt
+
+bash health.sh bad.txt health.log  || <i class="k">echo</i> <i class="s">&quot;&gt;&gt; send an alert&quot;</i>
+<i class="k">echo</i>
+bash health.sh good.txt health.log &amp;&amp; <i class="k">echo</i> <i class="s">&quot;&gt;&gt; stay quiet&quot;</i>
+<i class="k">echo</i>
+<i class="k">cat</i> health.log</code></pre></div><div class="out"><span>Output</span><pre><code>ok   cpu 35%
+WARN memory is at 91% (limit 85%)
+ok   disk 62%
+&gt;&gt; send an alert
+
+ok   cpu 20%
+ok   memory 40%
+ok   disk 62%
+&gt;&gt; stay quiet
+
+problems=1
+problems=0</code></pre></div><div class="code"><div class="codebar"><span>Read the real numbers and schedule it</span><button class="copy" type="button">Copy</button></div><pre><code><i class="c"># Memory and disk use in percent, in the format the script expects</i>
+<i class="k">free</i> | <i class="k">awk</i> <i class="s">&#39;/^Mem/ {printf &quot;memory %d 85\n&quot;, $3 / $2 * 100}&#39;</i> &gt;  now.txt
+<i class="k">df</i> /  | <i class="k">awk</i> <i class="s">&#39;NR == 2 {sub(&quot;%&quot;, &quot;&quot;, $5); print &quot;disk&quot;, $5, 90}&#39;</i> &gt;&gt; now.txt
+<i class="k">cat</i> now.txt
+
+crontab -e      <i class="c"># then add a line such as this one:</i>
+<i class="c"># */5 * * * * cd /home/meera &amp;&amp; ./health.sh now.txt health.log</i></code></pre></div><div class="out"><span>Example output (yours will differ)</span><pre><code>memory 47 85
+disk 45 90</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Build the monitor yourself, then make it better.</p><ol class="steps"><li>Open WebVM with the button below and wait for the <code>$</code> prompt. It is a real Linux system running inside your browser tab, so you cannot break anything.</li><li>Type the script into a file, or paste it with your browser's paste shortcut, and test it with the two sample files.</li><li>Challenge 1: add the date and time to every log line with <code>$(date +%FT%T)</code>.</li><li>Challenge 2: write a second script that creates <code>now.txt</code> and then calls <code>health.sh</code>. Put that one in cron. (Scheduling needs a full Linux system, such as a virtual machine or WSL. In WebVM, run it by hand.)</li><li>Challenge 3: warn only after two bad results in a row. This is how real monitoring avoids false alarms.</li><li>Master check: delete everything and write it again from memory, then explain each line to a friend.</li></ol><div class="ext"><a class="btn" href="https://webvm.io/" target="_blank" rel="noopener">Open WebVM (Linux in your browser)</a><span class="muted">Free. Opens in a new tab.</span></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What does */5 * * * * mean in cron?</legend><div class="opts"><button type="button" data-j="0">Every 5 hours</button><button type="button" data-j="1">Every 5 minutes</button><button type="button" data-j="2">Five times a year</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Why does the script end with an exit code?</legend><div class="opts"><button type="button" data-j="0">So other tools can react to the result</button><button type="button" data-j="1">To make it shorter</button><button type="button" data-j="2">Cron requires the number 5</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Why test with sample data?</legend><div class="opts"><button type="button" data-j="0">It is quicker than waiting for a real problem</button><button type="button" data-j="1">Real data is not allowed</button><button type="button" data-j="2">awk needs it</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">This is the last lesson on this path for now.</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/linux-servers-ssh/"><small>Previous</small>Remote servers and SSH security</a><a class="nx" href="/paths/linux/"><small>Finished</small>Back to the roadmap</a></nav></article><aside style="--c:var(--lin)"><div class="box"><h3>Linux and operating systems</h3><ol class="toc"><li class=""><a href="/lessons/linux-basics/">What Linux is, and your first commands</a></li><li class=""><a href="/lessons/linux-files/">Files and folders</a></li><li class=""><a href="/lessons/linux-reading-searching/">Reading, searching and joining commands</a></li><li class=""><a href="/lessons/linux-permissions/">Users and permissions</a></li><li class=""><a href="/lessons/linux-processes/">Processes: what is running right now</a></li><li class=""><a href="/lessons/linux-packages-services/">Installing software and running services</a></li><li class=""><a href="/lessons/linux-shell-scripts/">Shell scripts: let the computer do it</a></li><li class=""><a href="/lessons/linux-text-tools/">Text power tools: cut, sort, sed and awk</a></li><li class=""><a href="/lessons/linux-os-inside/">Inside an operating system</a></li><li class=""><a href="/lessons/linux-servers-ssh/">Remote servers and SSH security</a></li><li class="cur"><a href="/lessons/linux-project-monitor/" aria-current="page">Master project: a server health monitor</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, networking, Linux and computer science. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=9"></script>
+<script src="/js/content/languages.js?v=9"></script>
+<script src="/js/content/lessons-start.js?v=9"></script>
+<script src="/js/content/lessons-html.js?v=9"></script>
+<script src="/js/content/lessons-css.js?v=9"></script>
+<script src="/js/content/lessons-js.js?v=9"></script>
+<script src="/js/content/lessons-python.js?v=9"></script>
+<script src="/js/content/lessons-sql.js?v=9"></script>
+<script src="/js/content/lessons-mobile.js?v=9"></script>
+<script src="/js/content/lessons-ai.js?v=9"></script>
+<script src="/js/content/lessons-web-tools.js?v=9"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=9"></script>
+<script src="/js/content/lessons-ai-tools.js?v=9"></script>
+<script src="/js/content/lessons-systems.js?v=9"></script>
+<script src="/js/content/lessons-cs.js?v=9"></script>
+<script src="/js/content/lessons-net.js?v=9"></script>
+<script src="/js/content/lessons-linux.js?v=9"></script>
+<script src="/js/content/az.js?v=9"></script>
+<script src="/js/core.js?v=9"></script>
+<script src="/js/runner.js?v=9"></script>
+<script src="/js/app.js?v=9"></script>
+</body>
+</html>

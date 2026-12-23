@@ -20,7 +20,7 @@
   function isDone(id) { return !!state.done[id]; }
   function setDone(id, v) { if (v) state.done[id] = Date.now(); else delete state.done[id]; save(); }
 
-  var COLORS = { start: 'var(--start)', web: 'var(--web)', mob: 'var(--mob)', ai: 'var(--ai)', sys: 'var(--sys)' };
+  var COLORS = { start: 'var(--start)', web: 'var(--web)', mob: 'var(--mob)', ai: 'var(--ai)', sys: 'var(--sys)', cs: 'var(--cs)', net: 'var(--net)', lin: 'var(--lin)' };
   var NAMES = { bash: 'Terminal', yaml: 'YAML', jsx: 'React (JSX)', node: 'Node.js', html: 'HTML', css: 'CSS', js: 'JavaScript', ts: 'TypeScript', typescript: 'TypeScript', python: 'Python', sql: 'SQL', dart: 'Dart', kotlin: 'Kotlin', swift: 'Swift', java: 'Java', c: 'C', cpp: 'C++', go: 'Go' };
   var CHECK = '<svg class="tick" width="18" height="18" viewBox="0 0 24 24" aria-label="done"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var CHECK_PLAIN = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -68,6 +68,62 @@
       '<div class="pmeta"><strong>' + s.done + ' / ' + s.total + '</strong>lessons done</div></a>';
   }
 
+  // Paths in groups: the main ones, then the skills that every IT job uses.
+  function pathGroups() {
+    function rows(core) { return '<div class="paths">' + TP.tracks.filter(function (t) { return (t.group === 'core') === core; }).map(pathRow).join('') + '</div>'; }
+    return rows(false) + '<div class="sec-title" style="margin-top:36px"><h2>Core IT skills, zero to master</h2><p class="muted" style="margin:0">The base for cloud, security, DevOps and every other IT job.</p></div>' + rows(true);
+  }
+  function pathsView() {
+    return { title: 'All learning paths', nav: 'paths', html: '<section class="band hero"><div class="wrap"><p class="crumb"><a href="#home">Home</a> / Paths</p><h1>All learning paths</h1><p class="lede">Each path is a line with stations in the right order. Pick one and follow it from the first stop.</p></div></section>' +
+      '<section class="band"><div class="wrap"><div class="sec-title"><h2>Build something</h2><p class="muted" style="margin:0">New to tech? Do Start here first: five short lessons.</p></div>' + pathGroups() + '</div></section>' };
+  }
+
+  // ---- A-Z of technologies ----
+  function azView() {
+    var list = TP.az.slice().sort(function (a, b) { var x = a.name.toLowerCase().replace(/^\./, ''), y = b.name.toLowerCase().replace(/^\./, ''); return x < y ? -1 : x > y ? 1 : 0; });
+    var groups = {}, areas = {};
+    list.forEach(function (e) {
+      var ch = e.name.replace(/^\./, '').charAt(0).toUpperCase(), k = /[A-Z]/.test(ch) ? ch : '0-9';
+      (groups[k] = groups[k] || []).push(e);
+      areas[e.area] = 1;
+    });
+    var keys = Object.keys(groups).sort();
+    return { title: 'A–Z of IT technologies', nav: 'az', after: bindAz, html:
+      '<section class="band hero"><div class="wrap"><p class="crumb"><a href="#home">Home</a> / A–Z</p><h1>A–Z of IT technologies</h1><p class="lede">' + list.length + ' words you will meet in IT, each explained in a sentence or two. Where we have a lesson, there is a link to it.</p>' +
+      '<div class="azbar"><label><span>Find a word</span><input id="azq" type="search" placeholder="For example: cloud" autocomplete="off"></label><label><span>Area</span><select id="aza"><option value="">All areas</option>' +
+      Object.keys(areas).sort().map(function (a) { return '<option>' + esc(a) + '</option>'; }).join('') + '</select></label><p id="azn" aria-live="polite"></p></div>' +
+      '<nav class="letters" aria-label="Letters">' + keys.map(function (k) { return '<a href="#letter-' + k + '">' + k + '</a>'; }).join('') + '</nav></div></section>' +
+      '<section class="band"><div class="wrap">' + keys.map(function (k) {
+        return '<section class="azg" id="letter-' + k + '"><h2>' + k + '</h2><dl>' + groups[k].map(function (e) {
+          return '<div class="term" id="' + C.azId(e.name) + '" data-area="' + esc(e.area) + '"><dt>' + esc(e.name) + ' <span>' + esc(e.area) + '</span></dt><dd>' + esc(e.text) + (e.link ? ' <a href="' + e.link + '">' + azLinkText(e.link) + '</a>' : '') + '</dd></div>';
+        }).join('') + '</dl></section>';
+      }).join('') + '<p id="azempty" hidden>No matches. Try a shorter word, or choose "All areas".</p></div></section>' };
+  }
+  function azLinkText(link) {
+    var r = C.parseRoute(link);
+    return r.view === 'lesson' ? 'Lesson: ' + esc(C.lesson(r.id).title) : r.view === 'lang' ? 'About ' + esc(C.lang(r.id).name) : 'Path: ' + esc(C.track(r.id).name);
+  }
+  function bindAz() {
+    var q = $('#azq'), a = $('#aza');
+    function filter() {
+      var w = q.value.toLowerCase().trim(), n = 0;
+      $$('.azg').forEach(function (g) {
+        var any = false;
+        $$('.term', g).forEach(function (t) {
+          var ok = (!a.value || t.dataset.area === a.value) && (!w || t.textContent.toLowerCase().indexOf(w) >= 0);
+          t.hidden = !ok;
+          if (ok) { any = true; n++; }
+        });
+        g.hidden = !any;
+      });
+      $('#azn').textContent = w || a.value ? n + (n === 1 ? ' word' : ' words') : '';
+      $('#azempty').hidden = n > 0;
+      $('.letters').hidden = !!(w || a.value);
+    }
+    q.addEventListener('input', filter);
+    a.addEventListener('change', filter);
+  }
+
   function home() {
     var resume = '';
     if (state.last && C.lesson(state.last)) {
@@ -82,7 +138,8 @@
       '<div class="mapbox" id="map"><svg role="img" aria-label="Map of the learning paths. Start here leads to four lines: Web development, Mobile apps, AI and machine learning, and Systems and speed."></svg></div>' +
       '<div class="legend"><span><i></i>Ready</span><span><i class="f"></i>Done</span>' + (anySoon() ? '<span><i class="s"></i>Coming soon</span>' : '') + '<span>Tap a line to open its roadmap.</span></div>' +
       '</div></section>';
-    html += '<section class="band"><div class="wrap"><div class="sec-title"><h2>Choose a path</h2><p class="muted" style="margin:0">New to tech? Do Start here first: five short lessons.</p></div><div class="paths">' + TP.tracks.map(pathRow).join('') + '</div></div></section>';
+    html += '<section class="band"><div class="wrap"><div class="sec-title"><h2>Choose a path</h2><p class="muted" style="margin:0">New to tech? Do Start here first: five short lessons.</p></div>' + pathGroups() + '</div></section>';
+    html += '<section class="band azhome"><div class="wrap"><div><h2>What does that word mean?</h2><p class="muted" style="margin:0">From Agile to Zero trust: ' + TP.az.length + ' IT words, explained simply.</p></div><a class="btn" href="#az">Open the A–Z</a></div></section>';
     html += '<section class="band" style="background:var(--panel)"><div class="wrap"><h2>Every lesson works the same way</h2><p class="muted">So you always know what comes next.</p><ol class="how">' +
       HOW.map(function (h) { return '<li><b>' + h[0] + '</b><span>' + h[1] + '</span></li>'; }).join('') + '</ol></div></section>';
     html += '<section class="band"><div class="wrap"><div class="sec-title"><h2>13 programming languages</h2><a href="#languages">Which one should I learn first?</a></div>' + groupsHtml() + '</div></section>';
@@ -173,16 +230,19 @@
     var head = '<section class="band tband' + (t.color === 'start' ? ' start' : '') + '" style="--b:' + bandOf(t) + '"><div class="wrap thead"><div>' +
       '<p class="crumb"><a href="#home">Home</a> / Learning path</p><h1>' + esc(t.name) + '</h1><p class="lede">' + esc(t.goal) + '</p><p style="margin:0"><b>Who it is for:</b> ' + esc(t.forWho) + '</p></div>' +
       '<div class="tfacts"><div><strong>' + t.steps.length + '</strong>steps</div><div><strong>' + s.total + '</strong>lessons ready</div><div><strong>' + s.done + '</strong>done</div>' + cta + '</div></div></section>';
+    var LEVELS = ['', 'Beginner', 'Intermediate', 'Advanced', 'Master'];
     var route = '<ol class="route" style="--c:' + c + '">' + t.steps.map(function (st, i) {
       var items = (st.lessons || []).filter(C.lesson).map(lessonLink).join('') +
         (st.soon || []).map(function (x) { return '<li><span class="soonitem"><span>' + esc(x) + '</span><span class="m">Coming soon</span></span></li>'; }).join('');
-      return '<li class="stop ' + stepState(st) + '"><span class="dot" aria-hidden="true"></span><h2>' + (i + 1) + '. ' + esc(st.title) + '</h2><p class="why">' + esc(st.why) + '</p><ul class="les">' + items + '</ul></li>';
+      var lv = st.level && (!i || t.steps[i - 1].level !== st.level) ? '<p class="level">Level ' + st.level + ': ' + LEVELS[st.level] + '</p>' : '';
+      return '<li class="stop ' + stepState(st) + '"><span class="dot" aria-hidden="true"></span>' + lv + '<h2>' + (i + 1) + '. ' + esc(st.title) + '</h2><p class="why">' + esc(st.why) + '</p><ul class="les">' + items + '</ul></li>';
     }).join('') + '</ol>';
     var pct = s.total ? Math.round(100 * s.done / s.total) : 0;
     var side = '<aside class="side" style="--c:' + c + '">' +
       '<div class="box"><h3>Your progress</h3><p style="margin:0">' + s.done + ' of ' + s.total + ' lessons done</p><div class="bar"><i style="width:' + pct + '%"></i></div></div>' +
       '<div class="box"><h3>By the end you can build</h3><ul>' + t.build.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul></div>' +
-      '<div class="box"><h3>Languages on this path</h3><div class="chips">' + t.langs.map(function (l) { return '<a class="chip" href="#lang-' + l + '">' + esc(C.lang(l).name) + '</a>'; }).join('') + '</div></div>' +
+      (t.group === 'core' ? '<div class="box"><h3>How to reach master level</h3><p style="margin:0">Lessons teach the ideas. Mastery comes from doing: finish each "Try it" task, build the last project, then build your own version without looking.</p></div>' : '') +
+      (!t.langs.length ? '' : '<div class="box"><h3>Languages on this path</h3><div class="chips">' + t.langs.map(function (l) { return '<a class="chip" href="#lang-' + l + '">' + esc(C.lang(l).name) + '</a>'; }).join('') + '</div></div>') +
       (id === 'start'
         ? '<div class="box"><h3>After this</h3><p style="margin:0">Pick a path: <a href="#track-web">Web</a>, <a href="#track-mobile">Mobile</a>, <a href="#track-ai">AI &amp; ML</a> or <a href="#track-systems">Systems</a>.</p></div>'
         : '<div class="box"><h3>New to tech?</h3><p style="margin:0">Do <a href="#track-start">Start here</a> first. It takes about an hour.</p></div>') +
@@ -401,12 +461,18 @@
   // ---- Router ----
   function view(r) {
     return r.view === 'home' ? home() : r.view === 'track' ? trackView(r.id) : r.view === 'lang' ? langView(r.id)
-        : r.view === 'lesson' ? lessonView(r.id) : r.view === 'languages' ? langsView() : notFound(r.id);
+        : r.view === 'lesson' ? lessonView(r.id) : r.view === 'languages' ? langsView() : r.view === 'paths' ? pathsView() : r.view === 'az' ? azView() : notFound(r.id);
   }
   function pageTitle(v) { return v.title ? v.title + ' · TechPath' : 'TechPath: learn web, mobile, AI and coding for free'; }
   if (TP.build) { TP.view = view; TP.pageTitle = pageTitle; return; } // used by tools/build.mjs
 
-  var first = true;
+  var first = true, shown = null;
+  // On the A-Z page, /a-z/#az-docker goes straight to that word.
+  function toHash() {
+    var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    $$('.term.hit').forEach(function (t) { t.classList.remove('hit'); });
+    if (el) { if (el.classList.contains('term')) el.classList.add('hit'); el.scrollIntoView(); }
+  }
   function render() {
     if (mapObs) { mapObs.disconnect(); mapObs = null; }
     // Links from before the site had real addresses, such as /#lesson-py-basics, move to the new page.
@@ -424,7 +490,7 @@
     if (canon) canon.href = new URL(location.pathname, canon.href).href;
     $$('.nav a').forEach(function (a) {
       var href = a.getAttribute('href');
-      var on = v.nav && href === C.url(v.nav === 'languages' ? '#languages' : '#track-' + v.nav);
+      var on = v.nav && href === C.url(v.nav === 'start' ? '#track-start' : v.nav === 'languages' || v.nav === 'az' ? '#' + v.nav : '#paths');
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     bindCopy();
@@ -432,9 +498,14 @@
     window.scrollTo(0, 0);
     if (!first) main.focus({ preventScroll: true });
     first = false;
+    shown = location.pathname;
+    toHash();
   }
   function go(href) { history.pushState(null, '', href); render(); }
-  window.addEventListener('popstate', render);
+  window.addEventListener('popstate', function () {
+    var oldLink = location.hash.length > 1 && C.parseRoute(location.hash).view !== 'notfound';
+    if (location.pathname === shown && location.hash && !oldLink) toHash(); else render(); // a jump inside the page
+  });
   // Open our own pages without a full reload, so Python stays loaded between lessons.
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="/"]');

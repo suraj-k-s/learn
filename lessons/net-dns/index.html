@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNS: the phone book of the internet · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="People remember names, computers need numbers. DNS translates between them.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/net-dns/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="DNS: the phone book of the internet · TechPath">
+<meta property="og:description" content="People remember names, computers need numbers. DNS translates between them.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/net-dns/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=9">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--net)"><div class="wrap"><p class="crumb"><a href="/paths/net/">Networking</a> / Step 2: Addresses and names</p><h1>DNS: the phone book of the internet</h1><p class="lede">People remember names, computers need numbers. DNS translates between them.</p><p class="meta">12 min · Lesson 3 of 10 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--net)"><section><h2>The idea</h2><p>When you open <code>example.com</code>, your device must first find its IP address. It asks a <b>DNS resolver</b>, usually run by your internet provider or a company such as Google (8.8.8.8).</p>
+<p>If the resolver does not know, it asks step by step: a <b>root</b> server, then the <b>.com</b> servers, then the <b>nameserver</b> for example.com, which has the answer.</p>
+<p>The answer is kept (cached) for a while. The <b>TTL</b> (time to live) says for how many seconds. That is why DNS changes can take time to appear.</p></section><section class="analogy"><h2>Real-life example: Asking for a flat in a new city</h2><p>You ask the city office which area a building is in, then the area office which street, then the building guard which flat. You write the answer in your notebook so you do not have to ask again tomorrow. The notebook is the cache.</p></section><section><h2>Remember</h2><ul class="keys"><li>A record: name → IPv4 address. AAAA record: name → IPv6 address.</li><li>CNAME: this name is another name for that one. MX: where email goes. TXT: notes, often used to prove you own a domain.</li><li>TTL is how long an answer may be cached.</li><li>"It works with the IP address but not with the name" nearly always means a DNS problem.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>A small DNS resolver with a cache</span><button class="copy" type="button">Copy</button></div><pre><code>records = {
+    (<i class="s">&quot;example.test&quot;</i>, <i class="s">&quot;A&quot;</i>): (<i class="s">&quot;203.0.113.10&quot;</i>, <i class="n">300</i>),
+    (<i class="s">&quot;www.example.test&quot;</i>, <i class="s">&quot;CNAME&quot;</i>): (<i class="s">&quot;example.test&quot;</i>, <i class="n">300</i>),
+    (<i class="s">&quot;example.test&quot;</i>, <i class="s">&quot;MX&quot;</i>): (<i class="s">&quot;mail.example.test&quot;</i>, <i class="n">3600</i>),
+}
+cache = {}
+
+<i class="k">def</i> lookup(name, now):
+    <i class="k">if</i> name <i class="k">in</i> cache <i class="k">and</i> cache[name][<i class="n">1</i>] &gt; now:
+        <i class="k">return</i> cache[name][<i class="n">0</i>], <i class="s">&quot;from cache&quot;</i>
+    target = name
+    <i class="k">while</i> (target, <i class="s">&quot;CNAME&quot;</i>) <i class="k">in</i> records:           <i class="c"># follow the other name</i>
+        target = records[(target, <i class="s">&quot;CNAME&quot;</i>)][<i class="n">0</i>]
+    <i class="k">if</i> (target, <i class="s">&quot;A&quot;</i>) <i class="k">not</i> <i class="k">in</i> records:
+        <i class="k">return</i> <i class="k">None</i>, <i class="s">&quot;no such name&quot;</i>
+    ip, ttl = records[(target, <i class="s">&quot;A&quot;</i>)]
+    cache[name] = (ip, now + ttl)                 <i class="c"># remember until the TTL ends</i>
+    <i class="k">return</i> ip, <i class="s">&quot;asked the nameserver&quot;</i>
+
+<i class="k">print</i>(<i class="s">&quot;0s:  &quot;</i>, lookup(<i class="s">&quot;www.example.test&quot;</i>, <i class="n">0</i>))
+<i class="k">print</i>(<i class="s">&quot;60s: &quot;</i>, lookup(<i class="s">&quot;www.example.test&quot;</i>, <i class="n">60</i>))
+<i class="k">print</i>(<i class="s">&quot;400s:&quot;</i>, lookup(<i class="s">&quot;www.example.test&quot;</i>, <i class="n">400</i>))
+<i class="k">print</i>(<i class="s">&quot;     &quot;</i>, lookup(<i class="s">&quot;nothing.test&quot;</i>, <i class="n">400</i>))</code></pre></div><div class="out"><span>Output</span><pre><code>0s:   (&#39;203.0.113.10&#39;, &#39;asked the nameserver&#39;)
+60s:  (&#39;203.0.113.10&#39;, &#39;from cache&#39;)
+400s: (&#39;203.0.113.10&#39;, &#39;asked the nameserver&#39;)
+      (None, &#39;no such name&#39;)</code></pre></div><div class="code"><div class="codebar"><span>Ask real DNS from a terminal</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">nslookup</i> example.com</code></pre></div><div class="out"><span>Example output (yours will differ)</span><pre><code>Server:   192.168.1.1
+Address:  192.168.1.1#53
+
+Non-authoritative answer:
+Name:     example.com
+Address:  (the current address of example.com)</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Change the A record to 203.0.113.99 after the first lookup. When does lookup() start giving the new address?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What does an A record hold?</legend><div class="opts"><button type="button" data-j="0">An email address</button><button type="button" data-j="1">The IPv4 address for a name</button><button type="button" data-j="2">A password</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. You changed a DNS record but still see the old site. Why?</legend><div class="opts"><button type="button" data-j="0">The old answer is cached until its TTL ends</button><button type="button" data-j="1">DNS changes cost money</button><button type="button" data-j="2">The internet is full</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Which record type points one name at another name?</legend><div class="opts"><button type="button" data-j="0">MX</button><button type="button" data-j="1">CNAME</button><button type="button" data-j="2">A</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Subnets: dividing a network</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/net-ip-ports/"><small>Previous</small>IP addresses, MAC addresses and ports</a><a class="nx" href="/lessons/net-subnets/"><small>Next</small>Subnets: dividing a network</a></nav></article><aside style="--c:var(--net)"><div class="box"><h3>Networking</h3><ol class="toc"><li class=""><a href="/lessons/net-basics/">What a network is: packets and layers</a></li><li class=""><a href="/lessons/net-ip-ports/">IP addresses, MAC addresses and ports</a></li><li class="cur"><a href="/lessons/net-dns/" aria-current="page">DNS: the phone book of the internet</a></li><li class=""><a href="/lessons/net-subnets/">Subnets: dividing a network</a></li><li class=""><a href="/lessons/net-tcp-udp/">TCP and UDP: careful or fast</a></li><li class=""><a href="/lessons/net-http-tls/">HTTP and HTTPS: how the web talks</a></li><li class=""><a href="/lessons/net-routing-nat/">Routing, NAT and firewalls</a></li><li class=""><a href="/lessons/net-load-balancing/">Big websites: load balancers, CDNs and VPNs</a></li><li class=""><a href="/lessons/net-troubleshooting/">Finding network problems like a professional</a></li><li class=""><a href="/lessons/net-project-office/">Master project: design an office network</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, networking, Linux and computer science. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=9"></script>
+<script src="/js/content/languages.js?v=9"></script>
+<script src="/js/content/lessons-start.js?v=9"></script>
+<script src="/js/content/lessons-html.js?v=9"></script>
+<script src="/js/content/lessons-css.js?v=9"></script>
+<script src="/js/content/lessons-js.js?v=9"></script>
+<script src="/js/content/lessons-python.js?v=9"></script>
+<script src="/js/content/lessons-sql.js?v=9"></script>
+<script src="/js/content/lessons-mobile.js?v=9"></script>
+<script src="/js/content/lessons-ai.js?v=9"></script>
+<script src="/js/content/lessons-web-tools.js?v=9"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=9"></script>
+<script src="/js/content/lessons-ai-tools.js?v=9"></script>
+<script src="/js/content/lessons-systems.js?v=9"></script>
+<script src="/js/content/lessons-cs.js?v=9"></script>
+<script src="/js/content/lessons-net.js?v=9"></script>
+<script src="/js/content/lessons-linux.js?v=9"></script>
+<script src="/js/content/az.js?v=9"></script>
+<script src="/js/core.js?v=9"></script>
+<script src="/js/runner.js?v=9"></script>
+<script src="/js/app.js?v=9"></script>
+</body>
+</html>

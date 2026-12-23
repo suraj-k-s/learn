@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shell scripts: let the computer do it · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Put commands in a file and run them all with one word. This is where automation starts.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/linux-shell-scripts/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Shell scripts: let the computer do it · TechPath">
+<meta property="og:description" content="Put commands in a file and run them all with one word. This is where automation starts.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/linux-shell-scripts/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=9">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--lin)"><div class="wrap"><p class="crumb"><a href="/paths/linux/">Linux and operating systems</a> / Step 5: Scripts and text tools</p><h1>Shell scripts: let the computer do it</h1><p class="lede">Put commands in a file and run them all with one word. This is where automation starts.</p><p class="meta">16 min · Lesson 7 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--lin)"><section><h2>The idea</h2><p>A <b>shell script</b> is a text file full of commands. The first line, <code>#!/bin/bash</code>, says which program should run it.</p>
+<ul><li>Variables: <code>name="Anu"</code> with <b>no spaces</b> around the equals sign, then <code>"$name"</code> to use it.</li>
+<li><code>$1</code>, <code>$2</code> are the words typed after the script's name. <code>$#</code> is how many there are.</li>
+<li>Tests: <code>[ -f file ]</code> asks if a file exists.</li></ul>
+<p>Start serious scripts with <code>set -euo pipefail</code>. It stops the script at the first error, instead of carrying on and making things worse.</p></section><section class="analogy"><h2>Real-life example: A recipe card</h2><p>You can tell a new cook every step each morning, or write the recipe once and say "make soup". A script is the recipe card, and it never forgets a step.</p></section><section><h2>Remember</h2><ul class="keys"><li>Put quotes around variables: "$file". Otherwise names with spaces break.</li><li>chmod +x script.sh makes it runnable. ./script.sh runs it.</li><li>set -euo pipefail stops on errors and on unset variables.</li><li>ShellCheck (free, online) finds common mistakes in your scripts.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>A backup script</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">cat</i> &gt; backup.sh &lt;&lt; <i class="s">&#39;END&#39;</i>
+<i class="c">#!/bin/bash</i>
+<i class="k">set</i> -euo pipefail
+
+<i class="k">if</i> [ $<i class="c"># -ne 1 ]; then</i>
+  <i class="k">echo</i> <i class="s">&quot;Usage: backup.sh &lt;folder&gt;&quot;</i>
+  <i class="k">exit</i> <i class="n">1</i>
+<i class="k">fi</i>
+
+folder=<i class="s">&quot;$1&quot;</i>
+<i class="k">mkdir</i> -p <i class="s">&quot;$folder/backup&quot;</i>
+count=<i class="n">0</i>
+<i class="k">for</i> file <i class="k">in</i> <i class="s">&quot;$folder&quot;</i>/*.txt; <i class="k">do</i>
+  <i class="k">cp</i> <i class="s">&quot;$file&quot;</i> <i class="s">&quot;$folder/backup/&quot;</i>
+  count=$((count + <i class="n">1</i>))
+  <i class="k">echo</i> <i class="s">&quot;Copied $(basename &quot;</i>$file<i class="s">&quot;)&quot;</i>
+<i class="k">done</i>
+<i class="k">echo</i> <i class="s">&quot;Done: $count files&quot;</i>
+END
+
+<i class="k">mkdir</i> notes
+<i class="k">echo</i> <i class="s">&quot;milk&quot;</i> &gt; <i class="s">&quot;notes/shopping list.txt&quot;</i>
+<i class="k">echo</i> <i class="s">&quot;call Ben&quot;</i> &gt; notes/todo.txt
+
+bash backup.sh notes
+bash backup.sh || <i class="k">echo</i> <i class="s">&quot;It stopped with exit code $?&quot;</i></code></pre></div><div class="out"><span>Output</span><pre><code>Copied shopping list.txt
+Copied todo.txt
+Done: 2 files
+Usage: backup.sh &lt;folder&gt;
+It stopped with exit code 1</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Write a script that greets a person by name.</p><ol class="steps"><li>Open WebVM with the button below and wait for the <code>$</code> prompt. It is a real Linux system running inside your browser tab, so you cannot break anything.</li><li>Create it: <code>echo 'echo "Hello, $1! Today is $(date +%A)."' &gt; hello.sh</code></li><li>Run it: <code>bash hello.sh Meera</code></li><li>Paste your scripts into the free checker at <a href="https://www.shellcheck.net/" target="_blank" rel="noopener">shellcheck.net</a> and read what it says.</li></ol><div class="ext"><a class="btn" href="https://webvm.io/" target="_blank" rel="noopener">Open WebVM (Linux in your browser)</a><span class="muted">Free. Opens in a new tab.</span></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Which line correctly makes a variable?</legend><div class="opts"><button type="button" data-j="0">name = &quot;Anu&quot;</button><button type="button" data-j="1">name=&quot;Anu&quot;</button><button type="button" data-j="2">$name=&quot;Anu&quot;</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What is $1 in a script?</legend><div class="opts"><button type="button" data-j="0">The price</button><button type="button" data-j="1">The first word given after the script name</button><button type="button" data-j="2">The first line</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Why write &quot;$file&quot; with quotes?</legend><div class="opts"><button type="button" data-j="0">It looks better</button><button type="button" data-j="1">File names with spaces stay in one piece</button><button type="button" data-j="2">It is faster</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Text power tools: cut, sort, sed and awk</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/linux-packages-services/"><small>Previous</small>Installing software and running services</a><a class="nx" href="/lessons/linux-text-tools/"><small>Next</small>Text power tools: cut, sort, sed and awk</a></nav></article><aside style="--c:var(--lin)"><div class="box"><h3>Linux and operating systems</h3><ol class="toc"><li class=""><a href="/lessons/linux-basics/">What Linux is, and your first commands</a></li><li class=""><a href="/lessons/linux-files/">Files and folders</a></li><li class=""><a href="/lessons/linux-reading-searching/">Reading, searching and joining commands</a></li><li class=""><a href="/lessons/linux-permissions/">Users and permissions</a></li><li class=""><a href="/lessons/linux-processes/">Processes: what is running right now</a></li><li class=""><a href="/lessons/linux-packages-services/">Installing software and running services</a></li><li class="cur"><a href="/lessons/linux-shell-scripts/" aria-current="page">Shell scripts: let the computer do it</a></li><li class=""><a href="/lessons/linux-text-tools/">Text power tools: cut, sort, sed and awk</a></li><li class=""><a href="/lessons/linux-os-inside/">Inside an operating system</a></li><li class=""><a href="/lessons/linux-servers-ssh/">Remote servers and SSH security</a></li><li class=""><a href="/lessons/linux-project-monitor/">Master project: a server health monitor</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, networking, Linux and computer science. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=9"></script>
+<script src="/js/content/languages.js?v=9"></script>
+<script src="/js/content/lessons-start.js?v=9"></script>
+<script src="/js/content/lessons-html.js?v=9"></script>
+<script src="/js/content/lessons-css.js?v=9"></script>
+<script src="/js/content/lessons-js.js?v=9"></script>
+<script src="/js/content/lessons-python.js?v=9"></script>
+<script src="/js/content/lessons-sql.js?v=9"></script>
+<script src="/js/content/lessons-mobile.js?v=9"></script>
+<script src="/js/content/lessons-ai.js?v=9"></script>
+<script src="/js/content/lessons-web-tools.js?v=9"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=9"></script>
+<script src="/js/content/lessons-ai-tools.js?v=9"></script>
+<script src="/js/content/lessons-systems.js?v=9"></script>
+<script src="/js/content/lessons-cs.js?v=9"></script>
+<script src="/js/content/lessons-net.js?v=9"></script>
+<script src="/js/content/lessons-linux.js?v=9"></script>
+<script src="/js/content/az.js?v=9"></script>
+<script src="/js/core.js?v=9"></script>
+<script src="/js/runner.js?v=9"></script>
+<script src="/js/app.js?v=9"></script>
+</body>
+</html>
