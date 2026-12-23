@@ -19,7 +19,7 @@ function runJs(src) {
   return lines.join('\n');
 }
 function runPy(src) {
-  return execFileSync('python', ['-I', '-c', src], { encoding: 'utf8' }).replace(/\r\n/g, '\n').replace(/\s+$/, '');
+  return execFileSync('python', ['-I', '-X', 'utf8', '-c', src], { encoding: 'utf8' }).replace(/\r\n/g, '\n').replace(/\s+$/, '');
 }
 
 const BASH = process.env.BASH_EXE || ['C:/Program Files/Git/bin/bash.exe', '/bin/bash'].find((p) => fs.existsSync(p));

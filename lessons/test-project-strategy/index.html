@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master project: a test strategy and a quality gate · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Plan, build and defend the testing of a booking app, and let a gate decide if it may be released.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/test-project-strategy/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Master project: a test strategy and a quality gate · TechPath">
+<meta property="og:description" content="Plan, build and defend the testing of a booking app, and let a gate decide if it may be released.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/test-project-strategy/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=11">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--test)"><div class="wrap"><p class="crumb"><a href="/paths/testing/">Software testing</a> / Step 6: A test strategy</p><h1>Master project: a test strategy and a quality gate</h1><p class="lede">Plan, build and defend the testing of a booking app, and let a gate decide if it may be released.</p><p class="meta">25 min · Lesson 12 of 12 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--test)"><section><h2>The idea</h2><p>A senior tester does not write the most tests. They make sure that the <b>right</b> things are tested, and they help the team to decide: <b>can we release?</b></p>
+<ol><li>List the features and rate the <b>risk</b>: how likely is a mistake, and how bad would it be?</li><li>Choose the <b>kinds of test</b> for each risk.</li><li>Write the tests and link them to the features.</li><li>Define a <b>quality gate</b>: clear conditions that a machine can check.</li><li>Report in words that a manager understands.</li></ol>
+<p>The app here books rooms. The worst mistake is a <b>double booking</b>, so that is where most of the effort goes.</p></section><section class="analogy"><h2>Real-life example: Before a plane takes off</h2><p>The crew does not check everything on the aircraft each time. They use a list, ordered by risk: engines and doors always, the coffee machine never. And one clear rule decides: if a critical item is red, the plane stays on the ground.</p></section><section><h2>Remember</h2><ul class="keys"><li>Risk decides where the time goes. Say openly what you do not test.</li><li>A gate must be strict on critical things and relaxed on small ones.</li><li>Quality is the job of the whole team. Testers help everybody to see.</li><li>After each bug in production, ask which test could have found it.</li><li>For a job application: show a public project with unit, API and browser tests that run in a pipeline. ISTQB is a common certificate if an employer asks for one.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Risk, tests and the gate</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">from</i> datetime <i class="k">import</i> date
+
+<i class="k">class</i> Rooms:
+    <i class="k">def</i> __init__(self):
+        self.bookings = []
+    <i class="k">def</i> book(self, room, guest, start, end):
+        <i class="k">if</i> end &lt;= start:
+            <i class="k">raise</i> ValueError(<i class="s">&quot;the end must be after the start&quot;</i>)
+        <i class="k">for</i> r, _, s, e <i class="k">in</i> self.bookings:
+            <i class="k">if</i> r == room <i class="k">and</i> start &lt;= e <i class="k">and</i> s &lt;= end:       <i class="c"># too strict: see the failing test</i>
+                <i class="k">raise</i> ValueError(<i class="s">&quot;already booked&quot;</i>)
+        self.bookings.append((room, guest, start, end))
+
+<i class="k">def</i> day(n): <i class="k">return</i> date(<i class="n">2026</i>, <i class="n">5</i>, n)
+<i class="k">def</i> refused(action):
+    <i class="k">try</i>:
+        action()
+    <i class="k">except</i> ValueError:
+        <i class="k">return</i> <i class="k">True</i>
+    <i class="k">return</i> <i class="k">False</i>
+
+RISK = {<i class="s">&quot;double booking&quot;</i>: <i class="n">5</i> * <i class="n">5</i>, <i class="s">&quot;wrong dates&quot;</i>: <i class="n">3</i> * <i class="n">4</i>, <i class="s">&quot;same-day change&quot;</i>: <i class="n">4</i> * <i class="n">3</i>, <i class="s">&quot;nice colours&quot;</i>: <i class="n">2</i> * <i class="n">1</i>}
+TESTS = []
+<i class="k">def</i> covers(feature):
+    <i class="k">def</i> save(test):
+        TESTS.append((feature, test))
+        <i class="k">return</i> test
+    <i class="k">return</i> save
+
+@covers(<i class="s">&quot;double booking&quot;</i>)
+<i class="k">def</i> overlap_is_refused():
+    r = Rooms(); r.book(<i class="s">&quot;101&quot;</i>, <i class="s">&quot;Anu&quot;</i>, day(<i class="n">1</i>), day(<i class="n">5</i>))
+    <i class="k">return</i> all(refused(<i class="k">lambda</i> s=s, e=e: r.book(<i class="s">&quot;101&quot;</i>, <i class="s">&quot;Ben&quot;</i>, day(s), day(e))) <i class="k">for</i> s, e <i class="k">in</i> [(<i class="n">1</i>, <i class="n">5</i>), (<i class="n">2</i>, <i class="n">3</i>), (<i class="n">4</i>, <i class="n">8</i>), (<i class="n">1</i>, <i class="n">9</i>)])
+
+@covers(<i class="s">&quot;double booking&quot;</i>)
+<i class="k">def</i> other_room_is_free():
+    r = Rooms(); r.book(<i class="s">&quot;101&quot;</i>, <i class="s">&quot;Anu&quot;</i>, day(<i class="n">1</i>), day(<i class="n">5</i>))
+    <i class="k">return</i> <i class="k">not</i> refused(<i class="k">lambda</i>: r.book(<i class="s">&quot;102&quot;</i>, <i class="s">&quot;Ben&quot;</i>, day(<i class="n">1</i>), day(<i class="n">5</i>)))
+
+@covers(<i class="s">&quot;wrong dates&quot;</i>)
+<i class="k">def</i> end_before_start_is_refused():
+    <i class="k">return</i> refused(<i class="k">lambda</i>: Rooms().book(<i class="s">&quot;101&quot;</i>, <i class="s">&quot;Anu&quot;</i>, day(<i class="n">5</i>), day(<i class="n">1</i>)))
+
+@covers(<i class="s">&quot;same-day change&quot;</i>)
+<i class="k">def</i> new_guest_can_come_when_the_old_one_leaves():
+    r = Rooms(); r.book(<i class="s">&quot;101&quot;</i>, <i class="s">&quot;Anu&quot;</i>, day(<i class="n">1</i>), day(<i class="n">5</i>))
+    <i class="k">return</i> <i class="k">not</i> refused(<i class="k">lambda</i>: r.book(<i class="s">&quot;101&quot;</i>, <i class="s">&quot;Ben&quot;</i>, day(<i class="n">5</i>), day(<i class="n">7</i>)))
+
+<i class="k">def</i> report():
+    results = {}
+    <i class="k">for</i> feature, test <i class="k">in</i> TESTS:
+        results.setdefault(feature, []).append((test.__name__, test()))
+    blocked = []
+    <i class="k">for</i> feature, risk <i class="k">in</i> sorted(RISK.items(), key=<i class="k">lambda</i> x: -x[<i class="n">1</i>]):
+        tests = results.get(feature, [])
+        passed = sum(ok <i class="k">for</i> _, ok <i class="k">in</i> tests)
+        state = <i class="s">&quot;not tested&quot;</i> <i class="k">if</i> <i class="k">not</i> tests <i class="k">else</i> <i class="s">&quot;ok&quot;</i> <i class="k">if</i> passed == <i class="k">len</i>(tests) <i class="k">else</i> <i class="s">&quot;FAILED&quot;</i>
+        <i class="k">print</i>(f<i class="s">&quot;  risk {risk:&gt;2}  {feature:&lt;16} {passed}/{len(tests)} {state}&quot;</i>)
+        <i class="k">if</i> risk &gt;= <i class="n">10</i> <i class="k">and</i> state != <i class="s">&quot;ok&quot;</i>:                     <i class="c"># the quality gate</i>
+            blocked.append(feature)
+    <i class="k">print</i>(<i class="s">&quot;  RELEASE&quot;</i> <i class="k">if</i> <i class="k">not</i> blocked <i class="k">else</i> <i class="s">&quot;  DO NOT RELEASE because of: &quot;</i> + <i class="s">&quot;, &quot;</i>.join(blocked))
+
+<i class="k">print</i>(<i class="s">&quot;Version 1&quot;</i>)
+report()
+
+<i class="k">def</i> book(self, room, guest, start, end):
+    <i class="k">if</i> end &lt;= start:
+        <i class="k">raise</i> ValueError(<i class="s">&quot;the end must be after the start&quot;</i>)
+    <i class="k">if</i> any(r == room <i class="k">and</i> start &lt; e <i class="k">and</i> s &lt; end <i class="k">for</i> r, _, s, e <i class="k">in</i> self.bookings):
+        <i class="k">raise</i> ValueError(<i class="s">&quot;already booked&quot;</i>)
+    self.bookings.append((room, guest, start, end))
+Rooms.book = book
+<i class="k">print</i>(<i class="s">&quot;Version 2&quot;</i>)
+report()</code></pre></div><div class="out"><span>Output</span><pre><code>Version 1
+  risk 25  double booking   2/2 ok
+  risk 12  wrong dates      1/1 ok
+  risk 12  same-day change  0/1 FAILED
+  risk  2  nice colours     0/0 not tested
+  DO NOT RELEASE because of: same-day change
+Version 2
+  risk 25  double booking   2/2 ok
+  risk 12  wrong dates      1/1 ok
+  risk 12  same-day change  1/1 ok
+  risk  2  nice colours     0/0 not tested
+  RELEASE</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Challenge 1: add the feature &quot;cancel a booking&quot; with its risk and at least two tests. Challenge 2: test with 500 random bookings that no two ever overlap. Challenge 3: write a half-page strategy: what do you test, how, and what do you leave out? Master check: explain to a friend why &quot;nice colours&quot; does not block the release.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What decides where most of the testing goes?</legend><div class="opts"><button type="button" data-j="0">The alphabet</button><button type="button" data-j="1">Risk</button><button type="button" data-j="2">The newest tool</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What is a quality gate?</legend><div class="opts"><button type="button" data-j="0">A person at the door</button><button type="button" data-j="1">Clear conditions that must be true before a release</button><button type="button" data-j="2">A type of bug</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. A low-risk feature has no tests. What do you do?</legend><div class="opts"><button type="button" data-j="0">Hide it</button><button type="button" data-j="1">Say so openly in the report</button><button type="button" data-j="2">Stop the release</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">This is the last lesson on this path for now.</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/test-advanced/"><small>Previous</small>Tests that find bugs you did not think of</a><a class="nx" href="/paths/testing/"><small>Finished</small>Back to the roadmap</a></nav></article><aside style="--c:var(--test)"><div class="box"><h3>Software testing</h3><ol class="toc"><li class=""><a href="/lessons/test-basics/">Why we test, and what kinds of tests exist</a></li><li class=""><a href="/lessons/test-cases/">Choosing good test cases</a></li><li class=""><a href="/lessons/test-bug-reports/">Bug reports that get fixed</a></li><li class=""><a href="/lessons/test-unit/">Unit tests</a></li><li class=""><a href="/lessons/test-doubles/">Mocks and fakes: test without the real world</a></li><li class=""><a href="/lessons/test-tdd/">Test-driven development</a></li><li class=""><a href="/lessons/test-integration-api/">Testing APIs and parts together</a></li><li class=""><a href="/lessons/test-ui/">Testing in a real browser</a></li><li class=""><a href="/lessons/test-performance/">Performance and load tests</a></li><li class=""><a href="/lessons/test-accessibility/">Accessibility: does it work for everyone?</a></li><li class=""><a href="/lessons/test-advanced/">Tests that find bugs you did not think of</a></li><li class="cur"><a href="/lessons/test-project-strategy/" aria-current="page">Master project: a test strategy and a quality gate</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, DevOps, databases and testing. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=11"></script>
+<script src="/js/content/languages.js?v=11"></script>
+<script src="/js/content/lessons-start.js?v=11"></script>
+<script src="/js/content/lessons-html.js?v=11"></script>
+<script src="/js/content/lessons-css.js?v=11"></script>
+<script src="/js/content/lessons-js.js?v=11"></script>
+<script src="/js/content/lessons-python.js?v=11"></script>
+<script src="/js/content/lessons-sql.js?v=11"></script>
+<script src="/js/content/lessons-mobile.js?v=11"></script>
+<script src="/js/content/lessons-ai.js?v=11"></script>
+<script src="/js/content/lessons-web-tools.js?v=11"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=11"></script>
+<script src="/js/content/lessons-ai-tools.js?v=11"></script>
+<script src="/js/content/lessons-systems.js?v=11"></script>
+<script src="/js/content/lessons-cs.js?v=11"></script>
+<script src="/js/content/lessons-net.js?v=11"></script>
+<script src="/js/content/lessons-linux.js?v=11"></script>
+<script src="/js/content/lessons-sec.js?v=11"></script>
+<script src="/js/content/lessons-cloud.js?v=11"></script>
+<script src="/js/content/lessons-devops.js?v=11"></script>
+<script src="/js/content/lessons-db.js?v=11"></script>
+<script src="/js/content/lessons-data.js?v=11"></script>
+<script src="/js/content/lessons-test.js?v=11"></script>
+<script src="/js/content/az.js?v=11"></script>
+<script src="/js/core.js?v=11"></script>
+<script src="/js/runner.js?v=11"></script>
+<script src="/js/app.js?v=11"></script>
+</body>
+</html>

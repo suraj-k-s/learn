@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoSQL: documents, keys, graphs and vectors · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Tables are not the only way. Know the other families, and when a table is still the better choice.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/db-nosql/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="NoSQL: documents, keys, graphs and vectors · TechPath">
+<meta property="og:description" content="Tables are not the only way. Know the other families, and when a table is still the better choice.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/db-nosql/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=11">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--db)"><div class="wrap"><p class="crumb"><a href="/paths/databases/">Databases</a> / Step 6: NoSQL, operations and scaling</p><h1>NoSQL: documents, keys, graphs and vectors</h1><p class="lede">Tables are not the only way. Know the other families, and when a table is still the better choice.</p><p class="meta">16 min · Lesson 10 of 13 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--db)"><section><h2>The idea</h2><p><b>NoSQL</b> is a loose name for databases that do not use classic tables:</p>
+<ul><li><b>Document</b> (MongoDB): each record is a flexible JSON document. Good when records differ and are read as a whole.</li>
+<li><b>Key-value</b> (Redis): a giant dictionary, very fast. Good for caches, sessions and counters.</li>
+<li><b>Wide column</b> (Cassandra): huge amounts of writing, spread over many servers.</li>
+<li><b>Graph</b> (Neo4j): made for connections, such as "friends of friends".</li>
+<li><b>Vector</b> (pgvector, Qdrant): finds things with a similar <b>meaning</b>. Used with AI search.</li></ul>
+<p>There is always a price. Often you give up joins, strict rules, or the guarantee that everyone sees the newest value at once.</p>
+<p>For most projects, start with a relational database. PostgreSQL can also store JSON and, with extensions, search vectors.</p></section><section class="analogy"><h2>Real-life example: Storing things at home</h2><p>A filing cabinet with fixed forms is a relational database. A box for each holiday, with tickets, photos and shells inside, is a document. Hooks by the door for the keys are key-value: one place, instant. A pin board with strings between photos is a graph.</p></section><section><h2>Remember</h2><ul class="keys"><li>Choose by how you will read the data, not by fashion.</li><li>In a document database, store together what you read together.</li><li>A cache needs an expiry time (TTL) and a plan for old values.</li><li>Without a schema in the database, your code must check the data.</li><li>Try the free guides for <a href="https://www.mongodb.com/docs/manual/" target="_blank" rel="noopener">MongoDB</a> and <a href="https://redis.io/docs/latest/" target="_blank" rel="noopener">Redis</a>.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Three small NoSQL databases</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> math
+
+<i class="c"># 1. Documents: each one may look different</i>
+products = [
+    {<i class="s">&quot;_id&quot;</i>: <i class="n">1</i>, <i class="s">&quot;name&quot;</i>: <i class="s">&quot;T-shirt&quot;</i>, <i class="s">&quot;sizes&quot;</i>: [<i class="s">&quot;S&quot;</i>, <i class="s">&quot;M&quot;</i>], <i class="s">&quot;details&quot;</i>: {<i class="s">&quot;colour&quot;</i>: <i class="s">&quot;blue&quot;</i>}},
+    {<i class="s">&quot;_id&quot;</i>: <i class="n">2</i>, <i class="s">&quot;name&quot;</i>: <i class="s">&quot;Lamp&quot;</i>, <i class="s">&quot;watt&quot;</i>: <i class="n">9</i>, <i class="s">&quot;details&quot;</i>: {<i class="s">&quot;colour&quot;</i>: <i class="s">&quot;white&quot;</i>}},
+    {<i class="s">&quot;_id&quot;</i>: <i class="n">3</i>, <i class="s">&quot;name&quot;</i>: <i class="s">&quot;Mug&quot;</i>, <i class="s">&quot;details&quot;</i>: {<i class="s">&quot;colour&quot;</i>: <i class="s">&quot;blue&quot;</i>, <i class="s">&quot;ml&quot;</i>: <i class="n">300</i>}},
+]
+<i class="k">def</i> find(docs, path, value):
+    <i class="k">def</i> get(doc):
+        <i class="k">for</i> part <i class="k">in</i> path.split(<i class="s">&quot;.&quot;</i>):
+            doc = doc.get(part, {}) <i class="k">if</i> isinstance(doc, dict) <i class="k">else</i> {}
+        <i class="k">return</i> doc
+    <i class="k">return</i> [d[<i class="s">&quot;name&quot;</i>] <i class="k">for</i> d <i class="k">in</i> docs <i class="k">if</i> get(d) == value <i class="k">or</i> (isinstance(get(d), list) <i class="k">and</i> value <i class="k">in</i> get(d))]
+
+<i class="k">print</i>(<i class="s">&quot;Blue things:&quot;</i>, find(products, <i class="s">&quot;details.colour&quot;</i>, <i class="s">&quot;blue&quot;</i>))
+<i class="k">print</i>(<i class="s">&quot;Size M:&quot;</i>, find(products, <i class="s">&quot;sizes&quot;</i>, <i class="s">&quot;M&quot;</i>))
+
+<i class="c"># 2. Key-value with an expiry time, used as a cache</i>
+<i class="k">class</i> Cache:
+    <i class="k">def</i> __init__(self): self.data, self.clock = {}, <i class="n">0</i>
+    <i class="k">def</i> set(self, key, value, ttl): self.data[key] = (value, self.clock + ttl)
+    <i class="k">def</i> get(self, key):
+        value, ends = self.data.get(key, (<i class="k">None</i>, <i class="n">0</i>))
+        <i class="k">return</i> value <i class="k">if</i> self.clock &lt; ends <i class="k">else</i> <i class="k">None</i>
+
+cache, slow_reads = Cache(), <i class="n">0</i>
+<i class="k">def</i> price(item):
+    global slow_reads
+    value = cache.get(item)
+    <i class="k">if</i> value <i class="k">is</i> <i class="k">None</i>:
+        slow_reads += <i class="n">1</i>                       <i class="c"># ask the slow main database</i>
+        value = <i class="n">120</i>
+        cache.set(item, value, ttl=<i class="n">60</i>)
+    <i class="k">return</i> value
+
+<i class="k">for</i> second <i class="k">in</i> <i class="k">range</i>(<i class="n">0</i>, <i class="n">180</i>, <i class="n">2</i>):
+    cache.clock = second
+    price(<i class="s">&quot;tea&quot;</i>)
+<i class="k">print</i>(<i class="s">&quot;90 requests, but only&quot;</i>, slow_reads, <i class="s">&quot;slow reads&quot;</i>)
+
+<i class="c"># 3. Vectors: the smallest angle means the most similar meaning (made-up numbers)</i>
+meaning = {<i class="s">&quot;cat&quot;</i>: (<i class="n">0.9</i>, <i class="n">0.1</i>, <i class="n">0.0</i>), <i class="s">&quot;kitten&quot;</i>: (<i class="n">0.8</i>, <i class="n">0.2</i>, <i class="n">0.1</i>), <i class="s">&quot;car&quot;</i>: (<i class="n">0.0</i>, <i class="n">0.1</i>, <i class="n">0.9</i>)}
+<i class="k">def</i> similar(a, b):
+    <i class="k">return</i> sum(x * y <i class="k">for</i> x, y <i class="k">in</i> zip(a, b)) / (math.hypot(*a) * math.hypot(*b))
+ranked = sorted(meaning, key=<i class="k">lambda</i> w: -similar(meaning[<i class="s">&quot;cat&quot;</i>], meaning[w]))
+<i class="k">print</i>(<i class="s">&quot;Closest to cat:&quot;</i>, [(w, round(similar(meaning[<i class="s">&quot;cat&quot;</i>], meaning[w]), <i class="n">2</i>)) <i class="k">for</i> w <i class="k">in</i> ranked])</code></pre></div><div class="out"><span>Output</span><pre><code>Blue things: [&#39;T-shirt&#39;, &#39;Mug&#39;]
+Size M: [&#39;T-shirt&#39;]
+90 requests, but only 3 slow reads
+Closest to cat: [(&#39;cat&#39;, 1.0), (&#39;kitten&#39;, 0.98), (&#39;car&#39;, 0.01)]</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">The price of tea changes at second 70. For how long could a visitor see the old price? Write a function that removes the key from the cache when the price changes.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. You need to keep login sessions that expire after 30 minutes. What fits well?</legend><div class="opts"><button type="button" data-j="0">A key-value store such as Redis</button><button type="button" data-j="1">A graph database</button><button type="button" data-j="2">A spreadsheet</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. &quot;Which friends of my friends like jazz?&quot; is easiest in…</legend><div class="opts"><button type="button" data-j="0">a graph database</button><button type="button" data-j="1">a cache</button><button type="button" data-j="2">object storage</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What should most new projects start with?</legend><div class="opts"><button type="button" data-j="0">Five different databases</button><button type="button" data-j="1">A relational database</button><button type="button" data-j="2">No database rules</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Looking after a database: migrations and backups</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/db-inside/"><small>Previous</small>Inside a database: logs, pages and B-trees</a><a class="nx" href="/lessons/db-operations/"><small>Next</small>Looking after a database: migrations and backups</a></nav></article><aside style="--c:var(--db)"><div class="box"><h3>Databases</h3><ol class="toc"><li class=""><a href="/lessons/sql-select/">Databases and SQL: asking questions</a></li><li class=""><a href="/lessons/sql-filter-group/">Sorting, counting and grouping</a></li><li class=""><a href="/lessons/db-tables-keys/">Tables, keys and relationships</a></li><li class=""><a href="/lessons/db-joins/">Joins: bring tables together</a></li><li class=""><a href="/lessons/db-normal-forms/">Good table design: say everything once</a></li><li class=""><a href="/lessons/db-advanced-queries/">Powerful queries: CTEs and window functions</a></li><li class=""><a href="/lessons/db-transactions/">Transactions: all or nothing</a></li><li class=""><a href="/lessons/db-indexes/">Indexes: from slow to instant</a></li><li class=""><a href="/lessons/db-inside/">Inside a database: logs, pages and B-trees</a></li><li class="cur"><a href="/lessons/db-nosql/" aria-current="page">NoSQL: documents, keys, graphs and vectors</a></li><li class=""><a href="/lessons/db-operations/">Looking after a database: migrations and backups</a></li><li class=""><a href="/lessons/db-scaling/">Scaling: copies, shards and CAP</a></li><li class=""><a href="/lessons/db-project-shop/">Master project: a database for an online shop</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, DevOps, databases and testing. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=11"></script>
+<script src="/js/content/languages.js?v=11"></script>
+<script src="/js/content/lessons-start.js?v=11"></script>
+<script src="/js/content/lessons-html.js?v=11"></script>
+<script src="/js/content/lessons-css.js?v=11"></script>
+<script src="/js/content/lessons-js.js?v=11"></script>
+<script src="/js/content/lessons-python.js?v=11"></script>
+<script src="/js/content/lessons-sql.js?v=11"></script>
+<script src="/js/content/lessons-mobile.js?v=11"></script>
+<script src="/js/content/lessons-ai.js?v=11"></script>
+<script src="/js/content/lessons-web-tools.js?v=11"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=11"></script>
+<script src="/js/content/lessons-ai-tools.js?v=11"></script>
+<script src="/js/content/lessons-systems.js?v=11"></script>
+<script src="/js/content/lessons-cs.js?v=11"></script>
+<script src="/js/content/lessons-net.js?v=11"></script>
+<script src="/js/content/lessons-linux.js?v=11"></script>
+<script src="/js/content/lessons-sec.js?v=11"></script>
+<script src="/js/content/lessons-cloud.js?v=11"></script>
+<script src="/js/content/lessons-devops.js?v=11"></script>
+<script src="/js/content/lessons-db.js?v=11"></script>
+<script src="/js/content/lessons-data.js?v=11"></script>
+<script src="/js/content/lessons-test.js?v=11"></script>
+<script src="/js/content/az.js?v=11"></script>
+<script src="/js/core.js?v=11"></script>
+<script src="/js/runner.js?v=11"></script>
+<script src="/js/app.js?v=11"></script>
+</body>
+</html>

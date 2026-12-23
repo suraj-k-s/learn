@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=10">
+<link rel="stylesheet" href="/css/style.css?v=11">
 </head>
 <body>
 <header class="top">
@@ -64,33 +64,36 @@ meera  1980  1.1  6.7 gnome-shell
 Filesystem  Size  Used Avail Use% Mounted on
 /dev/sda1    98G   41G   52G  45% /</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Start a process, find it and stop it.</p><ol class="steps"><li>Open WebVM with the button below and wait for the <code>$</code> prompt. It is a real Linux system running inside your browser tab, so you cannot break anything.</li><li>Run <code>sleep 300 &amp;</code>. Linux prints its process number.</li><li>Run <code>jobs -l</code> to list the jobs you started, and find the number again.</li><li>Stop it with <code>kill</code> and its number, then run <code>jobs -l</code> again.</li><li>WebVM does not support <code>ps</code> or <code>top</code>. Try those on a full Linux system, a Mac (<code>ps aux</code>) or WSL on Windows.</li></ol><div class="ext"><a class="btn" href="https://webvm.io/" target="_blank" rel="noopener">Open WebVM (Linux in your browser)</a><span class="muted">Free. Opens in a new tab.</span></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What is a PID?</legend><div class="opts"><button type="button" data-j="0">A password</button><button type="button" data-j="1">The number of a running process</button><button type="button" data-j="2">A type of disk</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Which should you try first?</legend><div class="opts"><button type="button" data-j="0">kill -9 PID</button><button type="button" data-j="1">kill PID</button><button type="button" data-j="2">Restart the server</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. A command ends with exit code 0. What does that mean?</legend><div class="opts"><button type="button" data-j="0">It worked</button><button type="button" data-j="1">It failed</button><button type="button" data-j="2">It is still running</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Installing software and running services</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/linux-permissions/"><small>Previous</small>Users and permissions</a><a class="nx" href="/lessons/linux-packages-services/"><small>Next</small>Installing software and running services</a></nav></article><aside style="--c:var(--lin)"><div class="box"><h3>Linux and operating systems</h3><ol class="toc"><li class=""><a href="/lessons/linux-basics/">What Linux is, and your first commands</a></li><li class=""><a href="/lessons/linux-files/">Files and folders</a></li><li class=""><a href="/lessons/linux-reading-searching/">Reading, searching and joining commands</a></li><li class=""><a href="/lessons/linux-permissions/">Users and permissions</a></li><li class="cur"><a href="/lessons/linux-processes/" aria-current="page">Processes: what is running right now</a></li><li class=""><a href="/lessons/linux-packages-services/">Installing software and running services</a></li><li class=""><a href="/lessons/linux-shell-scripts/">Shell scripts: let the computer do it</a></li><li class=""><a href="/lessons/linux-text-tools/">Text power tools: cut, sort, sed and awk</a></li><li class=""><a href="/lessons/linux-os-inside/">Inside an operating system</a></li><li class=""><a href="/lessons/linux-servers-ssh/">Remote servers and SSH security</a></li><li class=""><a href="/lessons/linux-project-monitor/">Master project: a server health monitor</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
-  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, DevOps, networking and Linux. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
-  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, DevOps, databases and testing. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=10"></script>
-<script src="/js/content/languages.js?v=10"></script>
-<script src="/js/content/lessons-start.js?v=10"></script>
-<script src="/js/content/lessons-html.js?v=10"></script>
-<script src="/js/content/lessons-css.js?v=10"></script>
-<script src="/js/content/lessons-js.js?v=10"></script>
-<script src="/js/content/lessons-python.js?v=10"></script>
-<script src="/js/content/lessons-sql.js?v=10"></script>
-<script src="/js/content/lessons-mobile.js?v=10"></script>
-<script src="/js/content/lessons-ai.js?v=10"></script>
-<script src="/js/content/lessons-web-tools.js?v=10"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=10"></script>
-<script src="/js/content/lessons-ai-tools.js?v=10"></script>
-<script src="/js/content/lessons-systems.js?v=10"></script>
-<script src="/js/content/lessons-cs.js?v=10"></script>
-<script src="/js/content/lessons-net.js?v=10"></script>
-<script src="/js/content/lessons-linux.js?v=10"></script>
-<script src="/js/content/lessons-sec.js?v=10"></script>
-<script src="/js/content/lessons-cloud.js?v=10"></script>
-<script src="/js/content/lessons-devops.js?v=10"></script>
-<script src="/js/content/az.js?v=10"></script>
-<script src="/js/core.js?v=10"></script>
-<script src="/js/runner.js?v=10"></script>
-<script src="/js/app.js?v=10"></script>
+<script src="/js/content/tracks.js?v=11"></script>
+<script src="/js/content/languages.js?v=11"></script>
+<script src="/js/content/lessons-start.js?v=11"></script>
+<script src="/js/content/lessons-html.js?v=11"></script>
+<script src="/js/content/lessons-css.js?v=11"></script>
+<script src="/js/content/lessons-js.js?v=11"></script>
+<script src="/js/content/lessons-python.js?v=11"></script>
+<script src="/js/content/lessons-sql.js?v=11"></script>
+<script src="/js/content/lessons-mobile.js?v=11"></script>
+<script src="/js/content/lessons-ai.js?v=11"></script>
+<script src="/js/content/lessons-web-tools.js?v=11"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=11"></script>
+<script src="/js/content/lessons-ai-tools.js?v=11"></script>
+<script src="/js/content/lessons-systems.js?v=11"></script>
+<script src="/js/content/lessons-cs.js?v=11"></script>
+<script src="/js/content/lessons-net.js?v=11"></script>
+<script src="/js/content/lessons-linux.js?v=11"></script>
+<script src="/js/content/lessons-sec.js?v=11"></script>
+<script src="/js/content/lessons-cloud.js?v=11"></script>
+<script src="/js/content/lessons-devops.js?v=11"></script>
+<script src="/js/content/lessons-db.js?v=11"></script>
+<script src="/js/content/lessons-data.js?v=11"></script>
+<script src="/js/content/lessons-test.js?v=11"></script>
+<script src="/js/content/az.js?v=11"></script>
+<script src="/js/core.js?v=11"></script>
+<script src="/js/runner.js?v=11"></script>
+<script src="/js/app.js?v=11"></script>
 </body>
 </html>

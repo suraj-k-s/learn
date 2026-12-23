@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance and load tests · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Find out how many visitors your site can take, before a big sale finds out for you.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/test-performance/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Performance and load tests · TechPath">
+<meta property="og:description" content="Find out how many visitors your site can take, before a big sale finds out for you.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/test-performance/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=11">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--test)"><div class="wrap"><p class="crumb"><a href="/paths/testing/">Software testing</a> / Step 5: Speed, access and hidden bugs</p><h1>Performance and load tests</h1><p class="lede">Find out how many visitors your site can take, before a big sale finds out for you.</p><p class="meta">16 min · Lesson 9 of 12 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--test)"><section><h2>The idea</h2><p>A site that is fast with one visitor can collapse with a thousand. Load tests create pretended visitors:</p>
+<ul><li><b>Load test</b>: the normal busy day.</li><li><b>Stress test</b>: more and more, until it breaks.</li><li><b>Spike test</b>: a sudden rush.</li><li><b>Soak test</b>: a normal load for many hours, to find slow leaks.</li></ul>
+<p>Watch <b>throughput</b> (requests per second), <b>latency</b> as percentiles (p95, p99), and <b>errors</b>.</p>
+<p>The surprise: waiting time does not grow in a straight line. At 50% use all is fine. Near 100% it explodes, because a <b>queue</b> forms.</p>
+<p>Only test systems that are yours. A load test on someone else's site is an attack.</p></section><section class="analogy"><h2>Real-life example: One supermarket till</h2><p>If a customer comes every two minutes and each needs one minute, nobody waits. If they come every 61 seconds, the line is suddenly long. The cashier is not slower. There is simply no spare time to catch up.</p></section><section><h2>Remember</h2><ul class="keys"><li>Set a goal first: "95% of searches in less than 300 ms with 200 users".</li><li>Test a copy that is similar to production, with a similar amount of data.</li><li>Keep spare room. Above about 70 to 80% use, waiting grows quickly.</li><li>Change one thing at a time, and measure again.</li><li>Good free tools: <a href="https://grafana.com/docs/k6/latest/" target="_blank" rel="noopener">k6</a>, JMeter and Locust.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>See the queue explode</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> math, random
+
+<i class="k">def</i> simulate(visitors_per_second, servers=<i class="n">1</i>, work=<i class="n">0.1</i>, seconds=<i class="n">2000</i>, seed=<i class="n">5</i>):
+    <i class="s">&quot;&quot;</i><i class="s">&quot;Each request needs about 0.1 s. Returns waiting + working time for every visitor.&quot;</i><i class="s">&quot;&quot;</i>
+    rng = random.Random(seed)
+    free_at = [<i class="n">0.0</i>] * servers
+    now, times = <i class="n">0.0</i>, []
+    <i class="k">while</i> now &lt; seconds:
+        now += rng.expovariate(visitors_per_second)
+        server = min(<i class="k">range</i>(servers), key=<i class="k">lambda</i> s: free_at[s])
+        start = max(now, free_at[server])
+        free_at[server] = start + rng.expovariate(<i class="n">1</i> / work)
+        times.append(free_at[server] - now)
+    <i class="k">return</i> sorted(times)
+
+<i class="k">def</i> p(times, percent):
+    <i class="k">return</i> times[math.ceil(<i class="k">len</i>(times) * percent / <i class="n">100</i>) - <i class="n">1</i>] * <i class="n">1000</i>
+
+GOAL = <i class="n">1000</i>
+<i class="k">print</i>(<i class="s">&quot;One server can do 10 requests per second&quot;</i>)
+<i class="k">for</i> rate <i class="k">in</i> (<i class="n">2</i>, <i class="n">5</i>, <i class="n">8</i>, <i class="n">9.5</i>):
+    times = simulate(rate)
+    ok = <i class="s">&quot;ok&quot;</i> <i class="k">if</i> p(times, <i class="n">95</i>) &lt;= GOAL <i class="k">else</i> <i class="s">&quot;TOO SLOW&quot;</i>
+    <i class="k">print</i>(f<i class="s">&quot;  {rate:&gt;4}/s, {rate / 10:&gt;4.0%} busy: middle {p(times, 50):&gt;5.0f} ms, p95 {p(times, 95):&gt;6.0f} ms  {ok}&quot;</i>)
+
+times = simulate(<i class="n">9.5</i>, servers=<i class="n">2</i>)
+<i class="k">print</i>(f<i class="s">&quot;Two servers at 9.5/s: middle {p(times, 50):.0f} ms, p95 {p(times, 95):.0f} ms&quot;</i>)</code></pre></div><div class="out"><span>Output</span><pre><code>One server can do 10 requests per second
+     2/s,  20% busy: middle    88 ms, p95    361 ms  ok
+     5/s,  50% busy: middle   133 ms, p95    588 ms  ok
+     8/s,  80% busy: middle   329 ms, p95   1344 ms  TOO SLOW
+   9.5/s,  95% busy: middle  1363 ms, p95   5225 ms  TOO SLOW
+Two servers at 9.5/s: middle 94 ms, p95 377 ms</code></pre></div><div class="code"><div class="codebar"><span>load.js: a real load test with k6</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> http <i class="k">from</i> <i class="s">&#39;k6/http&#39;</i>;
+<i class="k">import</i> { check, sleep } <i class="k">from</i> <i class="s">&#39;k6&#39;</i>;
+
+<i class="k">export</i> <i class="k">const</i> options = {
+  stages: [
+    { duration: <i class="s">&#39;1m&#39;</i>, target: <i class="n">50</i> },     <i class="c">// grow to 50 pretended users</i>
+    { duration: <i class="s">&#39;3m&#39;</i>, target: <i class="n">50</i> },     <i class="c">// stay there</i>
+    { duration: <i class="s">&#39;30s&#39;</i>, target: <i class="n">0</i> },     <i class="c">// calm down</i>
+  ],
+  thresholds: {
+    http_req_duration: [<i class="s">&#39;p(95)&lt;300&#39;</i>],   <i class="c">// the test fails if this is broken</i>
+    http_req_failed: [<i class="s">&#39;rate&lt;0.01&#39;</i>],
+  },
+};
+
+<i class="k">export</i> <i class="k">default</i> <i class="k">function</i> () {
+  <i class="k">const</i> answer = http.get(<i class="s">&#39;https://test.shop.example.com/search?q=tea&#39;</i>);   <i class="c">// your own test system only</i>
+  check(answer, { <i class="s">&#39;status is 200&#39;</i>: (r) =&gt; r.status === <i class="n">200</i> });
+  sleep(<i class="n">1</i>);
+}</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Find the highest rate at which one server still keeps the goal of p95 below 1,000 ms. Then make the work twice as fast (0.05). How much more can it handle?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Which test finds a memory leak that shows after ten hours?</legend><div class="opts"><button type="button" data-j="0">A spike test</button><button type="button" data-j="1">A soak test</button><button type="button" data-j="2">A unit test</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. The server is 95% busy. What happens to the waiting time?</legend><div class="opts"><button type="button" data-j="0">It grows a little</button><button type="button" data-j="1">It grows very strongly</button><button type="button" data-j="2">It stays the same</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Whose site may you load-test?</legend><div class="opts"><button type="button" data-j="0">Any public site</button><button type="button" data-j="1">Your own, or with permission</button><button type="button" data-j="2">Your competitor&#39;s</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Accessibility: does it work for everyone?</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/test-ui/"><small>Previous</small>Testing in a real browser</a><a class="nx" href="/lessons/test-accessibility/"><small>Next</small>Accessibility: does it work for everyone?</a></nav></article><aside style="--c:var(--test)"><div class="box"><h3>Software testing</h3><ol class="toc"><li class=""><a href="/lessons/test-basics/">Why we test, and what kinds of tests exist</a></li><li class=""><a href="/lessons/test-cases/">Choosing good test cases</a></li><li class=""><a href="/lessons/test-bug-reports/">Bug reports that get fixed</a></li><li class=""><a href="/lessons/test-unit/">Unit tests</a></li><li class=""><a href="/lessons/test-doubles/">Mocks and fakes: test without the real world</a></li><li class=""><a href="/lessons/test-tdd/">Test-driven development</a></li><li class=""><a href="/lessons/test-integration-api/">Testing APIs and parts together</a></li><li class=""><a href="/lessons/test-ui/">Testing in a real browser</a></li><li class="cur"><a href="/lessons/test-performance/" aria-current="page">Performance and load tests</a></li><li class=""><a href="/lessons/test-accessibility/">Accessibility: does it work for everyone?</a></li><li class=""><a href="/lessons/test-advanced/">Tests that find bugs you did not think of</a></li><li class=""><a href="/lessons/test-project-strategy/">Master project: a test strategy and a quality gate</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, DevOps, databases and testing. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=11"></script>
+<script src="/js/content/languages.js?v=11"></script>
+<script src="/js/content/lessons-start.js?v=11"></script>
+<script src="/js/content/lessons-html.js?v=11"></script>
+<script src="/js/content/lessons-css.js?v=11"></script>
+<script src="/js/content/lessons-js.js?v=11"></script>
+<script src="/js/content/lessons-python.js?v=11"></script>
+<script src="/js/content/lessons-sql.js?v=11"></script>
+<script src="/js/content/lessons-mobile.js?v=11"></script>
+<script src="/js/content/lessons-ai.js?v=11"></script>
+<script src="/js/content/lessons-web-tools.js?v=11"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=11"></script>
+<script src="/js/content/lessons-ai-tools.js?v=11"></script>
+<script src="/js/content/lessons-systems.js?v=11"></script>
+<script src="/js/content/lessons-cs.js?v=11"></script>
+<script src="/js/content/lessons-net.js?v=11"></script>
+<script src="/js/content/lessons-linux.js?v=11"></script>
+<script src="/js/content/lessons-sec.js?v=11"></script>
+<script src="/js/content/lessons-cloud.js?v=11"></script>
+<script src="/js/content/lessons-devops.js?v=11"></script>
+<script src="/js/content/lessons-db.js?v=11"></script>
+<script src="/js/content/lessons-data.js?v=11"></script>
+<script src="/js/content/lessons-test.js?v=11"></script>
+<script src="/js/content/az.js?v=11"></script>
+<script src="/js/core.js?v=11"></script>
+<script src="/js/runner.js?v=11"></script>
+<script src="/js/app.js?v=11"></script>
+</body>
+</html>

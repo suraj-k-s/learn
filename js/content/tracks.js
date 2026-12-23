@@ -186,5 +186,55 @@ TP.tracks.push(
       { level: 3, short: 'Release', title: 'Release and watch', why: 'Release to a few users first, and use numbers to decide what is next.', lessons: ['devops-release-strategies', 'devops-monitoring'] },
       { level: 4, short: 'Master', title: 'Secure it and build it all', why: 'Protect the pipeline itself, then build a complete one.', lessons: ['devops-security', 'devops-project-pipeline'] }
     ]
+  },
+  {
+    id: 'databases', name: 'Databases', badge: 'DB', color: 'db', group: 'data', end: 'Database expert',
+    short: 'Store data safely and find it fast, from zero to master',
+    goal: 'Design clean tables, write powerful SQL, make slow queries fast and keep data safe as it grows.',
+    forWho: 'Every developer, future data analysts and data engineers. You can start without any SQL. Python basics help from the Advanced level on.',
+    build: ['A complete, protected shop database', 'A tiny database that survives a crash', 'Models of caching, replication and sharding'],
+    langs: ['sql', 'python'],
+    steps: [
+      { level: 1, short: 'SQL', title: 'Ask questions with SQL', why: 'Reading data comes first. You see results within a minute.', lessons: ['sql-select', 'sql-filter-group'] },
+      { level: 1, short: 'Tables', title: 'Keys and joins', why: 'Real data lives in several tables. Learn to connect them.', lessons: ['db-tables-keys', 'db-joins'] },
+      { level: 2, short: 'Design', title: 'Good design and powerful queries', why: 'Clean tables make every later query simpler.', lessons: ['db-normal-forms', 'db-advanced-queries'] },
+      { level: 2, short: 'Safety', title: 'Transactions', why: 'Many people use the data at once. Keep it correct, even in a crash.', lessons: ['db-transactions'] },
+      { level: 3, short: 'Speed', title: 'Indexes, and what happens inside', why: 'Understand why a query is slow, and how the database works underneath.', lessons: ['db-indexes', 'db-inside'] },
+      { level: 3, short: 'Growth', title: 'NoSQL, operations and scaling', why: 'Choose the right kind of database, look after it, and prepare it for more users.', lessons: ['db-nosql', 'db-operations', 'db-scaling'] },
+      { level: 4, short: 'Master', title: 'Build a shop database', why: 'Every idea of this path in one project.', lessons: ['db-project-shop'] }
+    ]
+  },
+  {
+    id: 'data', name: 'Data engineering and analytics', badge: '%', color: 'data', group: 'data', end: 'Data engineer or analyst',
+    short: 'Turn raw data into good decisions, from zero to master',
+    goal: 'Clean data, find honest answers, build pipelines that run every night, and explain the result to anyone.',
+    forWho: 'Future data analysts and data engineers, and people who work with numbers. Do Python basics first, and the Databases path up to Intermediate.',
+    build: ['A cleaning tool that explains every loss', 'A pipeline that can crash and continue', 'A full report with a recommendation'],
+    langs: ['python', 'sql'],
+    steps: [
+      { level: 1, short: 'Question', title: 'Ask well, clean well', why: 'A clear question and clean data decide whether the answer is worth anything.', lessons: ['data-basics', 'data-cleaning'] },
+      { level: 1, short: 'Charts', title: 'Numbers and charts', why: 'Learn what averages hide, and how to show the truth.', lessons: ['data-statistics', 'data-charts'] },
+      { level: 2, short: 'SQL', title: 'Business questions in SQL', why: 'Companies keep their data in databases, so analysts live in SQL.', lessons: ['data-sql-analysis'] },
+      { level: 2, short: 'Pipelines', title: 'Pipelines and warehouses', why: 'Answers are needed every day, so automate the way there.', lessons: ['data-pipelines', 'data-warehouse'] },
+      { level: 3, short: 'Trust', title: 'Data quality and experiments', why: 'Catch bad data early, and prove that an idea really works.', lessons: ['data-quality', 'data-experiments'] },
+      { level: 3, short: 'Scale', title: 'Big data and streaming', why: 'When one computer or one night is not enough.', lessons: ['data-big-data', 'data-streaming'] },
+      { level: 4, short: 'Master', title: 'From raw files to a decision', why: 'Build a small data platform and advise a real person.', lessons: ['data-project-report'] }
+    ]
+  },
+  {
+    id: 'testing', name: 'Software testing', badge: 'OK', color: 'test', group: 'data', end: 'Test engineer',
+    short: 'Find bugs before users do, from zero to master',
+    goal: 'Choose good test cases, automate them at every level, and help a team decide when software is ready.',
+    forWho: 'People who want a first job in IT, future test engineers, and developers who want to sleep well. The first three lessons need very little code.',
+    build: ['A unit test suite and a tiny test runner', 'Checkers for APIs, speed and accessibility', 'A quality gate that decides on a release'],
+    langs: ['python', 'javascript'],
+    steps: [
+      { level: 1, short: 'Ideas', title: 'Why and what we test', why: 'Know the kinds of tests before you write one.', lessons: ['test-basics'] },
+      { level: 1, short: 'Cases', title: 'Good cases and good reports', why: 'You can do this without automation, and it is the heart of the job.', lessons: ['test-cases', 'test-bug-reports'] },
+      { level: 2, short: 'Unit', title: 'Unit tests, fakes and TDD', why: 'Now let the computer repeat your checks in a second.', lessons: ['test-unit', 'test-doubles', 'test-tdd'] },
+      { level: 3, short: 'System', title: 'APIs and browsers', why: 'Parts that work alone must also work together.', lessons: ['test-integration-api', 'test-ui'] },
+      { level: 3, short: 'Quality', title: 'Speed, access and hidden bugs', why: 'Correct is not enough: it must be fast, usable for everyone, and strong against strange input.', lessons: ['test-performance', 'test-accessibility', 'test-advanced'] },
+      { level: 4, short: 'Master', title: 'A test strategy', why: 'Decide what matters most, and when it is safe to release.', lessons: ['test-project-strategy'] }
+    ]
   }
 );

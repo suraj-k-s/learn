@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tests that find bugs you did not think of · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Let the computer invent thousands of inputs, and then test your tests.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/test-advanced/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Tests that find bugs you did not think of · TechPath">
+<meta property="og:description" content="Let the computer invent thousands of inputs, and then test your tests.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/test-advanced/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=11">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--test)"><div class="wrap"><p class="crumb"><a href="/paths/testing/">Software testing</a> / Step 5: Speed, access and hidden bugs</p><h1>Tests that find bugs you did not think of</h1><p class="lede">Let the computer invent thousands of inputs, and then test your tests.</p><p class="meta">17 min · Lesson 11 of 12 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--test)"><section><h2>The idea</h2><p>With examples, you find only the bugs that you can imagine. Two stronger methods:</p>
+<p><b>Property-based testing</b>: you write a rule that must always be true, and the computer tries hundreds of random inputs. Useful rules:</p>
+<ul><li><b>Round trip</b>: pack, then unpack, gives the original.</li><li><b>Compare</b>: the fast version gives the same result as a slow, simple one.</li><li><b>Never</b>: the total is never negative.</li></ul>
+<p>The Python library is called <b>Hypothesis</b>, and in JavaScript there is fast-check. <b>Fuzzing</b> is a close relative: throw strange data at a program and watch for crashes. It has found thousands of security holes.</p>
+<p><b>Mutation testing</b> tests the tests. It makes small changes in your code, such as <code>&lt;</code> to <code>&lt;=</code>. If no test fails, your tests have a gap.</p></section><section class="analogy"><h2>Real-life example: A toy for children</h2><p>The designer tries what a child might do. Then you give the toy to twenty real children for an hour. They will do things that nobody at the desk imagined, and that is when you learn if it is strong.</p></section><section><h2>Remember</h2><ul class="keys"><li>Use a fixed seed, or print it, so that a failure can be repeated.</li><li>When a random input fails, shrink it to the smallest one, and keep it as a normal test for ever.</li><li>Rules find surprises, and examples explain. Use both.</li><li>A mutant that survives shows a missing check. It is often a boundary.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Random inputs and mutants</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> random
+
+<i class="c"># A simple packer: &quot;aaab&quot; -&gt; &quot;3a1b&quot;</i>
+<i class="k">def</i> pack(text):
+    out, i = <i class="s">&quot;&quot;</i>, <i class="n">0</i>
+    <i class="k">while</i> i &lt; <i class="k">len</i>(text):
+        j = i
+        <i class="k">while</i> j &lt; <i class="k">len</i>(text) <i class="k">and</i> text[j] == text[i]:
+            j += <i class="n">1</i>
+        out += f<i class="s">&quot;{j - i}{text[i]}&quot;</i>
+        i = j
+    <i class="k">return</i> out
+
+<i class="k">def</i> unpack(packed):
+    out, number = <i class="s">&quot;&quot;</i>, <i class="s">&quot;&quot;</i>
+    <i class="k">for</i> c <i class="k">in</i> packed:
+        <i class="k">if</i> c.isdigit():
+            number += c
+        <i class="k">else</i>:
+            out += c * int(number)
+            number = <i class="s">&quot;&quot;</i>
+    <i class="k">return</i> out
+
+<i class="k">def</i> holds(text):
+    <i class="k">try</i>:
+        <i class="k">return</i> unpack(pack(text)) == text
+    <i class="k">except</i> ValueError:
+        <i class="k">return</i> <i class="k">False</i>
+
+<i class="k">print</i>(<i class="s">&quot;Examples:&quot;</i>, all(holds(t) <i class="k">for</i> t <i class="k">in</i> [<i class="s">&quot;aaab&quot;</i>, <i class="s">&quot;hello&quot;</i>, <i class="s">&quot;&quot;</i>]))
+
+random.seed(<i class="n">1</i>)
+<i class="k">for</i> attempt <i class="k">in</i> <i class="k">range</i>(<i class="n">1</i>, <i class="n">1001</i>):
+    text = <i class="s">&quot;&quot;</i>.join(random.choice(<i class="s">&quot;ab 1&quot;</i>) <i class="k">for</i> _ <i class="k">in</i> <i class="k">range</i>(random.randrange(<i class="n">8</i>)))
+    <i class="k">if</i> <i class="k">not</i> holds(text):
+        <i class="k">while</i> any(holds(text[:i] + text[i + <i class="n">1</i>:]) <i class="k">is</i> <i class="k">False</i> <i class="k">for</i> i <i class="k">in</i> <i class="k">range</i>(<i class="k">len</i>(text))):      <i class="c"># shrink</i>
+            text = next(text[:i] + text[i + <i class="n">1</i>:] <i class="k">for</i> i <i class="k">in</i> <i class="k">range</i>(<i class="k">len</i>(text)) <i class="k">if</i> <i class="k">not</i> holds(text[:i] + text[i + <i class="n">1</i>:]))
+        <i class="k">print</i>(<i class="s">&quot;The round trip breaks! Smallest input:&quot;</i>, repr(text), <i class="s">&quot;-&gt;&quot;</i>, repr(pack(text)))
+        <i class="k">break</i>
+
+<i class="c"># Mutation testing: change the code, and see if the tests notice</i>
+code = <i class="s">&quot;def ticket(age):\n    return 50 if age &lt; 12 else 100&quot;</i>
+mutants = {<i class="s">&quot;&lt; to &lt;=&quot;</i>: (<i class="s">&quot;&lt;&quot;</i>, <i class="s">&quot;&lt;=&quot;</i>), <i class="s">&quot;50 to 51&quot;</i>: (<i class="s">&quot;50&quot;</i>, <i class="s">&quot;51&quot;</i>), <i class="s">&quot;100 to 101&quot;</i>: (<i class="s">&quot;100&quot;</i>, <i class="s">&quot;101&quot;</i>)}
+<i class="k">def</i> survivors(tests):
+    alive = []
+    <i class="k">for</i> name, (old, new) <i class="k">in</i> mutants.items():
+        box = {}
+        exec(code.replace(old, new), box)
+        <i class="k">if</i> all(box[<i class="s">&quot;ticket&quot;</i>](age) == price <i class="k">for</i> age, price <i class="k">in</i> tests):
+            alive.append(name)
+    <i class="k">return</i> alive
+<i class="k">print</i>(<i class="s">&quot;Tests for 5 and 30, mutants not noticed:&quot;</i>, survivors([(<i class="n">5</i>, <i class="n">50</i>), (<i class="n">30</i>, <i class="n">100</i>)]))
+<i class="k">print</i>(<i class="s">&quot;With a test for 12, mutants not noticed:&quot;</i>, survivors([(<i class="n">5</i>, <i class="n">50</i>), (<i class="n">30</i>, <i class="n">100</i>), (<i class="n">12</i>, <i class="n">100</i>)]))</code></pre></div><div class="out"><span>Output</span><pre><code>Examples: True
+The round trip breaks! Smallest input: &#39;1&#39; -&gt; &#39;11&#39;
+Tests for 5 and 30, mutants not noticed: [&#39;&lt; to &lt;=&#39;]
+With a test for 12, mutants not noticed: []</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Why does the digit break the round trip? Repair the packer, for example by writing &quot;3:a&quot;, and run 1,000 random texts again. Does your repair also survive the character &quot;:&quot;?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What do you write in a property-based test?</legend><div class="opts"><button type="button" data-j="0">A rule that must always hold</button><button type="button" data-j="1">A list of all inputs</button><button type="button" data-j="2">The expected time</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. A mutant survives. What does this tell you?</legend><div class="opts"><button type="button" data-j="0">The code is perfect</button><button type="button" data-j="1">Your tests did not notice a change in the code</button><button type="button" data-j="2">The computer is slow</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Random testing found a bug. What do you keep?</legend><div class="opts"><button type="button" data-j="0">Nothing</button><button type="button" data-j="1">The smallest failing input, as a normal test</button><button type="button" data-j="2">A photo</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Master project: a test strategy and a quality gate</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/test-accessibility/"><small>Previous</small>Accessibility: does it work for everyone?</a><a class="nx" href="/lessons/test-project-strategy/"><small>Next</small>Master project: a test strategy and a quality gate</a></nav></article><aside style="--c:var(--test)"><div class="box"><h3>Software testing</h3><ol class="toc"><li class=""><a href="/lessons/test-basics/">Why we test, and what kinds of tests exist</a></li><li class=""><a href="/lessons/test-cases/">Choosing good test cases</a></li><li class=""><a href="/lessons/test-bug-reports/">Bug reports that get fixed</a></li><li class=""><a href="/lessons/test-unit/">Unit tests</a></li><li class=""><a href="/lessons/test-doubles/">Mocks and fakes: test without the real world</a></li><li class=""><a href="/lessons/test-tdd/">Test-driven development</a></li><li class=""><a href="/lessons/test-integration-api/">Testing APIs and parts together</a></li><li class=""><a href="/lessons/test-ui/">Testing in a real browser</a></li><li class=""><a href="/lessons/test-performance/">Performance and load tests</a></li><li class=""><a href="/lessons/test-accessibility/">Accessibility: does it work for everyone?</a></li><li class="cur"><a href="/lessons/test-advanced/" aria-current="page">Tests that find bugs you did not think of</a></li><li class=""><a href="/lessons/test-project-strategy/">Master project: a test strategy and a quality gate</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, DevOps, databases and testing. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=11"></script>
+<script src="/js/content/languages.js?v=11"></script>
+<script src="/js/content/lessons-start.js?v=11"></script>
+<script src="/js/content/lessons-html.js?v=11"></script>
+<script src="/js/content/lessons-css.js?v=11"></script>
+<script src="/js/content/lessons-js.js?v=11"></script>
+<script src="/js/content/lessons-python.js?v=11"></script>
+<script src="/js/content/lessons-sql.js?v=11"></script>
+<script src="/js/content/lessons-mobile.js?v=11"></script>
+<script src="/js/content/lessons-ai.js?v=11"></script>
+<script src="/js/content/lessons-web-tools.js?v=11"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=11"></script>
+<script src="/js/content/lessons-ai-tools.js?v=11"></script>
+<script src="/js/content/lessons-systems.js?v=11"></script>
+<script src="/js/content/lessons-cs.js?v=11"></script>
+<script src="/js/content/lessons-net.js?v=11"></script>
+<script src="/js/content/lessons-linux.js?v=11"></script>
+<script src="/js/content/lessons-sec.js?v=11"></script>
+<script src="/js/content/lessons-cloud.js?v=11"></script>
+<script src="/js/content/lessons-devops.js?v=11"></script>
+<script src="/js/content/lessons-db.js?v=11"></script>
+<script src="/js/content/lessons-data.js?v=11"></script>
+<script src="/js/content/lessons-test.js?v=11"></script>
+<script src="/js/content/az.js?v=11"></script>
+<script src="/js/core.js?v=11"></script>
+<script src="/js/runner.js?v=11"></script>
+<script src="/js/app.js?v=11"></script>
+</body>
+</html>

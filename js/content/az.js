@@ -2,6 +2,37 @@
 // Order does not matter: the page sorts them. Names must be unique.
 var TP = window.TP = window.TP || { tracks: [], langs: [], lessons: [] };
 TP.az = `
+Accessibility|Design|Making products work for everyone, including people with disabilities.|lesson-test-accessibility
+Apache Airflow|AI and data|Runs data steps in the right order and on time.|lesson-data-quality
+CAP theorem|Databases|When the network breaks, a spread-out database must choose between correct and available.|lesson-db-scaling
+Code coverage|Testing|The share of your code that the tests actually run.|lesson-test-unit
+Cohort|AI and data|A group of people who started in the same period, followed over time.|lesson-data-sql-analysis
+Data engineer|AI and data|A person who brings data together and keeps it clean and on time.|lesson-data-basics
+dbt|AI and data|A tool for building and testing data steps written in SQL.|lesson-data-quality
+DuckDB|Databases|A small, very fast database for analysis that runs on one computer.|lesson-data-warehouse
+End-to-end testing|Testing|Testing the whole app the way a person uses it.|lesson-test-ui
+Exploratory testing|Testing|Using an app with curiosity and a goal, to find what nobody expected.|lesson-test-bug-reports
+Foreign key|Databases|A column that points to a row in another table.|lesson-db-tables-keys
+Fuzzing|Security|Throwing strange input at a program to see if it breaks.|lesson-test-advanced
+Integration testing|Testing|Checking that separate parts work together.|lesson-test-integration-api
+Join|Databases|Matching the rows of two tables in one query.|lesson-db-joins
+k6|Testing|A free tool for load tests, written as small scripts.|lesson-test-performance
+Median|AI and data|The middle value. It is not pulled away by a few extreme ones.|lesson-data-statistics
+Migration|Databases|A numbered script that changes the tables of a database.|lesson-db-operations
+Mock|Testing|A pretended part that lets you test without the real thing.|lesson-test-doubles
+Normalization|Databases|Designing tables so that each fact is stored only once.|lesson-db-normal-forms
+Parquet|AI and data|A compact file format that stores tables by column.|lesson-data-big-data
+Primary key|Databases|The column that identifies each row.|lesson-db-tables-keys
+pytest|Testing|The most used tool for writing tests in Python.|lesson-test-unit
+Replication|Databases|Keeping copies of the same data on several servers.|lesson-db-scaling
+Schema|Databases|The plan of a database: its tables, columns and rules.|lesson-db-tables-keys
+Sharding|Databases|Splitting data over several servers, each with its own part.|lesson-db-scaling
+Star schema|Databases|A design for reports: events in the middle, descriptions around them.|lesson-data-warehouse
+Stream processing|AI and data|Handling each event as soon as it arrives.|lesson-data-streaming
+Test pyramid|Testing|Many small fast tests, and only a few slow ones for the whole app.|lesson-test-basics
+Transaction|Databases|Several changes that happen together or not at all.|lesson-db-transactions
+WCAG|Design|The international rules for accessible websites.|lesson-test-accessibility
+Window function|Databases|SQL that ranks or adds up rows without melting them together.|lesson-db-advanced-queries
 Blue-green deployment|DevOps|Running the new version next to the old one, then switching all visitors at once.|lesson-devops-release-strategies
 Brute force|Security|Trying many passwords until one works.|lesson-sec-logs-detection
 Canary release|DevOps|Giving a new version to a few users first and watching the numbers.|lesson-devops-release-strategies
@@ -23,9 +54,9 @@ Threat model|Security|Thinking through what could go wrong with a system before 
 2FA|Security|Two-factor authentication: a password plus a second proof, such as a code on your phone. It stops most stolen-password attacks.|lesson-sec-passwords-mfa
 3D printing|Hardware|Building solid objects layer by layer from a digital model. Used for prototypes, spare parts and medical models.
 5G|Networking|The fifth generation of mobile networks, with higher speed and shorter delays than 4G.
-A/B testing|Testing|Showing two versions of a page to different visitors and measuring which one works better.
+A/B testing|Testing|Showing two versions of a page to different visitors and measuring which one works better.|lesson-data-experiments
 Access control|Security|Rules that decide who may see or change something.|lesson-sec-login-systems
-ACID|Databases|Four promises of a reliable database: changes are complete, valid, separate from each other and permanent.
+ACID|Databases|Four promises of a reliable database: changes are complete, valid, separate from each other and permanent.|lesson-db-transactions
 Active Directory|Systems|Microsoft's system for managing users, computers and permissions in a company.
 Agile|Ways of working|Building software in small steps, showing it often and adjusting to feedback.
 AI agent|AI and data|An AI model that can use tools and take several steps to finish a task, instead of only answering.
@@ -37,8 +68,8 @@ Angular|Web|A complete framework from Google for building large web apps with Ty
 Ansible|DevOps|Sets up many servers automatically from simple text files, over SSH.|lesson-devops-iac
 Antivirus|Security|Software that finds and removes harmful programs.
 Apache HTTP Server|Web|A long-serving, free web server that delivers pages to browsers.
-Apache Kafka|AI and data|Moves huge streams of events between systems in real time, such as orders, clicks and payments.
-Apache Spark|AI and data|Processes very large data by sharing the work between many computers.
+Apache Kafka|AI and data|Moves huge streams of events between systems in real time, such as orders, clicks and payments.|lesson-data-streaming
+Apache Spark|AI and data|Processes very large data by sharing the work between many computers.|lesson-data-big-data
 API|Web|A set of rules that lets one program ask another for data or work.|lesson-backend-apis
 AR|Games and 3D|Augmented reality: digital objects placed on top of the real world through a phone or glasses.
 Arduino|Hardware|A cheap, friendly circuit board for learning electronics and building small devices.
@@ -55,10 +86,10 @@ Backend|Web|The part of an app that runs on a server: rules, data and logins.|le
 Backup|Systems|A second copy of your data, kept in another place. It only counts if you have tested restoring it.|lesson-cloud-architecture
 Bandwidth|Networking|How much data a connection can carry each second.|lesson-net-basics
 Bash|Languages|The most common Linux shell: type commands or put them in scripts.|lesson-linux-shell-scripts
-Batch processing|AI and data|Collecting work and doing it all together, for example every night.
-Big data|AI and data|Data that is too large or too fast for one computer, so the work is shared.
+Batch processing|AI and data|Collecting work and doing it all together, for example every night.|lesson-data-streaming
+Big data|AI and data|Data that is too large or too fast for one computer, so the work is shared.|lesson-data-big-data
 Big O|Computer science|A way to describe how the work grows when the data grows.|lesson-cs-big-o
-BigQuery|AI and data|Google Cloud's service for running SQL on huge amounts of data.
+BigQuery|AI and data|Google Cloud's service for running SQL on huge amounts of data.|lesson-data-warehouse
 Binary|Computer science|Numbers written with only 0 and 1. All computer data is stored this way.|lesson-cs-binary
 Binary search|Computer science|Finds an item in sorted data by removing half each time.|lesson-cs-search-sort
 BIOS and UEFI|Hardware|Small built-in software that starts the computer and then hands over to the operating system.
@@ -69,14 +100,14 @@ Bluetooth|Networking|Short-distance wireless connection for headphones, keyboard
 Bootstrap|Web|A ready-made set of CSS styles and parts for building web pages quickly.
 Botnet|Security|Many infected devices controlled by an attacker, often used to flood websites.
 Browser|Web|The program that fetches and shows web pages, such as Chrome, Firefox or Safari.|lesson-start-internet
-Bug|Testing|A mistake in a program that makes it behave wrongly.
-Business intelligence|AI and data|Turning company data into charts and reports that help people decide.
+Bug|Testing|A mistake in a program that makes it behave wrongly.|lesson-test-bug-reports
+Business intelligence|AI and data|Turning company data into charts and reports that help people decide.|lesson-data-charts
 C|Languages|A small, fast language close to the machine. Operating systems are written in it.|lang-c
 C#|Languages|Microsoft's modern language for business apps, web backends and Unity games.
 C++|Languages|C with classes and a large toolbox. Used for games, browsers and fast systems.|lang-cpp
-Cache|Computer science|A small, fast store for things you will probably need again soon.
+Cache|Computer science|A small, fast store for things you will probably need again soon.|lesson-db-nosql
 CAPTCHA|Security|A small test that tries to tell people from automated programs.
-Cassandra|Databases|A database spread over many servers, made for huge amounts of writing with no single point of failure.
+Cassandra|Databases|A database spread over many servers, made for huge amounts of writing with no single point of failure.|lesson-db-nosql
 CDN|Networking|Copies of a site's files kept in many cities, so visitors download from nearby.|lesson-net-load-balancing
 Certificate|Security|A digital document that proves a website really holds its domain name.|lesson-net-http-tls
 Chatbot|AI and data|A program you talk to in normal language.|lesson-ai-language-models
@@ -101,22 +132,22 @@ Cross-site scripting|Security|XSS: an attack that sneaks harmful code into a web
 CRUD|Databases|Create, read, update, delete: the four basic things you do with data.
 Cryptography|Security|The mathematics of keeping messages secret and proving who sent them.|lesson-sec-cryptography
 CSS|Web|The language that gives web pages colour, spacing and layout.|lang-css
-CSV|AI and data|A simple text file for tables, with commas between the columns.
+CSV|AI and data|A simple text file for tables, with commas between the columns.|lesson-data-cleaning
 Cybersecurity|Security|Protecting computers, networks and data from attack and accident.|track-security
-Cypress|Testing|A tool that tests web apps by clicking through them in a real browser.
+Cypress|Testing|A tool that tests web apps by clicking through them in a real browser.|lesson-test-ui
 Dart|Languages|Google's language behind Flutter apps.|lang-dart
-Dashboard|AI and data|One screen that shows the most important numbers.
-Data analysis|AI and data|Cleaning and exploring data to answer questions.|lesson-ai-libraries
-Data lake|AI and data|A large store that keeps raw data of every kind until it is needed.
-Data pipeline|AI and data|Automatic steps that move data from one place to another and clean it on the way.
+Dashboard|AI and data|One screen that shows the most important numbers.|lesson-data-charts
+Data analysis|AI and data|Cleaning and exploring data to answer questions.|lesson-data-basics
+Data lake|AI and data|A large store that keeps raw data of every kind until it is needed.|lesson-data-warehouse
+Data pipeline|AI and data|Automatic steps that move data from one place to another and clean it on the way.|lesson-data-pipelines
 Data science|AI and data|Using statistics, code and knowledge of a subject to learn from data.|track-ai
 Data structure|Computer science|A way to organise data so that some jobs become fast.|track-cs
-Data warehouse|AI and data|A database organised for reports and analysis across a whole company.
-Database|Databases|An organised store for data that many users can search and change safely.|lesson-sql-select
+Data warehouse|AI and data|A database organised for reports and analysis across a whole company.|lesson-data-warehouse
+Database|Databases|An organised store for data that many users can search and change safely.|track-databases
 Databricks|AI and data|A cloud platform for data engineering and machine learning, built around Apache Spark.
 DDoS|Security|Flooding a website with traffic from many devices so that real visitors cannot get in.
 Deadlock|Computer science|Two tasks each wait for the other, so neither can continue.|lesson-linux-os-inside
-Debugging|Testing|Finding and fixing the cause of a bug.
+Debugging|Testing|Finding and fixing the cause of a bug.|lesson-test-bug-reports
 Deep learning|AI and data|Machine learning with neural networks that have many layers.|lesson-ml-neural-network
 Dependency|DevOps|Other people's code that your project needs in order to work.|lesson-devops-security
 Design system|Design|A shared set of colours, parts and rules that keeps a product looking consistent.
@@ -140,7 +171,7 @@ ERP|Business systems|Enterprise resource planning: one system for finance, stock
 Ethereum|Blockchain|A blockchain that can also run programs, called smart contracts.
 Ethernet|Networking|The standard for wired networks: the cable from your computer to the router.
 Ethical hacking|Security|Attacking a system with written permission, to find weak points before criminals do.|lesson-sec-vulnerabilities
-ETL|AI and data|Extract, transform, load: take data out, clean it, and put it where it will be used.
+ETL|AI and data|Extract, transform, load: take data out, clean it, and put it where it will be used.|lesson-data-pipelines
 Excel|Business systems|Microsoft's spreadsheet program, still the most used data tool in offices.
 Express|Web|A small, popular framework for building servers with Node.js.
 FastAPI|Web|A modern Python framework for building fast APIs with little code.
@@ -173,11 +204,11 @@ GPU|Hardware|A processor that does thousands of small calculations at once. Used
 Gradle|Mobile|The tool that builds Android and many Java projects.
 Grafana|DevOps|Draws live dashboards from monitoring data.|lesson-devops-monitoring
 Graph|Computer science|Things joined by links, such as roads or friendships.|lesson-cs-graphs
-Graph database|Databases|A database made for connections, such as Neo4j.
+Graph database|Databases|A database made for connections, such as Neo4j.|lesson-db-nosql
 GraphQL|Web|A way to ask an API for exactly the fields you need, and nothing more.
 gRPC|Web|A fast way for services to call each other, often used inside large systems.
 GUI|Design|Graphical user interface: windows, buttons and icons.
-Hadoop|AI and data|An older system for storing and processing big data on many computers.
+Hadoop|AI and data|An older system for storing and processing big data on many computers.|lesson-data-big-data
 Hardware|Hardware|The parts of a computer you can touch.|lesson-start-computer
 Hash function|Computer science|Turns any data into a short, fixed-size number.|lesson-sec-cryptography
 Hash table|Computer science|Finds a value by its key almost instantly.|lesson-cs-hash-tables
@@ -196,7 +227,7 @@ IaaS|Cloud|Infrastructure as a service: you rent servers and networks and manage
 IAM|Security|Identity and access management: who may use which cloud service.|lesson-cloud-iam
 IDE|Ways of working|A program for writing, running and debugging code in one place.
 Incident response|Security|The plan for what to do when a system is attacked or goes down.|lesson-sec-incident-response
-Index|Databases|Extra data that lets a database find rows quickly, like the index of a book.
+Index|Databases|Extra data that lets a database find rows quickly, like the index of a book.|lesson-db-indexes
 Infrastructure as code|DevOps|Describing servers and networks in text files, so they can be rebuilt exactly.|lesson-devops-iac
 Internet|Networking|The worldwide network of networks.|lesson-start-internet
 Interpreter|Computer science|Runs a program line by line, without a separate compile step.
@@ -211,7 +242,7 @@ Jamstack|Web|Websites made of ready-built pages plus JavaScript and APIs.
 Java|Languages|A long-lived language for company systems, Android and big data.|lang-java
 JavaScript|Languages|The language of web pages, also used on servers.|lang-javascript
 Jenkins|DevOps|A free automation server that builds, tests and publishes software.
-Jest|Testing|A popular tool for testing JavaScript code.
+Jest|Testing|A popular tool for testing JavaScript code.|lesson-test-unit
 Jetpack Compose|Mobile|The modern way to build Android screens with Kotlin.
 Jira|Ways of working|A tool that teams use to plan and follow their work.
 JSON|Web|A simple text format for sending data between programs.|lesson-mobile-data
@@ -233,7 +264,7 @@ Library|Computer science|Ready-made code that you call from your own program.
 Linked list|Computer science|Items joined like a chain, each pointing to the next.|lesson-cs-arrays-linked-lists
 Linux|Systems|The free operating system behind most servers.|track-linux
 Load balancer|Networking|Spreads visitors over several servers.|lesson-net-load-balancing
-Load testing|Testing|Checking how a system behaves with many users at once.
+Load testing|Testing|Checking how a system behaves with many users at once.|lesson-test-performance
 Log|Systems|A diary of what a program did. The first place to look when something breaks.|lesson-linux-reading-searching
 Low-code|Business systems|Building apps mostly by dragging parts, with very little code.
 Lua|Languages|A tiny language used inside games and other programs.
@@ -251,7 +282,7 @@ Microcontroller|Hardware|A tiny computer on one chip that controls a device.
 Microservices|Web|An app split into small services that work and update separately.
 Middleware|Web|Code that sits between a request and the answer, for example to check a login.
 MLOps|AI and data|Running machine learning models reliably in real products.
-MongoDB|Databases|A database that stores flexible documents instead of tables.
+MongoDB|Databases|A database that stores flexible documents instead of tables.|lesson-db-nosql
 Monitoring|DevOps|Watching systems and warning people when something is wrong.|lesson-devops-monitoring
 Monolith|Web|An app built and published as one piece. Often the best way to start.
 MQTT|Hardware|A light way for small devices to send messages.
@@ -260,7 +291,7 @@ MVP|Ways of working|Minimum viable product: the smallest version that is useful 
 MySQL|Databases|A very popular free database, used by many websites.
 NAT|Networking|Lets many devices share one public IP address.|lesson-net-routing-nat
 Natural language processing|AI and data|Teaching computers to work with human language.|lesson-ai-language-models
-Neo4j|Databases|The best-known graph database.
+Neo4j|Databases|The best-known graph database.|lesson-db-nosql
 Network|Networking|Two or more devices that can exchange data.|lesson-net-basics
 Neural network|AI and data|Layers of simple calculating units that learn from examples.|lesson-ml-neural-network
 Next.js|Web|A framework for building complete websites with React.
@@ -268,7 +299,7 @@ NFC|Networking|Very short-distance wireless, used for tap-to-pay.
 NFT|Blockchain|A record on a blockchain that says who owns one particular digital item.
 Nginx|Web|A fast web server and reverse proxy.|lesson-linux-packages-services
 Node.js|Web|Runs JavaScript outside the browser, mostly on servers.|lesson-backend-apis
-NoSQL|Databases|Databases that do not use the classic table model.
+NoSQL|Databases|Databases that do not use the classic table model.|lesson-db-nosql
 npm|Web|The store and tool for JavaScript packages.
 NumPy|AI and data|Python's library for fast work with numbers.|lesson-ai-libraries
 OAuth|Security|Lets you give an app limited access without sharing your password.
@@ -295,13 +326,13 @@ Photoshop|Design|Adobe's well-known program for editing images.
 PHP|Languages|A web server language that runs WordPress and a large part of the web.
 Ping|Networking|A quick test of whether another device answers, and how fast.|lesson-net-troubleshooting
 Pixel|Design|One tiny dot of colour on a screen.
-Playwright|Testing|Microsoft's free tool for testing websites in several browsers.
+Playwright|Testing|Microsoft's free tool for testing websites in several browsers.|lesson-test-ui
 Podman|DevOps|Runs containers like Docker, without a background service.
 Pointer|Computer science|A variable that holds a memory address.|lesson-c-pointers
 Port|Networking|A number that chooses which program on a computer gets the data.|lesson-net-ip-ports
-PostgreSQL|Databases|A powerful, free and trusted database. A great default choice.
-Postman|Testing|A tool for trying out and testing APIs.
-Power BI|AI and data|Microsoft's tool for building reports and dashboards.
+PostgreSQL|Databases|A powerful, free and trusted database. A great default choice.|lesson-db-project-shop
+Postman|Testing|A tool for trying out and testing APIs.|lesson-test-integration-api
+Power BI|AI and data|Microsoft's tool for building reports and dashboards.|lesson-data-charts
 PowerShell|Systems|Microsoft's shell and scripting language for managing Windows and more.
 Process|Systems|A program that is running.|lesson-linux-processes
 Programming language|Languages|A set of words and rules for giving instructions to a computer.|lesson-start-code
@@ -313,7 +344,7 @@ Prototype|Design|A quick model of a product, made to test an idea.
 Proxy|Networking|A server that sits in the middle and passes on requests.|lesson-net-load-balancing
 Python|Languages|A readable language for AI, data, automation and the web.|lang-python
 PyTorch|AI and data|A leading library for building neural networks, popular in research.
-QA|Testing|Quality assurance: making sure a product works well before people use it.
+QA|Testing|Quality assurance: making sure a product works well before people use it.|lesson-test-basics
 QR code|Hardware|A square barcode that a phone camera can read.
 Quantum computing|Hardware|Computers that use quantum physics. Promising for a few special problems, and still early.
 Query|Databases|A question you ask a database.|lesson-sql-select
@@ -328,12 +359,12 @@ Raspberry Pi|Hardware|A cheap, credit-card-sized computer that runs Linux.
 React|Web|A library from Meta for building interactive screens from components.|lesson-react-components
 React Native|Mobile|Builds Android and iOS apps with React.
 Recursion|Computer science|A function that calls itself with a smaller problem.|lesson-cs-recursion
-Redis|Databases|A very fast database that keeps data in memory. Often used as a cache.
+Redis|Databases|A very fast database that keeps data in memory. Often used as a cache.|lesson-db-nosql
 Refactoring|Ways of working|Making code cleaner without changing what it does.
 Regex|Computer science|A short pattern for finding text, such as every phone number in a file.
-Regression testing|Testing|Checking that old features still work after a change.
+Regression testing|Testing|Checking that old features still work after a change.|lesson-test-basics
 Reinforcement learning|AI and data|Learning by trial and reward, like training a pet.
-Relational database|Databases|Data in tables that are linked to each other.|lesson-sql-select
+Relational database|Databases|Data in tables that are linked to each other.|lesson-db-tables-keys
 Responsive design|Web|Pages that fit any screen, from phone to TV.|lesson-css-responsive
 REST|Web|The most common style for building web APIs.|lesson-backend-apis
 Reverse engineering|Security|Taking something apart to understand how it works.
@@ -353,14 +384,14 @@ Scratch|Languages|A free language made of blocks, ideal for children and complet
 Scrum|Ways of working|A form of Agile with short, fixed periods called sprints.
 SDK|Ways of working|Software development kit: tools for building on a certain platform.
 SDLC|Ways of working|Software development life cycle: plan, design, build, test, publish and maintain.
-Selenium|Testing|A long-used tool for automating browsers and testing websites.
+Selenium|Testing|A long-used tool for automating browsers and testing websites.|lesson-test-ui
 SEO|Web|Helping search engines find and understand your pages.
 Server|Networking|A computer that answers requests from other computers.|lesson-start-internet
 Serverless|Cloud|You upload functions, and the cloud runs them only when needed.|lesson-cloud-compute
 Shell|Systems|The program that reads your typed commands.|lesson-linux-basics
 SIEM|Security|Collects security logs from everywhere and warns about suspicious patterns.|lesson-sec-logs-detection
 Smart contract|Blockchain|A program on a blockchain that runs by itself when its conditions are met.
-Snowflake|AI and data|A popular data warehouse that runs in the cloud.
+Snowflake|AI and data|A popular data warehouse that runs in the cloud.|lesson-data-warehouse
 SOC|Security|Security operations centre: the team that watches for attacks day and night.|lesson-sec-logs-detection
 Social engineering|Security|Tricking people instead of computers.|lesson-sec-phishing-malware
 Software architecture|Ways of working|The big decisions about how the parts of a system fit together.
@@ -382,7 +413,7 @@ Swift|Languages|Apple's language for iPhone and Mac apps.|lang-swift
 SwiftUI|Mobile|Apple's modern way to build app screens.
 Switch|Networking|Joins the devices inside one local network.|lesson-net-basics
 System design|Computer science|Planning how a large system will handle many users and failures.|lesson-net-load-balancing
-Tableau|AI and data|A popular tool for turning data into interactive charts.
+Tableau|AI and data|A popular tool for turning data into interactive charts.|lesson-data-charts
 Tailwind CSS|Web|Styles pages with many small, ready-made classes.
 TCP|Networking|Delivers data completely and in order.|lesson-net-tcp-udp
 Technical debt|Ways of working|Quick shortcuts in code that cost extra time later.
@@ -390,7 +421,7 @@ Tensor|AI and data|A grid of numbers with any number of dimensions, used in neur
 TensorFlow|AI and data|Google's library for building and running neural networks.
 Terminal|Systems|The window where you type commands.|lesson-linux-basics
 Terraform|DevOps|Creates cloud infrastructure from text files.|lesson-devops-iac
-Test-driven development|Testing|Writing the test first and the code second.
+Test-driven development|Testing|Writing the test first and the code second.|lesson-test-tdd
 Thread|Computer science|A line of work inside a process. Several threads share the same memory.|lesson-linux-os-inside
 Three.js|Games and 3D|A JavaScript library for 3D graphics in the browser.
 Token|AI and data|A small piece of text, often part of a word, that a language model reads and writes.|lesson-ai-language-models
@@ -402,13 +433,13 @@ UDP|Networking|Sends data quickly, without checking that it arrives.|lesson-net-
 UI design|Design|Designing how screens look: colours, spacing, text and buttons.
 UML|Ways of working|Standard diagrams for describing software.
 Unicode|Computer science|The agreed number for every letter and symbol in the world, including emoji.|lesson-cs-binary
-Unit testing|Testing|Checking one small piece of code by itself.
+Unit testing|Testing|Checking one small piece of code by itself.|lesson-test-unit
 Unity|Games and 3D|A widely used game engine that is programmed in C#.
 Unreal Engine|Games and 3D|A powerful engine for games and film with very realistic graphics.
 URL|Web|The full address of a page or file on the web.|lesson-start-internet
 UX design|Design|Making products easy, useful and pleasant to use.
 Variable|Computer science|A name for a value that your program remembers.|lesson-start-logic
-Vector database|Databases|Finds items by similar meaning. Often used with AI search.
+Vector database|Databases|Finds items by similar meaning. Often used with AI search.|lesson-db-nosql
 Version control|DevOps|Keeping the full history of your files.|lesson-git-basics
 Virtual machine|Systems|A complete computer simulated in software.|lesson-cloud-compute
 Virtual memory|Systems|Gives each program its own private view of memory.|lesson-linux-os-inside

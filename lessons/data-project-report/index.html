@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master project: from raw files to a decision · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Build a small data platform: read messy files, test them, model them, and advise the owner of a café.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/data-project-report/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Master project: from raw files to a decision · TechPath">
+<meta property="og:description" content="Build a small data platform: read messy files, test them, model them, and advise the owner of a café.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/data-project-report/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=11">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--data)"><div class="wrap"><p class="crumb"><a href="/paths/data/">Data engineering and analytics</a> / Step 7: From raw files to a decision</p><h1>Master project: from raw files to a decision</h1><p class="lede">Build a small data platform: read messy files, test them, model them, and advise the owner of a café.</p><p class="meta">25 min · Lesson 12 of 12 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--data)"><section><h2>The idea</h2><p>Mr Thomas owns a small café and asks: "Should I open on Sunday evenings?" You have two messy exports. Your job is a <b>recommendation</b> that he can trust.</p>
+<ol><li><b>Extract</b> and keep the raw rows.</li><li><b>Clean</b>, and count what was set aside.</li><li><b>Test</b> the data. Stop if it is not good enough.</li><li><b>Model</b> it as facts and dimensions.</li><li><b>Analyse</b>, and say what you do not know.</li><li><b>Tell</b> it in three sentences.</li></ol>
+<p>A project like this, with your own question and public data, is the best thing you can show in a job interview.</p></section><section class="analogy"><h2>Real-life example: A detective&#39;s report</h2><p>The detective does not hand over a box of photos. The report says what happened, how sure we are, which evidence supports it, and what to do next. The box is there for anyone who wants to check.</p></section><section><h2>Remember</h2><ul class="keys"><li>Begin the report with the answer, and put the method at the end.</li><li>Always mention the limits: how much data, from when, and what is missing.</li><li>Every number in the report must come from code that can run again.</li><li>Give a recommendation and the next step, not only a chart.</li><li>Free courses and datasets to continue: <a href="https://www.kaggle.com/learn" target="_blank" rel="noopener">Kaggle Learn</a>.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>A complete small data platform</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> csv, io, sqlite3
+<i class="k">from</i> datetime <i class="k">import</i> date
+
+SALES = <i class="s">&quot;&quot;</i>&quot;id,when,item,qty
+<i class="n">1</i>,<i class="n">2026</i>-<i class="n">03</i>-<i class="n">01</i> <i class="n">18</i>:<i class="n">30</i>,coffee,<i class="n">2</i>
+<i class="n">2</i>,<i class="n">2026</i>-<i class="n">03</i>-<i class="n">01</i> <i class="n">19</i>:<i class="n">10</i>,Cake,<i class="n">1</i>
+<i class="n">3</i>,<i class="n">2026</i>-<i class="n">03</i>-<i class="n">02</i> <i class="n">09</i>:<i class="n">00</i>,coffee,<i class="n">1</i>
+<i class="n">4</i>,<i class="n">2026</i>-<i class="n">03</i>-<i class="n">07</i> <i class="n">18</i>:<i class="n">20</i>,coffee ,<i class="n">3</i>
+<i class="n">5</i>,<i class="n">2026</i>-<i class="n">03</i>-<i class="n">08</i> <i class="n">18</i>:<i class="n">45</i>,cake,<i class="n">4</i>
+<i class="n">5</i>,<i class="n">2026</i>-<i class="n">03</i>-<i class="n">08</i> <i class="n">18</i>:<i class="n">45</i>,cake,<i class="n">4</i>
+<i class="n">6</i>,<i class="n">2026</i>-<i class="n">03</i>-<i class="n">08</i> <i class="n">19</i>:<i class="n">05</i>,coffee,<i class="n">5</i>
+<i class="n">7</i>,<i class="n">2026</i>-<i class="n">03</i>-<i class="n">15</i> <i class="n">18</i>:<i class="n">10</i>,coffee,<i class="n">4</i>
+<i class="n">8</i>,<i class="n">2026</i>-<i class="n">03</i>-<i class="n">15</i> <i class="n">19</i>:<i class="n">30</i>,cake,x
+<i class="n">9</i>,<i class="n">2026</i>-<i class="n">03</i>-<i class="n">11</i> <i class="n">18</i>:<i class="n">30</i>,tea,<i class="n">2</i>
+<i class="n">10</i>,<i class="n">2026</i>-<i class="n">03</i>-<i class="n">15</i> <i class="n">18</i>:<i class="n">50</i>,cake,<i class="n">3</i>
+<i class="s">&quot;&quot;</i>&quot;
+PRICES = {<i class="s">&quot;coffee&quot;</i>: <i class="n">80</i>, <i class="s">&quot;cake&quot;</i>: <i class="n">120</i>, <i class="s">&quot;tea&quot;</i>: <i class="n">40</i>}
+EVENING_COST = <i class="n">500</i>                                  <i class="c"># staff and power for one evening</i>
+
+<i class="c"># 1 and 2. Extract and clean</i>
+rows, aside, seen = [], [], set()
+<i class="k">for</i> r <i class="k">in</i> csv.DictReader(io.StringIO(SALES)):
+    item = r[<i class="s">&quot;item&quot;</i>].strip().lower()
+    problem = <i class="s">&quot;duplicate&quot;</i> <i class="k">if</i> r[<i class="s">&quot;id&quot;</i>] <i class="k">in</i> seen <i class="k">else</i> <i class="s">&quot;bad quantity&quot;</i> <i class="k">if</i> <i class="k">not</i> r[<i class="s">&quot;qty&quot;</i>].isdigit() <i class="k">else</i> <i class="s">&quot;unknown item&quot;</i> <i class="k">if</i> item <i class="k">not</i> <i class="k">in</i> PRICES <i class="k">else</i> <i class="k">None</i>
+    seen.add(r[<i class="s">&quot;id&quot;</i>])
+    <i class="k">if</i> problem:
+        aside.append((int(r[<i class="s">&quot;id&quot;</i>]), problem))
+    <i class="k">else</i>:
+        rows.append((int(r[<i class="s">&quot;id&quot;</i>]), r[<i class="s">&quot;when&quot;</i>][:<i class="n">10</i>], int(r[<i class="s">&quot;when&quot;</i>][<i class="n">11</i>:<i class="n">13</i>]), item, int(r[<i class="s">&quot;qty&quot;</i>])))
+
+<i class="c"># 3. Test</i>
+checks = {<i class="s">&quot;ids are unique&quot;</i>: <i class="k">len</i>({r[<i class="n">0</i>] <i class="k">for</i> r <i class="k">in</i> rows}) == <i class="k">len</i>(rows),
+          <i class="s">&quot;less than 20% set aside&quot;</i>: <i class="k">len</i>(aside) / (<i class="k">len</i>(rows) + <i class="k">len</i>(aside)) &lt; <i class="n">0.20</i>,
+          <i class="s">&quot;all from March&quot;</i>: all(r[<i class="n">1</i>].startswith(<i class="s">&quot;2026-03&quot;</i>) <i class="k">for</i> r <i class="k">in</i> rows)}
+<i class="k">print</i>(<i class="s">&quot;Checks:&quot;</i>, <i class="s">&quot;all passed&quot;</i> <i class="k">if</i> all(checks.values()) <i class="k">else</i> checks, <i class="s">&quot;| set aside:&quot;</i>, aside)
+
+<i class="c"># 4. Model</i>
+db = sqlite3.connect(<i class="s">&quot;:memory:&quot;</i>)
+db.execute(<i class="s">&quot;create table dim_day (day text primary key, name text)&quot;</i>)
+db.execute(<i class="s">&quot;create table fact_sales (id integer primary key, day text references dim_day, hour integer, item text, amount integer)&quot;</i>)
+NAMES = [<i class="s">&quot;Mon&quot;</i>, <i class="s">&quot;Tue&quot;</i>, <i class="s">&quot;Wed&quot;</i>, <i class="s">&quot;Thu&quot;</i>, <i class="s">&quot;Fri&quot;</i>, <i class="s">&quot;Sat&quot;</i>, <i class="s">&quot;Sun&quot;</i>]
+db.executemany(<i class="s">&quot;insert or ignore into dim_day values (?, ?)&quot;</i>, ((d, NAMES[date.fromisoformat(d).weekday()]) <i class="k">for</i> _, d, *_ <i class="k">in</i> rows))
+db.executemany(<i class="s">&quot;insert into fact_sales values (?, ?, ?, ?, ?)&quot;</i>, ((i, d, h, item, q * PRICES[item]) <i class="k">for</i> i, d, h, item, q <i class="k">in</i> rows))
+
+<i class="c"># 5. Analyse</i>
+evenings = db.execute(<i class="s">&quot;&quot;</i>&quot;
+  select d.name, count(distinct f.day), sum(f.amount) / count(distinct f.day)
+  <i class="k">from</i> fact_sales f join dim_day d on d.day = f.day
+  where f.hour &gt;= <i class="n">18</i> group by d.name order by <i class="n">3</i> desc<i class="s">&quot;&quot;</i>&quot;).fetchall()
+<i class="k">print</i>(<i class="s">&quot;Evening income for each open day:&quot;</i>)
+<i class="k">for</i> name, days, income <i class="k">in</i> evenings:
+    <i class="k">print</i>(f<i class="s">&quot;  {name}  {&#39;█&#39; * (income // 40)} {income} (from {days} day{&#39;s&#39; if days &gt; 1 else &#39;&#39;})&quot;</i>)
+
+<i class="c"># 6. Tell</i>
+sundays, income = next((days, income) <i class="k">for</i> name, days, income <i class="k">in</i> evenings <i class="k">if</i> name == <i class="s">&quot;Sun&quot;</i>)
+<i class="k">print</i>(<i class="s">&quot;\nREPORT FOR MR THOMAS&quot;</i>)
+<i class="k">print</i>(<i class="s">&quot;Yes, open on Sunday evenings for a trial of two months.&quot;</i> <i class="k">if</i> income &gt; EVENING_COST <i class="k">else</i> <i class="s">&quot;No, do not open on Sunday evenings yet.&quot;</i>)
+<i class="k">print</i>(f<i class="s">&quot;A Sunday evening brought in {income} on average and costs about {EVENING_COST}.&quot;</i>)
+<i class="k">print</i>(f<i class="s">&quot;Careful: this is based on only {sundays} Sundays, and the cost of the ingredients is not included.&quot;</i>)</code></pre></div><div class="out"><span>Output</span><pre><code>Checks: all passed | set aside: [(5, &#39;duplicate&#39;), (8, &#39;bad quantity&#39;)]
+Evening income for each open day:
+  Sun  ███████████████ 613 (from 3 days)
+  Sat  ██████ 240 (from 1 day)
+  Wed  ██ 80 (from 1 day)
+
+REPORT FOR MR THOMAS
+Yes, open on Sunday evenings for a trial of two months.
+A Sunday evening brought in 613 on average and costs about 500.
+Careful: this is based on only 3 Sundays, and the cost of the ingredients is not included.</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Challenge 1: ingredients cost 35% of the income. Does the advice change? Challenge 2: add a sentence about the best item on Sunday evenings. Challenge 3: do the same with a public dataset and a question of your own. Master check: explain your result in one minute to someone who knows nothing about data.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. How should the report begin?</legend><div class="opts"><button type="button" data-j="0">With the method</button><button type="button" data-j="1">With the answer</button><button type="button" data-j="2">With all the tables</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Only three Sundays were measured. What do you do?</legend><div class="opts"><button type="button" data-j="0">Hide it</button><button type="button" data-j="1">Say it clearly and suggest a trial</button><button type="button" data-j="2">Invent more days</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Why keep the list of rows that were set aside?</legend><div class="opts"><button type="button" data-j="0">So that others can check your choices</button><button type="button" data-j="1">To make the report longer</button><button type="button" data-j="2">It has no use</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">This is the last lesson on this path for now.</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/data-streaming/"><small>Previous</small>Streaming: data that never stops</a><a class="nx" href="/paths/data/"><small>Finished</small>Back to the roadmap</a></nav></article><aside style="--c:var(--data)"><div class="box"><h3>Data engineering and analytics</h3><ol class="toc"><li class=""><a href="/lessons/data-basics/">From question to answer: how data work goes</a></li><li class=""><a href="/lessons/data-cleaning/">Cleaning messy data</a></li><li class=""><a href="/lessons/data-statistics/">Statistics you will really use</a></li><li class=""><a href="/lessons/data-charts/">Charts that tell the truth</a></li><li class=""><a href="/lessons/data-sql-analysis/">SQL for analysts: funnels and returning customers</a></li><li class=""><a href="/lessons/data-pipelines/">Data pipelines: extract, transform, load</a></li><li class=""><a href="/lessons/data-warehouse/">Data warehouses and the star schema</a></li><li class=""><a href="/lessons/data-quality/">Data quality and orchestration</a></li><li class=""><a href="/lessons/data-experiments/">A/B tests: does it really work?</a></li><li class=""><a href="/lessons/data-big-data/">Big data: many computers, one answer</a></li><li class=""><a href="/lessons/data-streaming/">Streaming: data that never stops</a></li><li class="cur"><a href="/lessons/data-project-report/" aria-current="page">Master project: from raw files to a decision</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, DevOps, databases and testing. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=11"></script>
+<script src="/js/content/languages.js?v=11"></script>
+<script src="/js/content/lessons-start.js?v=11"></script>
+<script src="/js/content/lessons-html.js?v=11"></script>
+<script src="/js/content/lessons-css.js?v=11"></script>
+<script src="/js/content/lessons-js.js?v=11"></script>
+<script src="/js/content/lessons-python.js?v=11"></script>
+<script src="/js/content/lessons-sql.js?v=11"></script>
+<script src="/js/content/lessons-mobile.js?v=11"></script>
+<script src="/js/content/lessons-ai.js?v=11"></script>
+<script src="/js/content/lessons-web-tools.js?v=11"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=11"></script>
+<script src="/js/content/lessons-ai-tools.js?v=11"></script>
+<script src="/js/content/lessons-systems.js?v=11"></script>
+<script src="/js/content/lessons-cs.js?v=11"></script>
+<script src="/js/content/lessons-net.js?v=11"></script>
+<script src="/js/content/lessons-linux.js?v=11"></script>
+<script src="/js/content/lessons-sec.js?v=11"></script>
+<script src="/js/content/lessons-cloud.js?v=11"></script>
+<script src="/js/content/lessons-devops.js?v=11"></script>
+<script src="/js/content/lessons-db.js?v=11"></script>
+<script src="/js/content/lessons-data.js?v=11"></script>
+<script src="/js/content/lessons-test.js?v=11"></script>
+<script src="/js/content/az.js?v=11"></script>
+<script src="/js/core.js?v=11"></script>
+<script src="/js/runner.js?v=11"></script>
+<script src="/js/app.js?v=11"></script>
+</body>
+</html>

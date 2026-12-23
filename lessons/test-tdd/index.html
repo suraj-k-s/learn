@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test-driven development · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Write the test first, then just enough code. Small steps, constant feedback.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/test-tdd/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Test-driven development · TechPath">
+<meta property="og:description" content="Write the test first, then just enough code. Small steps, constant feedback.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/test-tdd/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=11">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--test)"><div class="wrap"><p class="crumb"><a href="/paths/testing/">Software testing</a> / Step 3: Unit tests, fakes and TDD</p><h1>Test-driven development</h1><p class="lede">Write the test first, then just enough code. Small steps, constant feedback.</p><p class="meta">15 min · Lesson 6 of 12 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--test)"><section><h2>The idea</h2><p><b>Test-driven development</b> (TDD) turns the usual order around:</p>
+<ol><li><b>Red</b>: write a small test. It fails, because the code does not exist yet.</li><li><b>Green</b>: write the simplest code that passes.</li><li><b>Refactor</b>: tidy up. The tests watch your back.</li></ol>
+<p>Then repeat, every few minutes. You think about <b>what</b> you want before <b>how</b> to do it, and you never move far from code that works.</p>
+<p>The same idea helps with bugs: first write a test that shows the bug, then fix it. The bug can never come back unnoticed.</p>
+<p>TDD is a tool, not a religion. It is excellent for clear rules and calculations, and less useful while you are still trying out ideas.</p></section><section class="analogy"><h2>Real-life example: Climbing with a rope</h2><p>You place a hook, test it, climb two metres, and place the next one. If you slip, you fall two metres and not twenty.</p></section><section><h2>Remember</h2><ul class="keys"><li>Always see the test fail first. A test that never failed may be checking nothing.</li><li>Take small steps. If you are stuck for ten minutes, take a smaller one.</li><li>Refactor only when everything is green.</li><li>Old code without tests? First write tests that record what it does today, and then change it.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Roman numerals in four small steps</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">def</i> run(step, function, cases):
+    failed = [f<i class="s">&quot;{n} -&gt; {function(n)!r}, wanted {want!r}&quot;</i> <i class="k">for</i> n, want <i class="k">in</i> cases <i class="k">if</i> function(n) != want]
+    <i class="k">print</i>(f<i class="s">&quot;{&#39;RED  &#39; if failed else &#39;GREEN&#39;} {step}&quot;</i>, <i class="s">&quot;| &quot;</i> + failed[<i class="n">0</i>] <i class="k">if</i> failed <i class="k">else</i> <i class="s">&quot;&quot;</i>)
+
+cases = [(<i class="n">1</i>, <i class="s">&quot;I&quot;</i>), (<i class="n">2</i>, <i class="s">&quot;II&quot;</i>), (<i class="n">3</i>, <i class="s">&quot;III&quot;</i>)]
+<i class="k">def</i> roman(n): <i class="k">return</i> <i class="s">&quot;&quot;</i>
+run(<i class="s">&quot;1. first test, no code yet&quot;</i>, roman, cases)
+
+<i class="k">def</i> roman(n): <i class="k">return</i> <i class="s">&quot;I&quot;</i> * n
+run(<i class="s">&quot;1. the simplest code&quot;</i>, roman, cases)
+
+cases += [(<i class="n">5</i>, <i class="s">&quot;V&quot;</i>), (<i class="n">6</i>, <i class="s">&quot;VI&quot;</i>), (<i class="n">10</i>, <i class="s">&quot;X&quot;</i>), (<i class="n">27</i>, <i class="s">&quot;XXVII&quot;</i>)]
+run(<i class="s">&quot;2. a new test&quot;</i>, roman, cases)
+
+<i class="k">def</i> roman(n):
+    text = <i class="s">&quot;&quot;</i>
+    <i class="k">for</i> value, sign <i class="k">in</i> [(<i class="n">10</i>, <i class="s">&quot;X&quot;</i>), (<i class="n">5</i>, <i class="s">&quot;V&quot;</i>), (<i class="n">1</i>, <i class="s">&quot;I&quot;</i>)]:
+        <i class="k">while</i> n &gt;= value:
+            text += sign
+            n -= value
+    <i class="k">return</i> text
+run(<i class="s">&quot;2. a loop over the signs&quot;</i>, roman, cases)
+
+cases += [(<i class="n">4</i>, <i class="s">&quot;IV&quot;</i>), (<i class="n">9</i>, <i class="s">&quot;IX&quot;</i>), (<i class="n">14</i>, <i class="s">&quot;XIV&quot;</i>)]
+run(<i class="s">&quot;3. a new test&quot;</i>, roman, cases)
+
+SIGNS = [(<i class="n">1000</i>, <i class="s">&quot;M&quot;</i>), (<i class="n">900</i>, <i class="s">&quot;CM&quot;</i>), (<i class="n">500</i>, <i class="s">&quot;D&quot;</i>), (<i class="n">400</i>, <i class="s">&quot;CD&quot;</i>), (<i class="n">100</i>, <i class="s">&quot;C&quot;</i>), (<i class="n">90</i>, <i class="s">&quot;XC&quot;</i>),
+         (<i class="n">50</i>, <i class="s">&quot;L&quot;</i>), (<i class="n">40</i>, <i class="s">&quot;XL&quot;</i>), (<i class="n">10</i>, <i class="s">&quot;X&quot;</i>), (<i class="n">9</i>, <i class="s">&quot;IX&quot;</i>), (<i class="n">5</i>, <i class="s">&quot;V&quot;</i>), (<i class="n">4</i>, <i class="s">&quot;IV&quot;</i>), (<i class="n">1</i>, <i class="s">&quot;I&quot;</i>)]
+<i class="k">def</i> roman(n):
+    text = <i class="s">&quot;&quot;</i>
+    <i class="k">for</i> value, sign <i class="k">in</i> SIGNS:
+        text += sign * (n // value)
+        n %= value
+    <i class="k">return</i> text
+run(<i class="s">&quot;3. the table grows, the code stays small&quot;</i>, roman, cases)
+run(<i class="s">&quot;4. bigger numbers just work&quot;</i>, roman, cases + [(<i class="n">1994</i>, <i class="s">&quot;MCMXCIV&quot;</i>), (<i class="n">2026</i>, <i class="s">&quot;MMXXVI&quot;</i>)])</code></pre></div><div class="out"><span>Output</span><pre><code>RED   1. first test, no code yet | 1 -&gt; &#39;&#39;, wanted &#39;I&#39;
+GREEN 1. the simplest code 
+RED   2. a new test | 5 -&gt; &#39;IIIII&#39;, wanted &#39;V&#39;
+GREEN 2. a loop over the signs 
+RED   3. a new test | 4 -&gt; &#39;IIII&#39;, wanted &#39;IV&#39;
+GREEN 3. the table grows, the code stays small 
+GREEN 4. bigger numbers just work</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Use the same rhythm for the other direction: number(&quot;XIV&quot;) gives 14. Begin with one test for &quot;I&quot;, and write no code before you see red.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What is the right order in TDD?</legend><div class="opts"><button type="button" data-j="0">Red, green, refactor</button><button type="button" data-j="1">Green, red, refactor</button><button type="button" data-j="2">Refactor, red, green</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Why should you see the test fail first?</legend><div class="opts"><button type="button" data-j="0">To prove that it can detect the problem</button><button type="button" data-j="1">For fun</button><button type="button" data-j="2">To fill the log</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. A customer reports a bug. What is the first step?</legend><div class="opts"><button type="button" data-j="0">Change the code</button><button type="button" data-j="1">Write a test that shows the bug</button><button type="button" data-j="2">Close the report</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Testing APIs and parts together</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/test-doubles/"><small>Previous</small>Mocks and fakes: test without the real world</a><a class="nx" href="/lessons/test-integration-api/"><small>Next</small>Testing APIs and parts together</a></nav></article><aside style="--c:var(--test)"><div class="box"><h3>Software testing</h3><ol class="toc"><li class=""><a href="/lessons/test-basics/">Why we test, and what kinds of tests exist</a></li><li class=""><a href="/lessons/test-cases/">Choosing good test cases</a></li><li class=""><a href="/lessons/test-bug-reports/">Bug reports that get fixed</a></li><li class=""><a href="/lessons/test-unit/">Unit tests</a></li><li class=""><a href="/lessons/test-doubles/">Mocks and fakes: test without the real world</a></li><li class="cur"><a href="/lessons/test-tdd/" aria-current="page">Test-driven development</a></li><li class=""><a href="/lessons/test-integration-api/">Testing APIs and parts together</a></li><li class=""><a href="/lessons/test-ui/">Testing in a real browser</a></li><li class=""><a href="/lessons/test-performance/">Performance and load tests</a></li><li class=""><a href="/lessons/test-accessibility/">Accessibility: does it work for everyone?</a></li><li class=""><a href="/lessons/test-advanced/">Tests that find bugs you did not think of</a></li><li class=""><a href="/lessons/test-project-strategy/">Master project: a test strategy and a quality gate</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, DevOps, databases and testing. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=11"></script>
+<script src="/js/content/languages.js?v=11"></script>
+<script src="/js/content/lessons-start.js?v=11"></script>
+<script src="/js/content/lessons-html.js?v=11"></script>
+<script src="/js/content/lessons-css.js?v=11"></script>
+<script src="/js/content/lessons-js.js?v=11"></script>
+<script src="/js/content/lessons-python.js?v=11"></script>
+<script src="/js/content/lessons-sql.js?v=11"></script>
+<script src="/js/content/lessons-mobile.js?v=11"></script>
+<script src="/js/content/lessons-ai.js?v=11"></script>
+<script src="/js/content/lessons-web-tools.js?v=11"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=11"></script>
+<script src="/js/content/lessons-ai-tools.js?v=11"></script>
+<script src="/js/content/lessons-systems.js?v=11"></script>
+<script src="/js/content/lessons-cs.js?v=11"></script>
+<script src="/js/content/lessons-net.js?v=11"></script>
+<script src="/js/content/lessons-linux.js?v=11"></script>
+<script src="/js/content/lessons-sec.js?v=11"></script>
+<script src="/js/content/lessons-cloud.js?v=11"></script>
+<script src="/js/content/lessons-devops.js?v=11"></script>
+<script src="/js/content/lessons-db.js?v=11"></script>
+<script src="/js/content/lessons-data.js?v=11"></script>
+<script src="/js/content/lessons-test.js?v=11"></script>
+<script src="/js/content/az.js?v=11"></script>
+<script src="/js/core.js?v=11"></script>
+<script src="/js/runner.js?v=11"></script>
+<script src="/js/app.js?v=11"></script>
+</body>
+</html>

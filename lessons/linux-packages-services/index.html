@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=10">
+<link rel="stylesheet" href="/css/style.css?v=11">
 </head>
 <body>
 <header class="top">
@@ -54,33 +54,36 @@ Server: nginx</code></pre></div><div class="code"><div class="codebar"><span>Whe
 <i class="k">sudo</i> journalctl -u nginx -n <i class="n">20</i>         <i class="c"># read the last 20 log lines</i>
 <i class="k">sudo</i> <i class="k">systemctl</i> restart nginx</code></pre></div><div class="out"><span>Example output (yours will differ)</span><pre><code>nginx: configuration file /etc/nginx/nginx.conf test is successful</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Look at the software that is installed on a real Debian system.</p><ol class="steps"><li>Open WebVM with the button below and wait for the <code>$</code> prompt. It is a real Linux system running inside your browser tab, so you cannot break anything.</li><li>Run <code>dpkg -l | wc -l</code> to count the installed packages (about one line each).</li><li>Run <code>dpkg -l | grep python</code> to find the ones for Python.</li><li>WebVM does not run systemd. To practise <code>systemctl</code>, install Ubuntu on your computer in a free virtual machine such as VirtualBox.</li></ol><div class="ext"><a class="btn" href="https://webvm.io/" target="_blank" rel="noopener">Open WebVM (Linux in your browser)</a><span class="muted">Free. Opens in a new tab.</span></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What is the difference between start and enable?</legend><div class="opts"><button type="button" data-j="0">No difference</button><button type="button" data-j="1">start is now, enable is at every boot</button><button type="button" data-j="2">enable is faster</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. A service fails. Where do you look first?</legend><div class="opts"><button type="button" data-j="0">Its log, with journalctl</button><button type="button" data-j="1">The keyboard settings</button><button type="button" data-j="2">The recycle bin</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Why install with the package manager instead of a random download?</legend><div class="opts"><button type="button" data-j="0">It comes from a checked source and gets updates</button><button type="button" data-j="1">It is the only way</button><button type="button" data-j="2">Downloads are illegal</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Shell scripts: let the computer do it</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/linux-processes/"><small>Previous</small>Processes: what is running right now</a><a class="nx" href="/lessons/linux-shell-scripts/"><small>Next</small>Shell scripts: let the computer do it</a></nav></article><aside style="--c:var(--lin)"><div class="box"><h3>Linux and operating systems</h3><ol class="toc"><li class=""><a href="/lessons/linux-basics/">What Linux is, and your first commands</a></li><li class=""><a href="/lessons/linux-files/">Files and folders</a></li><li class=""><a href="/lessons/linux-reading-searching/">Reading, searching and joining commands</a></li><li class=""><a href="/lessons/linux-permissions/">Users and permissions</a></li><li class=""><a href="/lessons/linux-processes/">Processes: what is running right now</a></li><li class="cur"><a href="/lessons/linux-packages-services/" aria-current="page">Installing software and running services</a></li><li class=""><a href="/lessons/linux-shell-scripts/">Shell scripts: let the computer do it</a></li><li class=""><a href="/lessons/linux-text-tools/">Text power tools: cut, sort, sed and awk</a></li><li class=""><a href="/lessons/linux-os-inside/">Inside an operating system</a></li><li class=""><a href="/lessons/linux-servers-ssh/">Remote servers and SSH security</a></li><li class=""><a href="/lessons/linux-project-monitor/">Master project: a server health monitor</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
-  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, DevOps, networking and Linux. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
-  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, DevOps, databases and testing. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=10"></script>
-<script src="/js/content/languages.js?v=10"></script>
-<script src="/js/content/lessons-start.js?v=10"></script>
-<script src="/js/content/lessons-html.js?v=10"></script>
-<script src="/js/content/lessons-css.js?v=10"></script>
-<script src="/js/content/lessons-js.js?v=10"></script>
-<script src="/js/content/lessons-python.js?v=10"></script>
-<script src="/js/content/lessons-sql.js?v=10"></script>
-<script src="/js/content/lessons-mobile.js?v=10"></script>
-<script src="/js/content/lessons-ai.js?v=10"></script>
-<script src="/js/content/lessons-web-tools.js?v=10"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=10"></script>
-<script src="/js/content/lessons-ai-tools.js?v=10"></script>
-<script src="/js/content/lessons-systems.js?v=10"></script>
-<script src="/js/content/lessons-cs.js?v=10"></script>
-<script src="/js/content/lessons-net.js?v=10"></script>
-<script src="/js/content/lessons-linux.js?v=10"></script>
-<script src="/js/content/lessons-sec.js?v=10"></script>
-<script src="/js/content/lessons-cloud.js?v=10"></script>
-<script src="/js/content/lessons-devops.js?v=10"></script>
-<script src="/js/content/az.js?v=10"></script>
-<script src="/js/core.js?v=10"></script>
-<script src="/js/runner.js?v=10"></script>
-<script src="/js/app.js?v=10"></script>
+<script src="/js/content/tracks.js?v=11"></script>
+<script src="/js/content/languages.js?v=11"></script>
+<script src="/js/content/lessons-start.js?v=11"></script>
+<script src="/js/content/lessons-html.js?v=11"></script>
+<script src="/js/content/lessons-css.js?v=11"></script>
+<script src="/js/content/lessons-js.js?v=11"></script>
+<script src="/js/content/lessons-python.js?v=11"></script>
+<script src="/js/content/lessons-sql.js?v=11"></script>
+<script src="/js/content/lessons-mobile.js?v=11"></script>
+<script src="/js/content/lessons-ai.js?v=11"></script>
+<script src="/js/content/lessons-web-tools.js?v=11"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=11"></script>
+<script src="/js/content/lessons-ai-tools.js?v=11"></script>
+<script src="/js/content/lessons-systems.js?v=11"></script>
+<script src="/js/content/lessons-cs.js?v=11"></script>
+<script src="/js/content/lessons-net.js?v=11"></script>
+<script src="/js/content/lessons-linux.js?v=11"></script>
+<script src="/js/content/lessons-sec.js?v=11"></script>
+<script src="/js/content/lessons-cloud.js?v=11"></script>
+<script src="/js/content/lessons-devops.js?v=11"></script>
+<script src="/js/content/lessons-db.js?v=11"></script>
+<script src="/js/content/lessons-data.js?v=11"></script>
+<script src="/js/content/lessons-test.js?v=11"></script>
+<script src="/js/content/az.js?v=11"></script>
+<script src="/js/core.js?v=11"></script>
+<script src="/js/runner.js?v=11"></script>
+<script src="/js/app.js?v=11"></script>
 </body>
 </html>

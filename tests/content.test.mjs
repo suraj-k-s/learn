@@ -27,8 +27,8 @@ const ID = /^[a-z0-9-]+$/;
 
 test('every content file is loaded and core exists', () => {
   assert.ok(C, 'TP.core missing');
-  assert.equal(TP.tracks.length, 11);
-  assert.deepEqual(plain(TP.tracks.map((t) => t.id)), ['start', 'web', 'mobile', 'ai', 'systems', 'cs', 'net', 'linux', 'security', 'cloud', 'devops']);
+  assert.equal(TP.tracks.length, 14);
+  assert.deepEqual(plain(TP.tracks.map((t) => t.id)), ['start', 'web', 'mobile', 'ai', 'systems', 'cs', 'net', 'linux', 'security', 'cloud', 'devops', 'databases', 'data', 'testing']);
 });
 
 test('there are at least 30 lessons with unique, hash-safe ids', () => {
@@ -96,7 +96,7 @@ test('the 13 languages are all there and complete', () => {
     assert.ok([1, 2, 3].includes(l.level), `lang ${l.id}: level`);
   }
   for (const les of TP.lessons) {
-    assert.ok(['start', 'web', 'mobile', 'ai', 'cs', 'net', 'linux', 'sec', 'cloud', 'devops'].includes(les.topic) || C.lang(les.topic), `lesson ${les.id}: topic ${les.topic}`);
+    assert.ok(['start', 'web', 'mobile', 'ai', 'cs', 'net', 'linux', 'sec', 'cloud', 'devops', 'db', 'data', 'test'].includes(les.topic) || C.lang(les.topic), `lesson ${les.id}: topic ${les.topic}`);
   }
 });
 
@@ -198,4 +198,9 @@ test('A-Z covers every letter, with unique words and working links', () => {
     if (e.link) assert.notEqual(C.parseRoute(e.link).view, 'notfound', `${e.name}: ${e.link}`);
   }
   assert.equal(C.url(C.search('kubernetes')[0].href), '/a-z/#az-kubernetes');
+});
+
+test('SQL lessons name the tables that are ready to use', () => {
+  assert.equal(C.sqlTables('CREATE TABLE a (id INTEGER PRIMARY KEY, b_id INTEGER REFERENCES b(id), n TEXT, UNIQUE (b_id, n));'), 'a (id, b_id, n)');
+  for (const l of TP.lessons) if (l.tryit && l.tryit.lang === 'sql') assert.match(C.sqlTables(l.tryit.setup), /^\w+ \(\w+/, l.id);
 });

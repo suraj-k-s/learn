@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cleaning messy data · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Real data has gaps, doubles and three ways to write a date. Learn to fix it without inventing facts.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/data-cleaning/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Cleaning messy data · TechPath">
+<meta property="og:description" content="Real data has gaps, doubles and three ways to write a date. Learn to fix it without inventing facts.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/data-cleaning/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=11">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--data)"><div class="wrap"><p class="crumb"><a href="/paths/data/">Data engineering and analytics</a> / Step 1: Ask well, clean well</p><h1>Cleaning messy data</h1><p class="lede">Real data has gaps, doubles and three ways to write a date. Learn to fix it without inventing facts.</p><p class="meta">15 min · Lesson 2 of 12 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--data)"><section><h2>The idea</h2><p>Cleaning often takes more time than the analysis, and it decides whether the result can be trusted. Common problems:</p>
+<ul><li><b>Missing</b> values: empty cells, "N/A", "-".</li><li><b>Duplicates</b>: the same order twice.</li><li><b>Mixed formats</b>: "Kochi", "kochi " and "KOCHI".</li><li><b>Impossible</b> values: an age of 230.</li></ul>
+<p>For a missing value you can drop the row, keep it as "unknown", or fill it in, for example with the median. Each choice changes the result, so write it down.</p>
+<p>Two rules: <b>never change the original file</b>, and <b>do the cleaning in code</b>. Then anyone can repeat it and check it.</p></section><section class="analogy"><h2>Real-life example: Cooking with market vegetables</h2><p>You wash them, cut off the bad parts and throw away the rotten ones. You do not paint a rotten tomato red. In the same way, you may repair data, but you may not make it up.</p></section><section><h2>Remember</h2><ul class="keys"><li>Count the rows before and after each step, so that nothing disappears silently.</li><li>Keep the bad rows in a separate list with the reason. They show where the source has a problem.</li><li>An empty value is not zero.</li><li>A date such as 03/04/2026 can mean two days. Use 2026-04-03 (ISO format).</li><li>For bigger files, use <a href="/lessons/ai-libraries/">pandas</a>. The thinking is the same.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Clean a file and explain every loss</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> csv, io
+<i class="k">from</i> datetime <i class="k">import</i> datetime
+<i class="k">from</i> statistics <i class="k">import</i> median
+
+raw = <i class="s">&quot;&quot;</i>&quot;order,day,city,amount
+<i class="n">1</i>,<i class="n">2026</i>-<i class="n">03</i>-<i class="n">01</i>, Kochi ,<i class="n">250</i>
+<i class="n">2</i>,<i class="n">02.03</i>.<i class="n">2026</i>,KOCHI,<i class="n">300</i>
+<i class="n">2</i>,<i class="n">02.03</i>.<i class="n">2026</i>,KOCHI,<i class="n">300</i>
+<i class="n">3</i>,<i class="n">2026</i>-<i class="n">03</i>-<i class="n">04</i>,delhi,
+<i class="n">4</i>,<i class="n">2026</i>-<i class="n">03</i>-<i class="n">05</i>,Dehli,<i class="n">99999</i>
+<i class="n">5</i>,<i class="k">not</i> known,Pune,<i class="n">120</i>
+<i class="n">6</i>,<i class="n">2026</i>-<i class="n">03</i>-<i class="n">07</i>,Pune,<i class="s">&quot;1,150&quot;</i>
+<i class="s">&quot;&quot;</i>&quot;
+FIX_CITY = {<i class="s">&quot;dehli&quot;</i>: <i class="s">&quot;Delhi&quot;</i>}
+
+<i class="k">def</i> read_day(text):
+    <i class="k">for</i> form <i class="k">in</i> (<i class="s">&quot;%Y-%m-%d&quot;</i>, <i class="s">&quot;%d.%m.%Y&quot;</i>):
+        <i class="k">try</i>:
+            <i class="k">return</i> datetime.strptime(text.strip(), form).date().isoformat()
+        <i class="k">except</i> ValueError:
+            <i class="k">pass</i>
+    <i class="k">raise</i> ValueError(<i class="s">&quot;bad date&quot;</i>)
+
+good, bad, seen = [], [], set()
+<i class="k">for</i> row <i class="k">in</i> csv.DictReader(io.StringIO(raw)):
+    <i class="k">try</i>:
+        <i class="k">if</i> row[<i class="s">&quot;order&quot;</i>] <i class="k">in</i> seen:
+            <i class="k">raise</i> ValueError(<i class="s">&quot;duplicate&quot;</i>)
+        seen.add(row[<i class="s">&quot;order&quot;</i>])
+        city = row[<i class="s">&quot;city&quot;</i>].strip().lower()
+        amount = row[<i class="s">&quot;amount&quot;</i>].replace(<i class="s">&quot;,&quot;</i>, <i class="s">&quot;&quot;</i>)
+        clean = {<i class="s">&quot;order&quot;</i>: int(row[<i class="s">&quot;order&quot;</i>]), <i class="s">&quot;day&quot;</i>: read_day(row[<i class="s">&quot;day&quot;</i>]),
+                 <i class="s">&quot;city&quot;</i>: FIX_CITY.get(city, city.title()), <i class="s">&quot;amount&quot;</i>: int(amount) <i class="k">if</i> amount <i class="k">else</i> <i class="k">None</i>}
+        <i class="k">if</i> clean[<i class="s">&quot;amount&quot;</i>] <i class="k">and</i> clean[<i class="s">&quot;amount&quot;</i>] &gt; 50_000:
+            <i class="k">raise</i> ValueError(<i class="s">&quot;amount looks impossible&quot;</i>)
+        good.append(clean)
+    <i class="k">except</i> ValueError <i class="k">as</i> error:
+        bad.append((row[<i class="s">&quot;order&quot;</i>], str(error)))
+
+<i class="k">for</i> row <i class="k">in</i> good:
+    <i class="k">print</i>(row)
+<i class="k">print</i>(<i class="s">&quot;Set aside:&quot;</i>, bad)
+known = [r[<i class="s">&quot;amount&quot;</i>] <i class="k">for</i> r <i class="k">in</i> good <i class="k">if</i> r[<i class="s">&quot;amount&quot;</i>] <i class="k">is</i> <i class="k">not</i> <i class="k">None</i>]
+<i class="k">print</i>(f<i class="s">&quot;{len(good)} good + {len(bad)} set aside = {len(good) + len(bad)} rows&quot;</i>)
+<i class="k">print</i>(<i class="s">&quot;Middle amount:&quot;</i>, median(known), <i class="s">&quot;from&quot;</i>, <i class="k">len</i>(known), <i class="s">&quot;known values&quot;</i>)</code></pre></div><div class="out"><span>Output</span><pre><code>{&#39;order&#39;: 1, &#39;day&#39;: &#39;2026-03-01&#39;, &#39;city&#39;: &#39;Kochi&#39;, &#39;amount&#39;: 250}
+{&#39;order&#39;: 2, &#39;day&#39;: &#39;2026-03-02&#39;, &#39;city&#39;: &#39;Kochi&#39;, &#39;amount&#39;: 300}
+{&#39;order&#39;: 3, &#39;day&#39;: &#39;2026-03-04&#39;, &#39;city&#39;: &#39;Delhi&#39;, &#39;amount&#39;: None}
+{&#39;order&#39;: 6, &#39;day&#39;: &#39;2026-03-07&#39;, &#39;city&#39;: &#39;Pune&#39;, &#39;amount&#39;: 1150}
+Set aside: [(&#39;2&#39;, &#39;duplicate&#39;), (&#39;4&#39;, &#39;amount looks impossible&#39;), (&#39;5&#39;, &#39;bad date&#39;)]
+4 good + 3 set aside = 7 rows
+Middle amount: 300 from 3 known values</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Order 3 has no amount. Calculate the average once by ignoring it and once by counting it as 0. How far apart are the results? Which one is honest?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. A cell for &quot;income&quot; is empty. What does it mean?</legend><div class="opts"><button type="button" data-j="0">The income is 0</button><button type="button" data-j="1">We do not know</button><button type="button" data-j="2">The person is poor</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Why clean with code and not by hand?</legend><div class="opts"><button type="button" data-j="0">It can be repeated and checked</button><button type="button" data-j="1">It looks more difficult</button><button type="button" data-j="2">Excel is forbidden</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What do you do with rows that you cannot repair?</legend><div class="opts"><button type="button" data-j="0">Delete them silently</button><button type="button" data-j="1">Set them aside with the reason, and report how many</button><button type="button" data-j="2">Invent a value</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Statistics you will really use</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/data-basics/"><small>Previous</small>From question to answer: how data work goes</a><a class="nx" href="/lessons/data-statistics/"><small>Next</small>Statistics you will really use</a></nav></article><aside style="--c:var(--data)"><div class="box"><h3>Data engineering and analytics</h3><ol class="toc"><li class=""><a href="/lessons/data-basics/">From question to answer: how data work goes</a></li><li class="cur"><a href="/lessons/data-cleaning/" aria-current="page">Cleaning messy data</a></li><li class=""><a href="/lessons/data-statistics/">Statistics you will really use</a></li><li class=""><a href="/lessons/data-charts/">Charts that tell the truth</a></li><li class=""><a href="/lessons/data-sql-analysis/">SQL for analysts: funnels and returning customers</a></li><li class=""><a href="/lessons/data-pipelines/">Data pipelines: extract, transform, load</a></li><li class=""><a href="/lessons/data-warehouse/">Data warehouses and the star schema</a></li><li class=""><a href="/lessons/data-quality/">Data quality and orchestration</a></li><li class=""><a href="/lessons/data-experiments/">A/B tests: does it really work?</a></li><li class=""><a href="/lessons/data-big-data/">Big data: many computers, one answer</a></li><li class=""><a href="/lessons/data-streaming/">Streaming: data that never stops</a></li><li class=""><a href="/lessons/data-project-report/">Master project: from raw files to a decision</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, DevOps, databases and testing. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=11"></script>
+<script src="/js/content/languages.js?v=11"></script>
+<script src="/js/content/lessons-start.js?v=11"></script>
+<script src="/js/content/lessons-html.js?v=11"></script>
+<script src="/js/content/lessons-css.js?v=11"></script>
+<script src="/js/content/lessons-js.js?v=11"></script>
+<script src="/js/content/lessons-python.js?v=11"></script>
+<script src="/js/content/lessons-sql.js?v=11"></script>
+<script src="/js/content/lessons-mobile.js?v=11"></script>
+<script src="/js/content/lessons-ai.js?v=11"></script>
+<script src="/js/content/lessons-web-tools.js?v=11"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=11"></script>
+<script src="/js/content/lessons-ai-tools.js?v=11"></script>
+<script src="/js/content/lessons-systems.js?v=11"></script>
+<script src="/js/content/lessons-cs.js?v=11"></script>
+<script src="/js/content/lessons-net.js?v=11"></script>
+<script src="/js/content/lessons-linux.js?v=11"></script>
+<script src="/js/content/lessons-sec.js?v=11"></script>
+<script src="/js/content/lessons-cloud.js?v=11"></script>
+<script src="/js/content/lessons-devops.js?v=11"></script>
+<script src="/js/content/lessons-db.js?v=11"></script>
+<script src="/js/content/lessons-data.js?v=11"></script>
+<script src="/js/content/lessons-test.js?v=11"></script>
+<script src="/js/content/az.js?v=11"></script>
+<script src="/js/core.js?v=11"></script>
+<script src="/js/runner.js?v=11"></script>
+<script src="/js/app.js?v=11"></script>
+</body>
+</html>

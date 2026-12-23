@@ -20,7 +20,7 @@
   function isDone(id) { return !!state.done[id]; }
   function setDone(id, v) { if (v) state.done[id] = Date.now(); else delete state.done[id]; save(); }
 
-  var COLORS = { start: 'var(--start)', web: 'var(--web)', mob: 'var(--mob)', ai: 'var(--ai)', sys: 'var(--sys)', cs: 'var(--cs)', net: 'var(--net)', lin: 'var(--lin)', sec: 'var(--sec)', cloud: 'var(--cloud)', ops: 'var(--ops)' };
+  var COLORS = { start: 'var(--start)', web: 'var(--web)', mob: 'var(--mob)', ai: 'var(--ai)', sys: 'var(--sys)', cs: 'var(--cs)', net: 'var(--net)', lin: 'var(--lin)', sec: 'var(--sec)', cloud: 'var(--cloud)', ops: 'var(--ops)', db: 'var(--db)', data: 'var(--data)', test: 'var(--test)' };
   var NAMES = { bash: 'Terminal', yaml: 'YAML', dockerfile: 'Dockerfile', hcl: 'Terraform', jsx: 'React (JSX)', node: 'Node.js', html: 'HTML', css: 'CSS', js: 'JavaScript', ts: 'TypeScript', typescript: 'TypeScript', python: 'Python', sql: 'SQL', dart: 'Dart', kotlin: 'Kotlin', swift: 'Swift', java: 'Java', c: 'C', cpp: 'C++', go: 'Go' };
   var CHECK = '<svg class="tick" width="18" height="18" viewBox="0 0 24 24" aria-label="done"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var CHECK_PLAIN = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -72,7 +72,8 @@
   function pathGroups() {
     function rows(core) { return '<div class="paths">' + TP.tracks.filter(function (t) { return t.group === core; }).map(pathRow).join('') + '</div>'; }
     return rows() + '<div class="sec-title" style="margin-top:36px"><h2>Core IT skills, zero to master</h2><p class="muted" style="margin:0">The base for cloud, security, DevOps and every other IT job.</p></div>' + rows('core') +
-      '<div class="sec-title" style="margin-top:36px"><h2>Run and protect systems, zero to master</h2><p class="muted" style="margin:0">Do the core IT skills first, or go back to them when you need them.</p></div>' + rows('ops');
+      '<div class="sec-title" style="margin-top:36px"><h2>Run and protect systems, zero to master</h2><p class="muted" style="margin:0">Do the core IT skills first, or go back to them when you need them.</p></div>' + rows('ops') +
+      '<div class="sec-title" style="margin-top:36px"><h2>Data and quality, zero to master</h2><p class="muted" style="margin:0">Keep data safe, learn from it, and prove that software works.</p></div>' + rows('data');
   }
   function pathsView() {
     return { title: 'All learning paths', nav: 'paths', html: '<section class="band hero"><div class="wrap"><p class="crumb"><a href="#home">Home</a> / Paths</p><h1>All learning paths</h1><p class="lede">Each path is a line with stations in the right order. Pick one and follow it from the first stop.</p></div></section>' +
@@ -322,7 +323,7 @@
     var libs = t.lang === 'python' && /^\s*(?:import|from)\s+(?:numpy|pandas|sklearn)\b/m.test(t.starter);
     var hint = libs ? 'Python and these libraries download the first time you press Run. It can take a minute.'
       : t.lang === 'python' ? 'Python loads the first time you press Run (about 10 MB).'
-      : t.lang === 'sql' ? 'Practice table: students (id, name, city, age, marks). SQL runs on Python, which loads the first time (about 10 MB).'
+      : t.lang === 'sql' ? 'Ready to use: ' + C.sqlTables(t.setup) + '. SQL runs on Python, which loads the first time (about 10 MB).'
         : 'Your result appears below. Ctrl + Enter also runs the code.';
     return '<section class="try"><h2>Try it yourself</h2><p class="task">' + esc(t.task) + '</p>' +
       '<label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (' + NAMES[t.lang] + ')</label>' +

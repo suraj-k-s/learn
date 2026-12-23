@@ -74,7 +74,7 @@ var TP = window.TP = window.TP || { tracks: [], langs: [], lessons: [] };
     js: 'const let var function return if else for while do break continue new class extends import export from of in typeof instanceof try catch finally throw switch case default true false null undefined this async await',
     ts: 'const let var function return if else for while new class interface type implements extends import export from of in true false null undefined number string boolean void',
     python: 'def return if elif else for while in not and or is None True False import from as class try except finally raise with lambda pass break continue print len range',
-    sql: 'select from where and or not order by group having insert into values update set delete create table primary key integer text real join on as limit count sum avg min max asc desc distinct inner left null',
+    sql: 'select from where and or not order by group having insert into values update set delete create table primary key integer text real join on as limit count sum avg min max asc desc distinct inner left null with over partition rank lag row_number case when then else end references check unique between in is like using round coalesce',
     dart: 'void main var final const int double String bool List if else for in while return class extends import true false null new print override super',
     kotlin: 'fun val var if else for while in return class import true false null when println listOf',
     swift: 'func let var if else for while in return class struct import true false nil print',
@@ -175,8 +175,19 @@ var TP = window.TP = window.TP || { tracks: [], langs: [], lessons: [] };
       .map(function (x) { return x.e; });
   }
 
+  // "members (id, name, city); books (id, title)" from the CREATE TABLE lines of a lesson's setup script
+  function sqlTables(setup) {
+    var re = /create\s+table\s+(\w+)\s*\(([^;]*)\)\s*;/gi, out = [], m;
+    while ((m = re.exec(setup || ''))) {
+      var cols = m[2].replace(/\([^()]*\)/g, '').split(',').map(function (c) { return c.trim().split(/\s+/)[0]; })
+        .filter(function (c) { return c && !/^(primary|unique|foreign|check|constraint)$/i.test(c); });
+      out.push(m[1] + ' (' + cols.join(', ') + ')');
+    }
+    return out.join('; ');
+  }
+
   TP.core = {
     esc: esc, track: track, lang: lang, lesson: lesson, trackLessons: trackLessons, primaryTrack: primaryTrack,
-    stepOf: stepOf, neighbours: neighbours, langLessons: langLessons, parseRoute: parseRoute, parsePath: parsePath, url: url, azId: azId, linkify: linkify, highlight: highlight, search: search
+    stepOf: stepOf, neighbours: neighbours, langLessons: langLessons, parseRoute: parseRoute, parsePath: parsePath, url: url, azId: azId, linkify: linkify, highlight: highlight, search: search, sqlTables: sqlTables
   };
 })();

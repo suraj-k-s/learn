@@ -37,7 +37,7 @@ export function pages() {
   }
 
   const list = [['#home', homeDesc], ['#languages', 'Which programming language should you learn first? Compare 13 languages by what you want to build, in plain words.'],
-    ['#paths', `All ${TP.tracks.length} free learning paths, from your first lesson to building real projects: web, mobile, AI, networking, Linux, cybersecurity, cloud and DevOps.`],
+    ['#paths', `All ${TP.tracks.length} free learning paths, from your first lesson to building real projects: web, mobile, AI, networking, Linux, cybersecurity, cloud, DevOps, databases, data and testing.`],
     ['#az', `${TP.az.length} IT words from A to Z, each explained in simple English, with links to free lessons.`],
     ...TP.tracks.map((t) => ['#track-' + t.id, C.esc(t.goal)]),
     ...TP.langs.map((l) => ['#lang-' + l.id, C.esc(l.what)]),

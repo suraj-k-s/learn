@@ -34,6 +34,12 @@
 --cloudB:light-dark(#075985,#0c3a56);
 --ops:light-dark(#7c4a21,#e3b081);
 --opsB:light-dark(#70421d,#442a15);
+--db:light-dark(#4338ca,#a5b4fc);
+--dbB:light-dark(#3730a3,#25236b);
+--data:light-dark(#047857,#6ee7b7);
+--dataB:light-dark(#065f46,#0a4232);
+--test:light-dark(#a21caf,#f0abfc);
+--testB:light-dark(#86198f,#4e1156);
 --ok:light-dark(#137a43,#5fd897);
 --bad:light-dark(#b42318,#ff8a7f);
 --code-bg:#101614;--code-ink:#e4eee8;
