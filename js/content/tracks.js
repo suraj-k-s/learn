@@ -136,5 +136,55 @@ TP.tracks.push(
       { level: 3, short: 'Inside', title: 'Inside the system, and out to servers', why: 'See how the system really works, then log in to remote machines safely.', lessons: ['linux-os-inside', 'linux-servers-ssh'] },
       { level: 4, short: 'Master', title: 'Build a health monitor', why: 'One project that uses every step of this path.', lessons: ['linux-project-monitor'] }
     ]
+  },
+  {
+    id: 'security', name: 'Cybersecurity', badge: '**', color: 'sec', group: 'ops', end: 'Security analyst',
+    short: 'Protect people, apps and networks, from zero to master',
+    goal: 'Understand how attacks work so that you can stop them: safe logins, safe code, threat models, detection and incident response.',
+    forWho: 'People who want a job in security, and everyone who builds software. It teaches defence and legal practice only. Python basics, Networking and Linux help a lot.',
+    build: ['A login system that stores passwords safely', 'A detector that finds password attacks in a log', 'A settings auditor that writes a clear report'],
+    langs: ['python'],
+    steps: [
+      { level: 1, short: 'Ideas', title: 'What security protects', why: 'Three goals and a few key words that every later step uses.', lessons: ['sec-basics'] },
+      { level: 1, short: 'People', title: 'Passwords, phishing and malware', why: 'Most attacks begin here, and you can protect yourself today.', lessons: ['sec-passwords-mfa', 'sec-phishing-malware'] },
+      { level: 2, short: 'Crypto', title: 'Cryptography', why: 'Hashes and keys are the building blocks for safe logins and HTTPS.', lessons: ['sec-cryptography'] },
+      { level: 2, short: 'Apps', title: 'Safe logins and safe web apps', why: 'Use those blocks to build a login, then see why user input must never be trusted.', lessons: ['sec-login-systems', 'sec-web-attacks'] },
+      { level: 3, short: 'Design', title: 'Threat models and weaknesses', why: 'Move from single bugs to whole systems: what can go wrong, and what to fix first.', lessons: ['sec-threat-modeling', 'sec-vulnerabilities'] },
+      { level: 3, short: 'Detect', title: 'Detect and respond', why: 'No wall is perfect. Notice an attack early and handle it calmly.', lessons: ['sec-logs-detection', 'sec-incident-response'] },
+      { level: 4, short: 'Master', title: 'Audit an application', why: 'Bring everything together in a report that people can act on.', lessons: ['sec-project-audit'] }
+    ]
+  },
+  {
+    id: 'cloud', name: 'Cloud computing', badge: '::', color: 'cloud', group: 'ops', end: 'Cloud architect',
+    short: 'AWS, Azure and Google Cloud ideas, from zero to master',
+    goal: 'Choose, secure, scale and price cloud systems, with ideas that work at every provider.',
+    forWho: 'Developers and administrators who want to run things in the cloud. You need no cloud account and no credit card. Networking and Linux basics help.',
+    build: ['A cost estimate and a private network plan', 'An access policy checker and an auto scaler', 'A complete, reviewed design for a ticket shop'],
+    langs: ['python'],
+    steps: [
+      { level: 1, short: 'Cloud', title: 'What the cloud is', why: 'Know what you rent, and which part of the work stays yours.', lessons: ['cloud-basics'] },
+      { level: 1, short: 'Cost', title: 'Places and prices', why: 'Understand the bill before you start anything.', lessons: ['cloud-regions-cost'] },
+      { level: 2, short: 'Run', title: 'Compute and storage', why: 'The two things that every system needs: somewhere to run and somewhere to keep data.', lessons: ['cloud-compute', 'cloud-storage-databases'] },
+      { level: 2, short: 'Protect', title: 'Access and networks', why: 'Now decide who may use those things, and from where.', lessons: ['cloud-iam', 'cloud-networking'] },
+      { level: 3, short: 'Scale', title: 'Scaling, events and queues', why: 'Handle a crowd, and keep working when one part fails.', lessons: ['cloud-scaling', 'cloud-events-queues'] },
+      { level: 4, short: 'Master', title: 'Think like an architect', why: 'Weigh cost, risk and speed, then design a full system and defend it.', lessons: ['cloud-architecture', 'cloud-project-design'] }
+    ]
+  },
+  {
+    id: 'devops', name: 'DevOps', badge: '>>', color: 'ops', group: 'ops', end: 'DevOps engineer',
+    short: 'From code to live service, automatically, from zero to master',
+    goal: 'Deliver small changes quickly and safely with containers, pipelines, infrastructure as code and monitoring.',
+    forWho: 'Developers and administrators who want to automate the way to production. Do Git, Linux and a little Python first.',
+    build: ['A container and a test pipeline', 'Models of Terraform and Kubernetes that show how they think', 'A release tool that goes back by itself'],
+    langs: ['python'],
+    steps: [
+      { level: 1, short: 'Ideas', title: 'What DevOps means', why: 'The goal comes before the tools.', lessons: ['devops-basics'] },
+      { level: 1, short: 'Teams', title: 'Git for teams', why: 'Every pipeline starts with a change in Git.', lessons: ['devops-git-teamwork'] },
+      { level: 2, short: 'Docker', title: 'Containers', why: 'Pack the app so that it runs the same everywhere.', lessons: ['devops-containers', 'devops-compose'] },
+      { level: 2, short: 'CI/CD', title: 'Test and publish automatically', why: 'With code in Git and a container to ship, a machine can do the rest.', lessons: ['devops-ci-cd'] },
+      { level: 3, short: 'Scale', title: 'Infrastructure as code and Kubernetes', why: 'Describe servers and containers in files, and let tools keep them that way.', lessons: ['devops-iac', 'devops-kubernetes'] },
+      { level: 3, short: 'Release', title: 'Release and watch', why: 'Release to a few users first, and use numbers to decide what is next.', lessons: ['devops-release-strategies', 'devops-monitoring'] },
+      { level: 4, short: 'Master', title: 'Secure it and build it all', why: 'Protect the pipeline itself, then build a complete one.', lessons: ['devops-security', 'devops-project-pipeline'] }
+    ]
   }
 );

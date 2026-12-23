@@ -28,6 +28,12 @@
 --netB:light-dark(#a31c61,#5a1038);
 --lin:light-dark(#47740c,#a3d94f);
 --linB:light-dark(#41690b,#2c430b);
+--sec:light-dark(#b42318,#ff8f85);
+--secB:light-dark(#a31f15,#5c1611);
+--cloud:light-dark(#0369a1,#7dd3fc);
+--cloudB:light-dark(#075985,#0c3a56);
+--ops:light-dark(#7c4a21,#e3b081);
+--opsB:light-dark(#70421d,#442a15);
 --ok:light-dark(#137a43,#5fd897);
 --bad:light-dark(#b42318,#ff8a7f);
 --code-bg:#101614;--code-ink:#e4eee8;

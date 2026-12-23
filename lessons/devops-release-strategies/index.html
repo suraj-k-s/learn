@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Releasing without fear · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Rolling, blue-green and canary releases, plus the switch that turns a feature off in a second.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/devops-release-strategies/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Releasing without fear · TechPath">
+<meta property="og:description" content="Rolling, blue-green and canary releases, plus the switch that turns a feature off in a second.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/devops-release-strategies/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=10">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--ops)"><div class="wrap"><p class="crumb"><a href="/paths/devops/">DevOps</a> / Step 6: Release and watch</p><h1>Releasing without fear</h1><p class="lede">Rolling, blue-green and canary releases, plus the switch that turns a feature off in a second.</p><p class="meta">15 min · Lesson 8 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--ops)"><section><h2>The idea</h2><p>A release should be boring. These methods limit the damage if something is wrong:</p>
+<ul><li><b>Rolling</b>: replace servers one by one. Simple and common.</li><li><b>Blue-green</b>: run the new version (green) next to the old one (blue), test it, and switch all visitors at once. To undo, switch back.</li><li><b>Canary</b>: send 1% of visitors to the new version, watch the numbers, then 10%, 50% and 100%.</li><li><b>Feature flag</b>: the code is live but switched off. Turn it on for some users, and off again without a release.</li></ul>
+<p>The hard part is the <b>database</b>, because old and new code run at the same time. Change it in small steps: first <b>add</b> the new column, then use it, and remove the old one only when nobody needs it. This is called <b>expand and contract</b>.</p></section><section class="analogy"><h2>Real-life example: A new recipe in a restaurant</h2><p>You do not change the whole menu on Saturday night. You offer the new soup to one table and watch their faces. If they smile, you offer it to ten tables. If not, only one table had a bad soup.</p></section><section><h2>Remember</h2><ul class="keys"><li>Decide before the release: which numbers tell you to go back?</li><li>Going back must be quick, practised and possible for everyone on the team.</li><li>The same user should always see the same version. A hash of the user ID does that.</li><li>Remove old feature flags, or the code becomes a maze.</li><li>Releasing code and showing a feature to users are two separate decisions.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>A canary that judges itself</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> hashlib
+
+<i class="k">def</i> group(user):                                    <i class="c"># always the same number 0-99 for one user</i>
+    <i class="k">return</i> int(hashlib.sha256(user.encode()).hexdigest(), <i class="n">16</i>) % <i class="n">100</i>
+
+<i class="k">print</i>(<i class="s">&quot;Same user, same group:&quot;</i>, group(<i class="s">&quot;anu&quot;</i>) == group(<i class="s">&quot;anu&quot;</i>))
+users = [f<i class="s">&quot;user{n}&quot;</i> <i class="k">for</i> n <i class="k">in</i> <i class="k">range</i>(10_000)]
+<i class="k">print</i>(<i class="s">&quot;Share in a 10% canary:&quot;</i>, sum(group(u) &lt; <i class="n">10</i> <i class="k">for</i> u <i class="k">in</i> users) / <i class="k">len</i>(users))
+
+<i class="k">def</i> error_rate(version, percent):
+    <i class="s">&quot;&quot;</i><i class="s">&quot;Pretend monitoring: version 2.1 breaks when many people use it.&quot;</i><i class="s">&quot;&quot;</i>
+    normal = <i class="n">0.010</i>
+    <i class="k">if</i> version == <i class="s">&quot;2.1&quot;</i> <i class="k">and</i> percent &gt;= <i class="n">10</i>:
+        <i class="k">return</i> <i class="n">0.060</i>
+    <i class="k">return</i> normal
+
+<i class="k">def</i> release(version, limit=<i class="n">0.02</i>):
+    <i class="k">print</i>(<i class="s">&quot;Release&quot;</i>, version)
+    <i class="k">for</i> percent <i class="k">in</i> (<i class="n">1</i>, <i class="n">10</i>, <i class="n">50</i>, <i class="n">100</i>):
+        rate = error_rate(version, percent)
+        <i class="k">print</i>(f<i class="s">&quot;   {percent:&gt;3}% of users, errors {rate:.1%}&quot;</i>)
+        <i class="k">if</i> rate &gt; limit:
+            <i class="k">print</i>(f<i class="s">&quot;   too many errors: back to 0%. {100 - percent}% of users never saw it.&quot;</i>)
+            <i class="k">return</i> <i class="k">False</i>
+    <i class="k">print</i>(<i class="s">&quot;   finished&quot;</i>)
+    <i class="k">return</i> <i class="k">True</i>
+
+release(<i class="s">&quot;2.0&quot;</i>)
+release(<i class="s">&quot;2.1&quot;</i>)</code></pre></div><div class="out"><span>Output</span><pre><code>Same user, same group: True
+Share in a 10% canary: 0.0991
+Release 2.0
+     1% of users, errors 1.0%
+    10% of users, errors 1.0%
+    50% of users, errors 1.0%
+   100% of users, errors 1.0%
+   finished
+Release 2.1
+     1% of users, errors 1.0%
+    10% of users, errors 6.0%
+   too many errors: back to 0%. 90% of users never saw it.</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Change the canary so that it also checks speed: stop if the average answer takes more than 300 ms. Make up the numbers for version 2.2.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What is a canary release?</legend><div class="opts"><button type="button" data-j="0">All users at once</button><button type="button" data-j="1">A few users first, then more if the numbers are good</button><button type="button" data-j="2">A release on a Friday</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. How do you undo a blue-green release?</legend><div class="opts"><button type="button" data-j="0">Switch the traffic back to blue</button><button type="button" data-j="1">Write new code</button><button type="button" data-j="2">Restore the backup</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. You want to rename a database column. What is safe?</legend><div class="opts"><button type="button" data-j="0">Rename it during the release</button><button type="button" data-j="1">Add the new one, move over step by step, remove the old one later</button><button type="button" data-j="2">Delete the table</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Monitoring, SLOs and error budgets</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/devops-kubernetes/"><small>Previous</small>Kubernetes: a manager for containers</a><a class="nx" href="/lessons/devops-monitoring/"><small>Next</small>Monitoring, SLOs and error budgets</a></nav></article><aside style="--c:var(--ops)"><div class="box"><h3>DevOps</h3><ol class="toc"><li class=""><a href="/lessons/devops-basics/">What DevOps really means</a></li><li class=""><a href="/lessons/devops-git-teamwork/">Git for teams: branches, reviews and conflicts</a></li><li class=""><a href="/lessons/devops-containers/">Containers and Docker</a></li><li class=""><a href="/lessons/devops-compose/">Many containers together: Docker Compose</a></li><li class=""><a href="/lessons/devops-ci-cd/">CI/CD: test and publish automatically</a></li><li class=""><a href="/lessons/devops-iac/">Infrastructure as code: Terraform and Ansible</a></li><li class=""><a href="/lessons/devops-kubernetes/">Kubernetes: a manager for containers</a></li><li class="cur"><a href="/lessons/devops-release-strategies/" aria-current="page">Releasing without fear</a></li><li class=""><a href="/lessons/devops-monitoring/">Monitoring, SLOs and error budgets</a></li><li class=""><a href="/lessons/devops-security/">DevSecOps: secrets and the supply chain</a></li><li class=""><a href="/lessons/devops-project-pipeline/">Master project: a complete delivery pipeline</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, DevOps, networking and Linux. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=10"></script>
+<script src="/js/content/languages.js?v=10"></script>
+<script src="/js/content/lessons-start.js?v=10"></script>
+<script src="/js/content/lessons-html.js?v=10"></script>
+<script src="/js/content/lessons-css.js?v=10"></script>
+<script src="/js/content/lessons-js.js?v=10"></script>
+<script src="/js/content/lessons-python.js?v=10"></script>
+<script src="/js/content/lessons-sql.js?v=10"></script>
+<script src="/js/content/lessons-mobile.js?v=10"></script>
+<script src="/js/content/lessons-ai.js?v=10"></script>
+<script src="/js/content/lessons-web-tools.js?v=10"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=10"></script>
+<script src="/js/content/lessons-ai-tools.js?v=10"></script>
+<script src="/js/content/lessons-systems.js?v=10"></script>
+<script src="/js/content/lessons-cs.js?v=10"></script>
+<script src="/js/content/lessons-net.js?v=10"></script>
+<script src="/js/content/lessons-linux.js?v=10"></script>
+<script src="/js/content/lessons-sec.js?v=10"></script>
+<script src="/js/content/lessons-cloud.js?v=10"></script>
+<script src="/js/content/lessons-devops.js?v=10"></script>
+<script src="/js/content/az.js?v=10"></script>
+<script src="/js/core.js?v=10"></script>
+<script src="/js/runner.js?v=10"></script>
+<script src="/js/app.js?v=10"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cryptography: secrets, seals and signatures · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Hashes, shared keys and key pairs: the three tools behind HTTPS, messaging and digital signatures.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/sec-cryptography/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Cryptography: secrets, seals and signatures · TechPath">
+<meta property="og:description" content="Hashes, shared keys and key pairs: the three tools behind HTTPS, messaging and digital signatures.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/sec-cryptography/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=10">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--sec)"><div class="wrap"><p class="crumb"><a href="/paths/security/">Cybersecurity</a> / Step 3: Cryptography</p><h1>Cryptography: secrets, seals and signatures</h1><p class="lede">Hashes, shared keys and key pairs: the three tools behind HTTPS, messaging and digital signatures.</p><p class="meta">17 min · Lesson 4 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--sec)"><section><h2>The idea</h2><p>Three tools do nearly all the work:</p>
+<ul><li>A <b>hash</b> turns any data into a short fingerprint. It cannot be reversed, and a tiny change gives a completely different result. Example: SHA-256.</li>
+<li><b>Symmetric encryption</b> uses <b>one shared key</b> to lock and unlock. It is fast. Example: AES.</li>
+<li><b>Asymmetric encryption</b> uses a <b>key pair</b>: what one key locks, only the other opens. Examples: RSA and elliptic curves.</li></ul>
+<p>HTTPS uses them together. Key pairs prove who the server is and help both sides agree on a shared key. Then fast symmetric encryption protects the data.</p>
+<p>A <b>digital signature</b> is made with the private key. Anyone can check it with the public key, so it proves who signed it and that nothing was changed.</p>
+<p>The golden rule: <b>never invent your own cryptography</b>. Use well-known libraries. The tiny example here is only for learning.</p></section><section class="analogy"><h2>Real-life example: Seal, key and letterbox</h2><p>A hash is a wax seal: if it is broken, someone touched the letter. Symmetric encryption is a box with one key that two friends share. Asymmetric encryption is a letterbox: anyone can post a letter through the slot (public key), but only the owner can open it (private key).</p></section><section><h2>Remember</h2><ul class="keys"><li>Hashing is not encryption: a hash cannot be turned back.</li><li>MD5 and SHA-1 are broken for security. Use SHA-256 or newer.</li><li>HMAC is a hash with a secret key. It proves that a message came from someone who has the key.</li><li>The hard part is protecting the keys, not the mathematics.</li><li>Large quantum computers could one day break RSA, so new "post-quantum" methods are already being rolled out.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>All three tools in a few lines</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> hashlib, hmac
+
+<i class="c"># 1. Hash: one letter changes everything</i>
+<i class="k">for</i> text <i class="k">in</i> [<i class="s">&quot;Pay Anu 100&quot;</i>, <i class="s">&quot;Pay Anu 900&quot;</i>]:
+    <i class="k">print</i>(text, <i class="s">&quot;-&gt;&quot;</i>, hashlib.sha256(text.encode()).hexdigest()[:<i class="n">16</i>], <i class="s">&quot;...&quot;</i>)
+
+<i class="c"># 2. HMAC: a seal that needs a secret key</i>
+key = b<i class="s">&quot;shared-secret-for-this-lesson&quot;</i>
+<i class="k">def</i> seal(message):
+    <i class="k">return</i> hmac.new(key, message.encode(), hashlib.sha256).hexdigest()
+
+tag = seal(<i class="s">&quot;Pay Anu 100&quot;</i>)
+<i class="k">print</i>(<i class="s">&quot;Original message ok?&quot;</i>, hmac.compare_digest(tag, seal(<i class="s">&quot;Pay Anu 100&quot;</i>)))
+<i class="k">print</i>(<i class="s">&quot;Changed message ok? &quot;</i>, hmac.compare_digest(tag, seal(<i class="s">&quot;Pay Anu 900&quot;</i>)))
+
+<i class="c"># 3. Key pair: RSA with tiny numbers. Real keys have over 600 digits!</i>
+p, q = <i class="n">61</i>, <i class="n">53</i>
+n = p * q                              <i class="c"># part of both keys</i>
+e = <i class="n">17</i>                                 <i class="c"># public key</i>
+d = pow(e, -<i class="n">1</i>, (p - <i class="n">1</i>) * (q - <i class="n">1</i>))      <i class="c"># private key</i>
+secret = pow(<i class="n">65</i>, e, n)                 <i class="c"># anyone can lock with the public key</i>
+<i class="k">print</i>(<i class="s">&quot;Locked:&quot;</i>, secret, <i class="s">&quot;| Opened with the private key:&quot;</i>, pow(secret, d, n))
+signature = pow(<i class="n">42</i>, d, n)              <i class="c"># only the owner can sign</i>
+<i class="k">print</i>(<i class="s">&quot;Signature is valid?&quot;</i>, pow(signature, e, n) == <i class="n">42</i>)</code></pre></div><div class="out"><span>Output</span><pre><code>Pay Anu 100 -&gt; 4ace972aa817bb0f ...
+Pay Anu 900 -&gt; f85105fed07d3b4c ...
+Original message ok? True
+Changed message ok?  False
+Locked: 2790 | Opened with the private key: 65
+Signature is valid? True</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Find p and q again by trying to divide n = 3233 by every number from 2 up. It is instant! Why is that impossible with a 600-digit n?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Which one cannot be reversed?</legend><div class="opts"><button type="button" data-j="0">A hash</button><button type="button" data-j="1">AES encryption</button><button type="button" data-j="2">A key pair</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Who can check a digital signature?</legend><div class="opts"><button type="button" data-j="0">Only the signer</button><button type="button" data-j="1">Anyone with the public key</button><button type="button" data-j="2">Nobody</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Your app needs encryption. What should you do?</legend><div class="opts"><button type="button" data-j="0">Write a clever new method</button><button type="button" data-j="1">Hide the code</button><button type="button" data-j="2">Use a well-known, maintained library</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Building a safe login system</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/sec-phishing-malware/"><small>Previous</small>Phishing, malware and safe habits</a><a class="nx" href="/lessons/sec-login-systems/"><small>Next</small>Building a safe login system</a></nav></article><aside style="--c:var(--sec)"><div class="box"><h3>Cybersecurity</h3><ol class="toc"><li class=""><a href="/lessons/sec-basics/">What cybersecurity protects</a></li><li class=""><a href="/lessons/sec-passwords-mfa/">Passwords, 2FA and passkeys</a></li><li class=""><a href="/lessons/sec-phishing-malware/">Phishing, malware and safe habits</a></li><li class="cur"><a href="/lessons/sec-cryptography/" aria-current="page">Cryptography: secrets, seals and signatures</a></li><li class=""><a href="/lessons/sec-login-systems/">Building a safe login system</a></li><li class=""><a href="/lessons/sec-web-attacks/">Web attacks and how to stop them</a></li><li class=""><a href="/lessons/sec-threat-modeling/">Threat modelling and defence in depth</a></li><li class=""><a href="/lessons/sec-vulnerabilities/">Finding and fixing weaknesses</a></li><li class=""><a href="/lessons/sec-logs-detection/">Catching attacks: logs and alerts</a></li><li class=""><a href="/lessons/sec-incident-response/">When it happens: incident response</a></li><li class=""><a href="/lessons/sec-project-audit/">Master project: audit an application</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, DevOps, networking and Linux. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=10"></script>
+<script src="/js/content/languages.js?v=10"></script>
+<script src="/js/content/lessons-start.js?v=10"></script>
+<script src="/js/content/lessons-html.js?v=10"></script>
+<script src="/js/content/lessons-css.js?v=10"></script>
+<script src="/js/content/lessons-js.js?v=10"></script>
+<script src="/js/content/lessons-python.js?v=10"></script>
+<script src="/js/content/lessons-sql.js?v=10"></script>
+<script src="/js/content/lessons-mobile.js?v=10"></script>
+<script src="/js/content/lessons-ai.js?v=10"></script>
+<script src="/js/content/lessons-web-tools.js?v=10"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=10"></script>
+<script src="/js/content/lessons-ai-tools.js?v=10"></script>
+<script src="/js/content/lessons-systems.js?v=10"></script>
+<script src="/js/content/lessons-cs.js?v=10"></script>
+<script src="/js/content/lessons-net.js?v=10"></script>
+<script src="/js/content/lessons-linux.js?v=10"></script>
+<script src="/js/content/lessons-sec.js?v=10"></script>
+<script src="/js/content/lessons-cloud.js?v=10"></script>
+<script src="/js/content/lessons-devops.js?v=10"></script>
+<script src="/js/content/az.js?v=10"></script>
+<script src="/js/core.js?v=10"></script>
+<script src="/js/runner.js?v=10"></script>
+<script src="/js/app.js?v=10"></script>
+</body>
+</html>

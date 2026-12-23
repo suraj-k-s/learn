@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IAM: who may do what · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Write access rules, test them, and see why &quot;deny&quot; always wins.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/cloud-iam/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="IAM: who may do what · TechPath">
+<meta property="og:description" content="Write access rules, test them, and see why &quot;deny&quot; always wins.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/cloud-iam/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=10">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--cloud)"><div class="wrap"><p class="crumb"><a href="/paths/cloud/">Cloud computing</a> / Step 4: Access and networks</p><h1>IAM: who may do what</h1><p class="lede">Write access rules, test them, and see why &quot;deny&quot; always wins.</p><p class="meta">15 min · Lesson 5 of 10 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--cloud)"><section><h2>The idea</h2><p><b>IAM</b> (identity and access management) is the lock on every cloud service. Each request asks: may <b>this identity</b> do <b>this action</b> on <b>this resource</b>?</p>
+<ul><li>A <b>user</b> is a person. A <b>group</b> collects users.</li><li>A <b>role</b> is a set of rights that a person or a program can borrow for a short time.</li><li>A <b>policy</b> is the written list of rules.</li></ul>
+<p>On AWS, for example, the logic is: everything is denied at first, an <b>allow</b> opens a door, and an explicit <b>deny</b> always wins.</p>
+<p>The biggest danger is a long-lived <b>access key</b> that ends up in public code. Programs find such keys within minutes. Prefer roles, which give short-lived keys automatically.</p></section><section class="analogy"><h2>Real-life example: Hotel key cards</h2><p>Your card opens your room and the pool, nothing else. A cleaner gets a card for one floor that stops working at 5 pm. The manager's master card stays in the safe. If a card is lost, one click makes it useless.</p></section><section><h2>Remember</h2><ul class="keys"><li>Start with nothing and add only what is needed. Avoid * (everything) in rules.</li><li>Protect the main (root) account with 2FA, and do not use it for daily work.</li><li>Give rights to groups and roles, not to single people.</li><li>Never put keys in code, chat or screenshots. If one leaks, disable it first and investigate next.</li><li>Remove access on the day someone leaves, and review all rights a few times a year.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>A small policy checker</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">from</i> fnmatch <i class="k">import</i> fnmatchcase
+
+policies = {
+    <i class="s">&quot;developer&quot;</i>: [
+        {<i class="s">&quot;effect&quot;</i>: <i class="s">&quot;allow&quot;</i>, <i class="s">&quot;action&quot;</i>: <i class="s">&quot;storage:Get*&quot;</i>, <i class="s">&quot;resource&quot;</i>: <i class="s">&quot;shop-*&quot;</i>},
+        {<i class="s">&quot;effect&quot;</i>: <i class="s">&quot;allow&quot;</i>, <i class="s">&quot;action&quot;</i>: <i class="s">&quot;storage:Put*&quot;</i>, <i class="s">&quot;resource&quot;</i>: <i class="s">&quot;shop-test/*&quot;</i>},
+        {<i class="s">&quot;effect&quot;</i>: <i class="s">&quot;deny&quot;</i>,  <i class="s">&quot;action&quot;</i>: <i class="s">&quot;*&quot;</i>,            <i class="s">&quot;resource&quot;</i>: <i class="s">&quot;shop-prod/customers/*&quot;</i>},
+    ],
+    <i class="s">&quot;too-wide&quot;</i>: [{<i class="s">&quot;effect&quot;</i>: <i class="s">&quot;allow&quot;</i>, <i class="s">&quot;action&quot;</i>: <i class="s">&quot;*&quot;</i>, <i class="s">&quot;resource&quot;</i>: <i class="s">&quot;*&quot;</i>}],
+}
+
+<i class="k">def</i> check(role, action, resource):
+    hits = {rule[<i class="s">&quot;effect&quot;</i>] <i class="k">for</i> rule <i class="k">in</i> policies[role]
+            <i class="k">if</i> fnmatchcase(action, rule[<i class="s">&quot;action&quot;</i>]) <i class="k">and</i> fnmatchcase(resource, rule[<i class="s">&quot;resource&quot;</i>])}
+    <i class="k">if</i> <i class="s">&quot;deny&quot;</i> <i class="k">in</i> hits:
+        <i class="k">return</i> <i class="s">&quot;DENIED (a deny rule wins)&quot;</i>
+    <i class="k">return</i> <i class="s">&quot;allowed&quot;</i> <i class="k">if</i> <i class="s">&quot;allow&quot;</i> <i class="k">in</i> hits <i class="k">else</i> <i class="s">&quot;DENIED (nothing allows it)&quot;</i>
+
+<i class="k">for</i> action, resource <i class="k">in</i> [(<i class="s">&quot;storage:GetObject&quot;</i>, <i class="s">&quot;shop-prod/logo.png&quot;</i>),
+                         (<i class="s">&quot;storage:PutObject&quot;</i>, <i class="s">&quot;shop-prod/logo.png&quot;</i>),
+                         (<i class="s">&quot;storage:PutObject&quot;</i>, <i class="s">&quot;shop-test/logo.png&quot;</i>),
+                         (<i class="s">&quot;storage:GetObject&quot;</i>, <i class="s">&quot;shop-prod/customers/list.csv&quot;</i>)]:
+    <i class="k">print</i>(f<i class="s">&quot;{action} {resource}: {check(&#39;developer&#39;, action, resource)}&quot;</i>)
+
+<i class="k">for</i> role, rules <i class="k">in</i> policies.items():
+    wide = [r <i class="k">for</i> r <i class="k">in</i> rules <i class="k">if</i> r[<i class="s">&quot;effect&quot;</i>] == <i class="s">&quot;allow&quot;</i> <i class="k">and</i> <i class="s">&quot;*&quot;</i> <i class="k">in</i> (r[<i class="s">&quot;action&quot;</i>], r[<i class="s">&quot;resource&quot;</i>])]
+    <i class="k">if</i> wide:
+        <i class="k">print</i>(<i class="s">&quot;Warning:&quot;</i>, role, <i class="s">&quot;can do far too much&quot;</i>)</code></pre></div><div class="out"><span>Output</span><pre><code>storage:GetObject shop-prod/logo.png: allowed
+storage:PutObject shop-prod/logo.png: DENIED (nothing allows it)
+storage:PutObject shop-test/logo.png: allowed
+storage:GetObject shop-prod/customers/list.csv: DENIED (a deny rule wins)
+Warning: too-wide can do far too much</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Write a policy for a &quot;backup&quot; role that can read everything in shop-prod and write only to shop-backup. Test one action that should work and two that should fail.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. One rule allows an action and another denies it. What happens?</legend><div class="opts"><button type="button" data-j="0">Allowed</button><button type="button" data-j="1">Denied</button><button type="button" data-j="2">Random</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. How should a program on a cloud server get its rights?</legend><div class="opts"><button type="button" data-j="0">A key written in the code</button><button type="button" data-j="1">A role with short-lived keys</button><button type="button" data-j="2">Your own password</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. You find an access key in a public repository. What comes first?</legend><div class="opts"><button type="button" data-j="0">Disable the key</button><button type="button" data-j="1">Delete the file and hope</button><button type="button" data-j="2">Write a report</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Private networks in the cloud</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/cloud-storage-databases/"><small>Previous</small>Storage and databases in the cloud</a><a class="nx" href="/lessons/cloud-networking/"><small>Next</small>Private networks in the cloud</a></nav></article><aside style="--c:var(--cloud)"><div class="box"><h3>Cloud computing</h3><ol class="toc"><li class=""><a href="/lessons/cloud-basics/">What the cloud is</a></li><li class=""><a href="/lessons/cloud-regions-cost/">Regions, zones and the monthly bill</a></li><li class=""><a href="/lessons/cloud-compute/">Compute: virtual machines, containers and functions</a></li><li class=""><a href="/lessons/cloud-storage-databases/">Storage and databases in the cloud</a></li><li class="cur"><a href="/lessons/cloud-iam/" aria-current="page">IAM: who may do what</a></li><li class=""><a href="/lessons/cloud-networking/">Private networks in the cloud</a></li><li class=""><a href="/lessons/cloud-scaling/">Scaling and staying online</a></li><li class=""><a href="/lessons/cloud-events-queues/">Events, queues and safe retries</a></li><li class=""><a href="/lessons/cloud-architecture/">Good architecture and disaster recovery</a></li><li class=""><a href="/lessons/cloud-project-design/">Master project: design a cloud system</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, DevOps, networking and Linux. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=10"></script>
+<script src="/js/content/languages.js?v=10"></script>
+<script src="/js/content/lessons-start.js?v=10"></script>
+<script src="/js/content/lessons-html.js?v=10"></script>
+<script src="/js/content/lessons-css.js?v=10"></script>
+<script src="/js/content/lessons-js.js?v=10"></script>
+<script src="/js/content/lessons-python.js?v=10"></script>
+<script src="/js/content/lessons-sql.js?v=10"></script>
+<script src="/js/content/lessons-mobile.js?v=10"></script>
+<script src="/js/content/lessons-ai.js?v=10"></script>
+<script src="/js/content/lessons-web-tools.js?v=10"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=10"></script>
+<script src="/js/content/lessons-ai-tools.js?v=10"></script>
+<script src="/js/content/lessons-systems.js?v=10"></script>
+<script src="/js/content/lessons-cs.js?v=10"></script>
+<script src="/js/content/lessons-net.js?v=10"></script>
+<script src="/js/content/lessons-linux.js?v=10"></script>
+<script src="/js/content/lessons-sec.js?v=10"></script>
+<script src="/js/content/lessons-cloud.js?v=10"></script>
+<script src="/js/content/lessons-devops.js?v=10"></script>
+<script src="/js/content/az.js?v=10"></script>
+<script src="/js/core.js?v=10"></script>
+<script src="/js/runner.js?v=10"></script>
+<script src="/js/app.js?v=10"></script>
+</body>
+</html>

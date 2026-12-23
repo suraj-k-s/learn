@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Good architecture and disaster recovery · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Judge a design like a cloud architect: six questions, two recovery numbers and honest trade-offs.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/cloud-architecture/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Good architecture and disaster recovery · TechPath">
+<meta property="og:description" content="Judge a design like a cloud architect: six questions, two recovery numbers and honest trade-offs.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/cloud-architecture/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=10">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--cloud)"><div class="wrap"><p class="crumb"><a href="/paths/cloud/">Cloud computing</a> / Step 6: Think like an architect</p><h1>Good architecture and disaster recovery</h1><p class="lede">Judge a design like a cloud architect: six questions, two recovery numbers and honest trade-offs.</p><p class="meta">17 min · Lesson 9 of 10 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--cloud)"><section><h2>The idea</h2><p>AWS calls its checklist the <b>Well-Architected Framework</b>, and other providers have similar ones. It asks about six things: running it (operations), <b>security</b>, <b>reliability</b>, <b>performance</b>, <b>cost</b> and <b>sustainability</b>.</p>
+<p>You cannot have the maximum of everything. An architect makes <b>trade-offs</b> and writes down why.</p>
+<p>For disasters, two numbers decide the design:</p>
+<ul><li><b>RPO</b> (recovery point objective): how much data may we lose? "Up to one hour."</li><li><b>RTO</b> (recovery time objective): how long may we be down? "Up to four hours."</li></ul>
+<p>Common plans, from cheap and slow to expensive and fast: <b>backup and restore</b>, <b>pilot light</b> (only the core is ready), <b>warm standby</b> (a small copy is running) and <b>active-active</b> (two full copies).</p></section><section class="analogy"><h2>Real-life example: A spare tyre</h2><p>Calling a tow truck is cheap and slow. A small spare wheel gets you home. A second car in the garage means no delay, but costs a lot. A pizza driver and an ambulance make different choices, and both are right.</p></section><section><h2>Remember</h2><ul class="keys"><li>Ask the business for RTO and RPO first. Then choose the plan.</li><li>The time between backups is the most data that you can lose.</li><li>A backup you have never restored is only a hope. Practise the restore.</li><li>Write down each big decision: the options, the choice and the reason.</li><li>Prefer the simplest design that meets the need. Every extra part can fail.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Choose a recovery plan</span><button class="copy" type="button">Copy</button></div><pre><code><i class="c"># name, data loss in minutes (RPO), time down in minutes (RTO), extra cost per month (invented)</i>
+PLANS = [
+    (<i class="s">&quot;Backup and restore&quot;</i>, <i class="n">24</i> * <i class="n">60</i>, <i class="n">12</i> * <i class="n">60</i>, <i class="n">20</i>),
+    (<i class="s">&quot;Pilot light&quot;</i>, <i class="n">15</i>, <i class="n">120</i>, <i class="n">150</i>),
+    (<i class="s">&quot;Warm standby&quot;</i>, <i class="n">5</i>, <i class="n">15</i>, <i class="n">500</i>),
+    (<i class="s">&quot;Active-active&quot;</i>, <i class="n">0</i>, <i class="n">1</i>, <i class="n">1400</i>),
+]
+
+<i class="k">def</i> choose(name, rpo, rto, loss_per_hour, disasters_per_year=<i class="n">0.2</i>):
+    <i class="k">for</i> plan, lost, down, cost <i class="k">in</i> PLANS:               <i class="c"># cheapest first</i>
+        <i class="k">if</i> lost &lt;= rpo <i class="k">and</i> down &lt;= rto:
+            expected = disasters_per_year * down / <i class="n">60</i> * loss_per_hour
+            <i class="k">print</i>(f<i class="s">&quot;{name}: {plan}, {cost * 12:,} USD a year, expected loss {expected:,.0f} USD a year&quot;</i>)
+            <i class="k">return</i>
+    <i class="k">print</i>(f<i class="s">&quot;{name}: no plan is good enough. Talk about the goals again.&quot;</i>)
+
+choose(<i class="s">&quot;Hobby blog&quot;</i>, rpo=<i class="n">48</i> * <i class="n">60</i>, rto=<i class="n">48</i> * <i class="n">60</i>, loss_per_hour=<i class="n">1</i>)
+choose(<i class="s">&quot;Online shop&quot;</i>, rpo=<i class="n">30</i>, rto=<i class="n">240</i>, loss_per_hour=2_000)
+choose(<i class="s">&quot;Payment system&quot;</i>, rpo=<i class="n">5</i>, rto=<i class="n">5</i>, loss_per_hour=100_000)
+choose(<i class="s">&quot;Impossible wish&quot;</i>, rpo=<i class="n">0</i>, rto=<i class="n">0</i>, loss_per_hour=100_000)
+
+<i class="k">def</i> test_backup(hours_between_backups, rpo_hours, restore_tested):
+    <i class="k">if</i> hours_between_backups &gt; rpo_hours:
+        <i class="k">return</i> <i class="s">&quot;FAIL: backups are too far apart&quot;</i>
+    <i class="k">return</i> <i class="s">&quot;ok&quot;</i> <i class="k">if</i> restore_tested <i class="k">else</i> <i class="s">&quot;FAIL: nobody has tested the restore&quot;</i>
+
+<i class="k">print</i>(test_backup(<i class="n">24</i>, <i class="n">1</i>, <i class="k">True</i>))
+<i class="k">print</i>(test_backup(<i class="n">1</i>, <i class="n">1</i>, <i class="k">False</i>))
+<i class="k">print</i>(test_backup(<i class="n">1</i>, <i class="n">1</i>, <i class="k">True</i>))</code></pre></div><div class="out"><span>Output</span><pre><code>Hobby blog: Backup and restore, 240 USD a year, expected loss 2 USD a year
+Online shop: Pilot light, 1,800 USD a year, expected loss 800 USD a year
+Payment system: Active-active, 16,800 USD a year, expected loss 333 USD a year
+Impossible wish: no plan is good enough. Talk about the goals again.
+FAIL: backups are too far apart
+FAIL: nobody has tested the restore
+ok</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">A hospital wants RPO 1 minute and RTO 10 minutes, and loses 50,000 USD an hour. Which plan is chosen? Write two sentences that explain the cost to its manager.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Backups run every 24 hours. What is the most data you can lose?</legend><div class="opts"><button type="button" data-j="0">1 hour</button><button type="button" data-j="1">About 24 hours</button><button type="button" data-j="2">Nothing</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What is RTO about?</legend><div class="opts"><button type="button" data-j="0">How long you may be down</button><button type="button" data-j="1">How many servers you have</button><button type="button" data-j="2">The price</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Which design is best?</legend><div class="opts"><button type="button" data-j="0">The most expensive one</button><button type="button" data-j="1">The simplest one that meets the need</button><button type="button" data-j="2">The one with the most services</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Master project: design a cloud system</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/cloud-events-queues/"><small>Previous</small>Events, queues and safe retries</a><a class="nx" href="/lessons/cloud-project-design/"><small>Next</small>Master project: design a cloud system</a></nav></article><aside style="--c:var(--cloud)"><div class="box"><h3>Cloud computing</h3><ol class="toc"><li class=""><a href="/lessons/cloud-basics/">What the cloud is</a></li><li class=""><a href="/lessons/cloud-regions-cost/">Regions, zones and the monthly bill</a></li><li class=""><a href="/lessons/cloud-compute/">Compute: virtual machines, containers and functions</a></li><li class=""><a href="/lessons/cloud-storage-databases/">Storage and databases in the cloud</a></li><li class=""><a href="/lessons/cloud-iam/">IAM: who may do what</a></li><li class=""><a href="/lessons/cloud-networking/">Private networks in the cloud</a></li><li class=""><a href="/lessons/cloud-scaling/">Scaling and staying online</a></li><li class=""><a href="/lessons/cloud-events-queues/">Events, queues and safe retries</a></li><li class="cur"><a href="/lessons/cloud-architecture/" aria-current="page">Good architecture and disaster recovery</a></li><li class=""><a href="/lessons/cloud-project-design/">Master project: design a cloud system</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, DevOps, networking and Linux. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=10"></script>
+<script src="/js/content/languages.js?v=10"></script>
+<script src="/js/content/lessons-start.js?v=10"></script>
+<script src="/js/content/lessons-html.js?v=10"></script>
+<script src="/js/content/lessons-css.js?v=10"></script>
+<script src="/js/content/lessons-js.js?v=10"></script>
+<script src="/js/content/lessons-python.js?v=10"></script>
+<script src="/js/content/lessons-sql.js?v=10"></script>
+<script src="/js/content/lessons-mobile.js?v=10"></script>
+<script src="/js/content/lessons-ai.js?v=10"></script>
+<script src="/js/content/lessons-web-tools.js?v=10"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=10"></script>
+<script src="/js/content/lessons-ai-tools.js?v=10"></script>
+<script src="/js/content/lessons-systems.js?v=10"></script>
+<script src="/js/content/lessons-cs.js?v=10"></script>
+<script src="/js/content/lessons-net.js?v=10"></script>
+<script src="/js/content/lessons-linux.js?v=10"></script>
+<script src="/js/content/lessons-sec.js?v=10"></script>
+<script src="/js/content/lessons-cloud.js?v=10"></script>
+<script src="/js/content/lessons-devops.js?v=10"></script>
+<script src="/js/content/az.js?v=10"></script>
+<script src="/js/core.js?v=10"></script>
+<script src="/js/runner.js?v=10"></script>
+<script src="/js/app.js?v=10"></script>
+</body>
+</html>

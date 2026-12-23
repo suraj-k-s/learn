@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master project: a complete delivery pipeline · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Build a real release tool: it tests, packs, publishes, checks its own work and goes back when something is wrong.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/devops-project-pipeline/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Master project: a complete delivery pipeline · TechPath">
+<meta property="og:description" content="Build a real release tool: it tests, packs, publishes, checks its own work and goes back when something is wrong.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/devops-project-pipeline/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=10">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--ops)"><div class="wrap"><p class="crumb"><a href="/paths/devops/">DevOps</a> / Step 7: Secure it and build it all</p><h1>Master project: a complete delivery pipeline</h1><p class="lede">Build a real release tool: it tests, packs, publishes, checks its own work and goes back when something is wrong.</p><p class="meta">25 min · Lesson 11 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--ops)"><section><h2>The idea</h2><p>This project joins the path together, with nothing except Bash. Big platforms do the same steps with more machines.</p>
+<ol><li><b>Test</b> the code. Stop if it fails.</li><li><b>Pack</b> it once, with a version name and a hash.</li><li><b>Publish</b> it to its own folder, next to the older ones.</li><li><b>Switch</b> to the new version in one step.</li><li><b>Check</b> that it works (a health check).</li><li><b>Go back</b> automatically if it does not.</li></ol>
+<p>In the example, a small file called <code>current</code> says which version is live. On a Linux server, people often use a symbolic link for the same purpose.</p>
+<p>Version 3 passes the tests but fails the health check. Watch what the tool does.</p></section><section class="analogy"><h2>Real-life example: A theatre with two stages</h2><p>While the audience watches stage one, the crew builds stage two behind the curtain and checks every lamp. Then the theatre turns. If a lamp fails, it turns back, and the audience hardly notices.</p></section><section><h2>Remember</h2><ul class="keys"><li>Never change the running version in place. Put the new one next to it, then switch.</li><li>A health check should test what users need, not only that the program started.</li><li>Going back uses the same tool as going forward, so it is tested every day.</li><li>Keep the last few versions, and delete older ones automatically.</li><li>Next steps for a career: put a small project of your own on GitHub with tests, a container, a pipeline and monitoring. It shows more than any certificate.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>release.sh, tested with three versions</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">cat</i> &gt; release.sh &lt;&lt; <i class="s">&#39;END&#39;</i>
+<i class="c">#!/bin/bash</i>
+<i class="k">set</i> -euo pipefail
+version=<i class="s">&quot;$1&quot;</i>
+<i class="k">mkdir</i> -p releases
+
+<i class="k">echo</i> <i class="s">&quot;[$version] test&quot;</i>
+bash src/test.sh || { <i class="k">echo</i> <i class="s">&quot;[$version] STOPPED: tests failed&quot;</i>; <i class="k">exit</i> <i class="n">1</i>; }
+
+<i class="k">echo</i> <i class="s">&quot;[$version] pack and publish&quot;</i>
+<i class="k">mkdir</i> <i class="s">&quot;releases/$version&quot;</i>
+<i class="k">cp</i> src/app.sh <i class="s">&quot;releases/$version/&quot;</i>
+(<i class="k">cd</i> <i class="s">&quot;releases/$version&quot;</i> &amp;&amp; sha256sum app.sh &gt; app.sha256)
+
+before=$(<i class="k">cat</i> current <i class="n">2</i>&gt;/dev/null || <i class="k">echo</i> none)
+<i class="k">echo</i> <i class="s">&quot;$version&quot;</i> &gt; current.new &amp;&amp; <i class="k">mv</i> current.new current     <i class="c"># switch in one step</i>
+
+<i class="k">if</i> (<i class="k">cd</i> <i class="s">&quot;releases/$version&quot;</i> &amp;&amp; sha256sum --quiet -c app.sha256 &amp;&amp; bash app.sh health &gt; /dev/null); <i class="k">then</i>
+  <i class="k">echo</i> <i class="s">&quot;[$version] LIVE&quot;</i>
+<i class="k">else</i>
+  <i class="k">echo</i> <i class="s">&quot;[$version] unhealthy, going back to $before&quot;</i>
+  <i class="k">echo</i> <i class="s">&quot;$before&quot;</i> &gt; current.new &amp;&amp; <i class="k">mv</i> current.new current
+  <i class="k">exit</i> <i class="n">1</i>
+<i class="k">fi</i>
+END
+
+<i class="k">mkdir</i> src
+<i class="k">echo</i> <i class="s">&#39;bash src/app.sh price 100 | grep -qx 90&#39;</i> &gt; src/test.sh          <i class="c"># the test: 10% off</i>
+ask() { bash <i class="s">&quot;releases/$(cat current)/app.sh&quot;</i> price <i class="n">200</i>; }
+
+<i class="k">echo</i> <i class="s">&#39;case $1 in price) echo $(($2 * 90 / 100));; health) echo ok;; esac&#39;</i> &gt; src/app.sh
+bash release.sh v1;  <i class="k">echo</i> <i class="s">&quot;Users pay: $(ask)&quot;</i>
+
+<i class="k">echo</i> <i class="s">&#39;case $1 in price) echo $(($2 - 1));; health) echo ok;; esac&#39;</i> &gt; src/app.sh
+bash release.sh v2 || true;  <i class="k">echo</i> <i class="s">&quot;Users pay: $(ask)&quot;</i>
+
+<i class="k">echo</i> <i class="s">&#39;case $1 in price) echo $(($2 * 90 / 100));; health) echo &quot;no database&quot; &gt;&amp;2; exit 1;; esac&#39;</i> &gt; src/app.sh
+bash release.sh v3 <i class="n">2</i>&gt;/dev/null || true;  <i class="k">echo</i> <i class="s">&quot;Users pay: $(ask)&quot;</i>
+<i class="k">echo</i> <i class="s">&quot;Live version: $(cat current)&quot;</i></code></pre></div><div class="out"><span>Output</span><pre><code>[v1] test
+[v1] pack and publish
+[v1] LIVE
+Users pay: 180
+[v2] test
+[v2] STOPPED: tests failed
+Users pay: 180
+[v3] test
+[v3] pack and publish
+[v3] unhealthy, going back to v1
+Users pay: 180
+Live version: v1</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Build the release tool yourself on a free Linux in your browser, then improve it.</p><ol class="steps"><li>Open WebVM and wait for the <code>$</code> prompt. Work in a new folder: <code>mkdir release &amp;&amp; cd release</code>.</li><li>Type or paste the script, then release the three versions and compare with the output above.</li><li>Challenge 1: write a line to <code>history.log</code> for each release, with the time, the version and the result.</li><li>Challenge 2: keep only the newest three folders in <code>releases</code>, and never delete the live one.</li><li>Challenge 3: add a scan that stops the release if <code>src/app.sh</code> contains the word "password".</li><li>Master check: rebuild it as a GitHub Actions workflow in a repository of your own, and explain each step to a friend.</li></ol><div class="ext"><a class="btn" href="https://webvm.io/" target="_blank" rel="noopener">Open WebVM (Linux in your browser)</a><span class="muted">Free. Opens in a new tab.</span></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Why did users never see version 2?</legend><div class="opts"><button type="button" data-j="0">The tests failed, so it was never published</button><button type="button" data-j="1">It was too large</button><button type="button" data-j="2">It was hidden by hand</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Version 3 passed its tests. Why was it taken back?</legend><div class="opts"><button type="button" data-j="0">The health check failed after the switch</button><button type="button" data-j="1">Someone complained</button><button type="button" data-j="2">The name was wrong</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Why keep the old version on the server?</legend><div class="opts"><button type="button" data-j="0">For decoration</button><button type="button" data-j="1">Going back then takes one quick step</button><button type="button" data-j="2">Because disks are free</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">This is the last lesson on this path for now.</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/devops-security/"><small>Previous</small>DevSecOps: secrets and the supply chain</a><a class="nx" href="/paths/devops/"><small>Finished</small>Back to the roadmap</a></nav></article><aside style="--c:var(--ops)"><div class="box"><h3>DevOps</h3><ol class="toc"><li class=""><a href="/lessons/devops-basics/">What DevOps really means</a></li><li class=""><a href="/lessons/devops-git-teamwork/">Git for teams: branches, reviews and conflicts</a></li><li class=""><a href="/lessons/devops-containers/">Containers and Docker</a></li><li class=""><a href="/lessons/devops-compose/">Many containers together: Docker Compose</a></li><li class=""><a href="/lessons/devops-ci-cd/">CI/CD: test and publish automatically</a></li><li class=""><a href="/lessons/devops-iac/">Infrastructure as code: Terraform and Ansible</a></li><li class=""><a href="/lessons/devops-kubernetes/">Kubernetes: a manager for containers</a></li><li class=""><a href="/lessons/devops-release-strategies/">Releasing without fear</a></li><li class=""><a href="/lessons/devops-monitoring/">Monitoring, SLOs and error budgets</a></li><li class=""><a href="/lessons/devops-security/">DevSecOps: secrets and the supply chain</a></li><li class="cur"><a href="/lessons/devops-project-pipeline/" aria-current="page">Master project: a complete delivery pipeline</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, DevOps, networking and Linux. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=10"></script>
+<script src="/js/content/languages.js?v=10"></script>
+<script src="/js/content/lessons-start.js?v=10"></script>
+<script src="/js/content/lessons-html.js?v=10"></script>
+<script src="/js/content/lessons-css.js?v=10"></script>
+<script src="/js/content/lessons-js.js?v=10"></script>
+<script src="/js/content/lessons-python.js?v=10"></script>
+<script src="/js/content/lessons-sql.js?v=10"></script>
+<script src="/js/content/lessons-mobile.js?v=10"></script>
+<script src="/js/content/lessons-ai.js?v=10"></script>
+<script src="/js/content/lessons-web-tools.js?v=10"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=10"></script>
+<script src="/js/content/lessons-ai-tools.js?v=10"></script>
+<script src="/js/content/lessons-systems.js?v=10"></script>
+<script src="/js/content/lessons-cs.js?v=10"></script>
+<script src="/js/content/lessons-net.js?v=10"></script>
+<script src="/js/content/lessons-linux.js?v=10"></script>
+<script src="/js/content/lessons-sec.js?v=10"></script>
+<script src="/js/content/lessons-cloud.js?v=10"></script>
+<script src="/js/content/lessons-devops.js?v=10"></script>
+<script src="/js/content/az.js?v=10"></script>
+<script src="/js/core.js?v=10"></script>
+<script src="/js/runner.js?v=10"></script>
+<script src="/js/app.js?v=10"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compute: virtual machines, containers and functions · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Three ways to run your code in the cloud, and a simple way to choose.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/cloud-compute/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Compute: virtual machines, containers and functions · TechPath">
+<meta property="og:description" content="Three ways to run your code in the cloud, and a simple way to choose.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/cloud-compute/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=10">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--cloud)"><div class="wrap"><p class="crumb"><a href="/paths/cloud/">Cloud computing</a> / Step 3: Compute and storage</p><h1>Compute: virtual machines, containers and functions</h1><p class="lede">Three ways to run your code in the cloud, and a simple way to choose.</p><p class="meta">15 min · Lesson 3 of 10 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--cloud)"><section><h2>The idea</h2><ul><li>A <b>virtual machine</b> (VM) is a complete rented computer. You choose the system, and you install the updates. (AWS EC2, Azure Virtual Machines, Google Compute Engine.)</li>
+<li>A <b>container</b> packs your app with what it needs. It starts in seconds and runs the same everywhere. (AWS Fargate, Azure Container Apps, Google Cloud Run.)</li>
+<li>A <b>function</b> (serverless) is one piece of code that runs when something happens. You pay only while it runs. (AWS Lambda, Azure Functions, Google Cloud Run functions.)</li></ul>
+<p>Serverless still uses servers. You just never see them.</p>
+<p>A function that has not run for a while may need a moment to start. This is a <b>cold start</b>. Functions also have a time limit, and they forget everything between runs, so save your data in a database.</p></section><section class="analogy"><h2>Real-life example: House, flat, hotel room</h2><p>A VM is a house: freedom, but you repair the roof. A container is a flat: your own space, shared building. A function is a hotel room: you arrive, use it, pay for the night and leave nothing behind.</p></section><section><h2>Remember</h2><ul class="keys"><li>Full control or old software: VM. Most modern apps: container. Short jobs that start with an event: function.</li><li>Functions can scale to zero, so quiet times cost almost nothing.</li><li>With steady heavy traffic, a server that is always on is often cheaper than functions.</li><li>Keep apps stateless: store files and sessions somewhere else, so any copy can answer any user.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>A function, and the price crossover</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> json
+
+<i class="c"># A cloud function receives an event and returns an answer</i>
+<i class="k">def</i> handler(event, context=<i class="k">None</i>):
+    name = event.get(<i class="s">&quot;queryStringParameters&quot;</i>, {}).get(<i class="s">&quot;name&quot;</i>, <i class="s">&quot;friend&quot;</i>)
+    <i class="k">return</i> {<i class="s">&quot;statusCode&quot;</i>: <i class="n">200</i>, <i class="s">&quot;body&quot;</i>: json.dumps({<i class="s">&quot;message&quot;</i>: f<i class="s">&quot;Hello, {name}!&quot;</i>})}
+
+<i class="k">print</i>(handler({<i class="s">&quot;queryStringParameters&quot;</i>: {<i class="s">&quot;name&quot;</i>: <i class="s">&quot;Meera&quot;</i>}}))
+<i class="k">print</i>(handler({}))
+
+<i class="c"># When does an always-on server become cheaper? (invented prices)</i>
+SERVER_MONTH = <i class="n">30.0</i>
+PER_MILLION_CALLS = <i class="n">2.0</i>
+
+<i class="k">def</i> cheaper(calls):
+    function_cost = calls / 1_000_000 * PER_MILLION_CALLS
+    winner = <i class="s">&quot;function&quot;</i> <i class="k">if</i> function_cost &lt; SERVER_MONTH <i class="k">else</i> <i class="s">&quot;server&quot;</i>
+    <i class="k">return</i> f<i class="s">&quot;{calls:&gt;11,} calls: function {function_cost:&gt;6.2f}, server {SERVER_MONTH:.2f} -&gt; {winner}&quot;</i>
+
+<i class="k">for</i> calls <i class="k">in</i> [10_000, 1_000_000, 10_000_000, 50_000_000]:
+    <i class="k">print</i>(cheaper(calls))
+<i class="k">print</i>(<i class="s">&quot;Same price at&quot;</i>, f<i class="s">&quot;{SERVER_MONTH / PER_MILLION_CALLS * 1_000_000:,.0f}&quot;</i>, <i class="s">&quot;calls&quot;</i>)</code></pre></div><div class="out"><span>Output</span><pre><code>{&#39;statusCode&#39;: 200, &#39;body&#39;: &#39;{&quot;message&quot;: &quot;Hello, Meera!&quot;}&#39;}
+{&#39;statusCode&#39;: 200, &#39;body&#39;: &#39;{&quot;message&quot;: &quot;Hello, friend!&quot;}&#39;}
+     10,000 calls: function   0.02, server 30.00 -&gt; function
+  1,000,000 calls: function   2.00, server 30.00 -&gt; function
+ 10,000,000 calls: function  20.00, server 30.00 -&gt; function
+ 50,000,000 calls: function 100.00, server 30.00 -&gt; server
+Same price at 15,000,000 calls</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Make the handler return status 400 and a helpful message when the name is longer than 50 characters. Test it with a long name.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. A photo must be made smaller each time a user uploads one, about 200 times a day. Best choice?</legend><div class="opts"><button type="button" data-j="0">A function</button><button type="button" data-j="1">Three large VMs</button><button type="button" data-j="2">A new region</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What is a cold start?</legend><div class="opts"><button type="button" data-j="0">A server in Iceland</button><button type="button" data-j="1">The delay when a function starts after a quiet time</button><button type="button" data-j="2">A failed update</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Who installs security updates inside a VM?</legend><div class="opts"><button type="button" data-j="0">You</button><button type="button" data-j="1">The provider, always</button><button type="button" data-j="2">Nobody</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Storage and databases in the cloud</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/cloud-regions-cost/"><small>Previous</small>Regions, zones and the monthly bill</a><a class="nx" href="/lessons/cloud-storage-databases/"><small>Next</small>Storage and databases in the cloud</a></nav></article><aside style="--c:var(--cloud)"><div class="box"><h3>Cloud computing</h3><ol class="toc"><li class=""><a href="/lessons/cloud-basics/">What the cloud is</a></li><li class=""><a href="/lessons/cloud-regions-cost/">Regions, zones and the monthly bill</a></li><li class="cur"><a href="/lessons/cloud-compute/" aria-current="page">Compute: virtual machines, containers and functions</a></li><li class=""><a href="/lessons/cloud-storage-databases/">Storage and databases in the cloud</a></li><li class=""><a href="/lessons/cloud-iam/">IAM: who may do what</a></li><li class=""><a href="/lessons/cloud-networking/">Private networks in the cloud</a></li><li class=""><a href="/lessons/cloud-scaling/">Scaling and staying online</a></li><li class=""><a href="/lessons/cloud-events-queues/">Events, queues and safe retries</a></li><li class=""><a href="/lessons/cloud-architecture/">Good architecture and disaster recovery</a></li><li class=""><a href="/lessons/cloud-project-design/">Master project: design a cloud system</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, DevOps, networking and Linux. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=10"></script>
+<script src="/js/content/languages.js?v=10"></script>
+<script src="/js/content/lessons-start.js?v=10"></script>
+<script src="/js/content/lessons-html.js?v=10"></script>
+<script src="/js/content/lessons-css.js?v=10"></script>
+<script src="/js/content/lessons-js.js?v=10"></script>
+<script src="/js/content/lessons-python.js?v=10"></script>
+<script src="/js/content/lessons-sql.js?v=10"></script>
+<script src="/js/content/lessons-mobile.js?v=10"></script>
+<script src="/js/content/lessons-ai.js?v=10"></script>
+<script src="/js/content/lessons-web-tools.js?v=10"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=10"></script>
+<script src="/js/content/lessons-ai-tools.js?v=10"></script>
+<script src="/js/content/lessons-systems.js?v=10"></script>
+<script src="/js/content/lessons-cs.js?v=10"></script>
+<script src="/js/content/lessons-net.js?v=10"></script>
+<script src="/js/content/lessons-linux.js?v=10"></script>
+<script src="/js/content/lessons-sec.js?v=10"></script>
+<script src="/js/content/lessons-cloud.js?v=10"></script>
+<script src="/js/content/lessons-devops.js?v=10"></script>
+<script src="/js/content/az.js?v=10"></script>
+<script src="/js/core.js?v=10"></script>
+<script src="/js/runner.js?v=10"></script>
+<script src="/js/app.js?v=10"></script>
+</body>
+</html>

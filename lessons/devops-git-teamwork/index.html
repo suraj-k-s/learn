@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git for teams: branches, reviews and conflicts · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Work on the same code without stepping on each other, and fix a merge conflict without fear.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/devops-git-teamwork/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Git for teams: branches, reviews and conflicts · TechPath">
+<meta property="og:description" content="Work on the same code without stepping on each other, and fix a merge conflict without fear.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/devops-git-teamwork/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=10">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--ops)"><div class="wrap"><p class="crumb"><a href="/paths/devops/">DevOps</a> / Step 2: Git for teams</p><h1>Git for teams: branches, reviews and conflicts</h1><p class="lede">Work on the same code without stepping on each other, and fix a merge conflict without fear.</p><p class="meta">15 min · Lesson 2 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--ops)"><section><h2>The idea</h2><p>You know the <a href="/lessons/git-basics/">basics of Git</a>. In a team, nobody works directly on <code>main</code>. The usual flow is:</p>
+<ol><li>Make a <b>branch</b> for one small task.</li><li>Commit and push it.</li><li>Open a <b>pull request</b> (PR): "please look at this and add it to main".</li><li>Tests run by themselves, and a colleague reviews.</li><li>Merge, then delete the branch.</li></ol>
+<p>A <b>merge conflict</b> happens when two people change the same lines. Git does not guess. It shows both versions and lets a person decide.</p>
+<p>Short branches (one or two days) cause few conflicts. This habit is called <b>trunk-based development</b>.</p></section><section class="analogy"><h2>Real-life example: Two cooks and one recipe</h2><p>One writes "2 spoons of sugar" and the other writes "honey" on the same line. A machine cannot know which is right. The cooks talk, choose, and write one clean line. That is all a merge conflict is.</p></section><section><h2>Remember</h2><ul class="keys"><li>One branch, one topic. Small PRs get better reviews.</li><li>Between <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> and <code>=======</code> is your version. Between <code>=======</code> and <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> is the other one.</li><li>To fix a conflict: edit the file, delete the markers, then git add and git commit.</li><li>Lost? git merge --abort takes you back to before the merge.</li><li>Review the code, not the person. Ask questions and explain why.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Make a conflict, and solve it</span><button class="copy" type="button">Copy</button></div><pre><code>export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=<i class="n">1</i>     <i class="c"># practice settings only</i>
+<i class="k">git</i> init -q -b main shop &amp;&amp; <i class="k">cd</i> shop
+<i class="k">git</i> config user.name <i class="s">&quot;Meera&quot;</i> &amp;&amp; <i class="k">git</i> config user.email <i class="s">&quot;meera@example.com&quot;</i>
+
+<i class="k">echo</i> <i class="s">&quot;Open 9 to 5&quot;</i> &gt; hours.txt
+<i class="k">git</i> add . &amp;&amp; <i class="k">git</i> commit -q -m <i class="s">&quot;Add opening hours&quot;</i>
+
+<i class="k">git</i> switch -q -c longer-day                   <i class="c"># a branch for one task</i>
+<i class="k">echo</i> <i class="s">&quot;Open 9 to 8&quot;</i> &gt; hours.txt
+<i class="k">git</i> commit -q -am <i class="s">&quot;Stay open longer&quot;</i>
+
+<i class="k">git</i> switch -q main                            <i class="c"># meanwhile, on main...</i>
+<i class="k">echo</i> <i class="s">&quot;Open 8 to 5&quot;</i> &gt; hours.txt
+<i class="k">git</i> commit -q -am <i class="s">&quot;Open earlier&quot;</i>
+
+<i class="k">git</i> merge longer-day &gt; /dev/null || <i class="k">echo</i> <i class="s">&quot;Conflict! The file now says:&quot;</i>
+<i class="k">cat</i> hours.txt
+
+<i class="k">echo</i> <i class="s">&quot;Open 8 to 8&quot;</i> &gt; hours.txt                <i class="c"># a person decides</i>
+<i class="k">git</i> add hours.txt &amp;&amp; <i class="k">git</i> commit -q -m <i class="s">&quot;Merge longer-day: open 8 to 8&quot;</i>
+<i class="k">echo</i> <i class="s">&quot;Solved:&quot;</i>; <i class="k">cat</i> hours.txt
+<i class="k">git</i> log --oneline --format=<i class="s">&quot;%s&quot;</i></code></pre></div><div class="out"><span>Output</span><pre><code>Conflict! The file now says:
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+Open 8 to 5
+=======
+Open 9 to 8
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; longer-day
+Solved:
+Open 8 to 8
+Merge longer-day: open 8 to 8
+Open earlier
+Stay open longer
+Add opening hours</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Practise branches and merges in a free visual game. No sign-up is needed.</p><ol class="steps"><li>Open the site and close the welcome message.</li><li>Do the first four levels of "Introduction Sequence". Watch how the picture changes with each command.</li><li>Then do the tab "Remote", which teaches push and pull.</li><li>If you have Git on your computer, type the example from this lesson and solve the conflict in your own words.</li></ol><div class="ext"><a class="btn" href="https://learngitbranching.js.org/" target="_blank" rel="noopener">Open Learn Git Branching</a><span class="muted">Free. Opens in a new tab.</span></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. When does a merge conflict happen?</legend><div class="opts"><button type="button" data-j="0">When two branches change the same lines</button><button type="button" data-j="1">When the internet is slow</button><button type="button" data-j="2">On every merge</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What is a pull request?</legend><div class="opts"><button type="button" data-j="0">A download</button><button type="button" data-j="1">A request to review a branch and add it to main</button><button type="button" data-j="2">A type of error</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. How can you have fewer conflicts?</legend><div class="opts"><button type="button" data-j="0">Long branches</button><button type="button" data-j="1">Small branches that are merged within a day or two</button><button type="button" data-j="2">Never use branches</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Containers and Docker</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/devops-basics/"><small>Previous</small>What DevOps really means</a><a class="nx" href="/lessons/devops-containers/"><small>Next</small>Containers and Docker</a></nav></article><aside style="--c:var(--ops)"><div class="box"><h3>DevOps</h3><ol class="toc"><li class=""><a href="/lessons/devops-basics/">What DevOps really means</a></li><li class="cur"><a href="/lessons/devops-git-teamwork/" aria-current="page">Git for teams: branches, reviews and conflicts</a></li><li class=""><a href="/lessons/devops-containers/">Containers and Docker</a></li><li class=""><a href="/lessons/devops-compose/">Many containers together: Docker Compose</a></li><li class=""><a href="/lessons/devops-ci-cd/">CI/CD: test and publish automatically</a></li><li class=""><a href="/lessons/devops-iac/">Infrastructure as code: Terraform and Ansible</a></li><li class=""><a href="/lessons/devops-kubernetes/">Kubernetes: a manager for containers</a></li><li class=""><a href="/lessons/devops-release-strategies/">Releasing without fear</a></li><li class=""><a href="/lessons/devops-monitoring/">Monitoring, SLOs and error budgets</a></li><li class=""><a href="/lessons/devops-security/">DevSecOps: secrets and the supply chain</a></li><li class=""><a href="/lessons/devops-project-pipeline/">Master project: a complete delivery pipeline</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, DevOps, networking and Linux. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=10"></script>
+<script src="/js/content/languages.js?v=10"></script>
+<script src="/js/content/lessons-start.js?v=10"></script>
+<script src="/js/content/lessons-html.js?v=10"></script>
+<script src="/js/content/lessons-css.js?v=10"></script>
+<script src="/js/content/lessons-js.js?v=10"></script>
+<script src="/js/content/lessons-python.js?v=10"></script>
+<script src="/js/content/lessons-sql.js?v=10"></script>
+<script src="/js/content/lessons-mobile.js?v=10"></script>
+<script src="/js/content/lessons-ai.js?v=10"></script>
+<script src="/js/content/lessons-web-tools.js?v=10"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=10"></script>
+<script src="/js/content/lessons-ai-tools.js?v=10"></script>
+<script src="/js/content/lessons-systems.js?v=10"></script>
+<script src="/js/content/lessons-cs.js?v=10"></script>
+<script src="/js/content/lessons-net.js?v=10"></script>
+<script src="/js/content/lessons-linux.js?v=10"></script>
+<script src="/js/content/lessons-sec.js?v=10"></script>
+<script src="/js/content/lessons-cloud.js?v=10"></script>
+<script src="/js/content/lessons-devops.js?v=10"></script>
+<script src="/js/content/az.js?v=10"></script>
+<script src="/js/core.js?v=10"></script>
+<script src="/js/runner.js?v=10"></script>
+<script src="/js/app.js?v=10"></script>
+</body>
+</html>

@@ -2,12 +2,29 @@
 // Order does not matter: the page sorts them. Names must be unique.
 var TP = window.TP = window.TP || { tracks: [], langs: [], lessons: [] };
 TP.az = `
+Blue-green deployment|DevOps|Running the new version next to the old one, then switching all visitors at once.|lesson-devops-release-strategies
+Brute force|Security|Trying many passwords until one works.|lesson-sec-logs-detection
+Canary release|DevOps|Giving a new version to a few users first and watching the numbers.|lesson-devops-release-strategies
+CVE|Security|A public number for one known weakness in a product.|lesson-sec-vulnerabilities
+Disaster recovery|Cloud|The plan for getting a system back after a big failure.|lesson-cloud-architecture
+Docker Compose|DevOps|Starts several containers together from one file.|lesson-devops-compose
+Feature flag|DevOps|A switch that turns a feature on or off without a new release.|lesson-devops-release-strategies
+High availability|Cloud|Building a system so that one broken part does not stop it.|lesson-cloud-scaling
+Idempotent|Computer science|Doing something twice has the same result as doing it once.|lesson-cloud-events-queues
+Least privilege|Security|Giving everyone only the rights they need, and no more.|lesson-sec-threat-modeling
+OpenTofu|DevOps|An open-source tool that grew out of Terraform and works in much the same way.|lesson-devops-iac
+Password manager|Security|Creates and remembers a different strong password for every site.|lesson-sec-passwords-mfa
+Pull request|DevOps|Asking your team to review a change before it is added to the main code.|lesson-devops-git-teamwork
+Rollback|DevOps|Going back to the last version that worked.|lesson-devops-project-pipeline
+SBOM|Security|Software bill of materials: a list of everything inside a program.|lesson-devops-security
+SLO|DevOps|Service level objective: the goal for how reliable a service should be.|lesson-devops-monitoring
+Threat model|Security|Thinking through what could go wrong with a system before it happens.|lesson-sec-threat-modeling
 .NET|Web|Microsoft's free platform for building web, desktop, mobile and cloud apps, mostly with C#.
-2FA|Security|Two-factor authentication: a password plus a second proof, such as a code on your phone. It stops most stolen-password attacks.
+2FA|Security|Two-factor authentication: a password plus a second proof, such as a code on your phone. It stops most stolen-password attacks.|lesson-sec-passwords-mfa
 3D printing|Hardware|Building solid objects layer by layer from a digital model. Used for prototypes, spare parts and medical models.
 5G|Networking|The fifth generation of mobile networks, with higher speed and shorter delays than 4G.
 A/B testing|Testing|Showing two versions of a page to different visitors and measuring which one works better.
-Access control|Security|Rules that decide who may see or change something.|lesson-linux-permissions
+Access control|Security|Rules that decide who may see or change something.|lesson-sec-login-systems
 ACID|Databases|Four promises of a reliable database: changes are complete, valid, separate from each other and permanent.
 Active Directory|Systems|Microsoft's system for managing users, computers and permissions in a company.
 Agile|Ways of working|Building software in small steps, showing it often and adjusting to feedback.
@@ -17,7 +34,7 @@ Algorithm|Computer science|An exact list of steps that solves a problem.|lesson-
 Android|Mobile|Google's mobile operating system, built on Linux and used on most of the world's phones.|lesson-mobile-kotlin-swift
 Android Studio|Mobile|The official free program for writing and testing Android apps.
 Angular|Web|A complete framework from Google for building large web apps with TypeScript.
-Ansible|DevOps|Sets up many servers automatically from simple text files, over SSH.
+Ansible|DevOps|Sets up many servers automatically from simple text files, over SSH.|lesson-devops-iac
 Antivirus|Security|Software that finds and removes harmful programs.
 Apache HTTP Server|Web|A long-serving, free web server that delivers pages to browsers.
 Apache Kafka|AI and data|Moves huge streams of events between systems in real time, such as orders, clicks and payments.
@@ -29,13 +46,13 @@ Array|Computer science|A list of items kept side by side in memory, so any posit
 Artificial intelligence|AI and data|Making computers do tasks that seem to need human thinking.|lesson-ai-what-is-ai
 ASP.NET Core|Web|Microsoft's free framework for building websites and APIs with C#.
 Assembly language|Languages|Instructions very close to what the processor runs. Used for tiny devices and extreme speed.
-Authentication|Security|Checking who you are, for example with a password or fingerprint.
-Authorization|Security|Checking what you are allowed to do, after you have logged in.
-Auto scaling|Cloud|Adding servers when many people visit, and removing them when it is quiet.
-AWS|Cloud|Amazon Web Services: the largest cloud provider, renting servers, storage, databases and more.
-Azure|Cloud|Microsoft's cloud platform, popular with companies that already use Microsoft tools.
+Authentication|Security|Checking who you are, for example with a password or fingerprint.|lesson-sec-login-systems
+Authorization|Security|Checking what you are allowed to do, after you have logged in.|lesson-sec-login-systems
+Auto scaling|Cloud|Adding servers when many people visit, and removing them when it is quiet.|lesson-cloud-scaling
+AWS|Cloud|Amazon Web Services: the largest cloud provider, renting servers, storage, databases and more.|lesson-cloud-basics
+Azure|Cloud|Microsoft's cloud platform, popular with companies that already use Microsoft tools.|lesson-cloud-basics
 Backend|Web|The part of an app that runs on a server: rules, data and logins.|lesson-backend-apis
-Backup|Systems|A second copy of your data, kept in another place. It only counts if you have tested restoring it.
+Backup|Systems|A second copy of your data, kept in another place. It only counts if you have tested restoring it.|lesson-cloud-architecture
 Bandwidth|Networking|How much data a connection can carry each second.|lesson-net-basics
 Bash|Languages|The most common Linux shell: type commands or put them in scripts.|lesson-linux-shell-scripts
 Batch processing|AI and data|Collecting work and doing it all together, for example every night.
@@ -64,28 +81,28 @@ CDN|Networking|Copies of a site's files kept in many cities, so visitors downloa
 Certificate|Security|A digital document that proves a website really holds its domain name.|lesson-net-http-tls
 Chatbot|AI and data|A program you talk to in normal language.|lesson-ai-language-models
 Chef|DevOps|An older tool for setting up and managing many servers with code.
-CI/CD|DevOps|Testing and publishing every code change automatically.
+CI/CD|DevOps|Testing and publishing every code change automatically.|lesson-devops-ci-cd
 Cisco|Networking|A major maker of routers and switches. Its CCNA certificate is a well-known start in networking.
 CLI|Systems|Command-line interface: controlling a program by typing.|lesson-linux-basics
 Clojure|Languages|A modern Lisp-style language that runs on the Java platform.
-Cloud computing|Cloud|Renting computers, storage and services over the internet instead of buying them.
+Cloud computing|Cloud|Renting computers, storage and services over the internet instead of buying them.|lesson-cloud-basics
 Cloudflare|Networking|A company that protects and speeds up websites, with DNS, CDN and security services.
 CMS|Web|Content management system: lets people edit a website without code.
 COBOL|Languages|A language from 1959 that still runs many banking and government systems.
 Compiler|Computer science|Translates a whole program into machine code before it runs.|lesson-c-basics
 Computer vision|AI and data|Teaching computers to understand photos and video.
 Concurrency|Computer science|Dealing with many tasks during the same period of time.|lesson-go-concurrency
-Container|DevOps|An app packed with everything it needs, so it runs the same everywhere.
+Container|DevOps|An app packed with everything it needs, so it runs the same everywhere.|lesson-devops-containers
 Cookie|Web|A small piece of text a website keeps in your browser, for example to remember your login.
 CPU|Hardware|The main processor: it carries out the instructions of programs.|lesson-start-computer
 CRM|Business systems|Customer relationship management: software that keeps track of customers and sales.
 Cron|Systems|Runs commands on a schedule on Linux.|lesson-linux-project-monitor
-Cross-site scripting|Security|XSS: an attack that sneaks harmful code into a web page. Prevented by escaping what users type.
+Cross-site scripting|Security|XSS: an attack that sneaks harmful code into a web page. Prevented by escaping what users type.|lesson-sec-web-attacks
 CRUD|Databases|Create, read, update, delete: the four basic things you do with data.
-Cryptography|Security|The mathematics of keeping messages secret and proving who sent them.
+Cryptography|Security|The mathematics of keeping messages secret and proving who sent them.|lesson-sec-cryptography
 CSS|Web|The language that gives web pages colour, spacing and layout.|lang-css
 CSV|AI and data|A simple text file for tables, with commas between the columns.
-Cybersecurity|Security|Protecting computers, networks and data from attack and accident.
+Cybersecurity|Security|Protecting computers, networks and data from attack and accident.|track-security
 Cypress|Testing|A tool that tests web apps by clicking through them in a real browser.
 Dart|Languages|Google's language behind Flutter apps.|lang-dart
 Dashboard|AI and data|One screen that shows the most important numbers.
@@ -101,15 +118,15 @@ DDoS|Security|Flooding a website with traffic from many devices so that real vis
 Deadlock|Computer science|Two tasks each wait for the other, so neither can continue.|lesson-linux-os-inside
 Debugging|Testing|Finding and fixing the cause of a bug.
 Deep learning|AI and data|Machine learning with neural networks that have many layers.|lesson-ml-neural-network
-Dependency|DevOps|Other people's code that your project needs in order to work.
+Dependency|DevOps|Other people's code that your project needs in order to work.|lesson-devops-security
 Design system|Design|A shared set of colours, parts and rules that keeps a product looking consistent.
-DevOps|DevOps|Developers and operations working as one team, with automation from code to live service.
-DevSecOps|Security|DevOps with security checks built into every step.
+DevOps|DevOps|Developers and operations working as one team, with automation from code to live service.|track-devops
+DevSecOps|Security|DevOps with security checks built into every step.|lesson-devops-security
 DHCP|Networking|Gives each device on a network an IP address automatically.|lesson-net-ip-ports
-Digital signature|Security|Proof that a file or message came from a certain sender and was not changed.
+Digital signature|Security|Proof that a file or message came from a certain sender and was not changed.|lesson-sec-cryptography
 Django|Web|A complete Python framework for building websites, with login and admin pages included.
 DNS|Networking|Turns names such as example.com into IP addresses.|lesson-net-dns
-Docker|DevOps|The most popular tool for building and running containers.
+Docker|DevOps|The most popular tool for building and running containers.|lesson-devops-containers
 DOM|Web|The browser's live tree of a web page, which JavaScript can change.|lesson-js-dom
 Domain name|Networking|The human-friendly address of a website.|lesson-net-dns
 Dynamic programming|Computer science|Solving each small problem once and saving the answer.|lesson-cs-dynamic-programming
@@ -117,12 +134,12 @@ Edge computing|Cloud|Doing work near the user or device instead of in a faraway 
 Elasticsearch|Databases|A search engine for your own data, used for site search and logs.
 Elixir|Languages|A language for systems that must handle many connections and stay up, such as chat.
 Embedded system|Hardware|A small computer built into something else, such as a washing machine or a car.
-Encryption|Security|Scrambling data so that only someone with the key can read it.|lesson-net-http-tls
+Encryption|Security|Scrambling data so that only someone with the key can read it.|lesson-sec-cryptography
 Endpoint|Web|One address of an API that does one job.|lesson-backend-apis
 ERP|Business systems|Enterprise resource planning: one system for finance, stock, staff and orders.
 Ethereum|Blockchain|A blockchain that can also run programs, called smart contracts.
 Ethernet|Networking|The standard for wired networks: the cable from your computer to the router.
-Ethical hacking|Security|Attacking a system with written permission, to find weak points before criminals do.
+Ethical hacking|Security|Attacking a system with written permission, to find weak points before criminals do.|lesson-sec-vulnerabilities
 ETL|AI and data|Extract, transform, load: take data out, clean it, and put it where it will be used.
 Excel|Business systems|Microsoft's spreadsheet program, still the most used data tool in offices.
 Express|Web|A small, popular framework for building servers with Node.js.
@@ -145,16 +162,16 @@ Game engine|Games and 3D|Software that provides graphics, physics and sound, so 
 Generative AI|AI and data|AI that creates text, images, sound or code.|lesson-ai-language-models
 Git|DevOps|Saves every version of your code and lets teams work together.|lesson-git-basics
 GitHub|DevOps|The most popular website for storing Git projects and working on them together.|lesson-git-basics
-GitHub Actions|DevOps|Runs tests and publishing steps automatically when code on GitHub changes.
+GitHub Actions|DevOps|Runs tests and publishing steps automatically when code on GitHub changes.|lesson-devops-ci-cd
 GitLab|DevOps|A Git platform with CI/CD built in, which you can also run on your own server.
 Go|Languages|Google's simple, fast language for servers and cloud tools.|lang-go
 Godot|Games and 3D|A free, open-source game engine that is friendly to beginners.
-Google Cloud|Cloud|Google's cloud platform, strong in data, AI and Kubernetes.
+Google Cloud|Cloud|Google's cloud platform, strong in data, AI and Kubernetes.|lesson-cloud-basics
 GPS|Hardware|Satellites that let a device work out where it is.
 GPT|AI and data|A family of language models from OpenAI. The letters stand for generative pre-trained transformer.|lesson-ai-language-models
 GPU|Hardware|A processor that does thousands of small calculations at once. Used for graphics and AI.
 Gradle|Mobile|The tool that builds Android and many Java projects.
-Grafana|DevOps|Draws live dashboards from monitoring data.
+Grafana|DevOps|Draws live dashboards from monitoring data.|lesson-devops-monitoring
 Graph|Computer science|Things joined by links, such as roads or friendships.|lesson-cs-graphs
 Graph database|Databases|A database made for connections, such as Neo4j.
 GraphQL|Web|A way to ask an API for exactly the fields you need, and nothing more.
@@ -162,7 +179,7 @@ gRPC|Web|A fast way for services to call each other, often used inside large sys
 GUI|Design|Graphical user interface: windows, buttons and icons.
 Hadoop|AI and data|An older system for storing and processing big data on many computers.
 Hardware|Hardware|The parts of a computer you can touch.|lesson-start-computer
-Hash function|Computer science|Turns any data into a short, fixed-size number.|lesson-cs-hash-tables
+Hash function|Computer science|Turns any data into a short, fixed-size number.|lesson-sec-cryptography
 Hash table|Computer science|Finds a value by its key almost instantly.|lesson-cs-hash-tables
 Haskell|Languages|A purely functional language, loved in research and good for training your thinking.
 Heap|Computer science|A tree-shaped structure that always gives you the smallest or largest item quickly.
@@ -175,12 +192,12 @@ HTTPS|Security|HTTP inside an encrypted connection.|lesson-net-http-tls
 Hugging Face|AI and data|A website where people share AI models and datasets.
 Hybrid cloud|Cloud|Using your own servers and a public cloud together.
 Hypervisor|Systems|Software that runs several virtual machines on one real computer.
-IaaS|Cloud|Infrastructure as a service: you rent servers and networks and manage the rest yourself.
-IAM|Security|Identity and access management: who may use which cloud service.
+IaaS|Cloud|Infrastructure as a service: you rent servers and networks and manage the rest yourself.|lesson-cloud-basics
+IAM|Security|Identity and access management: who may use which cloud service.|lesson-cloud-iam
 IDE|Ways of working|A program for writing, running and debugging code in one place.
-Incident response|Security|The plan for what to do when a system is attacked or goes down.
+Incident response|Security|The plan for what to do when a system is attacked or goes down.|lesson-sec-incident-response
 Index|Databases|Extra data that lets a database find rows quickly, like the index of a book.
-Infrastructure as code|DevOps|Describing servers and networks in text files, so they can be rebuilt exactly.
+Infrastructure as code|DevOps|Describing servers and networks in text files, so they can be rebuilt exactly.|lesson-devops-iac
 Internet|Networking|The worldwide network of networks.|lesson-start-internet
 Interpreter|Computer science|Runs a program line by line, without a separate compile step.
 Ionic|Mobile|Builds mobile apps with web technology.
@@ -207,7 +224,7 @@ Kanban|Ways of working|A board with columns such as To do, Doing and Done.
 Keras|AI and data|A friendly Python library for building neural networks.
 Kernel|Systems|The core of an operating system, which controls the hardware.|lesson-linux-basics
 Kotlin|Languages|The recommended language for Android apps.|lang-kotlin
-Kubernetes|DevOps|Runs containers on many machines, restarts them if they fail and adds more when needed.
+Kubernetes|DevOps|Runs containers on many machines, restarts them if they fail and adds more when needed.|lesson-devops-kubernetes
 LAN|Networking|A local network, such as the one in your home or office.|lesson-net-basics
 Laravel|Web|A popular PHP framework for building web apps.
 Large language model|AI and data|An AI model trained on huge amounts of text to predict the next word.|lesson-ai-language-models
@@ -222,20 +239,20 @@ Low-code|Business systems|Building apps mostly by dragging parts, with very litt
 Lua|Languages|A tiny language used inside games and other programs.
 Machine learning|AI and data|Programs that learn patterns from examples instead of fixed rules.|lesson-ml-how-machines-learn
 macOS|Systems|Apple's operating system for Mac computers.
-Malware|Security|Any harmful software, including viruses, spyware and ransomware.
+Malware|Security|Any harmful software, including viruses, spyware and ransomware.|lesson-sec-phishing-malware
 MariaDB|Databases|A free database made by the original developers of MySQL.
 Markdown|Web|A simple way to format text with symbols such as # and *.
 MATLAB|Languages|A language and program for engineering and mathematics.
 Maven|Systems|A tool that builds Java projects and fetches the libraries they need.
 Memory leak|Computer science|A program keeps memory it no longer needs, so it slowly uses more and more.|lesson-c-pointers
-Message queue|Systems|Holds messages between programs, so one can work even if the other is busy.|lesson-cs-stacks-queues
+Message queue|Systems|Holds messages between programs, so one can work even if the other is busy.|lesson-cloud-events-queues
 Metaverse|Games and 3D|The idea of shared 3D online worlds.
 Microcontroller|Hardware|A tiny computer on one chip that controls a device.
 Microservices|Web|An app split into small services that work and update separately.
 Middleware|Web|Code that sits between a request and the answer, for example to check a login.
 MLOps|AI and data|Running machine learning models reliably in real products.
 MongoDB|Databases|A database that stores flexible documents instead of tables.
-Monitoring|DevOps|Watching systems and warning people when something is wrong.|lesson-linux-project-monitor
+Monitoring|DevOps|Watching systems and warning people when something is wrong.|lesson-devops-monitoring
 Monolith|Web|An app built and published as one piece. Often the best way to start.
 MQTT|Hardware|A light way for small devices to send messages.
 MVC|Web|Model, view, controller: separating data, screens and logic.
@@ -256,9 +273,9 @@ npm|Web|The store and tool for JavaScript packages.
 NumPy|AI and data|Python's library for fast work with numbers.|lesson-ai-libraries
 OAuth|Security|Lets you give an app limited access without sharing your password.
 Object-oriented programming|Computer science|Organising code as objects that hold data and actions.|lesson-java-oop
-Object storage|Cloud|Cheap storage for files of any size, such as Amazon S3.
+Object storage|Cloud|Cheap storage for files of any size, such as Amazon S3.|lesson-cloud-storage-databases
 Objective-C|Languages|The older language for Apple apps, now mostly replaced by Swift.
-Observability|DevOps|Understanding what happens inside a system from its logs, metrics and traces.
+Observability|DevOps|Understanding what happens inside a system from its logs, metrics and traces.|lesson-devops-monitoring
 OCR|AI and data|Reading text from photos and scans.
 Open source|Ways of working|Software whose code anyone may read, use and improve, under a licence.
 OpenAI|AI and data|The company behind ChatGPT.
@@ -266,14 +283,14 @@ Operating system|Systems|The software that manages the hardware and runs your pr
 Oracle Database|Databases|A powerful commercial database used by many large companies.
 ORM|Databases|Lets you work with database rows as objects in your code.
 OSI model|Networking|Seven layers that describe how networks work.|lesson-net-basics
-OWASP|Security|A non-profit group known for its Top 10 list of web security risks.
-PaaS|Cloud|Platform as a service: you bring the code, and the provider runs the servers.
+OWASP|Security|A non-profit group known for its Top 10 list of web security risks.|lesson-sec-web-attacks
+PaaS|Cloud|Platform as a service: you bring the code, and the provider runs the servers.|lesson-cloud-basics
 Packet|Networking|A small piece of data that travels over a network.|lesson-net-basics
 pandas|AI and data|Python's library for working with tables of data.|lesson-ai-libraries
-Passkey|Security|A safer replacement for passwords that uses your phone's or computer's lock.
-Penetration testing|Security|An authorised, planned attack to find weaknesses.
+Passkey|Security|A safer replacement for passwords that uses your phone's or computer's lock.|lesson-sec-passwords-mfa
+Penetration testing|Security|An authorised, planned attack to find weaknesses.|lesson-sec-vulnerabilities
 Perl|Languages|An older language known for text processing.
-Phishing|Security|Fake messages that try to trick you into giving away passwords or money.
+Phishing|Security|Fake messages that try to trick you into giving away passwords or money.|lesson-sec-phishing-malware
 Photoshop|Design|Adobe's well-known program for editing images.
 PHP|Languages|A web server language that runs WordPress and a large part of the web.
 Ping|Networking|A quick test of whether another device answers, and how fast.|lesson-net-troubleshooting
@@ -289,7 +306,7 @@ PowerShell|Systems|Microsoft's shell and scripting language for managing Windows
 Process|Systems|A program that is running.|lesson-linux-processes
 Programming language|Languages|A set of words and rules for giving instructions to a computer.|lesson-start-code
 Progressive web app|Mobile|A website that can be installed and can work offline, like an app.
-Prometheus|DevOps|Collects measurements from systems and sends alerts.
+Prometheus|DevOps|Collects measurements from systems and sends alerts.|lesson-devops-monitoring
 Prompt engineering|AI and data|Writing clear instructions that get good results from an AI model.|lesson-ai-language-models
 Protocol|Networking|Agreed rules for how devices talk.|lesson-net-basics
 Prototype|Design|A quick model of a product, made to test an idea.
@@ -306,7 +323,7 @@ RabbitMQ|Systems|A popular message queue.
 RAG|AI and data|Retrieval-augmented generation: the AI looks up your documents first, then answers using them.
 RAID|Hardware|Several disks working together, for speed or to survive a broken disk. It is not a backup.
 RAM|Hardware|Fast working memory, which is emptied when the power goes off.|lesson-start-computer
-Ransomware|Security|Malware that locks your files and demands money. Tested backups are the best defence.
+Ransomware|Security|Malware that locks your files and demands money. Tested backups are the best defence.|lesson-sec-phishing-malware
 Raspberry Pi|Hardware|A cheap, credit-card-sized computer that runs Linux.
 React|Web|A library from Meta for building interactive screens from components.|lesson-react-components
 React Native|Mobile|Builds Android and iOS apps with React.
@@ -326,7 +343,7 @@ RPA|Business systems|Robotic process automation: software that does repetitive c
 Ruby|Languages|A friendly language, best known for the Rails web framework.
 Ruby on Rails|Web|A framework for building web apps quickly with Ruby.
 Rust|Languages|A fast language that prevents many memory mistakes.
-SaaS|Cloud|Software as a service: programs you use over the internet, such as Gmail.
+SaaS|Cloud|Software as a service: programs you use over the internet, such as Gmail.|lesson-cloud-basics
 Salesforce|Business systems|The best-known CRM platform, with many specialised jobs around it.
 SAP|Business systems|The ERP software behind many of the world's largest companies.
 Sass|Web|CSS with extra features such as nesting and shared code.
@@ -339,21 +356,21 @@ SDLC|Ways of working|Software development life cycle: plan, design, build, test,
 Selenium|Testing|A long-used tool for automating browsers and testing websites.
 SEO|Web|Helping search engines find and understand your pages.
 Server|Networking|A computer that answers requests from other computers.|lesson-start-internet
-Serverless|Cloud|You upload functions, and the cloud runs them only when needed.
+Serverless|Cloud|You upload functions, and the cloud runs them only when needed.|lesson-cloud-compute
 Shell|Systems|The program that reads your typed commands.|lesson-linux-basics
-SIEM|Security|Collects security logs from everywhere and warns about suspicious patterns.
+SIEM|Security|Collects security logs from everywhere and warns about suspicious patterns.|lesson-sec-logs-detection
 Smart contract|Blockchain|A program on a blockchain that runs by itself when its conditions are met.
 Snowflake|AI and data|A popular data warehouse that runs in the cloud.
-SOC|Security|Security operations centre: the team that watches for attacks day and night.
-Social engineering|Security|Tricking people instead of computers.
+SOC|Security|Security operations centre: the team that watches for attacks day and night.|lesson-sec-logs-detection
+Social engineering|Security|Tricking people instead of computers.|lesson-sec-phishing-malware
 Software architecture|Ways of working|The big decisions about how the parts of a system fit together.
 Solidity|Blockchain|The main language for writing smart contracts on Ethereum.
 Spring Boot|Web|The most used Java framework for building servers and APIs.
 SQL|Languages|The language for asking databases questions.|lang-sql
-SQL injection|Security|An attack that slips SQL into a form. Prevented by using parameterised queries.
+SQL injection|Security|An attack that slips SQL into a form. Prevented by using parameterised queries.|lesson-sec-web-attacks
 SQL Server|Databases|Microsoft's relational database.
 SQLite|Databases|A tiny database in a single file, used inside phones and apps.|lesson-mobile-data
-SRE|DevOps|Site reliability engineering: using software skills to keep services running.
+SRE|DevOps|Site reliability engineering: using software skills to keep services running.|lesson-devops-monitoring
 SSD|Hardware|Fast storage with no moving parts.
 SSH|Security|An encrypted way to control another computer.|lesson-linux-servers-ssh
 SSO|Security|Single sign-on: one login for many apps.
@@ -372,7 +389,7 @@ Technical debt|Ways of working|Quick shortcuts in code that cost extra time late
 Tensor|AI and data|A grid of numbers with any number of dimensions, used in neural networks.
 TensorFlow|AI and data|Google's library for building and running neural networks.
 Terminal|Systems|The window where you type commands.|lesson-linux-basics
-Terraform|DevOps|Creates cloud infrastructure from text files.
+Terraform|DevOps|Creates cloud infrastructure from text files.|lesson-devops-iac
 Test-driven development|Testing|Writing the test first and the code second.
 Thread|Computer science|A line of work inside a process. Several threads share the same memory.|lesson-linux-os-inside
 Three.js|Games and 3D|A JavaScript library for 3D graphics in the browser.
@@ -393,16 +410,16 @@ UX design|Design|Making products easy, useful and pleasant to use.
 Variable|Computer science|A name for a value that your program remembers.|lesson-start-logic
 Vector database|Databases|Finds items by similar meaning. Often used with AI search.
 Version control|DevOps|Keeping the full history of your files.|lesson-git-basics
-Virtual machine|Systems|A complete computer simulated in software.
+Virtual machine|Systems|A complete computer simulated in software.|lesson-cloud-compute
 Virtual memory|Systems|Gives each program its own private view of memory.|lesson-linux-os-inside
 Visual Studio Code|Ways of working|A free code editor that works for almost every language.
 VLAN|Networking|Splits one switch into separate networks.|lesson-net-project-office
-VPC|Cloud|Your own private network inside a cloud provider.
+VPC|Cloud|Your own private network inside a cloud provider.|lesson-cloud-networking
 VPN|Security|An encrypted tunnel through the internet.|lesson-net-load-balancing
 VPS|Cloud|A virtual private server: a small server you rent and control.|lesson-linux-servers-ssh
 VR|Games and 3D|Virtual reality: a headset that puts you inside a 3D world.
 Vue.js|Web|A friendly framework for building interactive web pages.
-Vulnerability|Security|A weakness that an attacker could use.
+Vulnerability|Security|A weakness that an attacker could use.|lesson-sec-vulnerabilities
 WAN|Networking|A network that covers long distances.|lesson-net-basics
 Waterfall|Ways of working|Finishing each project stage completely before the next one starts.
 Web hook|Web|A message one app sends to another as soon as something happens.
@@ -422,12 +439,12 @@ Xamarin|Mobile|An older way to build mobile apps in C#, now replaced by .NET MAU
 Xcode|Mobile|Apple's free program for building iPhone and Mac apps.|lesson-mobile-kotlin-swift
 XML|Web|An older text format for data, which uses tags like HTML.
 XR|Games and 3D|Extended reality: a name for AR, VR and everything in between.
-YAML|DevOps|A readable format for settings files, common in DevOps.
+YAML|DevOps|A readable format for settings files, common in DevOps.|lesson-devops-compose
 Yarn|Web|A tool for installing JavaScript packages, similar to npm.
 YOLO|AI and data|"You only look once": a fast family of models that finds objects in images and video.
 Zabbix|DevOps|A free tool for monitoring servers and networks.
-Zero trust|Security|Never trust a device just because it is inside the network. Check every request.
-Zero-day|Security|A weakness that attackers know about before a fix exists.
+Zero trust|Security|Never trust a device just because it is inside the network. Check every request.|lesson-sec-threat-modeling
+Zero-day|Security|A weakness that attackers know about before a fix exists.|lesson-sec-vulnerabilities
 Zig|Languages|A young, simple language for fast, low-level programs.
 Zsh|Systems|A shell similar to Bash, and the default on macOS.|lesson-linux-basics
 `.trim().split('\n').map(function (row) {

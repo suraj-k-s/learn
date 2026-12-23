@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What DevOps really means · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Not a tool and not only a job title: a way to deliver small changes quickly and safely.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/devops-basics/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="What DevOps really means · TechPath">
+<meta property="og:description" content="Not a tool and not only a job title: a way to deliver small changes quickly and safely.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/devops-basics/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=10">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--ops)"><div class="wrap"><p class="crumb"><a href="/paths/devops/">DevOps</a> / Step 1: What DevOps means</p><h1>What DevOps really means</h1><p class="lede">Not a tool and not only a job title: a way to deliver small changes quickly and safely.</p><p class="meta">12 min · Lesson 1 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--ops)"><section><h2>The idea</h2><p>In the past, developers wrote code and "threw it over the wall" to operations, who had to keep it running. Developers wanted change and operations wanted calm, so they often worked against each other.</p>
+<p><b>DevOps</b> puts both on one team with one goal: useful changes that reach users quickly <b>and</b> keep working.</p>
+<p>The work is a loop: plan → code → build → test → release → run → watch → plan again. Machines do the repeated parts.</p>
+<p>Four well-known numbers, the <b>DORA metrics</b>, show how well it works:</p>
+<ul><li>How <b>often</b> do you release?</li><li>How long from finished code to users (<b>lead time</b>)?</li><li>How many releases cause a problem (<b>change failure rate</b>)?</li><li>How fast do you <b>recover</b>?</li></ul></section><section class="analogy"><h2>Real-life example: Moving house</h2><p>Moving everything in one giant truck once a year is slow, scary, and hard to fix if something breaks. Carrying one small box every day is easy. If a cup breaks, you know exactly which box it was in.</p></section><section><h2>Remember</h2><ul class="keys"><li>Small, frequent changes are safer than rare, big ones.</li><li>If something hurts, do it more often and automate it.</li><li>You build it, you run it: the team that writes the code also cares for it in production.</li><li>Tools help, but sharing responsibility is the real change.</li><li>After a failure, ask "what allowed this?" and not "who did this?"</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Measure your own team</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">from</i> datetime <i class="k">import</i> datetime
+<i class="k">from</i> statistics <i class="k">import</i> median
+
+<i class="c"># code finished, released to users, did it cause a problem?, minutes until fixed</i>
+releases = [
+    (<i class="s">&quot;2026-03-02 10:00&quot;</i>, <i class="s">&quot;2026-03-02 15:00&quot;</i>, <i class="k">False</i>, <i class="n">0</i>),
+    (<i class="s">&quot;2026-03-03 09:00&quot;</i>, <i class="s">&quot;2026-03-04 11:00&quot;</i>, <i class="k">True</i>, <i class="n">45</i>),
+    (<i class="s">&quot;2026-03-05 14:00&quot;</i>, <i class="s">&quot;2026-03-05 16:00&quot;</i>, <i class="k">False</i>, <i class="n">0</i>),
+    (<i class="s">&quot;2026-03-09 11:00&quot;</i>, <i class="s">&quot;2026-03-09 12:30&quot;</i>, <i class="k">False</i>, <i class="n">0</i>),
+    (<i class="s">&quot;2026-03-11 10:00&quot;</i>, <i class="s">&quot;2026-03-13 10:00&quot;</i>, <i class="k">True</i>, <i class="n">15</i>),
+]
+
+<i class="k">def</i> hours(start, end):
+    <i class="k">return</i> (datetime.fromisoformat(end) - datetime.fromisoformat(start)).total_seconds() / <i class="n">3600</i>
+
+lead = [hours(done, live) <i class="k">for</i> done, live, _, _ <i class="k">in</i> releases]
+broken = [fix <i class="k">for</i> _, _, problem, fix <i class="k">in</i> releases <i class="k">if</i> problem]
+<i class="k">print</i>(<i class="s">&quot;Releases in two weeks:&quot;</i>, <i class="k">len</i>(releases))
+<i class="k">print</i>(<i class="s">&quot;Middle lead time:&quot;</i>, median(lead), <i class="s">&quot;hours&quot;</i>)
+<i class="k">print</i>(f<i class="s">&quot;Releases with a problem: {len(broken) / len(releases):.0%}&quot;</i>)
+<i class="k">print</i>(<i class="s">&quot;Middle time to recover:&quot;</i>, median(broken), <i class="s">&quot;minutes&quot;</i>)
+<i class="k">print</i>(<i class="s">&quot;Slowest release took&quot;</i>, max(lead), <i class="s">&quot;hours. Ask why!&quot;</i>)</code></pre></div><div class="out"><span>Output</span><pre><code>Releases in two weeks: 5
+Middle lead time: 5.0 hours
+Releases with a problem: 40%
+Middle time to recover: 30.0 minutes
+Slowest release took 48.0 hours. Ask why!</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Add three more releases, each finished within one hour and without problems. How do the four numbers change?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What is the main idea of DevOps?</legend><div class="opts"><button type="button" data-j="0">Developers and operations share one goal and automate the path to users</button><button type="button" data-j="1">Buying Kubernetes</button><button type="button" data-j="2">Working at night</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Why are small releases safer?</legend><div class="opts"><button type="button" data-j="0">They need no tests</button><button type="button" data-j="1">There is less to check, and the cause of a problem is easy to find</button><button type="button" data-j="2">Users do not notice them</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Which one is a DORA metric?</legend><div class="opts"><button type="button" data-j="0">Lines of code written</button><button type="button" data-j="1">How quickly you recover from a failure</button><button type="button" data-j="2">Hours in meetings</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Git for teams: branches, reviews and conflicts</span></div><nav class="pn" aria-label="Lesson navigation"><a class="nx" href="/lessons/devops-git-teamwork/"><small>Next</small>Git for teams: branches, reviews and conflicts</a></nav></article><aside style="--c:var(--ops)"><div class="box"><h3>DevOps</h3><ol class="toc"><li class="cur"><a href="/lessons/devops-basics/" aria-current="page">What DevOps really means</a></li><li class=""><a href="/lessons/devops-git-teamwork/">Git for teams: branches, reviews and conflicts</a></li><li class=""><a href="/lessons/devops-containers/">Containers and Docker</a></li><li class=""><a href="/lessons/devops-compose/">Many containers together: Docker Compose</a></li><li class=""><a href="/lessons/devops-ci-cd/">CI/CD: test and publish automatically</a></li><li class=""><a href="/lessons/devops-iac/">Infrastructure as code: Terraform and Ansible</a></li><li class=""><a href="/lessons/devops-kubernetes/">Kubernetes: a manager for containers</a></li><li class=""><a href="/lessons/devops-release-strategies/">Releasing without fear</a></li><li class=""><a href="/lessons/devops-monitoring/">Monitoring, SLOs and error budgets</a></li><li class=""><a href="/lessons/devops-security/">DevSecOps: secrets and the supply chain</a></li><li class=""><a href="/lessons/devops-project-pipeline/">Master project: a complete delivery pipeline</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, DevOps, networking and Linux. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=10"></script>
+<script src="/js/content/languages.js?v=10"></script>
+<script src="/js/content/lessons-start.js?v=10"></script>
+<script src="/js/content/lessons-html.js?v=10"></script>
+<script src="/js/content/lessons-css.js?v=10"></script>
+<script src="/js/content/lessons-js.js?v=10"></script>
+<script src="/js/content/lessons-python.js?v=10"></script>
+<script src="/js/content/lessons-sql.js?v=10"></script>
+<script src="/js/content/lessons-mobile.js?v=10"></script>
+<script src="/js/content/lessons-ai.js?v=10"></script>
+<script src="/js/content/lessons-web-tools.js?v=10"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=10"></script>
+<script src="/js/content/lessons-ai-tools.js?v=10"></script>
+<script src="/js/content/lessons-systems.js?v=10"></script>
+<script src="/js/content/lessons-cs.js?v=10"></script>
+<script src="/js/content/lessons-net.js?v=10"></script>
+<script src="/js/content/lessons-linux.js?v=10"></script>
+<script src="/js/content/lessons-sec.js?v=10"></script>
+<script src="/js/content/lessons-cloud.js?v=10"></script>
+<script src="/js/content/lessons-devops.js?v=10"></script>
+<script src="/js/content/az.js?v=10"></script>
+<script src="/js/core.js?v=10"></script>
+<script src="/js/runner.js?v=10"></script>
+<script src="/js/app.js?v=10"></script>
+</body>
+</html>

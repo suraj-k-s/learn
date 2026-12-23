@@ -20,8 +20,8 @@
   function isDone(id) { return !!state.done[id]; }
   function setDone(id, v) { if (v) state.done[id] = Date.now(); else delete state.done[id]; save(); }
 
-  var COLORS = { start: 'var(--start)', web: 'var(--web)', mob: 'var(--mob)', ai: 'var(--ai)', sys: 'var(--sys)', cs: 'var(--cs)', net: 'var(--net)', lin: 'var(--lin)' };
-  var NAMES = { bash: 'Terminal', yaml: 'YAML', jsx: 'React (JSX)', node: 'Node.js', html: 'HTML', css: 'CSS', js: 'JavaScript', ts: 'TypeScript', typescript: 'TypeScript', python: 'Python', sql: 'SQL', dart: 'Dart', kotlin: 'Kotlin', swift: 'Swift', java: 'Java', c: 'C', cpp: 'C++', go: 'Go' };
+  var COLORS = { start: 'var(--start)', web: 'var(--web)', mob: 'var(--mob)', ai: 'var(--ai)', sys: 'var(--sys)', cs: 'var(--cs)', net: 'var(--net)', lin: 'var(--lin)', sec: 'var(--sec)', cloud: 'var(--cloud)', ops: 'var(--ops)' };
+  var NAMES = { bash: 'Terminal', yaml: 'YAML', dockerfile: 'Dockerfile', hcl: 'Terraform', jsx: 'React (JSX)', node: 'Node.js', html: 'HTML', css: 'CSS', js: 'JavaScript', ts: 'TypeScript', typescript: 'TypeScript', python: 'Python', sql: 'SQL', dart: 'Dart', kotlin: 'Kotlin', swift: 'Swift', java: 'Java', c: 'C', cpp: 'C++', go: 'Go' };
   var CHECK = '<svg class="tick" width="18" height="18" viewBox="0 0 24 24" aria-label="done"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var CHECK_PLAIN = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function col(t) { return COLORS[t.color]; }
@@ -70,8 +70,9 @@
 
   // Paths in groups: the main ones, then the skills that every IT job uses.
   function pathGroups() {
-    function rows(core) { return '<div class="paths">' + TP.tracks.filter(function (t) { return (t.group === 'core') === core; }).map(pathRow).join('') + '</div>'; }
-    return rows(false) + '<div class="sec-title" style="margin-top:36px"><h2>Core IT skills, zero to master</h2><p class="muted" style="margin:0">The base for cloud, security, DevOps and every other IT job.</p></div>' + rows(true);
+    function rows(core) { return '<div class="paths">' + TP.tracks.filter(function (t) { return t.group === core; }).map(pathRow).join('') + '</div>'; }
+    return rows() + '<div class="sec-title" style="margin-top:36px"><h2>Core IT skills, zero to master</h2><p class="muted" style="margin:0">The base for cloud, security, DevOps and every other IT job.</p></div>' + rows('core') +
+      '<div class="sec-title" style="margin-top:36px"><h2>Run and protect systems, zero to master</h2><p class="muted" style="margin:0">Do the core IT skills first, or go back to them when you need them.</p></div>' + rows('ops');
   }
   function pathsView() {
     return { title: 'All learning paths', nav: 'paths', html: '<section class="band hero"><div class="wrap"><p class="crumb"><a href="#home">Home</a> / Paths</p><h1>All learning paths</h1><p class="lede">Each path is a line with stations in the right order. Pick one and follow it from the first stop.</p></div></section>' +
@@ -241,7 +242,7 @@
     var side = '<aside class="side" style="--c:' + c + '">' +
       '<div class="box"><h3>Your progress</h3><p style="margin:0">' + s.done + ' of ' + s.total + ' lessons done</p><div class="bar"><i style="width:' + pct + '%"></i></div></div>' +
       '<div class="box"><h3>By the end you can build</h3><ul>' + t.build.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul></div>' +
-      (t.group === 'core' ? '<div class="box"><h3>How to reach master level</h3><p style="margin:0">Lessons teach the ideas. Mastery comes from doing: finish each "Try it" task, build the last project, then build your own version without looking.</p></div>' : '') +
+      (t.group ? '<div class="box"><h3>How to reach master level</h3><p style="margin:0">Lessons teach the ideas. Mastery comes from doing: finish each "Try it" task, build the last project, then build your own version without looking.</p></div>' : '') +
       (!t.langs.length ? '' : '<div class="box"><h3>Languages on this path</h3><div class="chips">' + t.langs.map(function (l) { return '<a class="chip" href="#lang-' + l + '">' + esc(C.lang(l).name) + '</a>'; }).join('') + '</div></div>') +
       (id === 'start'
         ? '<div class="box"><h3>After this</h3><p style="margin:0">Pick a path: <a href="#track-web">Web</a>, <a href="#track-mobile">Mobile</a>, <a href="#track-ai">AI &amp; ML</a> or <a href="#track-systems">Systems</a>.</p></div>'

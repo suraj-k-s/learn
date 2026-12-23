@@ -27,8 +27,8 @@ const ID = /^[a-z0-9-]+$/;
 
 test('every content file is loaded and core exists', () => {
   assert.ok(C, 'TP.core missing');
-  assert.equal(TP.tracks.length, 8);
-  assert.deepEqual(plain(TP.tracks.map((t) => t.id)), ['start', 'web', 'mobile', 'ai', 'systems', 'cs', 'net', 'linux']);
+  assert.equal(TP.tracks.length, 11);
+  assert.deepEqual(plain(TP.tracks.map((t) => t.id)), ['start', 'web', 'mobile', 'ai', 'systems', 'cs', 'net', 'linux', 'security', 'cloud', 'devops']);
 });
 
 test('there are at least 30 lessons with unique, hash-safe ids', () => {
@@ -96,7 +96,7 @@ test('the 13 languages are all there and complete', () => {
     assert.ok([1, 2, 3].includes(l.level), `lang ${l.id}: level`);
   }
   for (const les of TP.lessons) {
-    assert.ok(['start', 'web', 'mobile', 'ai', 'cs', 'net', 'linux'].includes(les.topic) || C.lang(les.topic), `lesson ${les.id}: topic ${les.topic}`);
+    assert.ok(['start', 'web', 'mobile', 'ai', 'cs', 'net', 'linux', 'sec', 'cloud', 'devops'].includes(les.topic) || C.lang(les.topic), `lesson ${les.id}: topic ${les.topic}`);
   }
 });
 
@@ -180,8 +180,8 @@ test('generated pages are up to date, unique, and link only to pages that exist'
   assert.equal((files.get('sitemap.xml').match(/<loc>/g) || []).length, n);
 });
 
-test('core paths go from beginner to master in order', () => {
-  for (const t of TP.tracks.filter((x) => x.group === 'core')) {
+test('newer paths go from beginner to master in order', () => {
+  for (const t of TP.tracks.filter((x) => x.group)) {
     const levels = plain(t.steps.map((s) => s.level));
     assert.deepEqual([...levels].sort(), levels, t.id);
     assert.deepEqual([...new Set(levels)], [1, 2, 3, 4], t.id);

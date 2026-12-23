@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=9">
+<link rel="stylesheet" href="/css/style.css?v=10">
 </head>
 <body>
 <header class="top">
@@ -77,30 +77,33 @@
 After double_it: 42
 Second mark: 85</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Write a function void swap(int *a, int *b) that swaps two numbers. Make int x = 1, y = 2;, call swap(&amp;x, &amp;y) and print both.</p><p>C needs a compiler, so it cannot run on this page. The button opens the free Compiler Explorer with this lesson's code already loaded: the code is on the left and what it prints appears on the right. Change the code and the result updates.</p><div class="ext"><a class="btn" href="https://godbolt.org/clientstate/eyJzZXNzaW9ucyI6W3siaWQiOjEsImxhbmd1YWdlIjoiYyIsInNvdXJjZSI6IiNpbmNsdWRlIDxzdGRpby5oPlxuI2luY2x1ZGUgPHN0ZGxpYi5oPlxuXG52b2lkIGRvdWJsZV9pdChpbnQgKm4pIHsgICAvLyByZWNlaXZlcyBhbiBhZGRyZXNzXG4gICAgKm4gPSAqbiAqIDI7ICAgICAgICAgICAvLyBjaGFuZ2VzIHRoZSB2YWx1ZSBhdCB0aGF0IGFkZHJlc3Ncbn1cblxuaW50IG1haW4odm9pZCkge1xuICAgIGludCBzY29yZSA9IDIxO1xuICAgIGludCAqcCA9ICZzY29yZTsgICAgICAgLy8gcCBob2xkcyB0aGUgYWRkcmVzcyBvZiBzY29yZVxuXG4gICAgcHJpbnRmKFwic2NvcmUgPSAlZFxcblwiLCBzY29yZSk7XG4gICAgcHJpbnRmKFwiKnAgPSAlZCAodGhlIHZhbHVlIHAgcG9pbnRzIHRvKVxcblwiLCAqcCk7XG5cbiAgICBkb3VibGVfaXQoJnNjb3JlKTsgICAgIC8vIHBhc3MgdGhlIGFkZHJlc3MsIG5vdCBhIGNvcHlcbiAgICBwcmludGYoXCJBZnRlciBkb3VibGVfaXQ6ICVkXFxuXCIsIHNjb3JlKTtcblxuICAgIC8vIEFzayBmb3IgbWVtb3J5IGZvciAzIGludHMgd2hpbGUgdGhlIHByb2dyYW0gcnVuc1xuICAgIGludCAqbWFya3MgPSBtYWxsb2MoMyAqIHNpemVvZihpbnQpKTtcbiAgICBpZiAobWFya3MgPT0gTlVMTCkge1xuICAgICAgICByZXR1cm4gMTsgICAgICAgICAgLy8gbm8gbWVtb3J5IGF2YWlsYWJsZVxuICAgIH1cbiAgICBtYXJrc1swXSA9IDcwO1xuICAgIG1hcmtzWzFdID0gODU7XG4gICAgbWFya3NbMl0gPSA5MjtcbiAgICBwcmludGYoXCJTZWNvbmQgbWFyazogJWRcXG5cIiwgbWFya3NbMV0pO1xuICAgIGZyZWUobWFya3MpOyAgICAgICAgICAgLy8gZ2l2ZSB0aGUgbWVtb3J5IGJhY2tcbiAgICByZXR1cm4gMDtcbn1cbiIsImNvbXBpbGVycyI6W10sImV4ZWN1dG9ycyI6W3siYXJndW1lbnRzIjoiIiwiYXJndW1lbnRzVmlzaWJsZSI6ZmFsc2UsInN0ZGluIjoiIiwic3RkaW5WaXNpYmxlIjpmYWxzZSwiY29tcGlsZXIiOnsiaWQiOiJjZzE2MiIsImxpYnMiOltdLCJvcHRpb25zIjoiIn0sImNvbXBpbGVyT3V0cHV0VmlzaWJsZSI6dHJ1ZSwid3JhcCI6dHJ1ZX1dfV19" target="_blank" rel="noopener">Open the code in Compiler Explorer</a><button class="btn line copyall" type="button">Copy the code</button></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. If int x = 5; and int *p = &amp;x;, what is *p?</legend><div class="opts"><button type="button" data-j="0">The address of x</button><button type="button" data-j="1">5</button><button type="button" data-j="2">0</button><button type="button" data-j="3">p</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Why does double_it take an address instead of a plain int?</legend><div class="opts"><button type="button" data-j="0">Addresses are faster to type</button><button type="button" data-j="1">Functions get copies; the address lets it change the original</button><button type="button" data-j="2">C has no int</button><button type="button" data-j="3">To save memory</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What should follow every malloc?</legend><div class="opts"><button type="button" data-j="0">Another malloc</button><button type="button" data-j="1">printf</button><button type="button" data-j="2">free, when you are done with the memory</button><button type="button" data-j="3">Nothing</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: C++ basics: C with superpowers</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/c-basics/"><small>Previous</small>C basics: close to the machine</a><a class="nx" href="/lessons/cpp-basics/"><small>Next</small>C++ basics: C with superpowers</a></nav></article><aside style="--c:var(--sys)"><div class="box"><h3>Systems and speed</h3><ol class="toc"><li class=""><a href="/lessons/c-basics/">C basics: close to the machine</a></li><li class="cur"><a href="/lessons/c-pointers/" aria-current="page">Memory and pointers in C</a></li><li class=""><a href="/lessons/cpp-basics/">C++ basics: C with superpowers</a></li><li class=""><a href="/lessons/cpp-classes-stl/">Classes and the C++ toolbox</a></li><li class=""><a href="/lessons/java-basics/">Java basics: write once, run anywhere</a></li><li class=""><a href="/lessons/java-oop/">Classes and objects in Java</a></li><li class=""><a href="/lessons/go-basics/">Go basics: simple and fast</a></li><li class=""><a href="/lessons/go-concurrency/">Go: doing many things at once</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
-  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, networking, Linux and computer science. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
-  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, DevOps, networking and Linux. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
   <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=9"></script>
-<script src="/js/content/languages.js?v=9"></script>
-<script src="/js/content/lessons-start.js?v=9"></script>
-<script src="/js/content/lessons-html.js?v=9"></script>
-<script src="/js/content/lessons-css.js?v=9"></script>
-<script src="/js/content/lessons-js.js?v=9"></script>
-<script src="/js/content/lessons-python.js?v=9"></script>
-<script src="/js/content/lessons-sql.js?v=9"></script>
-<script src="/js/content/lessons-mobile.js?v=9"></script>
-<script src="/js/content/lessons-ai.js?v=9"></script>
-<script src="/js/content/lessons-web-tools.js?v=9"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=9"></script>
-<script src="/js/content/lessons-ai-tools.js?v=9"></script>
-<script src="/js/content/lessons-systems.js?v=9"></script>
-<script src="/js/content/lessons-cs.js?v=9"></script>
-<script src="/js/content/lessons-net.js?v=9"></script>
-<script src="/js/content/lessons-linux.js?v=9"></script>
-<script src="/js/content/az.js?v=9"></script>
-<script src="/js/core.js?v=9"></script>
-<script src="/js/runner.js?v=9"></script>
-<script src="/js/app.js?v=9"></script>
+<script src="/js/content/tracks.js?v=10"></script>
+<script src="/js/content/languages.js?v=10"></script>
+<script src="/js/content/lessons-start.js?v=10"></script>
+<script src="/js/content/lessons-html.js?v=10"></script>
+<script src="/js/content/lessons-css.js?v=10"></script>
+<script src="/js/content/lessons-js.js?v=10"></script>
+<script src="/js/content/lessons-python.js?v=10"></script>
+<script src="/js/content/lessons-sql.js?v=10"></script>
+<script src="/js/content/lessons-mobile.js?v=10"></script>
+<script src="/js/content/lessons-ai.js?v=10"></script>
+<script src="/js/content/lessons-web-tools.js?v=10"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=10"></script>
+<script src="/js/content/lessons-ai-tools.js?v=10"></script>
+<script src="/js/content/lessons-systems.js?v=10"></script>
+<script src="/js/content/lessons-cs.js?v=10"></script>
+<script src="/js/content/lessons-net.js?v=10"></script>
+<script src="/js/content/lessons-linux.js?v=10"></script>
+<script src="/js/content/lessons-sec.js?v=10"></script>
+<script src="/js/content/lessons-cloud.js?v=10"></script>
+<script src="/js/content/lessons-devops.js?v=10"></script>
+<script src="/js/content/az.js?v=10"></script>
+<script src="/js/core.js?v=10"></script>
+<script src="/js/runner.js?v=10"></script>
+<script src="/js/app.js?v=10"></script>
 </body>
 </html>

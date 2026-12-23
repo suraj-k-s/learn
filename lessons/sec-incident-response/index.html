@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When it happens: incident response · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="The first hour matters. Follow a calm plan: contain, remove, recover and learn.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/sec-incident-response/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="When it happens: incident response · TechPath">
+<meta property="og:description" content="The first hour matters. Follow a calm plan: contain, remove, recover and learn.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/sec-incident-response/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=10">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--sec)"><div class="wrap"><p class="crumb"><a href="/paths/security/">Cybersecurity</a> / Step 6: Detect and respond</p><h1>When it happens: incident response</h1><p class="lede">The first hour matters. Follow a calm plan: contain, remove, recover and learn.</p><p class="meta">16 min · Lesson 10 of 11 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--sec)"><section><h2>The idea</h2><p>An <b>incident</b> is an event that harms, or may harm, your systems or data. Panic makes things worse, so teams prepare a plan. A common one has six steps:</p>
+<ol><li><b>Prepare</b>: contacts, backups, tools and practice.</li><li><b>Identify</b>: is it real? What is affected?</li><li><b>Contain</b>: stop it from spreading. Disconnect the machine from the network, and lock the account.</li><li><b>Eradicate</b>: remove the cause, such as malware or a stolen key.</li><li><b>Recover</b>: restore from clean backups and watch closely.</li><li><b>Learn</b>: write down what happened and fix the weak point.</li></ol>
+<p>Protect the <b>evidence</b>. Copy the logs before you clean, note who did what and when, and use hashes to prove that files were not changed.</p>
+<p>Many countries have laws that require you to report a leak of personal data within a short time, so include legal contacts in the plan.</p></section><section class="analogy"><h2>Real-life example: A kitchen fire</h2><p>You do not first ask who left the stove on. You turn off the gas and close the door (contain), put out the fire (eradicate), clean and reopen (recover), and then buy a smoke alarm (learn).</p></section><section><h2>Remember</h2><ul class="keys"><li>Contain first, but do not destroy evidence. Taking a machine off the network is often better than switching it off.</li><li>Change stolen passwords and keys, and end active sessions.</li><li>Use another channel to talk. The attacker may be reading the company email.</li><li>A review without blame finds better answers than looking for someone to punish.</li><li>Practise with a "tabletop exercise": tell a story and let the team say what they would do.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Build a timeline and seal the evidence</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> hashlib
+<i class="k">from</i> datetime <i class="k">import</i> datetime
+
+evidence = {
+    <i class="s">&quot;mail.log&quot;</i>: [<i class="s">&quot;2026-03-02T08:55 ben opened attachment invoice.zip&quot;</i>],
+    <i class="s">&quot;server.log&quot;</i>: [<i class="s">&quot;2026-03-02T09:40 ben logged in from new address 203.0.113.50&quot;</i>,
+                   <i class="s">&quot;2026-03-02T09:52 ben downloaded customers.csv&quot;</i>],
+    <i class="s">&quot;team.log&quot;</i>: [<i class="s">&quot;2026-03-02T11:05 alert seen by Meera&quot;</i>,
+                 <i class="s">&quot;2026-03-02T11:15 account ben locked&quot;</i>,
+                 <i class="s">&quot;2026-03-02T14:30 clean laptop given to ben&quot;</i>],
+}
+
+events = sorted((line.split(<i class="s">&quot; &quot;</i>, <i class="n">1</i>)[<i class="n">0</i>], source, line.split(<i class="s">&quot; &quot;</i>, <i class="n">1</i>)[<i class="n">1</i>])
+                <i class="k">for</i> source, lines <i class="k">in</i> evidence.items() <i class="k">for</i> line <i class="k">in</i> lines)
+<i class="k">for</i> when, source, what <i class="k">in</i> events:
+    <i class="k">print</i>(when[<i class="n">11</i>:], f<i class="s">&quot;[{source}]&quot;</i>, what)
+
+<i class="k">def</i> minutes_between(first, second):
+    times = [datetime.fromisoformat(next(w <i class="k">for</i> w, _, t <i class="k">in</i> events <i class="k">if</i> text <i class="k">in</i> t)) <i class="k">for</i> text <i class="k">in</i> (first, second)]
+    <i class="k">return</i> int((times[<i class="n">1</i>] - times[<i class="n">0</i>]).total_seconds() // <i class="n">60</i>)
+
+<i class="k">print</i>(<i class="s">&quot;Time to detect:&quot;</i>, minutes_between(<i class="s">&quot;opened attachment&quot;</i>, <i class="s">&quot;alert seen&quot;</i>), <i class="s">&quot;minutes&quot;</i>)
+<i class="k">print</i>(<i class="s">&quot;Time to contain:&quot;</i>, minutes_between(<i class="s">&quot;alert seen&quot;</i>, <i class="s">&quot;locked&quot;</i>), <i class="s">&quot;minutes&quot;</i>)
+
+seals = {name: hashlib.sha256(<i class="s">&quot;\n&quot;</i>.join(lines).encode()).hexdigest() <i class="k">for</i> name, lines <i class="k">in</i> evidence.items()}
+evidence[<i class="s">&quot;server.log&quot;</i>].pop()                       <i class="c"># someone removes a line...</i>
+<i class="k">for</i> name, lines <i class="k">in</i> evidence.items():
+    now = hashlib.sha256(<i class="s">&quot;\n&quot;</i>.join(lines).encode()).hexdigest()
+    <i class="k">print</i>(name, <i class="s">&quot;unchanged&quot;</i> <i class="k">if</i> now == seals[name] <i class="k">else</i> <i class="s">&quot;WAS CHANGED&quot;</i>)</code></pre></div><div class="out"><span>Output</span><pre><code>08:55 [mail.log] ben opened attachment invoice.zip
+09:40 [server.log] ben logged in from new address 203.0.113.50
+09:52 [server.log] ben downloaded customers.csv
+11:05 [team.log] alert seen by Meera
+11:15 [team.log] account ben locked
+14:30 [team.log] clean laptop given to ben
+Time to detect: 130 minutes
+Time to contain: 10 minutes
+mail.log unchanged
+server.log WAS CHANGED
+team.log unchanged</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Write the &quot;Learn&quot; step: list three changes that would have prevented this incident or made it shorter. Print them with an owner and a date for each.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. A laptop has malware that is spreading. What do you do first?</legend><div class="opts"><button type="button" data-j="0">Disconnect it from the network</button><button type="button" data-j="1">Write the final report</button><button type="button" data-j="2">Delete all the logs</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Why store a hash of each evidence file?</legend><div class="opts"><button type="button" data-j="0">To save space</button><button type="button" data-j="1">To prove that it was not changed later</button><button type="button" data-j="2">To encrypt it</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What is the goal of the review afterwards?</legend><div class="opts"><button type="button" data-j="0">Find a person to blame</button><button type="button" data-j="1">Make the next incident less likely and shorter</button><button type="button" data-j="2">Fill in paperwork</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Master project: audit an application</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/sec-logs-detection/"><small>Previous</small>Catching attacks: logs and alerts</a><a class="nx" href="/lessons/sec-project-audit/"><small>Next</small>Master project: audit an application</a></nav></article><aside style="--c:var(--sec)"><div class="box"><h3>Cybersecurity</h3><ol class="toc"><li class=""><a href="/lessons/sec-basics/">What cybersecurity protects</a></li><li class=""><a href="/lessons/sec-passwords-mfa/">Passwords, 2FA and passkeys</a></li><li class=""><a href="/lessons/sec-phishing-malware/">Phishing, malware and safe habits</a></li><li class=""><a href="/lessons/sec-cryptography/">Cryptography: secrets, seals and signatures</a></li><li class=""><a href="/lessons/sec-login-systems/">Building a safe login system</a></li><li class=""><a href="/lessons/sec-web-attacks/">Web attacks and how to stop them</a></li><li class=""><a href="/lessons/sec-threat-modeling/">Threat modelling and defence in depth</a></li><li class=""><a href="/lessons/sec-vulnerabilities/">Finding and fixing weaknesses</a></li><li class=""><a href="/lessons/sec-logs-detection/">Catching attacks: logs and alerts</a></li><li class="cur"><a href="/lessons/sec-incident-response/" aria-current="page">When it happens: incident response</a></li><li class=""><a href="/lessons/sec-project-audit/">Master project: audit an application</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, DevOps, networking and Linux. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=10"></script>
+<script src="/js/content/languages.js?v=10"></script>
+<script src="/js/content/lessons-start.js?v=10"></script>
+<script src="/js/content/lessons-html.js?v=10"></script>
+<script src="/js/content/lessons-css.js?v=10"></script>
+<script src="/js/content/lessons-js.js?v=10"></script>
+<script src="/js/content/lessons-python.js?v=10"></script>
+<script src="/js/content/lessons-sql.js?v=10"></script>
+<script src="/js/content/lessons-mobile.js?v=10"></script>
+<script src="/js/content/lessons-ai.js?v=10"></script>
+<script src="/js/content/lessons-web-tools.js?v=10"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=10"></script>
+<script src="/js/content/lessons-ai-tools.js?v=10"></script>
+<script src="/js/content/lessons-systems.js?v=10"></script>
+<script src="/js/content/lessons-cs.js?v=10"></script>
+<script src="/js/content/lessons-net.js?v=10"></script>
+<script src="/js/content/lessons-linux.js?v=10"></script>
+<script src="/js/content/lessons-sec.js?v=10"></script>
+<script src="/js/content/lessons-cloud.js?v=10"></script>
+<script src="/js/content/lessons-devops.js?v=10"></script>
+<script src="/js/content/az.js?v=10"></script>
+<script src="/js/core.js?v=10"></script>
+<script src="/js/runner.js?v=10"></script>
+<script src="/js/app.js?v=10"></script>
+</body>
+</html>
