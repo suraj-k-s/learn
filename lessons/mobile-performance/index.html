@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smooth apps: 16 milliseconds per picture · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Scroll through 100,000 rows without a stutter, and find out what makes an app slow.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/mobile-performance/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Smooth apps: 16 milliseconds per picture · TechPath">
+<meta property="og:description" content="Scroll through 100,000 rows without a stutter, and find out what makes an app slow.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/mobile-performance/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=13">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--mob)"><div class="wrap"><p class="crumb"><a href="/paths/mobile/">Mobile apps</a> / Step 9: Phone features and speed</p><h1>Smooth apps: 16 milliseconds per picture</h1><p class="lede">Scroll through 100,000 rows without a stutter, and find out what makes an app slow.</p><p class="meta">15 min · Lesson 13 of 15 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--mob)"><section><h2>The idea</h2><p>A phone draws 60 pictures a second, and many draw 120. For each one you have <b>16</b> or <b>8 milliseconds</b>. If your code takes longer, a picture is missing. The user sees a stutter, called <b>jank</b>.</p>
+<p>The four most common causes:</p>
+<ul><li><b>Work on the main thread</b>: reading files, network, large calculations. Move them to the background.</li>
+<li><b>Too many views</b>: build only what is visible. That is what LazyColumn, List and ListView.builder do.</li>
+<li><b>Pictures that are too large</b>: a photo with 4000 × 3000 points needs about 48 MB in memory, even in a tiny preview.</li>
+<li><b>Drawing too much again</b>, although only one number changed.</li></ul>
+<p>The example shows the trick behind every long list: about 20 rows are <b>reused</b>, again and again.</p></section><section class="analogy"><h2>Real-life example: Scenery on a stage</h2><p>A film seems to show a long street. On the stage there are only three houses. As soon as one is out of the picture, helpers carry it to the front and paint a new number on it. The audience sees a street with a thousand houses.</p></section><section><h2>Remember</h2><ul class="keys"><li>Measure on a cheap, older phone, and with the release version.</li><li>Use the tools: Android Studio Profiler, Instruments in Xcode, Flutter DevTools.</li><li>Show something within a second after the start. Load the rest later.</li><li>Memory leaks often come from listeners that nobody removed.</li><li>Tips for Flutter: <a href="https://docs.flutter.dev/perf/best-practices" target="_blank" rel="noopener">performance best practices</a>.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>A list with 100,000 rows</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;<i class="k">style</i>&gt;
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 12px; color: #1c2430; background: #fff }
+  #list { height: 230px; overflow-y: auto; border: 1px solid #8a94a6; border-radius: 10px; position: relative; max-width: 340px }
+  .row { position: absolute; left: 0; right: 0; height: 44px; padding: 9px 14px; border-bottom: 1px solid #e3e7ee; background: #fff }
+  button { font: inherit; min-height: 40px; padding: 4px 12px; margin: 8px 6px 0 0; border: 1px solid #8a94a6; border-radius: 8px; background: #fff; cursor: pointer }
+&lt;/<i class="k">style</i>&gt;
+&lt;<i class="k">div</i> <i class="a">id</i>=<i class="s">&quot;list&quot;</i> <i class="a">tabindex</i>=<i class="s">&quot;0&quot;</i> <i class="a">role</i>=<i class="s">&quot;region&quot;</i> <i class="a">aria-label</i>=<i class="s">&quot;Contacts&quot;</i>&gt;&lt;<i class="k">div</i> <i class="a">id</i>=<i class="s">&quot;space&quot;</i>&gt;&lt;/<i class="k">div</i>&gt;&lt;/<i class="k">div</i>&gt;
+&lt;<i class="k">p</i> <i class="a">id</i>=<i class="s">&quot;info&quot;</i> <i class="a">role</i>=<i class="s">&quot;status&quot;</i>&gt;&lt;/<i class="k">p</i>&gt;
+&lt;<i class="k">button</i> <i class="a">id</i>=<i class="s">&quot;jump&quot;</i>&gt;Jump to row 77,777&lt;/<i class="k">button</i>&gt;&lt;<i class="k">button</i> <i class="a">id</i>=<i class="s">&quot;all&quot;</i>&gt;Build 10,000 real rows&lt;/<i class="k">button</i>&gt;
+
+&lt;<i class="k">script</i>&gt;
+  const COUNT = 100000, ROW = 44, EXTRA = 3;
+  const list = document.getElementById(&#39;list&#39;), space = document.getElementById(&#39;space&#39;), info = document.getElementById(&#39;info&#39;);
+  space.style.height = COUNT * ROW + &#39;px&#39;;                       // so that the scroll bar has the right length
+
+  const need = Math.ceil(230 / ROW) + 2 * EXTRA, pool = [];
+  for (let i = 0; i &lt; need; i++) {
+    const row = document.createElement(&#39;div&#39;);
+    row.className = &#39;row&#39;;
+    space.append(row); pool.push(row);
+  }
+  let changed = 0;
+  function draw() {
+    const first = Math.max(0, Math.min(COUNT - need, Math.floor(list.scrollTop / ROW) - EXTRA));
+    for (let n = first; n &lt; first + need; n++) {
+      const row = pool[n % need];                                // the same few rows, used again
+      if (row.number === n) continue;
+      row.number = n; changed++;
+      row.style.top = n * ROW + &#39;px&#39;;
+      row.textContent = &#39;Contact &#39; + (n + 1).toLocaleString(&#39;en&#39;);
+    }
+    info.textContent = &#39;Rows in memory: &#39; + need + &#39; of &#39; + COUNT.toLocaleString(&#39;en&#39;) + &#39;. Reused so far: &#39; + (changed - need) + &#39; times.&#39;;
+  }
+  list.addEventListener(&#39;scroll&#39;, draw, { passive: true });
+  draw();
+  console.log(&#39;First row:&#39;, pool[0].textContent);
+
+  document.getElementById(&#39;jump&#39;).onclick = () =&gt; { list.scrollTop = 77776 * ROW; };
+  document.getElementById(&#39;all&#39;).onclick = () =&gt; {
+    const time = (work) =&gt; { const t = performance.now(); work(); return performance.now() - t; };
+    const box = document.createElement(&#39;div&#39;);
+    box.style.cssText = &#39;position:absolute;visibility:hidden;width:300px&#39;;
+    const slow = time(() =&gt; {
+      for (let i = 0; i &lt; 10000; i++) { const d = document.createElement(&#39;div&#39;); d.textContent = &#39;Contact &#39; + i; box.append(d); }
+      document.body.append(box); box.offsetHeight;               // forces the browser to calculate the layout
+    });
+    box.remove();
+    const fast = time(() =&gt; { pool.forEach((r) =&gt; { r.number = -1; }); draw(); space.offsetHeight; });
+    info.textContent = &#39;10,000 real rows: &#39; + slow.toFixed(1) + &#39; ms. Only the visible ones: &#39; + fast.toFixed(1) + &#39; ms.&#39;;
+  };
+&lt;/<i class="k">script</i>&gt;</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Change EXTRA to 0 and scroll quickly. What do you see? Then add a search field that filters the contacts. What must happen to the height of the space?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (HTML)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Your result appears below. Ctrl + Enter also runs the code.</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. How much time is there for one picture at 60 pictures a second?</legend><div class="opts"><button type="button" data-j="0">About 16 ms</button><button type="button" data-j="1">About 160 ms</button><button type="button" data-j="2">1 second</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. How does a long list stay fast?</legend><div class="opts"><button type="button" data-j="0">It builds only the visible rows and reuses them</button><button type="button" data-j="1">It uses small letters</button><button type="button" data-j="2">It loads everything first</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Where does reading a large file belong?</legend><div class="opts"><button type="button" data-j="0">On the main thread</button><button type="button" data-j="1">In the background</button><button type="button" data-j="2">In the picture</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Tests, crashes and careful releases</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/mobile-device-features/"><small>Previous</small>Camera, location and notifications: ask politely</a><a class="nx" href="/lessons/mobile-quality-release/"><small>Next</small>Tests, crashes and careful releases</a></nav></article><aside style="--c:var(--mob)"><div class="box"><h3>Mobile apps</h3><ol class="toc"><li class=""><a href="/lessons/mobile-how-apps-work/">How mobile apps work</a></li><li class=""><a href="/lessons/js-basics/">JavaScript basics: values and variables</a></li><li class=""><a href="/lessons/js-decisions-loops/">Decisions and loops</a></li><li class=""><a href="/lessons/js-functions/">Functions: reusable code</a></li><li class=""><a href="/lessons/mobile-dart-basics/">Dart basics</a></li><li class=""><a href="/lessons/mobile-flutter-first-app/">Flutter: your first app</a></li><li class=""><a href="/lessons/mobile-kotlin-swift/">Kotlin and Swift side by side</a></li><li class=""><a href="/lessons/mobile-data/">Apps and data: APIs and saving on the phone</a></li><li class=""><a href="/lessons/mobile-publish/">Publishing your app</a></li><li class=""><a href="/lessons/mobile-architecture/">App architecture: layers and state</a></li><li class=""><a href="/lessons/mobile-offline-sync/">Offline first: save now, send later</a></li><li class=""><a href="/lessons/mobile-device-features/">Camera, location and notifications: ask politely</a></li><li class="cur"><a href="/lessons/mobile-performance/" aria-current="page">Smooth apps: 16 milliseconds per picture</a></li><li class=""><a href="/lessons/mobile-quality-release/">Tests, crashes and careful releases</a></li><li class=""><a href="/lessons/mobile-project-expenses/">Master project: an expense app</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=13"></script>
+<script src="/js/content/languages.js?v=13"></script>
+<script src="/js/content/lessons-start.js?v=13"></script>
+<script src="/js/content/lessons-html.js?v=13"></script>
+<script src="/js/content/lessons-css.js?v=13"></script>
+<script src="/js/content/lessons-js.js?v=13"></script>
+<script src="/js/content/lessons-python.js?v=13"></script>
+<script src="/js/content/lessons-sql.js?v=13"></script>
+<script src="/js/content/lessons-mobile.js?v=13"></script>
+<script src="/js/content/lessons-ai.js?v=13"></script>
+<script src="/js/content/lessons-web-tools.js?v=13"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
+<script src="/js/content/lessons-ai-tools.js?v=13"></script>
+<script src="/js/content/lessons-systems.js?v=13"></script>
+<script src="/js/content/lessons-cs.js?v=13"></script>
+<script src="/js/content/lessons-net.js?v=13"></script>
+<script src="/js/content/lessons-linux.js?v=13"></script>
+<script src="/js/content/lessons-sec.js?v=13"></script>
+<script src="/js/content/lessons-cloud.js?v=13"></script>
+<script src="/js/content/lessons-devops.js?v=13"></script>
+<script src="/js/content/lessons-db.js?v=13"></script>
+<script src="/js/content/lessons-data.js?v=13"></script>
+<script src="/js/content/lessons-test.js?v=13"></script>
+<script src="/js/content/lessons-ux.js?v=13"></script>
+<script src="/js/content/lessons-game.js?v=13"></script>
+<script src="/js/content/lessons-iot.js?v=13"></script>
+<script src="/js/content/lessons-chain.js?v=13"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
+<script src="/js/content/lessons-pro-ai.js?v=13"></script>
+<script src="/js/content/lessons-pro-systems.js?v=13"></script>
+<script src="/js/content/az.js?v=13"></script>
+<script src="/js/core.js?v=13"></script>
+<script src="/js/runner.js?v=13"></script>
+<script src="/js/app.js?v=13"></script>
+</body>
+</html>

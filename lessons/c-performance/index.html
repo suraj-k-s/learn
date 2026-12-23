@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why is it slow? Caches, layout and measuring · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="The same calculation, only in another order, can take many times longer. Look into the memory.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/c-performance/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Why is it slow? Caches, layout and measuring · TechPath">
+<meta property="og:description" content="The same calculation, only in another order, can take many times longer. Look into the memory.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/c-performance/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=13">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--sys)"><div class="wrap"><p class="crumb"><a href="/paths/systems/">Systems and speed</a> / Step 9: Why is it slow?</p><h1>Why is it slow? Caches, layout and measuring</h1><p class="lede">The same calculation, only in another order, can take many times longer. Look into the memory.</p><p class="meta">17 min · Lesson 17 of 18 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--sys)"><section><h2>The idea</h2><p>A processor calculates extremely fast. But the main memory is far away: one access takes about as long as <b>hundreds</b> of additions. So there are small, fast stores in between, the <b>caches</b>.</p>
+<p>The cache never fetches a single number, but a whole <b>line</b> of usually 64 bytes. If you read neighbours, the rest is already there. If you jump around, you wait each time.</p>
+<p>This leads to three rules:</p>
+<ol><li><b>Measure first.</b> People are bad at guessing where the time goes. Use a profiler, such as <code>perf</code>.</li>
+<li><b>Better algorithm before better code.</b> See <a href="/lessons/cs-big-o/">Big O</a>.</li>
+<li><b>Then the memory</b>: keep together what is used together, and go through it in order.</li></ol>
+<p>Our example does not measure time, because that is different on each computer. It <b>counts</b> the cache misses in a small model. That gives the same result everywhere.</p></section><section class="analogy"><h2>Real-life example: Shopping with a trolley</h2><p>You go through the shelves in order and take ten things from each (good order). Or you follow the list as it was written: milk at the back, bread at the front, yoghurt at the back again. The same shopping, but five times the way.</p></section><section><h2>Remember</h2><ul class="keys"><li>Compile with -O2 before you measure. Without it, you measure something nobody uses.</li><li>Sort the fields of a struct from large to small. That saves padding.</li><li>An array usually beats a linked list, because its elements are neighbours.</li><li>Change only one thing per measurement, and measure several times.</li><li>Readable code first. Make only the small part fast that needs it.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Count cache misses and see padding</span><button class="copy" type="button">Copy</button></div><pre><code>#<i class="k">include</i> &lt;stdio.h&gt;
+#<i class="k">include</i> &lt;stdlib.h&gt;
+#<i class="k">include</i> &lt;string.h&gt;
+
+<i class="c">// A tiny model of a cache: 64 lines of 64 bytes</i>
+#define LINES <i class="n">64</i>
+static long tags[LINES], misses;
+static <i class="k">void</i> touch(long address) {
+    long line = address / <i class="n">64</i>;
+    <i class="k">if</i> (tags[line % LINES] != line) {      <i class="c">// not there: fetch it from the slow memory</i>
+        tags[line % LINES] = line;
+        misses++;
+    }
+}
+static <i class="k">void</i> reset(<i class="k">void</i>) { memset(tags, -<i class="n">1</i>, sizeof tags); misses = <i class="n">0</i>; }
+
+<i class="k">struct</i> Wasteful { <i class="k">char</i> a; <i class="k">double</i> price; <i class="k">char</i> b; <i class="k">int</i> count; <i class="k">char</i> c; };
+<i class="k">struct</i> Tidy     { <i class="k">double</i> price; <i class="k">int</i> count; <i class="k">char</i> a, b, c; };
+
+<i class="k">int</i> main(<i class="k">void</i>) {
+    enum { N = <i class="n">512</i> };
+    <i class="c">// A table of N x N numbers with 4 bytes each lies in the memory row by row</i>
+    reset();
+    <i class="k">for</i> (<i class="k">int</i> row = <i class="n">0</i>; row &lt; N; row++)
+        <i class="k">for</i> (<i class="k">int</i> col = <i class="n">0</i>; col &lt; N; col++)
+            touch((row * (long)N + col) * <i class="n">4</i>);
+    long by_row = misses;
+
+    reset();
+    <i class="k">for</i> (<i class="k">int</i> col = <i class="n">0</i>; col &lt; N; col++)
+        <i class="k">for</i> (<i class="k">int</i> row = <i class="n">0</i>; row &lt; N; row++)
+            touch((row * (long)N + col) * <i class="n">4</i>);
+    long by_col = misses;
+
+    printf(<i class="s">&quot;%d numbers, row by row:       %7ld misses\n&quot;</i>, N * N, by_row);
+    printf(<i class="s">&quot;%d numbers, column by column: %7ld misses (%ld times as many)\n&quot;</i>, N * N, by_col, by_col / by_row);
+
+    <i class="c">// Array or linked list? The parts of a list are spread over the memory</i>
+    reset();
+    <i class="k">for</i> (<i class="k">int</i> i = <i class="n">0</i>; i &lt; <i class="n">10000</i>; i++) touch(i * 4L);
+    long array = misses;
+    reset();
+    srand(<i class="n">1</i>);
+    unsigned long place = <i class="n">1</i>;
+    <i class="k">for</i> (<i class="k">int</i> i = <i class="n">0</i>; i &lt; <i class="n">10000</i>; i++) {
+        place = (place * 1103515245UL + 12345UL) % 2147483648UL;      <i class="c">// our own dice: the same everywhere</i>
+        touch((long)(place % 16000000UL));
+    }
+    printf(<i class="s">&quot;10000 elements, array: %ld misses, scattered list: %ld misses\n&quot;</i>, array, misses);
+
+    printf(<i class="s">&quot;\nThe same fields: wasteful %zu bytes, tidy %zu bytes\n&quot;</i>, sizeof(<i class="k">struct</i> Wasteful), sizeof(<i class="k">struct</i> Tidy));
+    printf(<i class="s">&quot;A million of them: %zu MB or %zu MB\n&quot;</i>, sizeof(<i class="k">struct</i> Wasteful), sizeof(<i class="k">struct</i> Tidy));
+    <i class="k">return</i> <i class="n">0</i>;
+}</code></pre></div><div class="out"><span>Output</span><pre><code>262144 numbers, row by row:         16384 misses
+262144 numbers, column by column:  262144 misses (16 times as many)
+10000 elements, array: 625 misses, scattered list: 9998 misses
+
+The same fields: wasteful 32 bytes, tidy 16 bytes
+A million of them: 32 MB or 16 MB</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Add up a real table of 4000 x 4000 numbers, once by row and once by column, and measure with clock() from &lt;time.h&gt;. How large is the difference on your computer, without and with -O2?</p><p>C needs its own tools, so it cannot run on this page. The button opens the free Compiler Explorer with this lesson's code already loaded: the code is on the left and what it prints appears on the right. Change the code and the result updates.</p><div class="ext"><a class="btn" href="https://godbolt.org/clientstate/eyJzZXNzaW9ucyI6W3siaWQiOjEsImxhbmd1YWdlIjoiYyIsInNvdXJjZSI6IiNpbmNsdWRlIDxzdGRpby5oPlxuI2luY2x1ZGUgPHN0ZGxpYi5oPlxuI2luY2x1ZGUgPHN0cmluZy5oPlxuXG4vLyBBIHRpbnkgbW9kZWwgb2YgYSBjYWNoZTogNjQgbGluZXMgb2YgNjQgYnl0ZXNcbiNkZWZpbmUgTElORVMgNjRcbnN0YXRpYyBsb25nIHRhZ3NbTElORVNdLCBtaXNzZXM7XG5zdGF0aWMgdm9pZCB0b3VjaChsb25nIGFkZHJlc3MpIHtcbiAgICBsb25nIGxpbmUgPSBhZGRyZXNzIC8gNjQ7XG4gICAgaWYgKHRhZ3NbbGluZSAlIExJTkVTXSAhPSBsaW5lKSB7ICAgICAgLy8gbm90IHRoZXJlOiBmZXRjaCBpdCBmcm9tIHRoZSBzbG93IG1lbW9yeVxuICAgICAgICB0YWdzW2xpbmUgJSBMSU5FU10gPSBsaW5lO1xuICAgICAgICBtaXNzZXMrKztcbiAgICB9XG59XG5zdGF0aWMgdm9pZCByZXNldCh2b2lkKSB7IG1lbXNldCh0YWdzLCAtMSwgc2l6ZW9mIHRhZ3MpOyBtaXNzZXMgPSAwOyB9XG5cbnN0cnVjdCBXYXN0ZWZ1bCB7IGNoYXIgYTsgZG91YmxlIHByaWNlOyBjaGFyIGI7IGludCBjb3VudDsgY2hhciBjOyB9O1xuc3RydWN0IFRpZHkgICAgIHsgZG91YmxlIHByaWNlOyBpbnQgY291bnQ7IGNoYXIgYSwgYiwgYzsgfTtcblxuaW50IG1haW4odm9pZCkge1xuICAgIGVudW0geyBOID0gNTEyIH07XG4gICAgLy8gQSB0YWJsZSBvZiBOIHggTiBudW1iZXJzIHdpdGggNCBieXRlcyBlYWNoIGxpZXMgaW4gdGhlIG1lbW9yeSByb3cgYnkgcm93XG4gICAgcmVzZXQoKTtcbiAgICBmb3IgKGludCByb3cgPSAwOyByb3cgPCBOOyByb3crKylcbiAgICAgICAgZm9yIChpbnQgY29sID0gMDsgY29sIDwgTjsgY29sKyspXG4gICAgICAgICAgICB0b3VjaCgocm93ICogKGxvbmcpTiArIGNvbCkgKiA0KTtcbiAgICBsb25nIGJ5X3JvdyA9IG1pc3NlcztcblxuICAgIHJlc2V0KCk7XG4gICAgZm9yIChpbnQgY29sID0gMDsgY29sIDwgTjsgY29sKyspXG4gICAgICAgIGZvciAoaW50IHJvdyA9IDA7IHJvdyA8IE47IHJvdysrKVxuICAgICAgICAgICAgdG91Y2goKHJvdyAqIChsb25nKU4gKyBjb2wpICogNCk7XG4gICAgbG9uZyBieV9jb2wgPSBtaXNzZXM7XG5cbiAgICBwcmludGYoXCIlZCBudW1iZXJzLCByb3cgYnkgcm93OiAgICAgICAlN2xkIG1pc3Nlc1xcblwiLCBOICogTiwgYnlfcm93KTtcbiAgICBwcmludGYoXCIlZCBudW1iZXJzLCBjb2x1bW4gYnkgY29sdW1uOiAlN2xkIG1pc3NlcyAoJWxkIHRpbWVzIGFzIG1hbnkpXFxuXCIsIE4gKiBOLCBieV9jb2wsIGJ5X2NvbCAvIGJ5X3Jvdyk7XG5cbiAgICAvLyBBcnJheSBvciBsaW5rZWQgbGlzdD8gVGhlIHBhcnRzIG9mIGEgbGlzdCBhcmUgc3ByZWFkIG92ZXIgdGhlIG1lbW9yeVxuICAgIHJlc2V0KCk7XG4gICAgZm9yIChpbnQgaSA9IDA7IGkgPCAxMDAwMDsgaSsrKSB0b3VjaChpICogNEwpO1xuICAgIGxvbmcgYXJyYXkgPSBtaXNzZXM7XG4gICAgcmVzZXQoKTtcbiAgICBzcmFuZCgxKTtcbiAgICB1bnNpZ25lZCBsb25nIHBsYWNlID0gMTtcbiAgICBmb3IgKGludCBpID0gMDsgaSA8IDEwMDAwOyBpKyspIHtcbiAgICAgICAgcGxhY2UgPSAocGxhY2UgKiAxMTAzNTE1MjQ1VUwgKyAxMjM0NVVMKSAlIDIxNDc0ODM2NDhVTDsgICAgICAvLyBvdXIgb3duIGRpY2U6IHRoZSBzYW1lIGV2ZXJ5d2hlcmVcbiAgICAgICAgdG91Y2goKGxvbmcpKHBsYWNlICUgMTYwMDAwMDBVTCkpO1xuICAgIH1cbiAgICBwcmludGYoXCIxMDAwMCBlbGVtZW50cywgYXJyYXk6ICVsZCBtaXNzZXMsIHNjYXR0ZXJlZCBsaXN0OiAlbGQgbWlzc2VzXFxuXCIsIGFycmF5LCBtaXNzZXMpO1xuXG4gICAgcHJpbnRmKFwiXFxuVGhlIHNhbWUgZmllbGRzOiB3YXN0ZWZ1bCAlenUgYnl0ZXMsIHRpZHkgJXp1IGJ5dGVzXFxuXCIsIHNpemVvZihzdHJ1Y3QgV2FzdGVmdWwpLCBzaXplb2Yoc3RydWN0IFRpZHkpKTtcbiAgICBwcmludGYoXCJBIG1pbGxpb24gb2YgdGhlbTogJXp1IE1CIG9yICV6dSBNQlxcblwiLCBzaXplb2Yoc3RydWN0IFdhc3RlZnVsKSwgc2l6ZW9mKHN0cnVjdCBUaWR5KSk7XG4gICAgcmV0dXJuIDA7XG59XG4iLCJjb21waWxlcnMiOltdLCJleGVjdXRvcnMiOlt7ImFyZ3VtZW50cyI6IiIsImFyZ3VtZW50c1Zpc2libGUiOmZhbHNlLCJzdGRpbiI6IiIsInN0ZGluVmlzaWJsZSI6ZmFsc2UsImNvbXBpbGVyIjp7ImlkIjoiY2cxNjIiLCJsaWJzIjpbXSwib3B0aW9ucyI6IiJ9LCJjb21waWxlck91dHB1dFZpc2libGUiOnRydWUsIndyYXAiOnRydWV9XX1dfQ" target="_blank" rel="noopener">Open the code in Compiler Explorer</a><button class="btn line copyall" type="button">Copy the code</button></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Why is reading neighbours fast?</legend><div class="opts"><button type="button" data-j="0">The cache fetches a whole line at once</button><button type="button" data-j="1">They are lighter</button><button type="button" data-j="2">The compiler knows them</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Your program is slow. What do you do first?</legend><div class="opts"><button type="button" data-j="0">Rewrite everything in C</button><button type="button" data-j="1">Measure where the time goes</button><button type="button" data-j="2">Buy a new computer</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Why is the tidy struct smaller?</legend><div class="opts"><button type="button" data-j="0">It has fewer fields</button><button type="button" data-j="1">Sorted fields need less empty padding</button><button type="button" data-j="2">It is compressed</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Master project: a small database that survives a crash</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/go-services/"><small>Previous</small>Go in production: errors, context and workers</a><a class="nx" href="/lessons/go-project-store/"><small>Next</small>Master project: a small database that survives a crash</a></nav></article><aside style="--c:var(--sys)"><div class="box"><h3>Systems and speed</h3><ol class="toc"><li class=""><a href="/lessons/c-basics/">C basics: close to the machine</a></li><li class=""><a href="/lessons/c-pointers/">Memory and pointers in C</a></li><li class=""><a href="/lessons/cpp-basics/">C++ basics: C with superpowers</a></li><li class=""><a href="/lessons/cpp-classes-stl/">Classes and the C++ toolbox</a></li><li class=""><a href="/lessons/java-basics/">Java basics: write once, run anywhere</a></li><li class=""><a href="/lessons/java-oop/">Classes and objects in Java</a></li><li class=""><a href="/lessons/go-basics/">Go basics: simple and fast</a></li><li class=""><a href="/lessons/go-concurrency/">Go: doing many things at once</a></li><li class=""><a href="/lessons/csharp-basics/">C# basics: friendly and powerful</a></li><li class=""><a href="/lessons/csharp-oop-linq/">C# in practice: classes, LINQ and async</a></li><li class=""><a href="/lessons/rust-basics/">Rust basics: fast, and strict in a good way</a></li><li class=""><a href="/lessons/rust-ownership/">Rust&#39;s big idea: ownership and borrowing</a></li><li class=""><a href="/lessons/cpp-modern-memory/">Modern C++: memory without tears</a></li><li class=""><a href="/lessons/java-modern/">Modern Java: records, streams and sealed types</a></li><li class=""><a href="/lessons/cpp-threads/">Threads and locks: when two write at once</a></li><li class=""><a href="/lessons/go-services/">Go in production: errors, context and workers</a></li><li class="cur"><a href="/lessons/c-performance/" aria-current="page">Why is it slow? Caches, layout and measuring</a></li><li class=""><a href="/lessons/go-project-store/">Master project: a small database that survives a crash</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=13"></script>
+<script src="/js/content/languages.js?v=13"></script>
+<script src="/js/content/lessons-start.js?v=13"></script>
+<script src="/js/content/lessons-html.js?v=13"></script>
+<script src="/js/content/lessons-css.js?v=13"></script>
+<script src="/js/content/lessons-js.js?v=13"></script>
+<script src="/js/content/lessons-python.js?v=13"></script>
+<script src="/js/content/lessons-sql.js?v=13"></script>
+<script src="/js/content/lessons-mobile.js?v=13"></script>
+<script src="/js/content/lessons-ai.js?v=13"></script>
+<script src="/js/content/lessons-web-tools.js?v=13"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
+<script src="/js/content/lessons-ai-tools.js?v=13"></script>
+<script src="/js/content/lessons-systems.js?v=13"></script>
+<script src="/js/content/lessons-cs.js?v=13"></script>
+<script src="/js/content/lessons-net.js?v=13"></script>
+<script src="/js/content/lessons-linux.js?v=13"></script>
+<script src="/js/content/lessons-sec.js?v=13"></script>
+<script src="/js/content/lessons-cloud.js?v=13"></script>
+<script src="/js/content/lessons-devops.js?v=13"></script>
+<script src="/js/content/lessons-db.js?v=13"></script>
+<script src="/js/content/lessons-data.js?v=13"></script>
+<script src="/js/content/lessons-test.js?v=13"></script>
+<script src="/js/content/lessons-ux.js?v=13"></script>
+<script src="/js/content/lessons-game.js?v=13"></script>
+<script src="/js/content/lessons-iot.js?v=13"></script>
+<script src="/js/content/lessons-chain.js?v=13"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
+<script src="/js/content/lessons-pro-ai.js?v=13"></script>
+<script src="/js/content/lessons-pro-systems.js?v=13"></script>
+<script src="/js/content/az.js?v=13"></script>
+<script src="/js/core.js?v=13"></script>
+<script src="/js/runner.js?v=13"></script>
+<script src="/js/app.js?v=13"></script>
+</body>
+</html>

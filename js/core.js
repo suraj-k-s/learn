@@ -81,6 +81,11 @@ var TP = window.TP = window.TP || { tracks: [], langs: [], lessons: [] };
     java: 'public private static void class int double String boolean if else for while return new import true false null',
     c: 'int char float double void return if else for while include struct std cout using namespace',
     go: 'package import func var const if else for return range true false nil',
+    csharp: 'using namespace class record interface struct enum static public private readonly void int decimal double string bool var new return if else for foreach in while switch async await try catch throw out lock with true false null get set',
+    php: 'php echo declare function fn return if else elseif for foreach as while match default class final private public new array string int bool float true false null use namespace const endforeach',
+    rust: 'fn let mut const if else for in while loop match return struct enum impl trait use mod pub move ref self Self true false Some None Ok Err dyn where as',
+    ruby: 'def end class module if elsif else unless case when then while do return include attr_reader puts print p nil true false self rescue begin and or not yield',
+    r: 'function if else for in while return TRUE FALSE NA NULL library',
     bash: 'git cd npm npx node flutter pip python if then else fi for in do done while echo exit set sudo ls cat grep mkdir cp mv rm find awk sed sort uniq cut head tail wc ssh chmod chown kill ps df free systemctl apt curl ping nslookup',
     yaml: 'true false'
   };
@@ -95,7 +100,7 @@ var TP = window.TP = window.TP || { tracks: [], langs: [], lessons: [] };
   function hlCode(src, l) {
     var set = {}, ci = l === 'sql';
     KW[l].split(' ').forEach(function (w) { set[w] = 1; });
-    var com = l === 'python' || l === 'bash' || l === 'yaml' ? COM.hash : l === 'sql' ? COM.dash : COM.slash;
+    var com = l === 'python' || l === 'bash' || l === 'yaml' || l === 'ruby' || l === 'r' ? COM.hash : l === 'sql' ? COM.dash : COM.slash;
     var re = new RegExp('(' + com + ')|(' + STR + ')|(' + NUM + ')|(' + WORD + ')', 'g');
     var out = '', last = 0, m;
     while ((m = re.exec(src))) {

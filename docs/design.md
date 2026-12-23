@@ -3,7 +3,7 @@
 ## How it works now (updated 2026-12-23)
 The sections after this one are the original plan. These parts have changed since:
 - Live at https://learn.surajks.com on GitHub Pages. A push to `main` publishes the site.
-- 196 lessons, 13 languages and 18 paths. No step is "coming soon".
+- 237 lessons, 18 languages and 18 paths. No step is "coming soon".
 - Paths with a `group` in tracks.js ('core': computer science, networking, Linux; 'ops': security, cloud, DevOps; 'data': databases, data, testing; 'make': design, games, IoT, blockchain) have four levels: Beginner, Intermediate, Advanced, Master.
 - `/a-z/` explains more than 400 IT words (`js/content/az.js`, one line each). `/paths/` lists every path.
 - Linux tasks open WebVM, a free Linux in the browser. It has no `ps`, `top`, systemd or running cron.
@@ -11,8 +11,9 @@ The sections after this one are the original plan. These parts have changed sinc
 - Docker, Kubernetes and Terraform output is example output and was not run.
 - Playwright and k6 files in the testing lessons are examples and were not run.
 - Python lessons must also be checked in the browser: Pyodide lacks a few things, such as `hashlib.pbkdf2_hmac`.
+- `tests/run-code.mjs` runs examples: JavaScript, Python and Bash here, compiled languages on godbolt.org, PHP and R on wandbox.org.
 - Arduino, MicroPython, Godot and Solidity files in the lessons are examples and were not run.
-- Next batch, not started: 5 advanced levels for the older paths, plus C#, PHP, Rust, Ruby and R.
+- All five content batches are done: every path has the four levels.
 - Every page has a real address (`/lessons/<id>/`, `/paths/<id>/`, `/languages/<id>/`). Old `#lesson-<id>` links still work.
 - There is a build step: `tools/build.mjs` writes the pages, `sitemap.xml` and `robots.txt`. Do not edit those files by hand.
 - SQL runs on Python's built-in sqlite3, not sql.js. C, C++ and Java open in Compiler Explorer.

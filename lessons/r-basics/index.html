@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R basics: made for data · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="The language of statisticians and researchers. It calculates with whole columns at once.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/r-basics/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="R basics: made for data · TechPath">
+<meta property="og:description" content="The language of statisticians and researchers. It calculates with whole columns at once.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/r-basics/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=13">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--data)"><div class="wrap"><p class="crumb"><a href="/paths/data/">Data engineering and analytics</a> / Step 5: R: the language of statistics</p><h1>R basics: made for data</h1><p class="lede">The language of statisticians and researchers. It calculates with whole columns at once.</p><p class="meta">14 min · Lesson 8 of 14 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--data)"><section><h2>The idea</h2><p><b>R</b> was made by statisticians, for statistics. It is at home at universities, in medicine, and wherever someone needs clean evaluations and beautiful charts.</p>
+<p>The most important thing: R thinks in <b>vectors</b>. A vector is a row of values, and calculations apply to <b>all at once</b>. <code>prices * 2</code> doubles every price. You need no loop.</p>
+<ul><li>Values are assigned with <code>&lt;-</code>.</li><li><b>Counting starts at 1</b>, not at 0.</li>
+<li><code>NA</code> means "missing". Nearly every calculation with it gives <code>NA</code> again, unless you say <code>na.rm = TRUE</code>.</li>
+<li>A <b>data frame</b> is a table: each column is a vector.</li></ul>
+<p>Python or R? For general programming and AI, usually Python. For statistics and research, R is often shorter.</p></section><section class="analogy"><h2>Real-life example: A stamp for a whole sheet</h2><p>With a pen, you write the date on each of 50 forms. With a large stamp, you do them all with one push. A loop is the pen. A calculation with a vector is the stamp.</p></section><section><h2>Remember</h2><ul class="keys"><li>Install R and the free editor RStudio.</li><li>Look at new data first with str(), summary() and head().</li><li>Never ignore NA. Ask why the values are missing.</li><li>x[x > 5] picks out all values above 5.</li><li>You can try R without installing it: <a href="https://webr.r-wasm.org/latest/" target="_blank" rel="noopener">webR</a> runs in your browser.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Vectors, missing values and a table</span><button class="copy" type="button">Copy</button></div><pre><code>name &lt;- <i class="s">&quot;Riya&quot;</i>
+marks &lt;- c(<i class="n">72</i>, <i class="n">85</i>, <i class="n">90</i>, <i class="n">64</i>, <i class="n">79</i>)
+cat(name, <i class="s">&quot;has&quot;</i>, length(marks), <i class="s">&quot;marks, average&quot;</i>, mean(marks), <i class="s">&quot;\n&quot;</i>)
+
+<i class="c"># Calculate with all values at once</i>
+print(marks + <i class="n">5</i>)
+print(marks &gt;= <i class="n">75</i>)
+print(marks[marks &gt;= <i class="n">75</i>])
+cat(<i class="s">&quot;First:&quot;</i>, marks[<i class="n">1</i>], <i class="s">&quot; spread (standard deviation):&quot;</i>, round(sd(marks), <i class="n">1</i>), <i class="s">&quot;\n&quot;</i>)
+
+<i class="c"># Missing values</i>
+temperature &lt;- c(<i class="n">21.5</i>, <i class="k">NA</i>, <i class="n">23.1</i>, <i class="n">22.4</i>)
+cat(<i class="s">&quot;With NA:&quot;</i>, mean(temperature), <i class="s">&quot; without:&quot;</i>, round(mean(temperature, na.rm = <i class="k">TRUE</i>), <i class="n">2</i>), <i class="s">&quot;\n\n&quot;</i>)
+
+<i class="c"># A table</i>
+shop &lt;- data.frame(
+  item  = c(<i class="s">&quot;tea&quot;</i>, <i class="s">&quot;cup&quot;</i>, <i class="s">&quot;honey&quot;</i>, <i class="s">&quot;pot&quot;</i>),
+  price = c(<i class="n">4.5</i>, <i class="n">9.0</i>, <i class="n">6.25</i>, <i class="n">24.0</i>),
+  sold  = c(<i class="n">120</i>, <i class="n">40</i>, <i class="n">65</i>, <i class="n">12</i>)
+)
+shop$income &lt;- shop$price * shop$sold            <i class="c"># a new column</i>
+print(shop[order(-shop$income), ])
+cat(<i class="s">&quot;\nBest seller:&quot;</i>, shop$item[which.max(shop$sold)], <i class="s">&quot;\n&quot;</i>)
+print(subset(shop, price &gt; <i class="n">5</i>, select = c(item, price)))
+
+<i class="c"># Your own function</i>
+grade &lt;- <i class="k">function</i>(mark) {
+  ifelse(mark &gt;= <i class="n">90</i>, <i class="s">&quot;A&quot;</i>, ifelse(mark &gt;= <i class="n">75</i>, <i class="s">&quot;B&quot;</i>, <i class="s">&quot;C&quot;</i>))
+}
+print(table(grade(marks)))
+
+<i class="c"># A chart from text. In RStudio: barplot(shop$income, names.arg = shop$item)</i>
+<i class="k">for</i> (i <i class="k">in</i> seq_len(nrow(shop))) {
+  cat(sprintf(<i class="s">&quot;%-6s %s\n&quot;</i>, shop$item[i], strrep(<i class="s">&quot;#&quot;</i>, round(shop$income[i] / <i class="n">20</i>))))
+}</code></pre></div><div class="out"><span>Output</span><pre><code>Riya has 5 marks, average 78 
+[1] 77 90 95 69 84
+[1] FALSE  TRUE  TRUE FALSE  TRUE
+[1] 85 90 79
+First: 72  spread (standard deviation): 10.3 
+With NA: NA  without: 22.33 
+
+   item price sold income
+1   tea  4.50  120 540.00
+3 honey  6.25   65 406.25
+2   cup  9.00   40 360.00
+4   pot 24.00   12 288.00
+
+Best seller: tea 
+   item price
+2   cup  9.00
+3 honey  6.25
+4   pot 24.00
+
+A B C 
+1 2 2 
+tea    ###########################
+cup    ##################
+honey  ####################
+pot    ##############</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Add a column with the category &quot;cheap&quot; (below 7) or &quot;expensive&quot;. Then calculate the average income for each category. (Tip: tapply or aggregate.)</p><p>R needs its own tools, so it cannot run on this page. This playground is free and runs in your browser.</p><div class="ext"><button class="btn line copyall" type="button">Copy the code</button><a class="btn" href="https://webr.r-wasm.org/latest/" target="_blank" rel="noopener">Open webR</a></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What does c(1, 2, 3) * 10 give?</legend><div class="opts"><button type="button" data-j="0">An error</button><button type="button" data-j="1">10 20 30</button><button type="button" data-j="2">60</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Which number does the first element have in R?</legend><div class="opts"><button type="button" data-j="0">0</button><button type="button" data-j="1">1</button><button type="button" data-j="2">-1</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. mean(c(2, NA, 4)) gives NA. How do you get 3?</legend><div class="opts"><button type="button" data-j="0">na.rm = TRUE</button><button type="button" data-j="1">Restart</button><button type="button" data-j="2">With a loop only</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: R in practice: from question to answer</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/data-warehouse/"><small>Previous</small>Data warehouses and the star schema</a><a class="nx" href="/lessons/r-analysis/"><small>Next</small>R in practice: from question to answer</a></nav></article><aside style="--c:var(--data)"><div class="box"><h3>Data engineering and analytics</h3><ol class="toc"><li class=""><a href="/lessons/data-basics/">From question to answer: how data work goes</a></li><li class=""><a href="/lessons/data-cleaning/">Cleaning messy data</a></li><li class=""><a href="/lessons/data-statistics/">Statistics you will really use</a></li><li class=""><a href="/lessons/data-charts/">Charts that tell the truth</a></li><li class=""><a href="/lessons/data-sql-analysis/">SQL for analysts: funnels and returning customers</a></li><li class=""><a href="/lessons/data-pipelines/">Data pipelines: extract, transform, load</a></li><li class=""><a href="/lessons/data-warehouse/">Data warehouses and the star schema</a></li><li class="cur"><a href="/lessons/r-basics/" aria-current="page">R basics: made for data</a></li><li class=""><a href="/lessons/r-analysis/">R in practice: from question to answer</a></li><li class=""><a href="/lessons/data-quality/">Data quality and orchestration</a></li><li class=""><a href="/lessons/data-experiments/">A/B tests: does it really work?</a></li><li class=""><a href="/lessons/data-big-data/">Big data: many computers, one answer</a></li><li class=""><a href="/lessons/data-streaming/">Streaming: data that never stops</a></li><li class=""><a href="/lessons/data-project-report/">Master project: from raw files to a decision</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=13"></script>
+<script src="/js/content/languages.js?v=13"></script>
+<script src="/js/content/lessons-start.js?v=13"></script>
+<script src="/js/content/lessons-html.js?v=13"></script>
+<script src="/js/content/lessons-css.js?v=13"></script>
+<script src="/js/content/lessons-js.js?v=13"></script>
+<script src="/js/content/lessons-python.js?v=13"></script>
+<script src="/js/content/lessons-sql.js?v=13"></script>
+<script src="/js/content/lessons-mobile.js?v=13"></script>
+<script src="/js/content/lessons-ai.js?v=13"></script>
+<script src="/js/content/lessons-web-tools.js?v=13"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
+<script src="/js/content/lessons-ai-tools.js?v=13"></script>
+<script src="/js/content/lessons-systems.js?v=13"></script>
+<script src="/js/content/lessons-cs.js?v=13"></script>
+<script src="/js/content/lessons-net.js?v=13"></script>
+<script src="/js/content/lessons-linux.js?v=13"></script>
+<script src="/js/content/lessons-sec.js?v=13"></script>
+<script src="/js/content/lessons-cloud.js?v=13"></script>
+<script src="/js/content/lessons-devops.js?v=13"></script>
+<script src="/js/content/lessons-db.js?v=13"></script>
+<script src="/js/content/lessons-data.js?v=13"></script>
+<script src="/js/content/lessons-test.js?v=13"></script>
+<script src="/js/content/lessons-ux.js?v=13"></script>
+<script src="/js/content/lessons-game.js?v=13"></script>
+<script src="/js/content/lessons-iot.js?v=13"></script>
+<script src="/js/content/lessons-chain.js?v=13"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
+<script src="/js/content/lessons-pro-ai.js?v=13"></script>
+<script src="/js/content/lessons-pro-systems.js?v=13"></script>
+<script src="/js/content/az.js?v=13"></script>
+<script src="/js/core.js?v=13"></script>
+<script src="/js/runner.js?v=13"></script>
+<script src="/js/app.js?v=13"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is the model really good? Honest testing · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="A model that knows everything by heart is useless. Learn to test so that you do not fool yourself.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/ml-evaluation/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Is the model really good? Honest testing · TechPath">
+<meta property="og:description" content="A model that knows everything by heart is useless. Learn to test so that you do not fool yourself.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/ml-evaluation/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=13">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--ai)"><div class="wrap"><p class="crumb"><a href="/paths/ai/">AI and machine learning</a> / Step 10: Honest testing and forests</p><h1>Is the model really good? Honest testing</h1><p class="lede">A model that knows everything by heart is useless. Learn to test so that you do not fool yourself.</p><p class="meta">16 min · Lesson 15 of 22 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--ai)"><section><h2>The idea</h2><p>A model can learn its examples by heart and still fail with anything new. This is called <b>overfitting</b>. So you always test with data that the model has <b>never seen</b>.</p>
+<ul><li><b>Training data</b>: to learn from.</li><li><b>Validation data</b>: to choose settings.</li><li><b>Test data</b>: used once, at the very end.</li></ul>
+<p>With little data, <b>cross-validation</b> helps: divide it into 5 parts, test with each part once, and take the average.</p>
+<p>And <b>accuracy</b> can lie. If 1 of 100 people is ill, a model that always says "healthy" is right 99% of the time, and useless. So look at two numbers:</p>
+<ul><li><b>Precision</b>: of those that I reported, how many were right?</li><li><b>Recall</b>: of those that I should have found, how many did I find?</li></ul></section><section class="analogy"><h2>Real-life example: Practice questions and the real exam</h2><p>Whoever learns the answers to the practice questions by heart gets 100% in practice and fails the exam. Whoever understood the subject makes a mistake now and then in practice, but passes. Only unknown questions show the difference.</p></section><section><h2>Remember</h2><ul class="keys"><li>Compare with a simple rule first, a <b>baseline</b>. Often it is surprisingly good.</li><li>Data leakage: if the answer hides in the input, the result is too good to be true.</li><li>Data with a time: train on the past, test on the future.</li><li>What is worse, a false alarm or a missed case? That decides the threshold.</li><li>Look at the mistakes one by one. They teach more than any number.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Overfitting, cross-validation, precision and recall</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> random
+rng = random.Random(<i class="n">4</i>)
+
+<i class="c"># Two groups of points that overlap. 15% of the labels are simply wrong, as in real life</i>
+<i class="k">def</i> make(n):
+    rows = []
+    <i class="k">for</i> _ <i class="k">in</i> <i class="k">range</i>(n):
+        label = rng.random() &lt; <i class="n">0.5</i>
+        x, y = rng.gauss(<i class="n">2</i> <i class="k">if</i> label <i class="k">else</i> <i class="n">0</i>, <i class="n">1</i>), rng.gauss(<i class="n">2</i> <i class="k">if</i> label <i class="k">else</i> <i class="n">0</i>, <i class="n">1</i>)
+        rows.append(((x, y), label != (rng.random() &lt; <i class="n">0.15</i>)))
+    <i class="k">return</i> rows
+
+<i class="k">def</i> knn(train, point, k):
+    near = sorted(train, key=<i class="k">lambda</i> r: (r[<i class="n">0</i>][<i class="n">0</i>] - point[<i class="n">0</i>]) ** <i class="n">2</i> + (r[<i class="n">0</i>][<i class="n">1</i>] - point[<i class="n">1</i>]) ** <i class="n">2</i>)[:k]
+    <i class="k">return</i> sum(label <i class="k">for</i> _, label <i class="k">in</i> near) * <i class="n">2</i> &gt; k
+
+<i class="k">def</i> accuracy(train, test, k):
+    <i class="k">return</i> sum(knn(train, p, k) == label <i class="k">for</i> p, label <i class="k">in</i> test) / <i class="k">len</i>(test)
+
+train, test = make(<i class="n">200</i>), make(<i class="n">400</i>)
+<i class="k">print</i>(<i class="s">&quot;neighbours   on training data   on new data&quot;</i>)
+<i class="k">for</i> k <i class="k">in</i> (<i class="n">1</i>, <i class="n">5</i>, <i class="n">25</i>, <i class="n">199</i>):
+    <i class="k">print</i>(f<i class="s">&quot;{k:&gt;10}{accuracy(train, train, k):&gt;19.0%}{accuracy(train, test, k):&gt;14.0%}&quot;</i>)
+
+<i class="c"># Choose k with 5-fold cross-validation, without looking at the test data</i>
+<i class="k">def</i> cross_validate(rows, k, folds=<i class="n">5</i>):
+    scores = []
+    <i class="k">for</i> f <i class="k">in</i> <i class="k">range</i>(folds):
+        part = rows[f::folds]
+        rest = [r <i class="k">for</i> i, r <i class="k">in</i> enumerate(rows) <i class="k">if</i> i % folds != f]
+        scores.append(accuracy(rest, part, k))
+    <i class="k">return</i> sum(scores) / folds
+best = max((<i class="n">1</i>, <i class="n">5</i>, <i class="n">25</i>, <i class="n">199</i>), key=<i class="k">lambda</i> k: cross_validate(train, k))
+<i class="k">print</i>(<i class="s">&quot;Cross-validation chooses&quot;</i>, best)
+
+<i class="c"># A rare illness: 20 of 1,000 people</i>
+<i class="k">def</i> report(name, found_ill, false_alarms, ill=<i class="n">20</i>, people=<i class="n">1000</i>):
+    right = found_ill + (people - ill - false_alarms)
+    said = found_ill + false_alarms
+    precision = found_ill / said <i class="k">if</i> said <i class="k">else</i> <i class="n">0</i>
+    <i class="k">print</i>(f<i class="s">&quot;{name:&lt;22} accuracy {right / people:.1%}  precision {precision:.0%}  recall {found_ill / ill:.0%}&quot;</i>)
+<i class="k">print</i>()
+report(<i class="s">&quot;Always says &#39;healthy&#39;&quot;</i>, <i class="n">0</i>, <i class="n">0</i>)
+report(<i class="s">&quot;Careful model&quot;</i>, <i class="n">18</i>, <i class="n">60</i>)
+report(<i class="s">&quot;Strict model&quot;</i>, <i class="n">9</i>, <i class="n">3</i>)</code></pre></div><div class="out"><span>Output</span><pre><code>neighbours   on training data   on new data
+         1               100%           68%
+         5                76%           78%
+        25                76%           78%
+       199                55%           50%
+Cross-validation chooses 25
+
+Always says &#39;healthy&#39;  accuracy 98.0%  precision 0%  recall 0%
+Careful model          accuracy 93.8%  precision 23%  recall 90%
+Strict model           accuracy 98.6%  precision 75%  recall 45%</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Which of the two models would you use for a first screening, and which one before a risky operation? Then remove the 15% wrong labels. How does the result for 1 neighbour change?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. 100% on the training data, 70% on new data. What is it?</legend><div class="opts"><button type="button" data-j="0">Overfitting</button><button type="button" data-j="1">A perfect model</button><button type="button" data-j="2">Too little memory</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. A spam filter should never remove important mail. What must be high?</legend><div class="opts"><button type="button" data-j="0">Precision</button><button type="button" data-j="1">Recall</button><button type="button" data-j="2">The number of rules</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. How often may you use the test data?</legend><div class="opts"><button type="button" data-j="0">As often as you like</button><button type="button" data-j="1">Ideally once, at the end</button><button type="button" data-j="2">Never</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Decision trees and forests</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/ai-libraries/"><small>Previous</small>Real ML tools: NumPy, pandas and scikit-learn</a><a class="nx" href="/lessons/ml-trees-forests/"><small>Next</small>Decision trees and forests</a></nav></article><aside style="--c:var(--ai)"><div class="box"><h3>AI and machine learning</h3><ol class="toc"><li class=""><a href="/lessons/py-basics/">Python basics</a></li><li class=""><a href="/lessons/py-decisions-loops/">Decisions and loops in Python</a></li><li class=""><a href="/lessons/py-functions/">Functions in Python</a></li><li class=""><a href="/lessons/py-lists-dicts/">Lists and dictionaries</a></li><li class=""><a href="/lessons/py-project/">Mini project: a marks report</a></li><li class=""><a href="/lessons/ai-what-is-ai/">What AI really is</a></li><li class=""><a href="/lessons/sql-select/">Databases and SQL: asking questions</a></li><li class=""><a href="/lessons/sql-filter-group/">Sorting, counting and grouping</a></li><li class=""><a href="/lessons/ai-math/">The math you need for ML</a></li><li class=""><a href="/lessons/ml-how-machines-learn/">How machines learn</a></li><li class=""><a href="/lessons/ml-first-model/">Your first model: nearest neighbours</a></li><li class=""><a href="/lessons/ml-neural-network/">A neuron that learns</a></li><li class=""><a href="/lessons/ai-language-models/">How ChatGPT-style models work</a></li><li class=""><a href="/lessons/ai-libraries/">Real ML tools: NumPy, pandas and scikit-learn</a></li><li class="cur"><a href="/lessons/ml-evaluation/" aria-current="page">Is the model really good? Honest testing</a></li><li class=""><a href="/lessons/ml-trees-forests/">Decision trees and forests</a></li><li class=""><a href="/lessons/ai-deep-learning/">Deep learning: how a network corrects itself</a></li><li class=""><a href="/lessons/ai-transformers/">Inside a transformer: attention</a></li><li class=""><a href="/lessons/ai-rag-agents/">AI with your documents and tools: RAG and agents</a></li><li class=""><a href="/lessons/ai-responsible/">Responsible AI: bias, privacy and safety</a></li><li class=""><a href="/lessons/ai-mlops/">AI in everyday operation: MLOps</a></li><li class=""><a href="/lessons/ai-project-helpdesk/">Master project: an honest help desk</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=13"></script>
+<script src="/js/content/languages.js?v=13"></script>
+<script src="/js/content/lessons-start.js?v=13"></script>
+<script src="/js/content/lessons-html.js?v=13"></script>
+<script src="/js/content/lessons-css.js?v=13"></script>
+<script src="/js/content/lessons-js.js?v=13"></script>
+<script src="/js/content/lessons-python.js?v=13"></script>
+<script src="/js/content/lessons-sql.js?v=13"></script>
+<script src="/js/content/lessons-mobile.js?v=13"></script>
+<script src="/js/content/lessons-ai.js?v=13"></script>
+<script src="/js/content/lessons-web-tools.js?v=13"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
+<script src="/js/content/lessons-ai-tools.js?v=13"></script>
+<script src="/js/content/lessons-systems.js?v=13"></script>
+<script src="/js/content/lessons-cs.js?v=13"></script>
+<script src="/js/content/lessons-net.js?v=13"></script>
+<script src="/js/content/lessons-linux.js?v=13"></script>
+<script src="/js/content/lessons-sec.js?v=13"></script>
+<script src="/js/content/lessons-cloud.js?v=13"></script>
+<script src="/js/content/lessons-devops.js?v=13"></script>
+<script src="/js/content/lessons-db.js?v=13"></script>
+<script src="/js/content/lessons-data.js?v=13"></script>
+<script src="/js/content/lessons-test.js?v=13"></script>
+<script src="/js/content/lessons-ux.js?v=13"></script>
+<script src="/js/content/lessons-game.js?v=13"></script>
+<script src="/js/content/lessons-iot.js?v=13"></script>
+<script src="/js/content/lessons-chain.js?v=13"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
+<script src="/js/content/lessons-pro-ai.js?v=13"></script>
+<script src="/js/content/lessons-pro-systems.js?v=13"></script>
+<script src="/js/content/az.js?v=13"></script>
+<script src="/js/core.js?v=13"></script>
+<script src="/js/runner.js?v=13"></script>
+<script src="/js/app.js?v=13"></script>
+</body>
+</html>

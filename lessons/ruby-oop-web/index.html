@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruby in practice: classes, modules and Rails ideas · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Build classes, share abilities with modules, and rebuild the trick behind Ruby on Rails in 30 lines.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/ruby-oop-web/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Ruby in practice: classes, modules and Rails ideas · TechPath">
+<meta property="og:description" content="Build classes, share abilities with modules, and rebuild the trick behind Ruby on Rails in 30 lines.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/ruby-oop-web/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=13">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--web)"><div class="wrap"><p class="crumb"><a href="/paths/web/">Web development</a> / Step 14: More server languages</p><h1>Ruby in practice: classes, modules and Rails ideas</h1><p class="lede">Build classes, share abilities with modules, and rebuild the trick behind Ruby on Rails in 30 lines.</p><p class="meta">16 min · Lesson 30 of 31 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--web)"><section><h2>The idea</h2><p>In Ruby you often write classes that nearly describe themselves: <code>attr_reader :name</code> makes a readable field, and <code>include Comparable</code> brings all comparisons.</p>
+<p>A <b>module</b> is a bag full of abilities that you can put into several classes.</p>
+<p><b>Ruby on Rails</b> made the language famous. Its principle is <b>convention over configuration</b>: if you follow the names, you save hundreds of lines. A class <code>Book</code> automatically belongs to the table <code>books</code>. The structure is called <b>MVC</b>:</p>
+<ul><li><b>Model</b>: data and rules.</li><li><b>View</b>: the HTML.</li><li><b>Controller</b>: takes the request and brings both together.</li></ul>
+<p>How does Rails know the method <code>validates</code>? It is an ordinary method of the class. The example builds it.</p></section><section class="analogy"><h2>Real-life example: A furnished flat</h2><p>In an empty flat, you decide about every hook. In a furnished one, plates are in the cupboard above the sink, where everyone expects them. You can move in today. If you want everything different, you will be happier elsewhere.</p></section><section><h2>Remember</h2><ul class="keys"><li>Keep controllers thin. Rules belong in the model.</li><li>Rails protects against SQL injection if you write where(name: name), and not if you build text.</li><li>Packages are called gems. Bundler keeps the versions the same for the whole team.</li><li>Magic is practical but hard to find. Use your own metaprogramming sparingly.</li><li>Next step: the <a href="https://guides.rubyonrails.org/" target="_blank" rel="noopener">official Rails guides</a>.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>A tiny Rails: model, rules and routes</span><button class="copy" type="button">Copy</button></div><pre><code><i class="c"># The base class of our tiny framework</i>
+<i class="k">class</i> Model
+  <i class="k">class</i> &lt;&lt; <i class="k">self</i>                                   <i class="c"># methods of the class itself</i>
+    <i class="k">def</i> rules = @rules ||= []
+    <i class="k">def</i> all = @all ||= []
+    <i class="k">def</i> table = name.downcase + <i class="s">&quot;s&quot;</i>               <i class="c"># the convention: Book -&gt; books</i>
+    <i class="k">def</i> validates(field, presence: <i class="k">false</i>, min: <i class="k">nil</i>)
+      rules &lt;&lt; [field, <i class="s">&quot;must not be empty&quot;</i>, -&gt;(v) { !v.to_s.strip.empty? }] <i class="k">if</i> presence
+      rules &lt;&lt; [field, <i class="s">&quot;must be at least #{min}&quot;</i>, -&gt;(v) { v.to_i &gt;= min }] <i class="k">if</i> min
+    <i class="k">end</i>
+    <i class="k">def</i> where(**wanted) = all.select { |x| wanted.all? { |k, v| x.public_send(k) == v } }
+  <i class="k">end</i>
+
+  <i class="k">def</i> initialize(**values) = values.each { |k, v| instance_variable_set(<i class="s">&quot;@#{k}&quot;</i>, v) }
+  <i class="k">def</i> errors = <i class="k">self</i>.<i class="k">class</i>.rules.reject { |f, _, ok| ok.call(public_send(f)) }.map { |f, text, _| <i class="s">&quot;#{f} #{text}&quot;</i> }
+  <i class="k">def</i> save = errors.empty? &amp;&amp; !!<i class="k">self</i>.<i class="k">class</i>.all.push(<i class="k">self</i>)
+<i class="k">end</i>
+
+<i class="k">module</i> Shoutable                                  <i class="c"># an ability for any class</i>
+  <i class="k">def</i> shout = <i class="s">&quot;#{title.upcase}!&quot;</i>
+<i class="k">end</i>
+
+<i class="k">class</i> Book &lt; Model
+  <i class="k">include</i> Shoutable
+  <i class="k">include</i> Comparable
+  <i class="k">attr_reader</i> :title, :pages, :author
+  validates :title, presence: <i class="k">true</i>
+  validates :pages, min: <i class="n">1</i>
+  <i class="k">def</i> &lt;=&gt;(other) = pages &lt;=&gt; other.pages          <i class="c"># brings &lt;, &gt;, max, sort, between?</i>
+<i class="k">end</i>
+
+[[<i class="s">&quot;Ruby for tea lovers&quot;</i>, <i class="n">120</i>, <i class="s">&quot;Anu&quot;</i>], [<i class="s">&quot;&quot;</i>, <i class="n">0</i>, <i class="s">&quot;Ben&quot;</i>], [<i class="s">&quot;Big book&quot;</i>, <i class="n">900</i>, <i class="s">&quot;Anu&quot;</i>]].each <i class="k">do</i> |title, pages, author|
+  book = Book.new(title: title, pages: pages, author: author)
+  <i class="k">puts</i> book.save ? <i class="s">&quot;saved: #{book.title}&quot;</i> : <i class="s">&quot;refused: #{book.errors.join(&#39;, &#39;)}&quot;</i>
+<i class="k">end</i>
+<i class="k">puts</i> <i class="s">&quot;Table: #{Book.table}, from Anu: #{Book.where(author: &#39;Anu&#39;).size}, thickest: #{Book.all.max.title}&quot;</i>
+<i class="k">puts</i> Book.all.first.shout
+
+<i class="c"># Routes: which address belongs to which code?</i>
+<i class="k">class</i> App
+  <i class="k">def</i> <i class="k">self</i>.routes = @routes ||= {}
+  <i class="k">def</i> <i class="k">self</i>.get(path, &amp;block) = routes[path] = block
+  <i class="k">def</i> <i class="k">self</i>.call(path)
+    routes.each <i class="k">do</i> |pattern, block|
+      match = Regexp.new(<i class="s">&quot;\\A&quot;</i> + pattern.gsub(/:(\w+)/, <i class="s">&#39;(?&lt;\1&gt;[^/]+)&#39;</i>) + <i class="s">&quot;\\z&quot;</i>).match(path)
+      <i class="k">return</i> [<i class="n">200</i>, block.call(match.named_captures)] <i class="k">if</i> match
+    <i class="k">end</i>
+    [<i class="n">404</i>, <i class="s">&quot;not found&quot;</i>]
+  <i class="k">end</i>
+<i class="k">end</i>
+<i class="k">class</i> Shop &lt; App
+  get(<i class="s">&quot;/books&quot;</i>) { |_| Book.all.map(&amp;:title).join(<i class="s">&quot;, &quot;</i>) }
+  get(<i class="s">&quot;/books/:number&quot;</i>) { |<i class="k">p</i>| Book.all.fetch(<i class="k">p</i>[<i class="s">&quot;number&quot;</i>].to_i - <i class="n">1</i>).title }
+<i class="k">end</i>
+[<i class="s">&quot;/books&quot;</i>, <i class="s">&quot;/books/2&quot;</i>, <i class="s">&quot;/cars&quot;</i>].each { |path| <i class="k">puts</i> <i class="s">&quot;GET #{path} -&gt; #{Shop.call(path)}&quot;</i> }</code></pre></div><div class="out"><span>Output</span><pre><code>saved: Ruby for tea lovers
+refused: title must not be empty, pages must be at least 1
+saved: Big book
+Table: books, from Anu: 2, thickest: Big book
+RUBY FOR TEA LOVERS!
+GET /books -&gt; [200, &quot;Ruby for tea lovers, Big book&quot;]
+GET /books/2 -&gt; [200, &quot;Big book&quot;]
+GET /cars -&gt; [404, &quot;not found&quot;]</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Add the rule max: to validates. Then add post() to the routes, and let it save a new book. What should the answer be if a rule is broken? (Tip: status 422.)</p><p>Ruby needs its own tools, so it cannot run on this page. The button opens the free Compiler Explorer with this lesson's code already loaded: the code is on the left and what it prints appears on the right. Change the code and the result updates.</p><div class="ext"><a class="btn" href="https://godbolt.org/clientstate/eyJzZXNzaW9ucyI6W3siaWQiOjEsImxhbmd1YWdlIjoicnVieSIsInNvdXJjZSI6IiMgVGhlIGJhc2UgY2xhc3Mgb2Ygb3VyIHRpbnkgZnJhbWV3b3JrXG5jbGFzcyBNb2RlbFxuICBjbGFzcyA8PCBzZWxmICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAjIG1ldGhvZHMgb2YgdGhlIGNsYXNzIGl0c2VsZlxuICAgIGRlZiBydWxlcyA9IEBydWxlcyB8fD0gW11cbiAgICBkZWYgYWxsID0gQGFsbCB8fD0gW11cbiAgICBkZWYgdGFibGUgPSBuYW1lLmRvd25jYXNlICsgXCJzXCIgICAgICAgICAgICAgICAjIHRoZSBjb252ZW50aW9uOiBCb29rIC0-IGJvb2tzXG4gICAgZGVmIHZhbGlkYXRlcyhmaWVsZCwgcHJlc2VuY2U6IGZhbHNlLCBtaW46IG5pbClcbiAgICAgIHJ1bGVzIDw8IFtmaWVsZCwgXCJtdXN0IG5vdCBiZSBlbXB0eVwiLCAtPih2KSB7ICF2LnRvX3Muc3RyaXAuZW1wdHk_IH1dIGlmIHByZXNlbmNlXG4gICAgICBydWxlcyA8PCBbZmllbGQsIFwibXVzdCBiZSBhdCBsZWFzdCAje21pbn1cIiwgLT4odikgeyB2LnRvX2kgPj0gbWluIH1dIGlmIG1pblxuICAgIGVuZFxuICAgIGRlZiB3aGVyZSgqKndhbnRlZCkgPSBhbGwuc2VsZWN0IHsgfHh8IHdhbnRlZC5hbGw_IHsgfGssIHZ8IHgucHVibGljX3NlbmQoaykgPT0gdiB9IH1cbiAgZW5kXG5cbiAgZGVmIGluaXRpYWxpemUoKip2YWx1ZXMpID0gdmFsdWVzLmVhY2ggeyB8aywgdnwgaW5zdGFuY2VfdmFyaWFibGVfc2V0KFwiQCN7a31cIiwgdikgfVxuICBkZWYgZXJyb3JzID0gc2VsZi5jbGFzcy5ydWxlcy5yZWplY3QgeyB8ZiwgXywgb2t8IG9rLmNhbGwocHVibGljX3NlbmQoZikpIH0ubWFwIHsgfGYsIHRleHQsIF98IFwiI3tmfSAje3RleHR9XCIgfVxuICBkZWYgc2F2ZSA9IGVycm9ycy5lbXB0eT8gJiYgISFzZWxmLmNsYXNzLmFsbC5wdXNoKHNlbGYpXG5lbmRcblxubW9kdWxlIFNob3V0YWJsZSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAjIGFuIGFiaWxpdHkgZm9yIGFueSBjbGFzc1xuICBkZWYgc2hvdXQgPSBcIiN7dGl0bGUudXBjYXNlfSFcIlxuZW5kXG5cbmNsYXNzIEJvb2sgPCBNb2RlbFxuICBpbmNsdWRlIFNob3V0YWJsZVxuICBpbmNsdWRlIENvbXBhcmFibGVcbiAgYXR0cl9yZWFkZXIgOnRpdGxlLCA6cGFnZXMsIDphdXRob3JcbiAgdmFsaWRhdGVzIDp0aXRsZSwgcHJlc2VuY2U6IHRydWVcbiAgdmFsaWRhdGVzIDpwYWdlcywgbWluOiAxXG4gIGRlZiA8PT4ob3RoZXIpID0gcGFnZXMgPD0-IG90aGVyLnBhZ2VzICAgICAgICAgICMgYnJpbmdzIDwsID4sIG1heCwgc29ydCwgYmV0d2Vlbj9cbmVuZFxuXG5bW1wiUnVieSBmb3IgdGVhIGxvdmVyc1wiLCAxMjAsIFwiQW51XCJdLCBbXCJcIiwgMCwgXCJCZW5cIl0sIFtcIkJpZyBib29rXCIsIDkwMCwgXCJBbnVcIl1dLmVhY2ggZG8gfHRpdGxlLCBwYWdlcywgYXV0aG9yfFxuICBib29rID0gQm9vay5uZXcodGl0bGU6IHRpdGxlLCBwYWdlczogcGFnZXMsIGF1dGhvcjogYXV0aG9yKVxuICBwdXRzIGJvb2suc2F2ZSA_IFwic2F2ZWQ6ICN7Ym9vay50aXRsZX1cIiA6IFwicmVmdXNlZDogI3tib29rLmVycm9ycy5qb2luKCcsICcpfVwiXG5lbmRcbnB1dHMgXCJUYWJsZTogI3tCb29rLnRhYmxlfSwgZnJvbSBBbnU6ICN7Qm9vay53aGVyZShhdXRob3I6ICdBbnUnKS5zaXplfSwgdGhpY2tlc3Q6ICN7Qm9vay5hbGwubWF4LnRpdGxlfVwiXG5wdXRzIEJvb2suYWxsLmZpcnN0LnNob3V0XG5cbiMgUm91dGVzOiB3aGljaCBhZGRyZXNzIGJlbG9uZ3MgdG8gd2hpY2ggY29kZT9cbmNsYXNzIEFwcFxuICBkZWYgc2VsZi5yb3V0ZXMgPSBAcm91dGVzIHx8PSB7fVxuICBkZWYgc2VsZi5nZXQocGF0aCwgJmJsb2NrKSA9IHJvdXRlc1twYXRoXSA9IGJsb2NrXG4gIGRlZiBzZWxmLmNhbGwocGF0aClcbiAgICByb3V0ZXMuZWFjaCBkbyB8cGF0dGVybiwgYmxvY2t8XG4gICAgICBtYXRjaCA9IFJlZ2V4cC5uZXcoXCJcXFxcQVwiICsgcGF0dGVybi5nc3ViKC86KFxcdyspLywgJyg_PFxcMT5bXi9dKyknKSArIFwiXFxcXHpcIikubWF0Y2gocGF0aClcbiAgICAgIHJldHVybiBbMjAwLCBibG9jay5jYWxsKG1hdGNoLm5hbWVkX2NhcHR1cmVzKV0gaWYgbWF0Y2hcbiAgICBlbmRcbiAgICBbNDA0LCBcIm5vdCBmb3VuZFwiXVxuICBlbmRcbmVuZFxuY2xhc3MgU2hvcCA8IEFwcFxuICBnZXQoXCIvYm9va3NcIikgeyB8X3wgQm9vay5hbGwubWFwKCY6dGl0bGUpLmpvaW4oXCIsIFwiKSB9XG4gIGdldChcIi9ib29rcy86bnVtYmVyXCIpIHsgfHB8IEJvb2suYWxsLmZldGNoKHBbXCJudW1iZXJcIl0udG9faSAtIDEpLnRpdGxlIH1cbmVuZFxuW1wiL2Jvb2tzXCIsIFwiL2Jvb2tzLzJcIiwgXCIvY2Fyc1wiXS5lYWNoIHsgfHBhdGh8IHB1dHMgXCJHRVQgI3twYXRofSAtPiAje1Nob3AuY2FsbChwYXRoKX1cIiB9XG4iLCJjb21waWxlcnMiOltdLCJleGVjdXRvcnMiOlt7ImFyZ3VtZW50cyI6IiIsImFyZ3VtZW50c1Zpc2libGUiOmZhbHNlLCJzdGRpbiI6IiIsInN0ZGluVmlzaWJsZSI6ZmFsc2UsImNvbXBpbGVyIjp7ImlkIjoicnVieTM0NyIsImxpYnMiOltdLCJvcHRpb25zIjoiIn0sImNvbXBpbGVyT3V0cHV0VmlzaWJsZSI6dHJ1ZSwid3JhcCI6dHJ1ZX1dfV19" target="_blank" rel="noopener">Open the code in Compiler Explorer</a><button class="btn line copyall" type="button">Copy the code</button></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What is a module good for?</legend><div class="opts"><button type="button" data-j="0">Sharing abilities between several classes</button><button type="button" data-j="1">Saving files</button><button type="button" data-j="2">Drawing windows</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What does &quot;convention over configuration&quot; mean?</legend><div class="opts"><button type="button" data-j="0">If you follow the names, you need hardly any settings</button><button type="button" data-j="1">Everything must be set</button><button type="button" data-j="2">Nobody may change anything</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Where do rules such as &quot;the title must not be empty&quot; belong?</legend><div class="opts"><button type="button" data-j="0">In the view</button><button type="button" data-j="1">In the model</button><button type="button" data-j="2">In the browser only</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Master project: a task board like the professionals build</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/ruby-basics/"><small>Previous</small>Ruby basics: code that reads like a sentence</a><a class="nx" href="/lessons/web-project-board/"><small>Next</small>Master project: a task board like the professionals build</a></nav></article><aside style="--c:var(--web)"><div class="box"><h3>Web development</h3><ol class="toc"><li class=""><a href="/lessons/html-first-page/">Your first web page</a></li><li class=""><a href="/lessons/html-text-links/">Text, links and images</a></li><li class=""><a href="/lessons/html-lists-tables/">Lists and tables</a></li><li class=""><a href="/lessons/html-forms/">Forms and inputs</a></li><li class=""><a href="/lessons/css-basics/">CSS: making it look good</a></li><li class=""><a href="/lessons/css-box-model/">The box model: spacing</a></li><li class=""><a href="/lessons/css-flexbox/">Flexbox: things side by side</a></li><li class=""><a href="/lessons/css-responsive/">Responsive design: phones and laptops</a></li><li class=""><a href="/lessons/js-basics/">JavaScript basics: values and variables</a></li><li class=""><a href="/lessons/js-decisions-loops/">Decisions and loops</a></li><li class=""><a href="/lessons/js-functions/">Functions: reusable code</a></li><li class=""><a href="/lessons/js-arrays-objects/">Arrays and objects</a></li><li class=""><a href="/lessons/js-dom/">Changing the page with JavaScript</a></li><li class=""><a href="/lessons/git-basics/">Git: saving versions of your code</a></li><li class=""><a href="/lessons/ts-basics/">TypeScript: catching mistakes early</a></li><li class=""><a href="/lessons/react-components/">React: building with components</a></li><li class=""><a href="/lessons/sql-select/">Databases and SQL: asking questions</a></li><li class=""><a href="/lessons/sql-filter-group/">Sorting, counting and grouping</a></li><li class=""><a href="/lessons/backend-apis/">Backend: servers and APIs</a></li><li class=""><a href="/lessons/deploy-site/">Put your website online for free</a></li><li class=""><a href="/lessons/web-async/">Waiting without freezing: promises and fetch</a></li><li class=""><a href="/lessons/web-state/">State: the single source of truth</a></li><li class=""><a href="/lessons/web-performance/">Fast pages: what users feel</a></li><li class=""><a href="/lessons/web-sessions/">Login done right: sessions, cookies and rights</a></li><li class=""><a href="/lessons/web-rendering/">Where is the page made? SSR, static and hydration</a></li><li class=""><a href="/lessons/web-offline/">Offline and live: service workers and WebSockets</a></li><li class=""><a href="/lessons/php-basics/">PHP basics: the language behind many websites</a></li><li class=""><a href="/lessons/php-web-apps/">PHP in practice: classes, database and forms</a></li><li class=""><a href="/lessons/ruby-basics/">Ruby basics: code that reads like a sentence</a></li><li class="cur"><a href="/lessons/ruby-oop-web/" aria-current="page">Ruby in practice: classes, modules and Rails ideas</a></li><li class=""><a href="/lessons/web-project-board/">Master project: a task board like the professionals build</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=13"></script>
+<script src="/js/content/languages.js?v=13"></script>
+<script src="/js/content/lessons-start.js?v=13"></script>
+<script src="/js/content/lessons-html.js?v=13"></script>
+<script src="/js/content/lessons-css.js?v=13"></script>
+<script src="/js/content/lessons-js.js?v=13"></script>
+<script src="/js/content/lessons-python.js?v=13"></script>
+<script src="/js/content/lessons-sql.js?v=13"></script>
+<script src="/js/content/lessons-mobile.js?v=13"></script>
+<script src="/js/content/lessons-ai.js?v=13"></script>
+<script src="/js/content/lessons-web-tools.js?v=13"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
+<script src="/js/content/lessons-ai-tools.js?v=13"></script>
+<script src="/js/content/lessons-systems.js?v=13"></script>
+<script src="/js/content/lessons-cs.js?v=13"></script>
+<script src="/js/content/lessons-net.js?v=13"></script>
+<script src="/js/content/lessons-linux.js?v=13"></script>
+<script src="/js/content/lessons-sec.js?v=13"></script>
+<script src="/js/content/lessons-cloud.js?v=13"></script>
+<script src="/js/content/lessons-devops.js?v=13"></script>
+<script src="/js/content/lessons-db.js?v=13"></script>
+<script src="/js/content/lessons-data.js?v=13"></script>
+<script src="/js/content/lessons-test.js?v=13"></script>
+<script src="/js/content/lessons-ux.js?v=13"></script>
+<script src="/js/content/lessons-game.js?v=13"></script>
+<script src="/js/content/lessons-iot.js?v=13"></script>
+<script src="/js/content/lessons-chain.js?v=13"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
+<script src="/js/content/lessons-pro-ai.js?v=13"></script>
+<script src="/js/content/lessons-pro-systems.js?v=13"></script>
+<script src="/js/content/az.js?v=13"></script>
+<script src="/js/core.js?v=13"></script>
+<script src="/js/runner.js?v=13"></script>
+<script src="/js/app.js?v=13"></script>
+</body>
+</html>

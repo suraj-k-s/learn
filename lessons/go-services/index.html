@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Go in production: errors, context and workers · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="A good service gives up in time, explains its errors, and does not take on more than it can handle.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/go-services/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Go in production: errors, context and workers · TechPath">
+<meta property="og:description" content="A good service gives up in time, explains its errors, and does not take on more than it can handle.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/go-services/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=13">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--sys)"><div class="wrap"><p class="crumb"><a href="/paths/systems/">Systems and speed</a> / Step 8: Many things at once</p><h1>Go in production: errors, context and workers</h1><p class="lede">A good service gives up in time, explains its errors, and does not take on more than it can handle.</p><p class="meta">17 min · Lesson 16 of 18 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--sys)"><section><h2>The idea</h2><p>Your service calls three others. One of them hangs. Without a plan, your requests pile up until everything stands still. Go has simple tools against this:</p>
+<ul><li><b>context.Context</b>: travels through all functions and says: "Stop, the time is up" or "The user has left".</li>
+<li><b>Wrapping errors</b> with <code>%w</code>: each layer adds where it happened. With <code>errors.Is</code>, you still find the original cause.</li>
+<li><b>Worker pool</b>: a fixed number of goroutines works through a queue. So a rush does not overrun your database.</li>
+<li><b>Small interfaces</b>: for tests, you replace the real thing with a fake one.</li></ul>
+<p>In Go, errors are ordinary values. The many <code>if err != nil</code> look like a lot of writing, but nobody can overlook an error.</p></section><section class="analogy"><h2>Real-life example: A kitchen with four cooks</h2><p>A hundred orders arrive. If a hundred helpers all rushed in, nobody could move. Four cooks take one slip after another from the rail. And if a guest leaves, someone calls into the kitchen: "Table 7 is cancelled!" That is the context.</p></section><section><h2>Remember</h2><ul class="keys"><li>The context is always the first parameter. Do not store it in a struct.</li><li>Always call cancel(), best with defer.</li><li>Every goroutine needs a clear end. Otherwise it leaks.</li><li>Test for races with go test -race.</li><li>Write tests as a table: input, expected result, one line for each case.</li><li>The <a href="https://pkg.go.dev/context" target="_blank" rel="noopener">documentation for context</a> is short and good.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Give up in time, wrap errors, and limit the work</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">package</i> main
+
+<i class="k">import</i> (
+	<i class="s">&quot;context&quot;</i>
+	<i class="s">&quot;errors&quot;</i>
+	<i class="s">&quot;fmt&quot;</i>
+	<i class="s">&quot;sync&quot;</i>
+	<i class="s">&quot;time&quot;</i>
+)
+
+<i class="k">var</i> ErrNotFound = errors.New(<i class="s">&quot;not found&quot;</i>)
+
+<i class="c">// A small interface: the real one asks a server, and the fake one is for tests</i>
+type Prices interface {
+	Price(ctx context.Context, item string) (int, error)
+}
+
+type fake struct {
+	cents map[string]int
+	delay time.Duration
+}
+
+<i class="k">func</i> (f fake) Price(ctx context.Context, item string) (int, error) {
+	select {
+	case &lt;-time.After(f.delay):
+	case &lt;-ctx.Done():
+		<i class="k">return</i> <i class="n">0</i>, ctx.Err() <i class="c">// someone does not want to wait any longer</i>
+	}
+	<i class="k">if</i> c, ok := f.cents[item]; ok {
+		<i class="k">return</i> c, <i class="k">nil</i>
+	}
+	<i class="k">return</i> <i class="n">0</i>, ErrNotFound
+}
+
+<i class="k">func</i> Total(ctx context.Context, p Prices, items []string) (int, error) {
+	sum := <i class="n">0</i>
+	<i class="k">for</i> _, item := <i class="k">range</i> items {
+		c, err := p.Price(ctx, item)
+		<i class="k">if</i> err != <i class="k">nil</i> {
+			<i class="k">return</i> <i class="n">0</i>, fmt.Errorf(<i class="s">&quot;price of %q: %w&quot;</i>, item, err)
+		}
+		sum += c
+	}
+	<i class="k">return</i> sum, <i class="k">nil</i>
+}
+
+<i class="c">// Three workers for all jobs, results in the right order</i>
+<i class="k">func</i> squares(numbers []int, workers int) []int {
+	results := make([]int, len(numbers))
+	jobs := make(chan int)
+	<i class="k">var</i> wg sync.WaitGroup
+	<i class="k">for</i> w := <i class="n">0</i>; w &lt; workers; w++ {
+		wg.Add(<i class="n">1</i>)
+		go <i class="k">func</i>() {
+			defer wg.Done()
+			<i class="k">for</i> i := <i class="k">range</i> jobs {
+				results[i] = numbers[i] * numbers[i]
+			}
+		}()
+	}
+	<i class="k">for</i> i := <i class="k">range</i> numbers {
+		jobs &lt;- i
+	}
+	close(jobs) <i class="c">// tells the workers: no more work</i>
+	wg.Wait()
+	<i class="k">return</i> results
+}
+
+<i class="k">func</i> main() {
+	quick := fake{map[string]int{<i class="s">&quot;tea&quot;</i>: <i class="n">400</i>, <i class="s">&quot;cup&quot;</i>: <i class="n">900</i>}, time.Millisecond}
+	slow := fake{quick.cents, <i class="n">5</i> * time.Second}
+
+	tests := []struct {
+		name  string
+		p     Prices
+		items []string
+	}{
+		{<i class="s">&quot;all fine&quot;</i>, quick, []string{<i class="s">&quot;tea&quot;</i>, <i class="s">&quot;cup&quot;</i>}},
+		{<i class="s">&quot;unknown&quot;</i>, quick, []string{<i class="s">&quot;tea&quot;</i>, <i class="s">&quot;hat&quot;</i>}},
+		{<i class="s">&quot;too slow&quot;</i>, slow, []string{<i class="s">&quot;tea&quot;</i>}},
+	}
+	<i class="k">for</i> _, t := <i class="k">range</i> tests {
+		ctx, cancel := context.WithTimeout(context.Background(), <i class="n">200</i>*time.Millisecond)
+		sum, err := Total(ctx, t.p, t.items)
+		cancel()
+		switch {
+		case errors.Is(err, ErrNotFound):
+			fmt.Println(t.name, <i class="s">&quot;-&gt; tell the user (404):&quot;</i>, err)
+		case errors.Is(err, context.DeadlineExceeded):
+			fmt.Println(t.name, <i class="s">&quot;-&gt; try again later (504):&quot;</i>, err)
+		default:
+			fmt.Println(t.name, <i class="s">&quot;-&gt;&quot;</i>, sum)
+		}
+	}
+	fmt.Println(squares([]int{<i class="n">1</i>, <i class="n">2</i>, <i class="n">3</i>, <i class="n">4</i>, <i class="n">5</i>, <i class="n">6</i>, <i class="n">7</i>}, <i class="n">3</i>))
+}</code></pre></div><div class="out"><span>Output</span><pre><code>all fine -&gt; 1300
+unknown -&gt; tell the user (404): price of &quot;hat&quot;: not found
+too slow -&gt; try again later (504): price of &quot;tea&quot;: context deadline exceeded
+[1 4 9 16 25 36 49]</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Ask for the prices side by side instead of one after the other. If one fails, the others should stop at once. (Tip: context.WithCancel.)</p><p>Go needs its own tools, so it cannot run on this page. This playground is free and runs in your browser.</p><div class="ext"><button class="btn line copyall" type="button">Copy the code</button><a class="btn" href="https://go.dev/play/" target="_blank" rel="noopener">Open Go Playground</a></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What is a context for?</legend><div class="opts"><button type="button" data-j="0">Passing on a time limit and a cancellation</button><button type="button" data-j="1">Colouring the text</button><button type="button" data-j="2">Storing passwords</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Why wrap an error with %w?</legend><div class="opts"><button type="button" data-j="0">It gets shorter</button><button type="button" data-j="1">You add information and can still recognise the cause</button><button type="button" data-j="2">It hides the error</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Why only three workers?</legend><div class="opts"><button type="button" data-j="0">Go cannot do more</button><button type="button" data-j="1">So that a rush does not overload the systems behind</button><button type="button" data-j="2">It is a lucky number</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Why is it slow? Caches, layout and measuring</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/cpp-threads/"><small>Previous</small>Threads and locks: when two write at once</a><a class="nx" href="/lessons/c-performance/"><small>Next</small>Why is it slow? Caches, layout and measuring</a></nav></article><aside style="--c:var(--sys)"><div class="box"><h3>Systems and speed</h3><ol class="toc"><li class=""><a href="/lessons/c-basics/">C basics: close to the machine</a></li><li class=""><a href="/lessons/c-pointers/">Memory and pointers in C</a></li><li class=""><a href="/lessons/cpp-basics/">C++ basics: C with superpowers</a></li><li class=""><a href="/lessons/cpp-classes-stl/">Classes and the C++ toolbox</a></li><li class=""><a href="/lessons/java-basics/">Java basics: write once, run anywhere</a></li><li class=""><a href="/lessons/java-oop/">Classes and objects in Java</a></li><li class=""><a href="/lessons/go-basics/">Go basics: simple and fast</a></li><li class=""><a href="/lessons/go-concurrency/">Go: doing many things at once</a></li><li class=""><a href="/lessons/csharp-basics/">C# basics: friendly and powerful</a></li><li class=""><a href="/lessons/csharp-oop-linq/">C# in practice: classes, LINQ and async</a></li><li class=""><a href="/lessons/rust-basics/">Rust basics: fast, and strict in a good way</a></li><li class=""><a href="/lessons/rust-ownership/">Rust&#39;s big idea: ownership and borrowing</a></li><li class=""><a href="/lessons/cpp-modern-memory/">Modern C++: memory without tears</a></li><li class=""><a href="/lessons/java-modern/">Modern Java: records, streams and sealed types</a></li><li class=""><a href="/lessons/cpp-threads/">Threads and locks: when two write at once</a></li><li class="cur"><a href="/lessons/go-services/" aria-current="page">Go in production: errors, context and workers</a></li><li class=""><a href="/lessons/c-performance/">Why is it slow? Caches, layout and measuring</a></li><li class=""><a href="/lessons/go-project-store/">Master project: a small database that survives a crash</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=13"></script>
+<script src="/js/content/languages.js?v=13"></script>
+<script src="/js/content/lessons-start.js?v=13"></script>
+<script src="/js/content/lessons-html.js?v=13"></script>
+<script src="/js/content/lessons-css.js?v=13"></script>
+<script src="/js/content/lessons-js.js?v=13"></script>
+<script src="/js/content/lessons-python.js?v=13"></script>
+<script src="/js/content/lessons-sql.js?v=13"></script>
+<script src="/js/content/lessons-mobile.js?v=13"></script>
+<script src="/js/content/lessons-ai.js?v=13"></script>
+<script src="/js/content/lessons-web-tools.js?v=13"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
+<script src="/js/content/lessons-ai-tools.js?v=13"></script>
+<script src="/js/content/lessons-systems.js?v=13"></script>
+<script src="/js/content/lessons-cs.js?v=13"></script>
+<script src="/js/content/lessons-net.js?v=13"></script>
+<script src="/js/content/lessons-linux.js?v=13"></script>
+<script src="/js/content/lessons-sec.js?v=13"></script>
+<script src="/js/content/lessons-cloud.js?v=13"></script>
+<script src="/js/content/lessons-devops.js?v=13"></script>
+<script src="/js/content/lessons-db.js?v=13"></script>
+<script src="/js/content/lessons-data.js?v=13"></script>
+<script src="/js/content/lessons-test.js?v=13"></script>
+<script src="/js/content/lessons-ux.js?v=13"></script>
+<script src="/js/content/lessons-game.js?v=13"></script>
+<script src="/js/content/lessons-iot.js?v=13"></script>
+<script src="/js/content/lessons-chain.js?v=13"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
+<script src="/js/content/lessons-pro-ai.js?v=13"></script>
+<script src="/js/content/lessons-pro-systems.js?v=13"></script>
+<script src="/js/content/az.js?v=13"></script>
+<script src="/js/core.js?v=13"></script>
+<script src="/js/runner.js?v=13"></script>
+<script src="/js/app.js?v=13"></script>
+</body>
+</html>

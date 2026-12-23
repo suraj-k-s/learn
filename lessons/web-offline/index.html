@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline and live: service workers and WebSockets · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="A website that works in a tunnel, and one that updates by itself.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/web-offline/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Offline and live: service workers and WebSockets · TechPath">
+<meta property="og:description" content="A website that works in a tunnel, and one that updates by itself.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/web-offline/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=13">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--web)"><div class="wrap"><p class="crumb"><a href="/paths/web/">Web development</a> / Step 13: Where pages are made</p><h1>Offline and live: service workers and WebSockets</h1><p class="lede">A website that works in a tunnel, and one that updates by itself.</p><p class="meta">16 min · Lesson 26 of 31 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--web)"><section><h2>The idea</h2><p>A <b>service worker</b> is a small script that sits between your page and the network. It can answer requests from a cache, even without internet. With it and a small <b>manifest</b> file, a website can be installed like an app: a <b>PWA</b> (progressive web app).</p>
+<p>For each kind of file you choose a strategy:</p>
+<ul><li><b>Cache first</b>: for files that never change, such as <code>app.v12.js</code>.</li><li><b>Network first</b>: for data. The cache is the emergency plan.</li></ul>
+<p>What the user does offline goes into a <b>queue</b> and is sent later.</p>
+<p>For <b>live</b> updates there are three ways: ask again and again (<b>polling</b>), <b>server-sent events</b> (the server sends, one direction), and <b>WebSockets</b> (both directions, for chats and games).</p></section><section class="analogy"><h2>Real-life example: A pantry at home</h2><p>Rice and salt always come from the pantry (cache first). For fresh bread you go to the baker, and only if he is closed do you take the frozen one (network first). And letters that you write on Sunday wait in the hall until the post office opens (queue).</p></section><section><h2>Remember</h2><ul class="keys"><li>A service worker needs HTTPS. On localhost it works without.</li><li>Plan how to remove old caches. Otherwise users keep an old version for months.</li><li>Give each queued action its own id, so that the server does not carry it out twice.</li><li>Show clearly: "Saved on this device, not sent yet".</li><li>A WebSocket breaks now and then. Reconnect with growing pauses, and then ask what you missed.</li><li>More at <a href="https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API" target="_blank" rel="noopener">MDN</a>.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Strategies and a queue as a model</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">let</i> online = <i class="k">true</i>, version = <i class="n">1</i>;
+<i class="k">const</i> cache = {};
+<i class="k">function</i> network(url) {
+  <i class="k">if</i> (!online) <i class="k">throw</i> <i class="k">new</i> Error(<i class="s">&#39;offline&#39;</i>);
+  <i class="k">return</i> url + <i class="s">&#39; (version &#39;</i> + version + <i class="s">&#39;)&#39;</i>;
+}
+
+<i class="k">const</i> cacheFirst = (url) =&gt; cache[url] ? cache[url] + <i class="s">&#39; from the cache&#39;</i> : (cache[url] = network(url));
+<i class="k">function</i> networkFirst(url) {
+  <i class="k">try</i> { <i class="k">return</i> cache[url] = network(url); }
+  <i class="k">catch</i> (e) { <i class="k">return</i> cache[url] ? cache[url] + <i class="s">&#39; from the cache, maybe old&#39;</i> : <i class="s">&#39;Sorry, you are offline&#39;</i>; }
+}
+<i class="k">const</i> answer = (url) =&gt; /\.(css|js|png)$/.test(url) ? cacheFirst(url) : networkFirst(url);
+
+console.log(<i class="s">&#39;Online: &#39;</i>, answer(<i class="s">&#39;/app.v1.js&#39;</i>), <i class="s">&#39;|&#39;</i>, answer(<i class="s">&#39;/news&#39;</i>));
+version = <i class="n">2</i>;
+console.log(<i class="s">&#39;Later:  &#39;</i>, answer(<i class="s">&#39;/app.v1.js&#39;</i>), <i class="s">&#39;|&#39;</i>, answer(<i class="s">&#39;/news&#39;</i>));
+online = <i class="k">false</i>;
+console.log(<i class="s">&#39;Tunnel: &#39;</i>, answer(<i class="s">&#39;/news&#39;</i>), <i class="s">&#39;|&#39;</i>, answer(<i class="s">&#39;/profile&#39;</i>));
+
+<i class="c">// A queue for actions. The server remembers the ids and ignores repeats</i>
+<i class="k">const</i> server = { seen: <i class="k">new</i> Set(), notes: [] };
+<i class="k">function</i> send(action, answerLost) {
+  <i class="k">if</i> (!online) <i class="k">throw</i> <i class="k">new</i> Error(<i class="s">&#39;offline&#39;</i>);
+  <i class="k">if</i> (!server.seen.has(action.id)) { server.seen.add(action.id); server.notes.push(action.text); }
+  <i class="k">if</i> (answerLost) <i class="k">throw</i> <i class="k">new</i> Error(<i class="s">&#39;no answer&#39;</i>);
+}
+<i class="k">const</i> queue = [];
+<i class="k">let</i> nextId = <i class="n">1</i>;
+<i class="k">function</i> write(text) { queue.push({ id: <i class="s">&#39;phone-&#39;</i> + nextId++, text: text }); flush(); }
+<i class="k">function</i> flush(answerLost) {
+  <i class="k">while</i> (queue.length) {
+    <i class="k">try</i> { send(queue[<i class="n">0</i>], answerLost); queue.shift(); }
+    <i class="k">catch</i> (e) { <i class="k">return</i> console.log(<i class="s">&#39;  still waiting:&#39;</i>, queue.length, <i class="s">&#39;(&#39;</i> + e.message + <i class="s">&#39;)&#39;</i>); }
+  }
+  console.log(<i class="s">&#39;  everything is sent&#39;</i>);
+}
+console.log(<i class="s">&#39;\nTwo notes in the tunnel:&#39;</i>);
+write(<i class="s">&#39;buy tea&#39;</i>); write(<i class="s">&#39;call Ben&#39;</i>);
+online = <i class="k">true</i>;
+console.log(<i class="s">&#39;Back online, but the first answer gets lost:&#39;</i>);
+flush(<i class="k">true</i>);
+console.log(<i class="s">&#39;Once more:&#39;</i>);
+flush();
+console.log(<i class="s">&#39;On the server:&#39;</i>, server.notes);</code></pre></div><div class="out"><span>Output</span><pre><code>Online:  /app.v1.js (version 1) | /news (version 1)
+Later:   /app.v1.js (version 1) from the cache | /news (version 2)
+Tunnel:  /news (version 2) from the cache, maybe old | Sorry, you are offline
+
+Two notes in the tunnel:
+  still waiting: 1 (offline)
+  still waiting: 2 (offline)
+Back online, but the first answer gets lost:
+  still waiting: 2 (no answer)
+Once more:
+  everything is sent
+On the server: [&quot;buy tea&quot;,&quot;call Ben&quot;]</code></pre></div><div class="code"><div class="codebar"><span>sw.js: a small real service worker</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">const</i> CACHE = <i class="s">&#39;my-site-v12&#39;</i>;
+<i class="k">const</i> FILES = [<i class="s">&#39;/&#39;</i>, <i class="s">&#39;/offline.html&#39;</i>, <i class="s">&#39;/css/style.css&#39;</i>];
+
+self.addEventListener(<i class="s">&#39;install&#39;</i>, (e) =&gt; e.waitUntil(caches.open(CACHE).then((c) =&gt; c.addAll(FILES))));
+
+self.addEventListener(<i class="s">&#39;activate&#39;</i>, (e) =&gt; e.waitUntil(          <i class="c">// remove old versions</i>
+  caches.keys().then((names) =&gt; Promise.all(names.filter((n) =&gt; n !== CACHE).map((n) =&gt; caches.delete(n))))
+));
+
+self.addEventListener(<i class="s">&#39;fetch&#39;</i>, (e) =&gt; {
+  <i class="k">if</i> (e.request.method !== <i class="s">&#39;GET&#39;</i>) <i class="k">return</i>;
+  <i class="k">if</i> (e.request.mode === <i class="s">&#39;navigate&#39;</i>) {
+    e.respondWith(fetch(e.request).<i class="k">catch</i>(() =&gt; caches.match(<i class="s">&#39;/offline.html&#39;</i>)));
+  } <i class="k">else</i> {
+    e.respondWith(caches.match(e.request).then((hit) =&gt; hit || fetch(e.request)));
+  }
+});</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Add a third strategy: show the cache at once and refresh it afterwards. For which pages would you use it? Then limit the queue to 50 actions. What do you tell the user when it is full?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (JavaScript)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Your result appears below. Ctrl + Enter also runs the code.</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Which strategy fits news?</legend><div class="opts"><button type="button" data-j="0">Cache first</button><button type="button" data-j="1">Network first</button><button type="button" data-j="2">No network</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Why does each queued action have an id?</legend><div class="opts"><button type="button" data-j="0">For the design</button><button type="button" data-j="1">If it is sent twice, the server does it only once</button><button type="button" data-j="2">To encrypt it</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Which technology suits a chat?</legend><div class="opts"><button type="button" data-j="0">WebSocket</button><button type="button" data-j="1">A PDF</button><button type="button" data-j="2">Cache first</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: PHP basics: the language behind many websites</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/web-rendering/"><small>Previous</small>Where is the page made? SSR, static and hydration</a><a class="nx" href="/lessons/php-basics/"><small>Next</small>PHP basics: the language behind many websites</a></nav></article><aside style="--c:var(--web)"><div class="box"><h3>Web development</h3><ol class="toc"><li class=""><a href="/lessons/html-first-page/">Your first web page</a></li><li class=""><a href="/lessons/html-text-links/">Text, links and images</a></li><li class=""><a href="/lessons/html-lists-tables/">Lists and tables</a></li><li class=""><a href="/lessons/html-forms/">Forms and inputs</a></li><li class=""><a href="/lessons/css-basics/">CSS: making it look good</a></li><li class=""><a href="/lessons/css-box-model/">The box model: spacing</a></li><li class=""><a href="/lessons/css-flexbox/">Flexbox: things side by side</a></li><li class=""><a href="/lessons/css-responsive/">Responsive design: phones and laptops</a></li><li class=""><a href="/lessons/js-basics/">JavaScript basics: values and variables</a></li><li class=""><a href="/lessons/js-decisions-loops/">Decisions and loops</a></li><li class=""><a href="/lessons/js-functions/">Functions: reusable code</a></li><li class=""><a href="/lessons/js-arrays-objects/">Arrays and objects</a></li><li class=""><a href="/lessons/js-dom/">Changing the page with JavaScript</a></li><li class=""><a href="/lessons/git-basics/">Git: saving versions of your code</a></li><li class=""><a href="/lessons/ts-basics/">TypeScript: catching mistakes early</a></li><li class=""><a href="/lessons/react-components/">React: building with components</a></li><li class=""><a href="/lessons/sql-select/">Databases and SQL: asking questions</a></li><li class=""><a href="/lessons/sql-filter-group/">Sorting, counting and grouping</a></li><li class=""><a href="/lessons/backend-apis/">Backend: servers and APIs</a></li><li class=""><a href="/lessons/deploy-site/">Put your website online for free</a></li><li class=""><a href="/lessons/web-async/">Waiting without freezing: promises and fetch</a></li><li class=""><a href="/lessons/web-state/">State: the single source of truth</a></li><li class=""><a href="/lessons/web-performance/">Fast pages: what users feel</a></li><li class=""><a href="/lessons/web-sessions/">Login done right: sessions, cookies and rights</a></li><li class=""><a href="/lessons/web-rendering/">Where is the page made? SSR, static and hydration</a></li><li class="cur"><a href="/lessons/web-offline/" aria-current="page">Offline and live: service workers and WebSockets</a></li><li class=""><a href="/lessons/php-basics/">PHP basics: the language behind many websites</a></li><li class=""><a href="/lessons/php-web-apps/">PHP in practice: classes, database and forms</a></li><li class=""><a href="/lessons/ruby-basics/">Ruby basics: code that reads like a sentence</a></li><li class=""><a href="/lessons/ruby-oop-web/">Ruby in practice: classes, modules and Rails ideas</a></li><li class=""><a href="/lessons/web-project-board/">Master project: a task board like the professionals build</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=13"></script>
+<script src="/js/content/languages.js?v=13"></script>
+<script src="/js/content/lessons-start.js?v=13"></script>
+<script src="/js/content/lessons-html.js?v=13"></script>
+<script src="/js/content/lessons-css.js?v=13"></script>
+<script src="/js/content/lessons-js.js?v=13"></script>
+<script src="/js/content/lessons-python.js?v=13"></script>
+<script src="/js/content/lessons-sql.js?v=13"></script>
+<script src="/js/content/lessons-mobile.js?v=13"></script>
+<script src="/js/content/lessons-ai.js?v=13"></script>
+<script src="/js/content/lessons-web-tools.js?v=13"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
+<script src="/js/content/lessons-ai-tools.js?v=13"></script>
+<script src="/js/content/lessons-systems.js?v=13"></script>
+<script src="/js/content/lessons-cs.js?v=13"></script>
+<script src="/js/content/lessons-net.js?v=13"></script>
+<script src="/js/content/lessons-linux.js?v=13"></script>
+<script src="/js/content/lessons-sec.js?v=13"></script>
+<script src="/js/content/lessons-cloud.js?v=13"></script>
+<script src="/js/content/lessons-devops.js?v=13"></script>
+<script src="/js/content/lessons-db.js?v=13"></script>
+<script src="/js/content/lessons-data.js?v=13"></script>
+<script src="/js/content/lessons-test.js?v=13"></script>
+<script src="/js/content/lessons-ux.js?v=13"></script>
+<script src="/js/content/lessons-game.js?v=13"></script>
+<script src="/js/content/lessons-iot.js?v=13"></script>
+<script src="/js/content/lessons-chain.js?v=13"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
+<script src="/js/content/lessons-pro-ai.js?v=13"></script>
+<script src="/js/content/lessons-pro-systems.js?v=13"></script>
+<script src="/js/content/az.js?v=13"></script>
+<script src="/js/core.js?v=13"></script>
+<script src="/js/runner.js?v=13"></script>
+<script src="/js/app.js?v=13"></script>
+</body>
+</html>

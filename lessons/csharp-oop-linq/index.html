@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C# in practice: classes, LINQ and async · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Model real things with records and interfaces, ask questions of your data with LINQ, and wait without blocking.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/csharp-oop-linq/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="C# in practice: classes, LINQ and async · TechPath">
+<meta property="og:description" content="Model real things with records and interfaces, ask questions of your data with LINQ, and wait without blocking.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/csharp-oop-linq/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=13">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--sys)"><div class="wrap"><p class="crumb"><a href="/paths/systems/">Systems and speed</a> / Step 5: C#: business, web and games</p><h1>C# in practice: classes, LINQ and async</h1><p class="lede">Model real things with records and interfaces, ask questions of your data with LINQ, and wait without blocking.</p><p class="meta">16 min · Lesson 10 of 18 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--sys)"><section><h2>The idea</h2><p>Three things make C# strong in everyday work:</p>
+<ul><li><b>Records and interfaces</b>: a <code>record</code> is a data type in one line. An <code>interface</code> is a promise: "Whoever signs this can do that." So you can exchange parts, for example a real mail service for a test one.</li>
+<li><b>LINQ</b>: questions to collections, similar to SQL: <code>Where</code>, <code>Select</code>, <code>GroupBy</code>, <code>OrderBy</code>. With Entity Framework, the same questions even go to a database.</li>
+<li><b>async / await</b>: waiting for the network without blocking a thread. C# made this way of writing popular. Later, JavaScript and Python got it too.</li></ul></section><section class="analogy"><h2>Real-life example: A socket in the wall</h2><p>The socket is an interface: every device with the right plug works. The lamp does not know the power station, and the power station does not know the lamp. For a test, you plug in a small measuring device instead of the lamp.</p></section><section><h2>Remember</h2><ul class="keys"><li>LINQ waits until you really ask for the result. ToList() fetches it at once.</li><li>Do not use .Result or .Wait() on tasks. That can block everything. Use await all the way through.</li><li>Pass dependencies in through the constructor. Then tests are easy.</li><li>Catch only exceptions that you can really handle.</li><li>Next steps: ASP.NET Core for the web, Unity for games.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Orders, questions and waiting</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">using</i> System;
+<i class="k">using</i> System.Collections.Generic;
+<i class="k">using</i> System.Linq;
+<i class="k">using</i> System.Threading.Tasks;
+
+<i class="k">var</i> orders = <i class="k">new</i> List&lt;Order&gt;
+{
+    <i class="k">new</i>(<i class="s">&quot;Anu&quot;</i>, <i class="s">&quot;Kochi&quot;</i>, 1200m),
+    <i class="k">new</i>(<i class="s">&quot;Ben&quot;</i>, <i class="s">&quot;Pune&quot;</i>, 300m),
+    <i class="k">new</i>(<i class="s">&quot;Anu&quot;</i>, <i class="s">&quot;Kochi&quot;</i>, 450m),
+    <i class="k">new</i>(<i class="s">&quot;Dev&quot;</i>, <i class="s">&quot;Pune&quot;</i>, 2000m)
+};
+
+<i class="c">// LINQ: a question to a list</i>
+<i class="k">var</i> perCity = orders.GroupBy(o =&gt; o.City)
+    .Select(g =&gt; <i class="k">new</i> { City = g.Key, Sum = g.Sum(o =&gt; o.Total), Count = g.Count() })
+    .OrderByDescending(x =&gt; x.Sum);
+<i class="k">foreach</i> (<i class="k">var</i> c <i class="k">in</i> perCity) Console.WriteLine($<i class="s">&quot;{c.City,-6} {c.Sum,6} from {c.Count} orders&quot;</i>);
+
+Console.WriteLine(<i class="s">&quot;Over 1000: &quot;</i> + <i class="k">string</i>.Join(<i class="s">&quot;, &quot;</i>, orders.Where(o =&gt; o.Total &gt; <i class="n">1000</i>).Select(o =&gt; o.Customer)));
+
+<i class="c">// Records are compared by their content, and copied with changes</i>
+<i class="k">var</i> first = orders[<i class="n">0</i>];
+Console.WriteLine($<i class="s">&quot;Same content, so equal: {first == new Order(&quot;</i>Anu<i class="s">&quot;, &quot;</i>Kochi<i class="s">&quot;, 1200m)}&quot;</i>);
+Console.WriteLine($<i class="s">&quot;A copy with one change: {first with { Total = 1000m }}&quot;</i>);
+
+<i class="c">// The service does not know which kind of message is used</i>
+<i class="k">var</i> messages = <i class="k">new</i> TestMessages();
+<i class="k">var</i> service = <i class="k">new</i> OrderService(messages);
+<i class="k">await</i> Task.WhenAll(service.Confirm(orders[<i class="n">0</i>]), service.Confirm(orders[<i class="n">1</i>]));     <i class="c">// side by side</i>
+Console.WriteLine($<i class="s">&quot;Sent: {string.Join(&quot;</i> | <i class="s">&quot;, messages.Sent.OrderBy(m =&gt; m))}&quot;</i>);
+<i class="k">try</i> { <i class="k">await</i> service.Confirm(<i class="k">new</i> Order(<i class="s">&quot;Eve&quot;</i>, <i class="s">&quot;Goa&quot;</i>, -1m)); }
+<i class="k">catch</i> (ArgumentException e) { Console.WriteLine(<i class="s">&quot;Refused: &quot;</i> + e.Message); }
+
+<i class="k">record</i> Order(<i class="k">string</i> Customer, <i class="k">string</i> City, <i class="k">decimal</i> Total);
+
+<i class="k">interface</i> IMessages { Task Send(<i class="k">string</i> to, <i class="k">string</i> text); }
+
+<i class="k">class</i> TestMessages : IMessages
+{
+    <i class="k">public</i> List&lt;<i class="k">string</i>&gt; Sent { <i class="k">get</i>; } = <i class="k">new</i>();
+    <i class="k">public</i> <i class="k">async</i> Task Send(<i class="k">string</i> to, <i class="k">string</i> text)
+    {
+        <i class="k">await</i> Task.Delay(<i class="n">20</i>);                       <i class="c">// as if a network were involved</i>
+        <i class="k">lock</i> (Sent) Sent.Add($<i class="s">&quot;{to}: {text}&quot;</i>);
+    }
+}
+
+<i class="k">class</i> OrderService(IMessages messages)              <i class="c">// the dependency comes in from outside</i>
+{
+    <i class="k">public</i> <i class="k">async</i> Task Confirm(Order order)
+    {
+        <i class="k">if</i> (order.Total &lt;= <i class="n">0</i>) <i class="k">throw</i> <i class="k">new</i> ArgumentException(<i class="s">&quot;the total must be positive&quot;</i>);
+        <i class="k">await</i> messages.Send(order.Customer, $<i class="s">&quot;thank you for {order.Total}&quot;</i>);
+    }
+}</code></pre></div><div class="out"><span>Output</span><pre><code>Pune     2300 from 2 orders
+Kochi    1650 from 2 orders
+Over 1000: Anu, Dev
+Same content, so equal: True
+A copy with one change: Order { Customer = Anu, City = Kochi, Total = 1000 }
+Sent: Anu: thank you for 1200 | Ben: thank you for 300
+Refused: the total must be positive</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Write a second class ScreenMessages that prints directly, and use it without changing OrderService. Then find the customer with the highest total sum with a single LINQ question.</p><p>C# needs its own tools, so it cannot run on this page. The button opens the free Compiler Explorer with this lesson's code already loaded: the code is on the left and what it prints appears on the right. Change the code and the result updates.</p><div class="ext"><a class="btn" href="https://godbolt.org/clientstate/eyJzZXNzaW9ucyI6W3siaWQiOjEsImxhbmd1YWdlIjoiY3NoYXJwIiwic291cmNlIjoidXNpbmcgU3lzdGVtO1xudXNpbmcgU3lzdGVtLkNvbGxlY3Rpb25zLkdlbmVyaWM7XG51c2luZyBTeXN0ZW0uTGlucTtcbnVzaW5nIFN5c3RlbS5UaHJlYWRpbmcuVGFza3M7XG5cbnZhciBvcmRlcnMgPSBuZXcgTGlzdDxPcmRlcj5cbntcbiAgICBuZXcoXCJBbnVcIiwgXCJLb2NoaVwiLCAxMjAwbSksXG4gICAgbmV3KFwiQmVuXCIsIFwiUHVuZVwiLCAzMDBtKSxcbiAgICBuZXcoXCJBbnVcIiwgXCJLb2NoaVwiLCA0NTBtKSxcbiAgICBuZXcoXCJEZXZcIiwgXCJQdW5lXCIsIDIwMDBtKVxufTtcblxuLy8gTElOUTogYSBxdWVzdGlvbiB0byBhIGxpc3RcbnZhciBwZXJDaXR5ID0gb3JkZXJzLkdyb3VwQnkobyA9PiBvLkNpdHkpXG4gICAgLlNlbGVjdChnID0-IG5ldyB7IENpdHkgPSBnLktleSwgU3VtID0gZy5TdW0obyA9PiBvLlRvdGFsKSwgQ291bnQgPSBnLkNvdW50KCkgfSlcbiAgICAuT3JkZXJCeURlc2NlbmRpbmcoeCA9PiB4LlN1bSk7XG5mb3JlYWNoICh2YXIgYyBpbiBwZXJDaXR5KSBDb25zb2xlLldyaXRlTGluZSgkXCJ7Yy5DaXR5LC02fSB7Yy5TdW0sNn0gZnJvbSB7Yy5Db3VudH0gb3JkZXJzXCIpO1xuXG5Db25zb2xlLldyaXRlTGluZShcIk92ZXIgMTAwMDogXCIgKyBzdHJpbmcuSm9pbihcIiwgXCIsIG9yZGVycy5XaGVyZShvID0-IG8uVG90YWwgPiAxMDAwKS5TZWxlY3QobyA9PiBvLkN1c3RvbWVyKSkpO1xuXG4vLyBSZWNvcmRzIGFyZSBjb21wYXJlZCBieSB0aGVpciBjb250ZW50LCBhbmQgY29waWVkIHdpdGggY2hhbmdlc1xudmFyIGZpcnN0ID0gb3JkZXJzWzBdO1xuQ29uc29sZS5Xcml0ZUxpbmUoJFwiU2FtZSBjb250ZW50LCBzbyBlcXVhbDoge2ZpcnN0ID09IG5ldyBPcmRlcihcIkFudVwiLCBcIktvY2hpXCIsIDEyMDBtKX1cIik7XG5Db25zb2xlLldyaXRlTGluZSgkXCJBIGNvcHkgd2l0aCBvbmUgY2hhbmdlOiB7Zmlyc3Qgd2l0aCB7IFRvdGFsID0gMTAwMG0gfX1cIik7XG5cbi8vIFRoZSBzZXJ2aWNlIGRvZXMgbm90IGtub3cgd2hpY2gga2luZCBvZiBtZXNzYWdlIGlzIHVzZWRcbnZhciBtZXNzYWdlcyA9IG5ldyBUZXN0TWVzc2FnZXMoKTtcbnZhciBzZXJ2aWNlID0gbmV3IE9yZGVyU2VydmljZShtZXNzYWdlcyk7XG5hd2FpdCBUYXNrLldoZW5BbGwoc2VydmljZS5Db25maXJtKG9yZGVyc1swXSksIHNlcnZpY2UuQ29uZmlybShvcmRlcnNbMV0pKTsgICAgIC8vIHNpZGUgYnkgc2lkZVxuQ29uc29sZS5Xcml0ZUxpbmUoJFwiU2VudDoge3N0cmluZy5Kb2luKFwiIHwgXCIsIG1lc3NhZ2VzLlNlbnQuT3JkZXJCeShtID0-IG0pKX1cIik7XG50cnkgeyBhd2FpdCBzZXJ2aWNlLkNvbmZpcm0obmV3IE9yZGVyKFwiRXZlXCIsIFwiR29hXCIsIC0xbSkpOyB9XG5jYXRjaCAoQXJndW1lbnRFeGNlcHRpb24gZSkgeyBDb25zb2xlLldyaXRlTGluZShcIlJlZnVzZWQ6IFwiICsgZS5NZXNzYWdlKTsgfVxuXG5yZWNvcmQgT3JkZXIoc3RyaW5nIEN1c3RvbWVyLCBzdHJpbmcgQ2l0eSwgZGVjaW1hbCBUb3RhbCk7XG5cbmludGVyZmFjZSBJTWVzc2FnZXMgeyBUYXNrIFNlbmQoc3RyaW5nIHRvLCBzdHJpbmcgdGV4dCk7IH1cblxuY2xhc3MgVGVzdE1lc3NhZ2VzIDogSU1lc3NhZ2VzXG57XG4gICAgcHVibGljIExpc3Q8c3RyaW5nPiBTZW50IHsgZ2V0OyB9ID0gbmV3KCk7XG4gICAgcHVibGljIGFzeW5jIFRhc2sgU2VuZChzdHJpbmcgdG8sIHN0cmluZyB0ZXh0KVxuICAgIHtcbiAgICAgICAgYXdhaXQgVGFzay5EZWxheSgyMCk7ICAgICAgICAgICAgICAgICAgICAgICAvLyBhcyBpZiBhIG5ldHdvcmsgd2VyZSBpbnZvbHZlZFxuICAgICAgICBsb2NrIChTZW50KSBTZW50LkFkZCgkXCJ7dG99OiB7dGV4dH1cIik7XG4gICAgfVxufVxuXG5jbGFzcyBPcmRlclNlcnZpY2UoSU1lc3NhZ2VzIG1lc3NhZ2VzKSAgICAgICAgICAgICAgLy8gdGhlIGRlcGVuZGVuY3kgY29tZXMgaW4gZnJvbSBvdXRzaWRlXG57XG4gICAgcHVibGljIGFzeW5jIFRhc2sgQ29uZmlybShPcmRlciBvcmRlcilcbiAgICB7XG4gICAgICAgIGlmIChvcmRlci5Ub3RhbCA8PSAwKSB0aHJvdyBuZXcgQXJndW1lbnRFeGNlcHRpb24oXCJ0aGUgdG90YWwgbXVzdCBiZSBwb3NpdGl2ZVwiKTtcbiAgICAgICAgYXdhaXQgbWVzc2FnZXMuU2VuZChvcmRlci5DdXN0b21lciwgJFwidGhhbmsgeW91IGZvciB7b3JkZXIuVG90YWx9XCIpO1xuICAgIH1cbn1cbiIsImNvbXBpbGVycyI6W10sImV4ZWN1dG9ycyI6W3siYXJndW1lbnRzIjoiIiwiYXJndW1lbnRzVmlzaWJsZSI6ZmFsc2UsInN0ZGluIjoiIiwic3RkaW5WaXNpYmxlIjpmYWxzZSwiY29tcGlsZXIiOnsiaWQiOiJkb3RuZXQ5MGNzaGFycGNvcmVjbHIiLCJsaWJzIjpbXSwib3B0aW9ucyI6IiJ9LCJjb21waWxlck91dHB1dFZpc2libGUiOnRydWUsIndyYXAiOnRydWV9XX1dfQ" target="_blank" rel="noopener">Open the code in Compiler Explorer</a><button class="btn line copyall" type="button">Copy the code</button></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What is an interface?</legend><div class="opts"><button type="button" data-j="0">A promise about which methods exist</button><button type="button" data-j="1">A window</button><button type="button" data-j="2">A database</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What does Where do?</legend><div class="opts"><button type="button" data-j="0">It asks for the place</button><button type="button" data-j="1">It keeps the elements that match</button><button type="button" data-j="2">It sorts</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Why await instead of .Result?</legend><div class="opts"><button type="button" data-j="0">It is shorter</button><button type="button" data-j="1">The thread stays free, and nothing blocks</button><button type="button" data-j="2">It is older</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Rust basics: fast, and strict in a good way</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/csharp-basics/"><small>Previous</small>C# basics: friendly and powerful</a><a class="nx" href="/lessons/rust-basics/"><small>Next</small>Rust basics: fast, and strict in a good way</a></nav></article><aside style="--c:var(--sys)"><div class="box"><h3>Systems and speed</h3><ol class="toc"><li class=""><a href="/lessons/c-basics/">C basics: close to the machine</a></li><li class=""><a href="/lessons/c-pointers/">Memory and pointers in C</a></li><li class=""><a href="/lessons/cpp-basics/">C++ basics: C with superpowers</a></li><li class=""><a href="/lessons/cpp-classes-stl/">Classes and the C++ toolbox</a></li><li class=""><a href="/lessons/java-basics/">Java basics: write once, run anywhere</a></li><li class=""><a href="/lessons/java-oop/">Classes and objects in Java</a></li><li class=""><a href="/lessons/go-basics/">Go basics: simple and fast</a></li><li class=""><a href="/lessons/go-concurrency/">Go: doing many things at once</a></li><li class=""><a href="/lessons/csharp-basics/">C# basics: friendly and powerful</a></li><li class="cur"><a href="/lessons/csharp-oop-linq/" aria-current="page">C# in practice: classes, LINQ and async</a></li><li class=""><a href="/lessons/rust-basics/">Rust basics: fast, and strict in a good way</a></li><li class=""><a href="/lessons/rust-ownership/">Rust&#39;s big idea: ownership and borrowing</a></li><li class=""><a href="/lessons/cpp-modern-memory/">Modern C++: memory without tears</a></li><li class=""><a href="/lessons/java-modern/">Modern Java: records, streams and sealed types</a></li><li class=""><a href="/lessons/cpp-threads/">Threads and locks: when two write at once</a></li><li class=""><a href="/lessons/go-services/">Go in production: errors, context and workers</a></li><li class=""><a href="/lessons/c-performance/">Why is it slow? Caches, layout and measuring</a></li><li class=""><a href="/lessons/go-project-store/">Master project: a small database that survives a crash</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=13"></script>
+<script src="/js/content/languages.js?v=13"></script>
+<script src="/js/content/lessons-start.js?v=13"></script>
+<script src="/js/content/lessons-html.js?v=13"></script>
+<script src="/js/content/lessons-css.js?v=13"></script>
+<script src="/js/content/lessons-js.js?v=13"></script>
+<script src="/js/content/lessons-python.js?v=13"></script>
+<script src="/js/content/lessons-sql.js?v=13"></script>
+<script src="/js/content/lessons-mobile.js?v=13"></script>
+<script src="/js/content/lessons-ai.js?v=13"></script>
+<script src="/js/content/lessons-web-tools.js?v=13"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
+<script src="/js/content/lessons-ai-tools.js?v=13"></script>
+<script src="/js/content/lessons-systems.js?v=13"></script>
+<script src="/js/content/lessons-cs.js?v=13"></script>
+<script src="/js/content/lessons-net.js?v=13"></script>
+<script src="/js/content/lessons-linux.js?v=13"></script>
+<script src="/js/content/lessons-sec.js?v=13"></script>
+<script src="/js/content/lessons-cloud.js?v=13"></script>
+<script src="/js/content/lessons-devops.js?v=13"></script>
+<script src="/js/content/lessons-db.js?v=13"></script>
+<script src="/js/content/lessons-data.js?v=13"></script>
+<script src="/js/content/lessons-test.js?v=13"></script>
+<script src="/js/content/lessons-ux.js?v=13"></script>
+<script src="/js/content/lessons-game.js?v=13"></script>
+<script src="/js/content/lessons-iot.js?v=13"></script>
+<script src="/js/content/lessons-chain.js?v=13"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
+<script src="/js/content/lessons-pro-ai.js?v=13"></script>
+<script src="/js/content/lessons-pro-systems.js?v=13"></script>
+<script src="/js/content/az.js?v=13"></script>
+<script src="/js/core.js?v=13"></script>
+<script src="/js/runner.js?v=13"></script>
+<script src="/js/app.js?v=13"></script>
+</body>
+</html>

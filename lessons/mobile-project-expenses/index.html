@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master project: an expense app · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="A complete phone app with input, categories, a chart, undo and saved data. Then rebuild it in Flutter, Kotlin or Swift.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/mobile-project-expenses/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Master project: an expense app · TechPath">
+<meta property="og:description" content="A complete phone app with input, categories, a chart, undo and saved data. Then rebuild it in Flutter, Kotlin or Swift.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/mobile-project-expenses/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=13">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--mob)"><div class="wrap"><p class="crumb"><a href="/paths/mobile/">Mobile apps</a> / Step 11: A complete app</p><h1>Master project: an expense app</h1><p class="lede">A complete phone app with input, categories, a chart, undo and saved data. Then rebuild it in Flutter, Kotlin or Swift.</p><p class="meta">35 min · Lesson 15 of 15 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--mob)"><section><h2>The idea</h2><p>An expense tracker is a perfect exercise. It is small, really useful, and contains everything: input, checks, storage, lists, a chart and settings.</p>
+<p>Here it runs as a web app inside your browser, so that you can try it at once. The <b>structure</b> is the one from the architecture lesson: state, actions, and a screen that only shows.</p>
+<p>Your way to a store app:</p>
+<ol><li>Understand this version completely.</li>
+<li>Draw it on paper with a phone in your hand: what must the thumb reach?</li>
+<li>Rebuild it in Flutter, Kotlin or Swift. The logic can be carried over nearly line by line.</li>
+<li>Add a real database, tests and an export.</li>
+<li>Give it to five people for a week. Then improve it.</li></ol></section><section class="analogy"><h2>Real-life example: Learning to cook a family recipe</h2><p>First you eat it, so that you know how it should taste. Then you cook it with the recipe beside you. Only when it works do you change the spices. The third time, it is your own dish.</p></section><section><h2>Remember</h2><ul class="keys"><li>Calculate money in whole cents, never with decimals. 0.1 + 0.2 is not exactly 0.3.</li><li>Large buttons at the bottom are easy to reach with the thumb.</li><li>Colours alone are not enough. Write the number next to each bar.</li><li>Money is private: keep the data on the phone, and say so.</li><li>A finished app in the store, even a small one, opens doors. Tell its story: problem, decisions, result.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>The complete app</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;<i class="k">style</i>&gt;
+  * { box-sizing: border-box }
+  body { font: 16px/1.45 system-ui, sans-serif; margin: 0; background: #dfe4ec; color: #17202c }
+  .phone { max-width: 360px; margin: 10px auto; background: #fff; border-radius: 22px; padding: 16px; box-shadow: 0 4px 18px #0002 }
+  h1 { font-size: 17px; margin: 0 } .sum { font-size: 34px; font-weight: 700; margin: 0 0 8px }
+  .bar { display: grid; grid-template-columns: 74px 1fr 62px; gap: 8px; align-items: center; font-size: 14px; margin: 4px 0 }
+  .bar i { display: block; height: 12px; border-radius: 6px; background: #0f766e; min-width: 3px } .bar b { text-align: right; font-weight: 500 }
+  ul { list-style: none; padding: 0; margin: 10px 0; max-height: 150px; overflow-y: auto }
+  li { display: flex; gap: 8px; align-items: center; border-top: 1px solid #e3e7ee; padding: 4px 0 } li span { flex: 1; overflow-wrap: anywhere }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+  input, select, button { font: inherit; min-height: 46px; padding: 4px 10px; border: 1px solid #7b8698; border-radius: 10px; background: #fff; color: inherit; min-width: 0; width: 100% }
+  button { cursor: pointer } .main { background: #0f766e; color: #fff; border-color: #0f766e; grid-column: 1 / -1 }
+  li button { width: 44px; min-height: 40px } #say { min-height: 1.5em; margin: 6px 0; font-size: 14px }
+  :focus-visible { outline: 3px solid #f59e0b; outline-offset: 1px }
+&lt;/<i class="k">style</i>&gt;
+&lt;<i class="k">main</i> <i class="a">class</i>=<i class="s">&quot;phone&quot;</i>&gt;
+  &lt;<i class="k">h1</i>&gt;Spent this month&lt;/<i class="k">h1</i>&gt;&lt;<i class="k">p</i> <i class="a">class</i>=<i class="s">&quot;sum&quot;</i> <i class="a">id</i>=<i class="s">&quot;sum&quot;</i>&gt;&lt;/<i class="k">p</i>&gt;
+  &lt;<i class="k">div</i> <i class="a">id</i>=<i class="s">&quot;chart&quot;</i>&gt;&lt;/<i class="k">div</i>&gt;
+  &lt;<i class="k">ul</i> <i class="a">id</i>=<i class="s">&quot;list&quot;</i> <i class="a">aria-label</i>=<i class="s">&quot;Expenses&quot;</i>&gt;&lt;/<i class="k">ul</i>&gt;
+  &lt;<i class="k">p</i> <i class="a">id</i>=<i class="s">&quot;say&quot;</i> <i class="a">role</i>=<i class="s">&quot;status&quot;</i>&gt;&lt;/<i class="k">p</i>&gt;
+  &lt;<i class="k">form</i> <i class="a">id</i>=<i class="s">&quot;form&quot;</i>&gt;
+    &lt;<i class="k">input</i> <i class="a">id</i>=<i class="s">&quot;amount&quot;</i> <i class="a">inputmode</i>=<i class="s">&quot;decimal&quot;</i> <i class="a">placeholder</i>=<i class="s">&quot;Amount&quot;</i> <i class="a">aria-label</i>=<i class="s">&quot;Amount&quot;</i> <i class="a">autocomplete</i>=<i class="s">&quot;off&quot;</i>&gt;
+    &lt;<i class="k">select</i> <i class="a">id</i>=<i class="s">&quot;kind&quot;</i> <i class="a">aria-label</i>=<i class="s">&quot;Category&quot;</i>&gt;&lt;<i class="k">option</i>&gt;Food&lt;/<i class="k">option</i>&gt;&lt;<i class="k">option</i>&gt;Travel&lt;/<i class="k">option</i>&gt;&lt;<i class="k">option</i>&gt;Home&lt;/<i class="k">option</i>&gt;&lt;<i class="k">option</i>&gt;Fun&lt;/<i class="k">option</i>&gt;&lt;/<i class="k">select</i>&gt;
+    &lt;<i class="k">input</i> <i class="a">id</i>=<i class="s">&quot;what&quot;</i> <i class="a">placeholder</i>=<i class="s">&quot;What for?&quot;</i> <i class="a">aria-label</i>=<i class="s">&quot;What for&quot;</i> <i class="a">maxlength</i>=<i class="s">&quot;60&quot;</i> <i class="a">style</i>=<i class="s">&quot;grid-column:1/-1&quot;</i>&gt;
+    &lt;<i class="k">button</i> <i class="a">class</i>=<i class="s">&quot;main&quot;</i>&gt;Add&lt;/<i class="k">button</i>&gt;
+  &lt;/<i class="k">form</i>&gt;
+&lt;/<i class="k">main</i>&gt;
+
+&lt;<i class="k">script</i>&gt;
+  // ---- Logic: money in whole cents ----
+  function toCents(text) {
+    const m = /^([0-9]{1,7})(?:[.,]([0-9]{1,2}))?$/.exec(text.trim());
+    return m ? Number(m[1]) * 100 + Number((m[2] || &#39;&#39;).padEnd(2, &#39;0&#39;)) : null;
+  }
+  const money = (cents) =&gt; (cents / 100).toFixed(2);
+  function totals(items) {
+    const sums = {};
+    for (const x of items) sums[x.kind] = (sums[x.kind] || 0) + x.cents;
+    return Object.entries(sums).sort((a, b) =&gt; b[1] - a[1]);
+  }
+
+  // ---- State. Saving may be forbidden on this practice page ----
+  const store = {
+    load() { try { return JSON.parse(localStorage.getItem(&#39;expenses&#39;)); } catch (e) { return null; } },
+    save() { try { localStorage.setItem(&#39;expenses&#39;, JSON.stringify(items)); } catch (e) { /* works without */ } }
+  };
+  let items = store.load() || [{ id: 1, cents: 1250, kind: &#39;Food&#39;, what: &#39;Lunch&#39; }, { id: 2, cents: 3400, kind: &#39;Travel&#39;, what: &#39;Train&#39; }, { id: 3, cents: 820, kind: &#39;Food&#39;, what: &#39;Vegetables&#39; }];
+  let nextId = Math.max(0, ...items.map((x) =&gt; x.id)) + 1;
+
+  // ---- Screen ----
+  const $ = (id) =&gt; document.getElementById(id);
+  function el(tag, props, ...children) { const e = Object.assign(document.createElement(tag), props); e.append(...children); return e; }
+  function draw() {
+    const sums = totals(items), max = Math.max(1, ...sums.map((s) =&gt; s[1]));
+    $(&#39;sum&#39;).textContent = money(items.reduce((n, x) =&gt; n + x.cents, 0));
+    $(&#39;chart&#39;).replaceChildren(...sums.map(([kind, cents]) =&gt; {
+      const bar = el(&#39;i&#39;, {});
+      bar.style.width = cents / max * 100 + &#39;%&#39;;
+      return el(&#39;div&#39;, { className: &#39;bar&#39; }, el(&#39;span&#39;, { textContent: kind }), bar, el(&#39;b&#39;, { textContent: money(cents) }));
+    }));
+    $(&#39;list&#39;).replaceChildren(...[...items].reverse().map((x) =&gt; {
+      const b = el(&#39;button&#39;, { type: &#39;button&#39;, textContent: &#39;✕&#39;, onclick: () =&gt; remove(x) });
+      b.setAttribute(&#39;aria-label&#39;, &#39;Delete &#39; + x.what);
+      return el(&#39;li&#39;, {}, el(&#39;span&#39;, { textContent: x.what }), money(x.cents), b);
+    }));
+  }
+  function remove(x) {
+    const before = items;
+    items = items.filter((y) =&gt; y.id !== x.id);
+    store.save(); draw();
+    const undo = el(&#39;button&#39;, { type: &#39;button&#39;, textContent: &#39;Undo&#39;, onclick: () =&gt; { items = before; store.save(); draw(); $(&#39;say&#39;).textContent = &#39;It is back.&#39;; $(&#39;amount&#39;).focus(); } });
+    undo.style.cssText = &#39;width:auto;min-height:36px;margin-left:8px&#39;;
+    $(&#39;say&#39;).replaceChildren(&#39;Deleted.&#39;, undo);
+    undo.focus();
+  }
+
+  // ---- Events ----
+  $(&#39;form&#39;).onsubmit = (e) =&gt; {
+    e.preventDefault();
+    const cents = toCents($(&#39;amount&#39;).value);
+    if (!cents) { $(&#39;say&#39;).textContent = &#39;Please enter an amount such as 12.50&#39;; return $(&#39;amount&#39;).focus(); }
+    items = [...items, { id: nextId++, cents, kind: $(&#39;kind&#39;).value, what: $(&#39;what&#39;).value.trim() || $(&#39;kind&#39;).value }];
+    store.save(); draw();
+    $(&#39;say&#39;).textContent = money(cents) + &#39; added&#39;;
+    $(&#39;amount&#39;).value = $(&#39;what&#39;).value = &#39;&#39;;
+    $(&#39;amount&#39;).focus();
+  };
+  draw();
+
+  const test = (name, ok) =&gt; console.log((ok ? &#39;ok      &#39; : &#39;BROKEN  &#39;) + name);
+  test(&#39;12,5 means 12.50&#39;, toCents(&#39;12,5&#39;) === 1250);
+  test(&#39;letters are refused&#39;, toCents(&#39;12a&#39;) === null);
+  test(&#39;categories are sorted&#39;, totals([{ kind: &#39;A&#39;, cents: 1 }, { kind: &#39;B&#39;, cents: 5 }])[0][0] === &#39;B&#39;);
+&lt;/<i class="k">script</i>&gt;</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Challenge 1: a budget for each month, with a warning at 80%. Challenge 2: a date for each expense, and a switch between months. Challenge 3: export as CSV. Master check: rebuild it in Flutter, Kotlin or Swift, and run it on a real phone for a week.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (HTML)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Your result appears below. Ctrl + Enter also runs the code.</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Why whole cents instead of 12.5?</legend><div class="opts"><button type="button" data-j="0">It is shorter</button><button type="button" data-j="1">Decimal numbers in computers are not exact</button><button type="button" data-j="2">Banks demand it</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Which part can you carry over to Flutter or Kotlin most easily?</legend><div class="opts"><button type="button" data-j="0">The CSS</button><button type="button" data-j="1">The logic without the screen</button><button type="button" data-j="2">The HTML</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Where should expense data be kept?</legend><div class="opts"><button type="button" data-j="0">On the phone, unless the user wants something else</button><button type="button" data-j="1">In a public list</button><button type="button" data-j="2">In the app name</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">This is the last lesson on this path for now.</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/mobile-quality-release/"><small>Previous</small>Tests, crashes and careful releases</a><a class="nx" href="/paths/mobile/"><small>Finished</small>Back to the roadmap</a></nav></article><aside style="--c:var(--mob)"><div class="box"><h3>Mobile apps</h3><ol class="toc"><li class=""><a href="/lessons/mobile-how-apps-work/">How mobile apps work</a></li><li class=""><a href="/lessons/js-basics/">JavaScript basics: values and variables</a></li><li class=""><a href="/lessons/js-decisions-loops/">Decisions and loops</a></li><li class=""><a href="/lessons/js-functions/">Functions: reusable code</a></li><li class=""><a href="/lessons/mobile-dart-basics/">Dart basics</a></li><li class=""><a href="/lessons/mobile-flutter-first-app/">Flutter: your first app</a></li><li class=""><a href="/lessons/mobile-kotlin-swift/">Kotlin and Swift side by side</a></li><li class=""><a href="/lessons/mobile-data/">Apps and data: APIs and saving on the phone</a></li><li class=""><a href="/lessons/mobile-publish/">Publishing your app</a></li><li class=""><a href="/lessons/mobile-architecture/">App architecture: layers and state</a></li><li class=""><a href="/lessons/mobile-offline-sync/">Offline first: save now, send later</a></li><li class=""><a href="/lessons/mobile-device-features/">Camera, location and notifications: ask politely</a></li><li class=""><a href="/lessons/mobile-performance/">Smooth apps: 16 milliseconds per picture</a></li><li class=""><a href="/lessons/mobile-quality-release/">Tests, crashes and careful releases</a></li><li class="cur"><a href="/lessons/mobile-project-expenses/" aria-current="page">Master project: an expense app</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=13"></script>
+<script src="/js/content/languages.js?v=13"></script>
+<script src="/js/content/lessons-start.js?v=13"></script>
+<script src="/js/content/lessons-html.js?v=13"></script>
+<script src="/js/content/lessons-css.js?v=13"></script>
+<script src="/js/content/lessons-js.js?v=13"></script>
+<script src="/js/content/lessons-python.js?v=13"></script>
+<script src="/js/content/lessons-sql.js?v=13"></script>
+<script src="/js/content/lessons-mobile.js?v=13"></script>
+<script src="/js/content/lessons-ai.js?v=13"></script>
+<script src="/js/content/lessons-web-tools.js?v=13"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
+<script src="/js/content/lessons-ai-tools.js?v=13"></script>
+<script src="/js/content/lessons-systems.js?v=13"></script>
+<script src="/js/content/lessons-cs.js?v=13"></script>
+<script src="/js/content/lessons-net.js?v=13"></script>
+<script src="/js/content/lessons-linux.js?v=13"></script>
+<script src="/js/content/lessons-sec.js?v=13"></script>
+<script src="/js/content/lessons-cloud.js?v=13"></script>
+<script src="/js/content/lessons-devops.js?v=13"></script>
+<script src="/js/content/lessons-db.js?v=13"></script>
+<script src="/js/content/lessons-data.js?v=13"></script>
+<script src="/js/content/lessons-test.js?v=13"></script>
+<script src="/js/content/lessons-ux.js?v=13"></script>
+<script src="/js/content/lessons-game.js?v=13"></script>
+<script src="/js/content/lessons-iot.js?v=13"></script>
+<script src="/js/content/lessons-chain.js?v=13"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
+<script src="/js/content/lessons-pro-ai.js?v=13"></script>
+<script src="/js/content/lessons-pro-systems.js?v=13"></script>
+<script src="/js/content/az.js?v=13"></script>
+<script src="/js/core.js?v=13"></script>
+<script src="/js/runner.js?v=13"></script>
+<script src="/js/app.js?v=13"></script>
+</body>
+</html>

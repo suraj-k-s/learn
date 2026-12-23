@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modern C++: memory without tears · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Let objects clean up after themselves. In good modern C++, you hardly ever write new and delete.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/cpp-modern-memory/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Modern C++: memory without tears · TechPath">
+<meta property="og:description" content="Let objects clean up after themselves. In good modern C++, you hardly ever write new and delete.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/cpp-modern-memory/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=13">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--sys)"><div class="wrap"><p class="crumb"><a href="/paths/systems/">Systems and speed</a> / Step 7: Modern C++ and Java</p><h1>Modern C++: memory without tears</h1><p class="lede">Let objects clean up after themselves. In good modern C++, you hardly ever write new and delete.</p><p class="meta">17 min · Lesson 13 of 18 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--sys)"><section><h2>The idea</h2><p>In C, you must give back every piece of memory yourself. If you forget it, memory <b>leaks</b>. If you do it twice, the program may crash or become unsafe.</p>
+<p>C++ has a beautiful answer, with the ugly name <b>RAII</b>: an object gets something in its <b>constructor</b> and gives it back in its <b>destructor</b>. The destructor runs <b>automatically</b> at the closing brace, even if an error happens.</p>
+<ul><li><code>std::unique_ptr</code>: exactly <b>one owner</b>. This is your normal choice.</li>
+<li><code>std::shared_ptr</code>: several owners. The last one switches off the light.</li>
+<li><code>std::move</code>: hands over the ownership instead of copying.</li></ul>
+<p>It works not only for memory, but also for files, locks and network connections.</p></section><section class="analogy"><h2>Real-life example: A hotel key card</h2><p>With the card in the holder, the light is on. You leave the room, take the card, and everything goes off, even if you run out in a hurry. Nobody has to remember the light switch. The destructor is this card holder.</p></section><section><h2>Remember</h2><ul class="keys"><li>Prefer std::vector and std::string. They already do all of this inside.</li><li>A function that only looks takes a reference: const T&. No pointer needed.</li><li>Two shared_ptr that point at each other are never freed. Break the circle with std::weak_ptr.</li><li>Let the tools search: compile with -fsanitize=address,undefined.</li><li>The <a href="https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines" target="_blank" rel="noopener">C++ Core Guidelines</a> collect good rules.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Who owns it, and when is it freed?</span><button class="copy" type="button">Copy</button></div><pre><code>#<i class="k">include</i> &lt;iostream&gt;
+#<i class="k">include</i> &lt;memory&gt;
+#<i class="k">include</i> &lt;stdexcept&gt;
+#<i class="k">include</i> &lt;string&gt;
+#<i class="k">include</i> &lt;vector&gt;
+
+<i class="k">struct</i> Track {
+    <i class="k">std</i>::string name;
+    explicit Track(<i class="k">std</i>::string n) : name(<i class="k">std</i>::move(n)) { <i class="k">std</i>::<i class="k">cout</i> &lt;&lt; <i class="s">&quot;  + &quot;</i> &lt;&lt; name &lt;&lt; <i class="s">&#39;\n&#39;</i>; }
+    ~Track() { <i class="k">std</i>::<i class="k">cout</i> &lt;&lt; <i class="s">&quot;  - &quot;</i> &lt;&lt; name &lt;&lt; <i class="s">&#39;\n&#39;</i>; }
+};
+
+<i class="k">std</i>::unique_ptr&lt;Track&gt; load(const <i class="k">std</i>::string&amp; name) {
+    <i class="k">return</i> <i class="k">std</i>::make_unique&lt;Track&gt;(name);          <i class="c">// the caller becomes the owner</i>
+}
+
+<i class="k">void</i> risky() {
+    auto t = load(<i class="s">&quot;risky&quot;</i>);
+    throw <i class="k">std</i>::runtime_error(<i class="s">&quot;disk full&quot;</i>);         <i class="c">// t is still cleaned up</i>
+}
+
+<i class="k">int</i> main() {
+    <i class="k">std</i>::<i class="k">cout</i> &lt;&lt; <i class="s">&quot;1. One owner\n&quot;</i>;
+    {
+        auto song = load(<i class="s">&quot;song&quot;</i>);
+        <i class="k">std</i>::<i class="k">cout</i> &lt;&lt; <i class="s">&quot;  playing &quot;</i> &lt;&lt; song-&gt;name &lt;&lt; <i class="s">&#39;\n&#39;</i>;
+    }                                              <i class="c">// freed here, automatically</i>
+
+    <i class="k">std</i>::<i class="k">cout</i> &lt;&lt; <i class="s">&quot;2. Hand it over\n&quot;</i>;
+    <i class="k">std</i>::vector&lt;<i class="k">std</i>::unique_ptr&lt;Track&gt;&gt; playlist;
+    auto a = load(<i class="s">&quot;intro&quot;</i>);
+    playlist.push_back(<i class="k">std</i>::move(a));
+    <i class="k">std</i>::<i class="k">cout</i> &lt;&lt; <i class="s">&quot;  a is &quot;</i> &lt;&lt; (a ? <i class="s">&quot;still the owner&quot;</i> : <i class="s">&quot;empty now&quot;</i>) &lt;&lt; <i class="s">&quot;, list has &quot;</i> &lt;&lt; playlist.size() &lt;&lt; <i class="s">&#39;\n&#39;</i>;
+
+    <i class="k">std</i>::<i class="k">cout</i> &lt;&lt; <i class="s">&quot;3. An error in the middle\n&quot;</i>;
+    try { risky(); } catch (const <i class="k">std</i>::exception&amp; e) { <i class="k">std</i>::<i class="k">cout</i> &lt;&lt; <i class="s">&quot;  caught: &quot;</i> &lt;&lt; e.what() &lt;&lt; <i class="s">&#39;\n&#39;</i>; }
+
+    <i class="k">std</i>::<i class="k">cout</i> &lt;&lt; <i class="s">&quot;4. Shared\n&quot;</i>;
+    auto cover = <i class="k">std</i>::make_shared&lt;Track&gt;(<i class="s">&quot;cover&quot;</i>);
+    {
+        auto second = cover;
+        <i class="k">std</i>::<i class="k">cout</i> &lt;&lt; <i class="s">&quot;  owners: &quot;</i> &lt;&lt; cover.use_count() &lt;&lt; <i class="s">&#39;\n&#39;</i>;
+    }
+    <i class="k">std</i>::<i class="k">cout</i> &lt;&lt; <i class="s">&quot;  owners: &quot;</i> &lt;&lt; cover.use_count() &lt;&lt; <i class="s">&#39;\n&#39;</i>;
+
+    <i class="k">std</i>::<i class="k">cout</i> &lt;&lt; <i class="s">&quot;5. The end of main\n&quot;</i>;
+}</code></pre></div><div class="out"><span>Output</span><pre><code>1. One owner
+  + song
+  playing song
+  - song
+2. Hand it over
+  + intro
+  a is empty now, list has 1
+3. An error in the middle
+  + risky
+  - risky
+  caught: disk full
+4. Shared
+  + cover
+  owners: 2
+  owners: 1
+5. The end of main
+  - cover
+  - intro</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Try to copy a unique_ptr: auto b = a; Read the message of the compiler. Then write a class Timer that prints in its destructor how long it lived (use &lt;chrono&gt;).</p><p>C++ needs its own tools, so it cannot run on this page. The button opens the free Compiler Explorer with this lesson's code already loaded: the code is on the left and what it prints appears on the right. Change the code and the result updates.</p><div class="ext"><a class="btn" href="https://godbolt.org/clientstate/eyJzZXNzaW9ucyI6W3siaWQiOjEsImxhbmd1YWdlIjoiYysrIiwic291cmNlIjoiI2luY2x1ZGUgPGlvc3RyZWFtPlxuI2luY2x1ZGUgPG1lbW9yeT5cbiNpbmNsdWRlIDxzdGRleGNlcHQ-XG4jaW5jbHVkZSA8c3RyaW5nPlxuI2luY2x1ZGUgPHZlY3Rvcj5cblxuc3RydWN0IFRyYWNrIHtcbiAgICBzdGQ6OnN0cmluZyBuYW1lO1xuICAgIGV4cGxpY2l0IFRyYWNrKHN0ZDo6c3RyaW5nIG4pIDogbmFtZShzdGQ6Om1vdmUobikpIHsgc3RkOjpjb3V0IDw8IFwiICArIFwiIDw8IG5hbWUgPDwgJ1xcbic7IH1cbiAgICB-VHJhY2soKSB7IHN0ZDo6Y291dCA8PCBcIiAgLSBcIiA8PCBuYW1lIDw8ICdcXG4nOyB9XG59O1xuXG5zdGQ6OnVuaXF1ZV9wdHI8VHJhY2s-IGxvYWQoY29uc3Qgc3RkOjpzdHJpbmcmIG5hbWUpIHtcbiAgICByZXR1cm4gc3RkOjptYWtlX3VuaXF1ZTxUcmFjaz4obmFtZSk7ICAgICAgICAgIC8vIHRoZSBjYWxsZXIgYmVjb21lcyB0aGUgb3duZXJcbn1cblxudm9pZCByaXNreSgpIHtcbiAgICBhdXRvIHQgPSBsb2FkKFwicmlza3lcIik7XG4gICAgdGhyb3cgc3RkOjpydW50aW1lX2Vycm9yKFwiZGlzayBmdWxsXCIpOyAgICAgICAgIC8vIHQgaXMgc3RpbGwgY2xlYW5lZCB1cFxufVxuXG5pbnQgbWFpbigpIHtcbiAgICBzdGQ6OmNvdXQgPDwgXCIxLiBPbmUgb3duZXJcXG5cIjtcbiAgICB7XG4gICAgICAgIGF1dG8gc29uZyA9IGxvYWQoXCJzb25nXCIpO1xuICAgICAgICBzdGQ6OmNvdXQgPDwgXCIgIHBsYXlpbmcgXCIgPDwgc29uZy0-bmFtZSA8PCAnXFxuJztcbiAgICB9ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIC8vIGZyZWVkIGhlcmUsIGF1dG9tYXRpY2FsbHlcblxuICAgIHN0ZDo6Y291dCA8PCBcIjIuIEhhbmQgaXQgb3ZlclxcblwiO1xuICAgIHN0ZDo6dmVjdG9yPHN0ZDo6dW5pcXVlX3B0cjxUcmFjaz4-IHBsYXlsaXN0O1xuICAgIGF1dG8gYSA9IGxvYWQoXCJpbnRyb1wiKTtcbiAgICBwbGF5bGlzdC5wdXNoX2JhY2soc3RkOjptb3ZlKGEpKTtcbiAgICBzdGQ6OmNvdXQgPDwgXCIgIGEgaXMgXCIgPDwgKGEgPyBcInN0aWxsIHRoZSBvd25lclwiIDogXCJlbXB0eSBub3dcIikgPDwgXCIsIGxpc3QgaGFzIFwiIDw8IHBsYXlsaXN0LnNpemUoKSA8PCAnXFxuJztcblxuICAgIHN0ZDo6Y291dCA8PCBcIjMuIEFuIGVycm9yIGluIHRoZSBtaWRkbGVcXG5cIjtcbiAgICB0cnkgeyByaXNreSgpOyB9IGNhdGNoIChjb25zdCBzdGQ6OmV4Y2VwdGlvbiYgZSkgeyBzdGQ6OmNvdXQgPDwgXCIgIGNhdWdodDogXCIgPDwgZS53aGF0KCkgPDwgJ1xcbic7IH1cblxuICAgIHN0ZDo6Y291dCA8PCBcIjQuIFNoYXJlZFxcblwiO1xuICAgIGF1dG8gY292ZXIgPSBzdGQ6Om1ha2Vfc2hhcmVkPFRyYWNrPihcImNvdmVyXCIpO1xuICAgIHtcbiAgICAgICAgYXV0byBzZWNvbmQgPSBjb3ZlcjtcbiAgICAgICAgc3RkOjpjb3V0IDw8IFwiICBvd25lcnM6IFwiIDw8IGNvdmVyLnVzZV9jb3VudCgpIDw8ICdcXG4nO1xuICAgIH1cbiAgICBzdGQ6OmNvdXQgPDwgXCIgIG93bmVyczogXCIgPDwgY292ZXIudXNlX2NvdW50KCkgPDwgJ1xcbic7XG5cbiAgICBzdGQ6OmNvdXQgPDwgXCI1LiBUaGUgZW5kIG9mIG1haW5cXG5cIjtcbn1cbiIsImNvbXBpbGVycyI6W10sImV4ZWN1dG9ycyI6W3siYXJndW1lbnRzIjoiIiwiYXJndW1lbnRzVmlzaWJsZSI6ZmFsc2UsInN0ZGluIjoiIiwic3RkaW5WaXNpYmxlIjpmYWxzZSwiY29tcGlsZXIiOnsiaWQiOiJnMTYyIiwibGlicyI6W10sIm9wdGlvbnMiOiItc3RkPWMrKzIwIn0sImNvbXBpbGVyT3V0cHV0VmlzaWJsZSI6dHJ1ZSwid3JhcCI6dHJ1ZX1dfV19" target="_blank" rel="noopener">Open the code in Compiler Explorer</a><button class="btn line copyall" type="button">Copy the code</button></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. When does a destructor run?</legend><div class="opts"><button type="button" data-j="0">When you call it by hand</button><button type="button" data-j="1">Automatically, at the end of the block</button><button type="button" data-j="2">At night</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What is the normal choice for a single owner?</legend><div class="opts"><button type="button" data-j="0">shared_ptr</button><button type="button" data-j="1">unique_ptr</button><button type="button" data-j="2">new and delete</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What does std::move do here?</legend><div class="opts"><button type="button" data-j="0">It copies the object</button><button type="button" data-j="1">It hands over the ownership</button><button type="button" data-j="2">It moves the window</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Modern Java: records, streams and sealed types</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/rust-ownership/"><small>Previous</small>Rust&#39;s big idea: ownership and borrowing</a><a class="nx" href="/lessons/java-modern/"><small>Next</small>Modern Java: records, streams and sealed types</a></nav></article><aside style="--c:var(--sys)"><div class="box"><h3>Systems and speed</h3><ol class="toc"><li class=""><a href="/lessons/c-basics/">C basics: close to the machine</a></li><li class=""><a href="/lessons/c-pointers/">Memory and pointers in C</a></li><li class=""><a href="/lessons/cpp-basics/">C++ basics: C with superpowers</a></li><li class=""><a href="/lessons/cpp-classes-stl/">Classes and the C++ toolbox</a></li><li class=""><a href="/lessons/java-basics/">Java basics: write once, run anywhere</a></li><li class=""><a href="/lessons/java-oop/">Classes and objects in Java</a></li><li class=""><a href="/lessons/go-basics/">Go basics: simple and fast</a></li><li class=""><a href="/lessons/go-concurrency/">Go: doing many things at once</a></li><li class=""><a href="/lessons/csharp-basics/">C# basics: friendly and powerful</a></li><li class=""><a href="/lessons/csharp-oop-linq/">C# in practice: classes, LINQ and async</a></li><li class=""><a href="/lessons/rust-basics/">Rust basics: fast, and strict in a good way</a></li><li class=""><a href="/lessons/rust-ownership/">Rust&#39;s big idea: ownership and borrowing</a></li><li class="cur"><a href="/lessons/cpp-modern-memory/" aria-current="page">Modern C++: memory without tears</a></li><li class=""><a href="/lessons/java-modern/">Modern Java: records, streams and sealed types</a></li><li class=""><a href="/lessons/cpp-threads/">Threads and locks: when two write at once</a></li><li class=""><a href="/lessons/go-services/">Go in production: errors, context and workers</a></li><li class=""><a href="/lessons/c-performance/">Why is it slow? Caches, layout and measuring</a></li><li class=""><a href="/lessons/go-project-store/">Master project: a small database that survives a crash</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=13"></script>
+<script src="/js/content/languages.js?v=13"></script>
+<script src="/js/content/lessons-start.js?v=13"></script>
+<script src="/js/content/lessons-html.js?v=13"></script>
+<script src="/js/content/lessons-css.js?v=13"></script>
+<script src="/js/content/lessons-js.js?v=13"></script>
+<script src="/js/content/lessons-python.js?v=13"></script>
+<script src="/js/content/lessons-sql.js?v=13"></script>
+<script src="/js/content/lessons-mobile.js?v=13"></script>
+<script src="/js/content/lessons-ai.js?v=13"></script>
+<script src="/js/content/lessons-web-tools.js?v=13"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
+<script src="/js/content/lessons-ai-tools.js?v=13"></script>
+<script src="/js/content/lessons-systems.js?v=13"></script>
+<script src="/js/content/lessons-cs.js?v=13"></script>
+<script src="/js/content/lessons-net.js?v=13"></script>
+<script src="/js/content/lessons-linux.js?v=13"></script>
+<script src="/js/content/lessons-sec.js?v=13"></script>
+<script src="/js/content/lessons-cloud.js?v=13"></script>
+<script src="/js/content/lessons-devops.js?v=13"></script>
+<script src="/js/content/lessons-db.js?v=13"></script>
+<script src="/js/content/lessons-data.js?v=13"></script>
+<script src="/js/content/lessons-test.js?v=13"></script>
+<script src="/js/content/lessons-ux.js?v=13"></script>
+<script src="/js/content/lessons-game.js?v=13"></script>
+<script src="/js/content/lessons-iot.js?v=13"></script>
+<script src="/js/content/lessons-chain.js?v=13"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
+<script src="/js/content/lessons-pro-ai.js?v=13"></script>
+<script src="/js/content/lessons-pro-systems.js?v=13"></script>
+<script src="/js/content/az.js?v=13"></script>
+<script src="/js/core.js?v=13"></script>
+<script src="/js/runner.js?v=13"></script>
+<script src="/js/app.js?v=13"></script>
+</body>
+</html>

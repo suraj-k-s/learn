@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision trees and forests · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="A model made of simple questions, and why a hundred mediocre trees beat a single clever one.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/ml-trees-forests/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Decision trees and forests · TechPath">
+<meta property="og:description" content="A model made of simple questions, and why a hundred mediocre trees beat a single clever one.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/ml-trees-forests/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=13">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--ai)"><div class="wrap"><p class="crumb"><a href="/paths/ai/">AI and machine learning</a> / Step 10: Honest testing and forests</p><h1>Decision trees and forests</h1><p class="lede">A model made of simple questions, and why a hundred mediocre trees beat a single clever one.</p><p class="meta">16 min · Lesson 16 of 22 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--ai)"><section><h2>The idea</h2><p>A <b>decision tree</b> asks questions: "Is the income below 30?" "Is the customer new?" At the end stands an answer. You can read it and explain it.</p>
+<p>How does it find good questions? It tries all of them and takes the one that <b>sorts</b> best. The <b>Gini</b> value measures the disorder: 0 means that a group is pure, and 0.5 means a complete mix of two classes.</p>
+<p>A single deep tree overfits. The remedy is a crowd:</p>
+<ul><li><b>Random forest</b>: many trees, each with a random part of the data and of the features. They vote.</li>
+<li><b>Boosting</b> (XGBoost, LightGBM): each new tree corrects the mistakes of the ones before.</li></ul>
+<p>For <b>tables</b> with rows and columns, these methods are often still as good as neural networks or better, and much faster to train.</p></section><section class="analogy"><h2>Real-life example: Guess the weight of an ox</h2><p>At a fair, about 800 people guessed the weight of an ox. Hardly anyone was right. But the middle of all guesses was off by less than one percent. The mistakes point in different directions, and cancel each other out. That is how a forest works, as long as the trees are different.</p></section><section><h2>Remember</h2><ul class="keys"><li>A forest needs little preparation: no scaling, and few settings.</li><li>The trees must differ. A hundred identical trees are only one tree.</li><li>Limit the depth of a single tree.</li><li>Importance values show what the model uses. They do not prove a cause.</li><li>In practice, use <a href="https://scikit-learn.org/stable/user_guide.html" target="_blank" rel="noopener">scikit-learn</a>. This code shows what happens inside.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>A tree and a forest from scratch</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> random
+rng = random.Random(<i class="n">1</i>)
+
+NAMES = [<i class="s">&quot;age&quot;</i>, <i class="s">&quot;visits&quot;</i>, <i class="s">&quot;spent&quot;</i>, <i class="s">&quot;shoe size&quot;</i>]
+<i class="k">def</i> customer():
+    c = [rng.randint(<i class="n">18</i>, <i class="n">70</i>), rng.randint(<i class="n">0</i>, <i class="n">20</i>), rng.randint(<i class="n">0</i>, <i class="n">200</i>), rng.randint(<i class="n">36</i>, <i class="n">46</i>)]
+    buys = (c[<i class="n">1</i>] &gt; <i class="n">8</i> <i class="k">and</i> c[<i class="n">2</i>] &gt; <i class="n">60</i>) <i class="k">or</i> (c[<i class="n">0</i>] &lt; <i class="n">30</i> <i class="k">and</i> c[<i class="n">1</i>] &gt; <i class="n">4</i>)
+    <i class="k">return</i> c, buys != (rng.random() &lt; <i class="n">0.12</i>)                    <i class="c"># 12% behave unexpectedly</i>
+train, test = [customer() <i class="k">for</i> _ <i class="k">in</i> <i class="k">range</i>(<i class="n">300</i>)], [customer() <i class="k">for</i> _ <i class="k">in</i> <i class="k">range</i>(<i class="n">600</i>)]
+
+<i class="k">def</i> gini(rows):
+    p = sum(y <i class="k">for</i> _, y <i class="k">in</i> rows) / <i class="k">len</i>(rows)
+    <i class="k">return</i> <i class="n">2</i> * p * (<i class="n">1</i> - p)
+
+<i class="k">def</i> grow(rows, depth, features):
+    p = sum(y <i class="k">for</i> _, y <i class="k">in</i> rows) / <i class="k">len</i>(rows)
+    <i class="k">if</i> depth == <i class="n">0</i> <i class="k">or</i> p <i class="k">in</i> (<i class="n">0</i>, <i class="n">1</i>) <i class="k">or</i> <i class="k">len</i>(rows) &lt; <i class="n">6</i>:
+        <i class="k">return</i> p
+    best = <i class="k">None</i>
+    <i class="k">for</i> f <i class="k">in</i> features():
+        <i class="k">for</i> limit <i class="k">in</i> sorted({x[f] <i class="k">for</i> x, _ <i class="k">in</i> rows})[::<i class="n">2</i>]:
+            left, right = [r <i class="k">for</i> r <i class="k">in</i> rows <i class="k">if</i> r[<i class="n">0</i>][f] &lt;= limit], [r <i class="k">for</i> r <i class="k">in</i> rows <i class="k">if</i> r[<i class="n">0</i>][f] &gt; limit]
+            <i class="k">if</i> left <i class="k">and</i> right:
+                score = (<i class="k">len</i>(left) * gini(left) + <i class="k">len</i>(right) * gini(right)) / <i class="k">len</i>(rows)
+                <i class="k">if</i> best <i class="k">is</i> <i class="k">None</i> <i class="k">or</i> score &lt; best[<i class="n">0</i>]:
+                    best = (score, f, limit, left, right)
+    <i class="k">if</i> best <i class="k">is</i> <i class="k">None</i>:
+        <i class="k">return</i> p
+    _, f, limit, left, right = best
+    <i class="k">return</i> f, limit, grow(left, depth - <i class="n">1</i>, features), grow(right, depth - <i class="n">1</i>, features)
+
+<i class="k">def</i> ask(tree, x):
+    <i class="k">while</i> isinstance(tree, tuple):
+        tree = tree[<i class="n">2</i>] <i class="k">if</i> x[tree[<i class="n">0</i>]] &lt;= tree[<i class="n">1</i>] <i class="k">else</i> tree[<i class="n">3</i>]
+    <i class="k">return</i> tree
+<i class="k">def</i> accuracy(predict, rows):
+    <i class="k">return</i> sum((predict(x) &gt; <i class="n">0.5</i>) == y <i class="k">for</i> x, y <i class="k">in</i> rows) / <i class="k">len</i>(rows)
+
+<i class="k">def</i> show(tree, indent=<i class="s">&quot;  &quot;</i>, answer=<i class="s">&quot;&quot;</i>):
+    <i class="k">if</i> isinstance(tree, tuple):
+        <i class="k">print</i>(f<i class="s">&quot;{indent}{answer}{NAMES[tree[0]]} &lt;= {tree[1]}?&quot;</i>)
+        show(tree[<i class="n">2</i>], indent + <i class="s">&quot;    &quot;</i>, <i class="s">&quot;yes: &quot;</i>)
+        show(tree[<i class="n">3</i>], indent + <i class="s">&quot;    &quot;</i>, <i class="s">&quot;no:  &quot;</i>)
+    <i class="k">else</i>:
+        <i class="k">print</i>(f<i class="s">&quot;{indent}{answer}{tree:.0%} buy&quot;</i>)
+
+every = <i class="k">lambda</i>: <i class="k">range</i>(<i class="n">4</i>)
+small = grow(train, <i class="n">2</i>, every)
+show(small)
+deep = grow(train, <i class="n">12</i>, every)
+forest = [grow(rng.choices(train, k=<i class="k">len</i>(train)), <i class="n">12</i>, <i class="k">lambda</i>: rng.sample(<i class="k">range</i>(<i class="n">4</i>), <i class="n">2</i>)) <i class="k">for</i> _ <i class="k">in</i> <i class="k">range</i>(<i class="n">40</i>)]
+vote = <i class="k">lambda</i> x: sum(ask(t, x) <i class="k">for</i> t <i class="k">in</i> forest) / <i class="k">len</i>(forest)
+
+<i class="k">print</i>(<i class="s">&quot;\n                training   new customers&quot;</i>)
+<i class="k">for</i> name, model <i class="k">in</i> [(<i class="s">&quot;small tree&quot;</i>, <i class="k">lambda</i> x: ask(small, x)), (<i class="s">&quot;deep tree&quot;</i>, <i class="k">lambda</i> x: ask(deep, x)), (<i class="s">&quot;forest of 40&quot;</i>, vote)]:
+    <i class="k">print</i>(f<i class="s">&quot;{name:&lt;14}{accuracy(model, train):&gt;10.0%}{accuracy(model, test):&gt;16.0%}&quot;</i>)
+
+<i class="c"># What matters? Shuffle one column and see how much worse the forest gets</i>
+base = accuracy(vote, test)
+<i class="k">print</i>()
+<i class="k">for</i> f, name <i class="k">in</i> enumerate(NAMES):
+    column = [x[f] <i class="k">for</i> x, _ <i class="k">in</i> test]
+    rng.shuffle(column)
+    mixed = [(x[:f] + [v] + x[f + <i class="n">1</i>:], y) <i class="k">for</i> (x, y), v <i class="k">in</i> zip(test, column)]
+    <i class="k">print</i>(f<i class="s">&quot;without {name:&lt;10}{(accuracy(vote, mixed) - base) * 100:+.0f} points&quot;</i>)</code></pre></div><div class="out"><span>Output</span><pre><code>  visits &lt;= 8?
+      yes: age &lt;= 30?
+          yes: 53% buy
+          no:  14% buy
+      no:  spent &lt;= 62?
+          yes: 16% buy
+          no:  91% buy
+
+                training   new customers
+small tree           83%             78%
+deep tree            93%             77%
+forest of 40         95%             84%
+
+without age       -7 points
+without visits    -21 points
+without spent     -11 points
+without shoe size -1 points</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Try forests with 1, 5 and 100 trees. From when on does it hardly improve? What happens if every tree gets all the data and all the features?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What does a Gini value of 0 mean?</legend><div class="opts"><button type="button" data-j="0">A group contains only one class</button><button type="button" data-j="1">The model is broken</button><button type="button" data-j="2">Everything is mixed</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Why does a forest beat a single deep tree?</legend><div class="opts"><button type="button" data-j="0">It is greener</button><button type="button" data-j="1">The different mistakes of the trees cancel out</button><button type="button" data-j="2">It uses more memory</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. You have a table of 5,000 customers. What do you try first?</legend><div class="opts"><button type="button" data-j="0">A huge language model</button><button type="button" data-j="1">A forest or boosting</button><button type="button" data-j="2">A camera</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Deep learning: how a network corrects itself</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/ml-evaluation/"><small>Previous</small>Is the model really good? Honest testing</a><a class="nx" href="/lessons/ai-deep-learning/"><small>Next</small>Deep learning: how a network corrects itself</a></nav></article><aside style="--c:var(--ai)"><div class="box"><h3>AI and machine learning</h3><ol class="toc"><li class=""><a href="/lessons/py-basics/">Python basics</a></li><li class=""><a href="/lessons/py-decisions-loops/">Decisions and loops in Python</a></li><li class=""><a href="/lessons/py-functions/">Functions in Python</a></li><li class=""><a href="/lessons/py-lists-dicts/">Lists and dictionaries</a></li><li class=""><a href="/lessons/py-project/">Mini project: a marks report</a></li><li class=""><a href="/lessons/ai-what-is-ai/">What AI really is</a></li><li class=""><a href="/lessons/sql-select/">Databases and SQL: asking questions</a></li><li class=""><a href="/lessons/sql-filter-group/">Sorting, counting and grouping</a></li><li class=""><a href="/lessons/ai-math/">The math you need for ML</a></li><li class=""><a href="/lessons/ml-how-machines-learn/">How machines learn</a></li><li class=""><a href="/lessons/ml-first-model/">Your first model: nearest neighbours</a></li><li class=""><a href="/lessons/ml-neural-network/">A neuron that learns</a></li><li class=""><a href="/lessons/ai-language-models/">How ChatGPT-style models work</a></li><li class=""><a href="/lessons/ai-libraries/">Real ML tools: NumPy, pandas and scikit-learn</a></li><li class=""><a href="/lessons/ml-evaluation/">Is the model really good? Honest testing</a></li><li class="cur"><a href="/lessons/ml-trees-forests/" aria-current="page">Decision trees and forests</a></li><li class=""><a href="/lessons/ai-deep-learning/">Deep learning: how a network corrects itself</a></li><li class=""><a href="/lessons/ai-transformers/">Inside a transformer: attention</a></li><li class=""><a href="/lessons/ai-rag-agents/">AI with your documents and tools: RAG and agents</a></li><li class=""><a href="/lessons/ai-responsible/">Responsible AI: bias, privacy and safety</a></li><li class=""><a href="/lessons/ai-mlops/">AI in everyday operation: MLOps</a></li><li class=""><a href="/lessons/ai-project-helpdesk/">Master project: an honest help desk</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=13"></script>
+<script src="/js/content/languages.js?v=13"></script>
+<script src="/js/content/lessons-start.js?v=13"></script>
+<script src="/js/content/lessons-html.js?v=13"></script>
+<script src="/js/content/lessons-css.js?v=13"></script>
+<script src="/js/content/lessons-js.js?v=13"></script>
+<script src="/js/content/lessons-python.js?v=13"></script>
+<script src="/js/content/lessons-sql.js?v=13"></script>
+<script src="/js/content/lessons-mobile.js?v=13"></script>
+<script src="/js/content/lessons-ai.js?v=13"></script>
+<script src="/js/content/lessons-web-tools.js?v=13"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
+<script src="/js/content/lessons-ai-tools.js?v=13"></script>
+<script src="/js/content/lessons-systems.js?v=13"></script>
+<script src="/js/content/lessons-cs.js?v=13"></script>
+<script src="/js/content/lessons-net.js?v=13"></script>
+<script src="/js/content/lessons-linux.js?v=13"></script>
+<script src="/js/content/lessons-sec.js?v=13"></script>
+<script src="/js/content/lessons-cloud.js?v=13"></script>
+<script src="/js/content/lessons-devops.js?v=13"></script>
+<script src="/js/content/lessons-db.js?v=13"></script>
+<script src="/js/content/lessons-data.js?v=13"></script>
+<script src="/js/content/lessons-test.js?v=13"></script>
+<script src="/js/content/lessons-ux.js?v=13"></script>
+<script src="/js/content/lessons-game.js?v=13"></script>
+<script src="/js/content/lessons-iot.js?v=13"></script>
+<script src="/js/content/lessons-chain.js?v=13"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
+<script src="/js/content/lessons-pro-ai.js?v=13"></script>
+<script src="/js/content/lessons-pro-systems.js?v=13"></script>
+<script src="/js/content/az.js?v=13"></script>
+<script src="/js/core.js?v=13"></script>
+<script src="/js/runner.js?v=13"></script>
+<script src="/js/app.js?v=13"></script>
+</body>
+</html>

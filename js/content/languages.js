@@ -124,5 +124,55 @@ TP.langs.push(
     hello: { lang: 'go', src: 'package main\n\nimport "fmt"\n\nfunc main() {\n    fmt.Println("Hello, world!")\n}', out: 'Hello, world!' },
     docs: { label: 'A Tour of Go', url: 'https://go.dev/tour/' },
     play: { label: 'Go Playground', url: 'https://go.dev/play/' }
+  },
+  {
+    id: "php", name: "PHP", group: "Websites", track: "web", level: 1, since: 1995,
+    usedFor: "Websites on the server, WordPress",
+    what: "A language that makes web pages on the server. WordPress and a large part of the web run on it.",
+    why: "Cheap hosting everywhere, many jobs, and quick results. Modern PHP is fast and has types.",
+    runs: "On a web server, or on your computer with the free PHP package.",
+    hello: { lang: "php", src: "<?php\necho 'Hello, world!';", out: 'Hello, world!' },
+    docs: { label: "PHP: getting started", url: "https://www.php.net/manual/en/getting-started.php" },
+    play: { label: "3v4l.org", url: "https://3v4l.org/" }
+  },
+  {
+    id: "ruby", name: "Ruby", group: "Websites", track: "web", level: 1, since: 1995,
+    usedFor: "Web apps with Ruby on Rails",
+    what: "A friendly language from Japan, made so that code reads almost like a sentence.",
+    why: "With Ruby on Rails, small teams build complete web apps quickly.",
+    runs: "On any computer with the free Ruby package.",
+    hello: { lang: "ruby", src: "puts \"Hello, world!\"", out: 'Hello, world!' },
+    docs: { label: "Ruby in twenty minutes", url: "https://www.ruby-lang.org/en/documentation/quickstart/" },
+    play: { label: "Try Ruby", url: "https://try.ruby-lang.org/" }
+  },
+  {
+    id: "r", name: "R", group: "AI and data", track: "data", level: 2, since: 1993, alias: "rlang",
+    usedFor: "Statistics, research and charts",
+    what: "A language made by statisticians, for statistics. It calculates with whole columns of data at once.",
+    why: "It is strong in science, medicine and data analysis, and its charts are excellent.",
+    runs: "On any computer with R and the free editor RStudio, or in the browser with webR.",
+    hello: { lang: "r", src: "cat(\"Hello, world!\\n\")", out: 'Hello, world!' },
+    docs: { label: "R for Data Science", url: "https://r4ds.hadley.nz/" },
+    play: { label: "webR", url: "https://webr.r-wasm.org/latest/" }
+  },
+  {
+    id: "csharp", name: "C#", group: "Systems and speed", track: "systems", level: 2, since: 2000, alias: "c sharp dotnet .net",
+    usedFor: "Business software, web servers, Unity games",
+    what: "Microsoft's modern language, free and open source. It runs on Windows, Mac and Linux.",
+    why: "One language for company software, web servers and games, with very good tools.",
+    runs: "With the free .NET SDK on any computer, and inside the Unity game engine.",
+    hello: { lang: "csharp", src: "using System;\n\nConsole.WriteLine(\"Hello, world!\");", out: 'Hello, world!' },
+    docs: { label: "A tour of C#", url: "https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/" },
+    play: { label: ".NET Fiddle", url: "https://dotnetfiddle.net/" }
+  },
+  {
+    id: "rust", name: "Rust", group: "Systems and speed", track: "systems", level: 3, since: 2015,
+    usedFor: "Fast and safe systems, tools and servers",
+    what: "As fast as C++, but its strict compiler prevents most memory mistakes before the program starts.",
+    why: "Operating systems, browsers and cloud tools use it more and more.",
+    runs: "On any computer with the free tools rustup and cargo.",
+    hello: { lang: "rust", src: "fn main() {\n    println!(\"Hello, world!\");\n}", out: 'Hello, world!' },
+    docs: { label: "The Rust Book", url: "https://doc.rust-lang.org/book/" },
+    play: { label: "Rust Playground", url: "https://play.rust-lang.org/" }
   }
 );

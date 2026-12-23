@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside a transformer: attention · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="The idea behind today&#39;s language models in 60 lines: each word asks the others what matters.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/ai-transformers/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Inside a transformer: attention · TechPath">
+<meta property="og:description" content="The idea behind today&#39;s language models in 60 lines: each word asks the others what matters.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/ai-transformers/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=13">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--ai)"><div class="wrap"><p class="crumb"><a href="/paths/ai/">AI and machine learning</a> / Step 11: Deep learning and transformers</p><h1>Inside a transformer: attention</h1><p class="lede">The idea behind today&#39;s language models in 60 lines: each word asks the others what matters.</p><p class="meta">18 min · Lesson 18 of 22 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--ai)"><section><h2>The idea</h2><p>"The dog did not eat the cake, because <b>it</b> was full." Who is "it"? You looked back at "dog". That is exactly what <b>attention</b> does.</p>
+<p>Each token gets three lists of numbers:</p>
+<ul><li><b>Query</b>: what am I looking for?</li><li><b>Key</b>: what do I offer?</li><li><b>Value</b>: what do I pass on?</li></ul>
+<p>If a query and a key fit together, their product is large. <b>Softmax</b> turns the products into percentages that add up to 100%. The result is a mixture of the values.</p>
+<p>A <b>transformer</b> stacks many such layers, each with several attention "heads". Because attention itself knows no order, the <b>position</b> is added. When writing, a token may only look <b>back</b> (the mask).</p>
+<p>The famous paper from 2017 is called <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">"Attention Is All You Need"</a>.</p></section><section class="analogy"><h2>Real-life example: A meeting with name badges</h2><p>You need someone who knows about contracts (query). Everyone wears a badge with their subject (key). You listen mainly to the two whose badge fits, and take along what they say (value). You ignore the rest almost completely, but not entirely.</p></section><section><h2>Remember</h2><ul class="keys"><li>In a real model, nobody sets these numbers by hand. They are learned.</li><li>Every token looks at every other one. Twice as much text means about four times the work.</li><li>The context window is what the model can see at once. What is outside does not exist for it.</li><li>Temperature changes only the choice of the next word: low is predictable, high is colourful.</li><li>The model calculates likely continuations. It does not look up whether they are true.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Attention and temperature by hand</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">from</i> math <i class="k">import</i> exp, sqrt
+
+<i class="k">def</i> softmax(values, temperature=<i class="n">1.0</i>):
+    top = max(values)
+    e = [exp((v - top) / temperature) <i class="k">for</i> v <i class="k">in</i> values]
+    <i class="k">return</i> [x / sum(e) <i class="k">for</i> x <i class="k">in</i> e]
+<i class="k">def</i> dot(a, b):
+    <i class="k">return</i> sum(x * y <i class="k">for</i> x, y <i class="k">in</i> zip(a, b))
+
+<i class="c"># Three made-up properties:   living  food  &quot;refers back&quot;</i>
+WORDS = {<i class="s">&quot;dog&quot;</i>:  [<i class="n">1.0</i>, <i class="n">0.0</i>, <i class="n">0.0</i>], <i class="s">&quot;cake&quot;</i>: [<i class="n">0.0</i>, <i class="n">1.0</i>, <i class="n">0.0</i>], <i class="s">&quot;was&quot;</i>: [<i class="n">0.1</i>, <i class="n">0.1</i>, <i class="n">0.0</i>],
+         <i class="s">&quot;it&quot;</i>:   [<i class="n">0.2</i>, <i class="n">0.2</i>, <i class="n">1.0</i>], <i class="s">&quot;hungry&quot;</i>: [<i class="n">0.9</i>, <i class="n">0.1</i>, <i class="n">0.0</i>], <i class="s">&quot;tasty&quot;</i>: [<i class="n">0.0</i>, <i class="n">1.0</i>, <i class="n">0.1</i>]}
+<i class="c"># A learned model finds such rules by itself. Ours: &quot;it&quot; looks for something living</i>
+<i class="k">def</i> query(v): <i class="k">return</i> [<i class="n">4</i> * v[<i class="n">2</i>], <i class="n">0</i>, <i class="n">0</i>]
+<i class="k">def</i> key(v):   <i class="k">return</i> [v[<i class="n">0</i>], v[<i class="n">1</i>], <i class="n">0</i>]
+
+<i class="k">def</i> attention(tokens):
+    vectors, result = [WORDS[t] <i class="k">for</i> t <i class="k">in</i> tokens], []
+    <i class="k">for</i> i, v <i class="k">in</i> enumerate(vectors):
+        past = vectors[: i + <i class="n">1</i>]                                      <i class="c"># the mask: only look back</i>
+        weights = softmax([dot(query(v), key(p)) / sqrt(<i class="n">3</i>) <i class="k">for</i> p <i class="k">in</i> past])
+        mixed = [sum(w * p[d] <i class="k">for</i> w, p <i class="k">in</i> zip(weights, past)) <i class="k">for</i> d <i class="k">in</i> <i class="k">range</i>(<i class="n">3</i>)]
+        result.append((weights, mixed))
+    <i class="k">return</i> result
+
+tokens = [<i class="s">&quot;dog&quot;</i>, <i class="s">&quot;cake&quot;</i>, <i class="s">&quot;was&quot;</i>, <i class="s">&quot;it&quot;</i>]
+result = attention(tokens)
+<i class="k">print</i>(<i class="s">&quot;Who looks at whom?      &quot;</i> + <i class="s">&quot;&quot;</i>.join(f<i class="s">&quot;{t:&gt;7}&quot;</i> <i class="k">for</i> t <i class="k">in</i> tokens))
+<i class="k">for</i> token, (weights, _) <i class="k">in</i> zip(tokens, result):
+    <i class="k">print</i>(f<i class="s">&quot;{token:&gt;20}    &quot;</i> + <i class="s">&quot;&quot;</i>.join(f<i class="s">&quot;{w:&gt;7.0%}&quot;</i> <i class="k">for</i> w <i class="k">in</i> weights))
+<i class="k">print</i>(<i class="s">&quot;\nAfter attention, &#39;it&#39; carries: living&quot;</i>, round(result[-<i class="n">1</i>][<i class="n">1</i>][<i class="n">0</i>], <i class="n">2</i>), <i class="s">&quot;food&quot;</i>, round(result[-<i class="n">1</i>][<i class="n">1</i>][<i class="n">1</i>], <i class="n">2</i>))
+
+<i class="c"># The next word: compare the mixture with all words, then choose with a temperature</i>
+scores = {w: <i class="n">6</i> * dot(result[-<i class="n">1</i>][<i class="n">1</i>], WORDS[w]) <i class="k">for</i> w <i class="k">in</i> (<i class="s">&quot;hungry&quot;</i>, <i class="s">&quot;tasty&quot;</i>, <i class="s">&quot;was&quot;</i>)}
+<i class="k">print</i>(<i class="s">&quot;\nThe next word after &#39;... because it was&#39;&quot;</i>)
+<i class="k">for</i> t <i class="k">in</i> (<i class="n">0.2</i>, <i class="n">1.0</i>, <i class="n">3.0</i>):
+    chances = softmax(list(scores.values()), t)
+    <i class="k">print</i>(f<i class="s">&quot;  temperature {t}: &quot;</i> + <i class="s">&quot;, &quot;</i>.join(f<i class="s">&quot;{w} {c:.0%}&quot;</i> <i class="k">for</i> w, c <i class="k">in</i> zip(scores, chances)))
+
+<i class="k">print</i>(<i class="s">&quot;\nPairs to compare:&quot;</i>, <i class="s">&quot;, &quot;</i>.join(f<i class="s">&quot;{n:,} tokens -&gt; {n * n:,}&quot;</i> <i class="k">for</i> n <i class="k">in</i> (1_000, 2_000, 100_000)))</code></pre></div><div class="out"><span>Output</span><pre><code>Who looks at whom?          dog   cake    was     it
+                 dog       100%
+                cake        50%    50%
+                 was        33%    33%    33%
+                  it        72%     7%     9%    11%
+
+After attention, &#39;it&#39; carries: living 0.76 food 0.1
+
+The next word after &#39;... because it was&#39;
+  temperature 0.2: hungry 100%, tasty 0%, was 0%
+  temperature 1.0: hungry 94%, tasty 3%, was 3%
+  temperature 3.0: hungry 62%, tasty 20%, was 18%
+
+Pairs to compare: 1,000 tokens -&gt; 1,000,000, 2,000 tokens -&gt; 4,000,000, 100,000 tokens -&gt; 10,000,000,000</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Change the query so that &quot;it&quot; looks for food. Which next word becomes likely? Then remove the mask. What could &quot;dog&quot; now see, and why would that be cheating during training?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What does softmax do?</legend><div class="opts"><button type="button" data-j="0">It turns numbers into shares that add up to 100%</button><button type="button" data-j="1">It deletes words</button><button type="button" data-j="2">It translates</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Why does a language model look only back when it writes?</legend><div class="opts"><button type="button" data-j="0">The next words do not exist yet</button><button type="button" data-j="1">It saves electricity</button><button type="button" data-j="2">It is a tradition</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What does a low temperature do?</legend><div class="opts"><button type="button" data-j="0">The model gets faster</button><button type="button" data-j="1">The most likely word is chosen nearly always</button><button type="button" data-j="2">The answers become true</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: AI with your documents and tools: RAG and agents</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/ai-deep-learning/"><small>Previous</small>Deep learning: how a network corrects itself</a><a class="nx" href="/lessons/ai-rag-agents/"><small>Next</small>AI with your documents and tools: RAG and agents</a></nav></article><aside style="--c:var(--ai)"><div class="box"><h3>AI and machine learning</h3><ol class="toc"><li class=""><a href="/lessons/py-basics/">Python basics</a></li><li class=""><a href="/lessons/py-decisions-loops/">Decisions and loops in Python</a></li><li class=""><a href="/lessons/py-functions/">Functions in Python</a></li><li class=""><a href="/lessons/py-lists-dicts/">Lists and dictionaries</a></li><li class=""><a href="/lessons/py-project/">Mini project: a marks report</a></li><li class=""><a href="/lessons/ai-what-is-ai/">What AI really is</a></li><li class=""><a href="/lessons/sql-select/">Databases and SQL: asking questions</a></li><li class=""><a href="/lessons/sql-filter-group/">Sorting, counting and grouping</a></li><li class=""><a href="/lessons/ai-math/">The math you need for ML</a></li><li class=""><a href="/lessons/ml-how-machines-learn/">How machines learn</a></li><li class=""><a href="/lessons/ml-first-model/">Your first model: nearest neighbours</a></li><li class=""><a href="/lessons/ml-neural-network/">A neuron that learns</a></li><li class=""><a href="/lessons/ai-language-models/">How ChatGPT-style models work</a></li><li class=""><a href="/lessons/ai-libraries/">Real ML tools: NumPy, pandas and scikit-learn</a></li><li class=""><a href="/lessons/ml-evaluation/">Is the model really good? Honest testing</a></li><li class=""><a href="/lessons/ml-trees-forests/">Decision trees and forests</a></li><li class=""><a href="/lessons/ai-deep-learning/">Deep learning: how a network corrects itself</a></li><li class="cur"><a href="/lessons/ai-transformers/" aria-current="page">Inside a transformer: attention</a></li><li class=""><a href="/lessons/ai-rag-agents/">AI with your documents and tools: RAG and agents</a></li><li class=""><a href="/lessons/ai-responsible/">Responsible AI: bias, privacy and safety</a></li><li class=""><a href="/lessons/ai-mlops/">AI in everyday operation: MLOps</a></li><li class=""><a href="/lessons/ai-project-helpdesk/">Master project: an honest help desk</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=13"></script>
+<script src="/js/content/languages.js?v=13"></script>
+<script src="/js/content/lessons-start.js?v=13"></script>
+<script src="/js/content/lessons-html.js?v=13"></script>
+<script src="/js/content/lessons-css.js?v=13"></script>
+<script src="/js/content/lessons-js.js?v=13"></script>
+<script src="/js/content/lessons-python.js?v=13"></script>
+<script src="/js/content/lessons-sql.js?v=13"></script>
+<script src="/js/content/lessons-mobile.js?v=13"></script>
+<script src="/js/content/lessons-ai.js?v=13"></script>
+<script src="/js/content/lessons-web-tools.js?v=13"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
+<script src="/js/content/lessons-ai-tools.js?v=13"></script>
+<script src="/js/content/lessons-systems.js?v=13"></script>
+<script src="/js/content/lessons-cs.js?v=13"></script>
+<script src="/js/content/lessons-net.js?v=13"></script>
+<script src="/js/content/lessons-linux.js?v=13"></script>
+<script src="/js/content/lessons-sec.js?v=13"></script>
+<script src="/js/content/lessons-cloud.js?v=13"></script>
+<script src="/js/content/lessons-devops.js?v=13"></script>
+<script src="/js/content/lessons-db.js?v=13"></script>
+<script src="/js/content/lessons-data.js?v=13"></script>
+<script src="/js/content/lessons-test.js?v=13"></script>
+<script src="/js/content/lessons-ux.js?v=13"></script>
+<script src="/js/content/lessons-game.js?v=13"></script>
+<script src="/js/content/lessons-iot.js?v=13"></script>
+<script src="/js/content/lessons-chain.js?v=13"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
+<script src="/js/content/lessons-pro-ai.js?v=13"></script>
+<script src="/js/content/lessons-pro-systems.js?v=13"></script>
+<script src="/js/content/az.js?v=13"></script>
+<script src="/js/core.js?v=13"></script>
+<script src="/js/runner.js?v=13"></script>
+<script src="/js/app.js?v=13"></script>
+</body>
+</html>

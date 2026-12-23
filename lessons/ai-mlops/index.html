@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI in everyday operation: MLOps · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="The model works on your laptop. Now it must work every day, for years, at a sensible price.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/ai-mlops/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="AI in everyday operation: MLOps · TechPath">
+<meta property="og:description" content="The model works on your laptop. Now it must work every day, for years, at a sensible price.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/ai-mlops/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=13">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--ai)"><div class="wrap"><p class="crumb"><a href="/paths/ai/">AI and machine learning</a> / Step 13: Responsible and reliable</p><h1>AI in everyday operation: MLOps</h1><p class="lede">The model works on your laptop. Now it must work every day, for years, at a sensible price.</p><p class="meta">16 min · Lesson 21 of 22 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--ai)"><section><h2>The idea</h2><p>A normal program stays as good as it was. A model <b>gets worse by itself</b>, because the world changes: new products, new words, new habits. This is called <b>drift</b>.</p>
+<p><b>MLOps</b> brings order into operation:</p>
+<ul><li><b>Versions</b> for data, code, model and prompt. Otherwise nobody can explain last week's result.</li>
+<li>A <b>golden set</b>: questions with good answers. Every change must pass them, like tests.</li>
+<li><b>Careful release</b>: first in the shadow (it calculates, but nobody sees it), then for 5% of the users.</li>
+<li><b>Monitoring</b>: input, quality, speed and cost.</li>
+<li>A <b>way back</b> within minutes.</li></ul>
+<p>With language models, you pay per token. A cache, shorter prompts, and a small model for easy questions often save the most.</p></section><section class="analogy"><h2>Real-life example: A map in a growing town</h2><p>On the day it was printed, the map was perfect. The map has not changed since, but the town has: a new bridge, a closed road. Without someone who compares it with reality now and then, you will one day stand in front of a river.</p></section><section><h2>Remember</h2><ul class="keys"><li>Often you learn the truth only later. So watch the inputs too: they show drift early.</li><li>Ask people for feedback, and look at a sample every week.</li><li>Plan what happens if the AI service is down.</li><li>A better model that takes ten seconds can be the worse choice.</li><li>Set a limit for costs with an alarm, from the very first day.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Notice drift, test a new version, and control costs</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> random
+<i class="k">from</i> math <i class="k">import</i> log
+rng = random.Random(<i class="n">5</i>)
+
+<i class="c"># 1. Drift: compare the inputs of this week with those from training</i>
+<i class="k">def</i> shares(values, edges=(<i class="n">20</i>, <i class="n">40</i>, <i class="n">60</i>, <i class="n">80</i>)):
+    counts = [<i class="n">1</i>] * (<i class="k">len</i>(edges) + <i class="n">1</i>)                               <i class="c"># start with 1, so that nothing is 0</i>
+    <i class="k">for</i> v <i class="k">in</i> values:
+        counts[sum(v &gt; e <i class="k">for</i> e <i class="k">in</i> edges)] += <i class="n">1</i>
+    <i class="k">return</i> [c / sum(counts) <i class="k">for</i> c <i class="k">in</i> counts]
+<i class="k">def</i> drift(before, now):                                           <i class="c"># &quot;population stability index&quot;</i>
+    <i class="k">return</i> sum((n - b) * log(n / b) <i class="k">for</i> b, n <i class="k">in</i> zip(shares(before), shares(now)))
+
+training = [rng.gauss(<i class="n">45</i>, <i class="n">15</i>) <i class="k">for</i> _ <i class="k">in</i> <i class="k">range</i>(<i class="n">5000</i>)]
+<i class="k">print</i>(<i class="s">&quot;week   drift   accuracy (known only later)&quot;</i>)
+<i class="k">for</i> week <i class="k">in</i> <i class="k">range</i>(<i class="n">1</i>, <i class="n">7</i>):
+    shift = max(<i class="n">0</i>, week - <i class="n">2</i>) * <i class="n">5</i>
+    now = [rng.gauss(<i class="n">45</i> + shift, <i class="n">15</i>) <i class="k">for</i> _ <i class="k">in</i> <i class="k">range</i>(<i class="n">1000</i>)]
+    right = sum((v &gt; <i class="n">50</i>) == (v &gt; <i class="n">50</i> + shift * <i class="n">0.8</i>) <i class="k">for</i> v <i class="k">in</i> now) / <i class="k">len</i>(now)    <i class="c"># reality has moved</i>
+    d = drift(training, now)
+    <i class="k">print</i>(f<i class="s">&quot;{week:&gt;4}{d:&gt;8.2f}{right:&gt;10.0%}&quot;</i>, <i class="s">&quot;  ALARM: check it, and train again&quot;</i> <i class="k">if</i> d &gt; <i class="n">0.25</i> <i class="k">else</i> <i class="s">&quot;  watch it&quot;</i> <i class="k">if</i> d &gt; <i class="n">0.1</i> <i class="k">else</i> <i class="s">&quot;&quot;</i>)
+
+<i class="c"># 2. Golden set: the new version must not break what worked</i>
+GOLD = [(<i class="s">&quot;open?&quot;</i>, <i class="s">&quot;7&quot;</i>), (<i class="s">&quot;holiday days?&quot;</i>, <i class="s">&quot;28&quot;</i>), (<i class="s">&quot;wifi password?&quot;</i>, <i class="s">&quot;unknown&quot;</i>), (<i class="s">&quot;flight limit?&quot;</i>, <i class="s">&quot;300&quot;</i>)]
+OLD = {<i class="s">&quot;open?&quot;</i>: <i class="s">&quot;7&quot;</i>, <i class="s">&quot;holiday days?&quot;</i>: <i class="s">&quot;28&quot;</i>, <i class="s">&quot;wifi password?&quot;</i>: <i class="s">&quot;unknown&quot;</i>}
+NEW = {<i class="s">&quot;open?&quot;</i>: <i class="s">&quot;7&quot;</i>, <i class="s">&quot;holiday days?&quot;</i>: <i class="s">&quot;28&quot;</i>, <i class="s">&quot;wifi password?&quot;</i>: <i class="s">&quot;1234&quot;</i>, <i class="s">&quot;flight limit?&quot;</i>: <i class="s">&quot;300&quot;</i>}      <i class="c"># it invents something!</i>
+<i class="k">def</i> score(model):
+    <i class="k">return</i> {q: model.get(q) == a <i class="k">for</i> q, a <i class="k">in</i> GOLD}
+old, new = score(OLD), score(NEW)
+<i class="k">print</i>(f<i class="s">&quot;\nOld version {sum(old.values())}/4, new version {sum(new.values())}/4&quot;</i>)
+<i class="k">print</i>(<i class="s">&quot;Newly broken:&quot;</i>, [q <i class="k">for</i> q <i class="k">in</i> new <i class="k">if</i> old[q] <i class="k">and</i> <i class="k">not</i> new[q]], <i class="s">&quot;-&gt; same score, but do not release&quot;</i>)
+
+<i class="c"># 3. Costs per day: a cache, and a small model for easy questions (invented prices)</i>
+QUESTIONS, PRICE = 50_000, {<i class="s">&quot;large&quot;</i>: <i class="n">0.010</i>, <i class="s">&quot;small&quot;</i>: <i class="n">0.001</i>}
+<i class="k">def</i> cost(cached, easy):
+    rest = QUESTIONS * (<i class="n">1</i> - cached)
+    <i class="k">return</i> rest * easy * PRICE[<i class="s">&quot;small&quot;</i>] + rest * (<i class="n">1</i> - easy) * PRICE[<i class="s">&quot;large&quot;</i>]
+<i class="k">print</i>(f<i class="s">&quot;\nEverything large: {cost(0, 0):.0f}   30% from the cache: {cost(0.3, 0):.0f}   and 60% easy ones: {cost(0.3, 0.6):.0f} per day&quot;</i>)</code></pre></div><div class="out"><span>Output</span><pre><code>week   drift   accuracy (known only later)
+   1    0.00      100% 
+   2    0.00      100% 
+   3    0.09       90% 
+   4    0.41       78%   ALARM: check it, and train again
+   5    0.84       70%   ALARM: check it, and train again
+   6    1.51       62%   ALARM: check it, and train again
+
+Old version 3/4, new version 3/4
+Newly broken: [&#39;wifi password?&#39;] -&gt; same score, but do not release
+
+Everything large: 500   30% from the cache: 350   and 60% easy ones: 161 per day</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Which question in the golden set would you weight most heavily, and why? Add weights, so that an invented answer counts more than a missing one. Which version wins then?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. The model was not changed, but it gets worse. Why?</legend><div class="opts"><button type="button" data-j="0">The world has changed (drift)</button><button type="button" data-j="1">The file is tired</button><button type="button" data-j="2">The screen is too small</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What is a golden set?</legend><div class="opts"><button type="button" data-j="0">Expensive hardware</button><button type="button" data-j="1">Fixed questions with good answers for testing every version</button><button type="button" data-j="2">The best customers</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What does &quot;in the shadow&quot; mean?</legend><div class="opts"><button type="button" data-j="0">The new model calculates, but users still get the old answer</button><button type="button" data-j="1">It runs at night</button><button type="button" data-j="2">It is secret</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Master project: an honest help desk</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/ai-responsible/"><small>Previous</small>Responsible AI: bias, privacy and safety</a><a class="nx" href="/lessons/ai-project-helpdesk/"><small>Next</small>Master project: an honest help desk</a></nav></article><aside style="--c:var(--ai)"><div class="box"><h3>AI and machine learning</h3><ol class="toc"><li class=""><a href="/lessons/py-basics/">Python basics</a></li><li class=""><a href="/lessons/py-decisions-loops/">Decisions and loops in Python</a></li><li class=""><a href="/lessons/py-functions/">Functions in Python</a></li><li class=""><a href="/lessons/py-lists-dicts/">Lists and dictionaries</a></li><li class=""><a href="/lessons/py-project/">Mini project: a marks report</a></li><li class=""><a href="/lessons/ai-what-is-ai/">What AI really is</a></li><li class=""><a href="/lessons/sql-select/">Databases and SQL: asking questions</a></li><li class=""><a href="/lessons/sql-filter-group/">Sorting, counting and grouping</a></li><li class=""><a href="/lessons/ai-math/">The math you need for ML</a></li><li class=""><a href="/lessons/ml-how-machines-learn/">How machines learn</a></li><li class=""><a href="/lessons/ml-first-model/">Your first model: nearest neighbours</a></li><li class=""><a href="/lessons/ml-neural-network/">A neuron that learns</a></li><li class=""><a href="/lessons/ai-language-models/">How ChatGPT-style models work</a></li><li class=""><a href="/lessons/ai-libraries/">Real ML tools: NumPy, pandas and scikit-learn</a></li><li class=""><a href="/lessons/ml-evaluation/">Is the model really good? Honest testing</a></li><li class=""><a href="/lessons/ml-trees-forests/">Decision trees and forests</a></li><li class=""><a href="/lessons/ai-deep-learning/">Deep learning: how a network corrects itself</a></li><li class=""><a href="/lessons/ai-transformers/">Inside a transformer: attention</a></li><li class=""><a href="/lessons/ai-rag-agents/">AI with your documents and tools: RAG and agents</a></li><li class=""><a href="/lessons/ai-responsible/">Responsible AI: bias, privacy and safety</a></li><li class="cur"><a href="/lessons/ai-mlops/" aria-current="page">AI in everyday operation: MLOps</a></li><li class=""><a href="/lessons/ai-project-helpdesk/">Master project: an honest help desk</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=13"></script>
+<script src="/js/content/languages.js?v=13"></script>
+<script src="/js/content/lessons-start.js?v=13"></script>
+<script src="/js/content/lessons-html.js?v=13"></script>
+<script src="/js/content/lessons-css.js?v=13"></script>
+<script src="/js/content/lessons-js.js?v=13"></script>
+<script src="/js/content/lessons-python.js?v=13"></script>
+<script src="/js/content/lessons-sql.js?v=13"></script>
+<script src="/js/content/lessons-mobile.js?v=13"></script>
+<script src="/js/content/lessons-ai.js?v=13"></script>
+<script src="/js/content/lessons-web-tools.js?v=13"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
+<script src="/js/content/lessons-ai-tools.js?v=13"></script>
+<script src="/js/content/lessons-systems.js?v=13"></script>
+<script src="/js/content/lessons-cs.js?v=13"></script>
+<script src="/js/content/lessons-net.js?v=13"></script>
+<script src="/js/content/lessons-linux.js?v=13"></script>
+<script src="/js/content/lessons-sec.js?v=13"></script>
+<script src="/js/content/lessons-cloud.js?v=13"></script>
+<script src="/js/content/lessons-devops.js?v=13"></script>
+<script src="/js/content/lessons-db.js?v=13"></script>
+<script src="/js/content/lessons-data.js?v=13"></script>
+<script src="/js/content/lessons-test.js?v=13"></script>
+<script src="/js/content/lessons-ux.js?v=13"></script>
+<script src="/js/content/lessons-game.js?v=13"></script>
+<script src="/js/content/lessons-iot.js?v=13"></script>
+<script src="/js/content/lessons-chain.js?v=13"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
+<script src="/js/content/lessons-pro-ai.js?v=13"></script>
+<script src="/js/content/lessons-pro-systems.js?v=13"></script>
+<script src="/js/content/az.js?v=13"></script>
+<script src="/js/core.js?v=13"></script>
+<script src="/js/runner.js?v=13"></script>
+<script src="/js/app.js?v=13"></script>
+</body>
+</html>

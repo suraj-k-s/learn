@@ -2,6 +2,38 @@
 // Order does not matter: the page sorts them. Names must be unique.
 var TP = window.TP = window.TP || { tracks: [], langs: [], lessons: [] };
 TP.az = `
+Attention|AI and data|The part of a language model that decides which words matter for each other.|lesson-ai-transformers
+Backpropagation|AI and data|How a network finds out which weight caused how much of a mistake.|lesson-ai-deep-learning
+Bias|AI and data|When a model treats groups unfairly because its data did.|lesson-ai-responsible
+Borrow checker|Languages|The part of the Rust compiler that checks who may read or change a value.|lesson-rust-ownership
+Core Web Vitals|Web|Three measurements that show how fast and calm a page feels.|lesson-web-performance
+Cross-validation|AI and data|Testing a model several times, each time with another part of the data.|lesson-ml-evaluation
+CSRF|Security|A trick where another website sends a request in your name.|lesson-web-sessions
+Data frame|AI and data|A table in R or pandas, where each column holds one kind of value.|lesson-r-basics
+Decision tree|AI and data|A model that asks simple questions until it reaches an answer.|lesson-ml-trees-forests
+Drift|AI and data|A model gets worse because the world has changed.|lesson-ai-mlops
+Embedding|AI and data|A list of numbers that stands for the meaning of a text or picture.|lesson-ai-rag-agents
+Hydration|Web|JavaScript connects itself to a page that is already visible.|lesson-web-rendering
+Jank|Mobile|A stutter, because a picture was not ready in time.|lesson-mobile-performance
+LINQ|Languages|A way to ask questions of collections in C#, similar to SQL.|lesson-csharp-oop-linq
+Mutex|Computer science|A lock that lets only one thread in at a time.|lesson-cpp-threads
+MVVM|Mobile|Splits an app into screen, state and data, so that each part has one job.|lesson-mobile-architecture
+Offline first|Mobile|An app works with its own data at once, and synchronises later.|lesson-mobile-offline-sync
+Overfitting|AI and data|A model learned its examples by heart and fails with new ones.|lesson-ml-evaluation
+Ownership|Languages|The rule in Rust that every value has exactly one owner.|lesson-rust-ownership
+Prepared statement|Databases|Sends the SQL and the data separately, which prevents SQL injection.|lesson-php-web-apps
+Promise|Web|A receipt for a value that arrives later in JavaScript.|lesson-web-async
+Prompt injection|Security|Hidden commands in a text that try to misuse an AI.|lesson-ai-rag-agents
+Push notification|Mobile|A short message that a server sends to a phone.|lesson-mobile-device-features
+PWA|Web|A website that can be installed and works offline.|lesson-web-offline
+Race condition|Computer science|The result depends on who happens to be faster.|lesson-cpp-threads
+Random forest|AI and data|Many different decision trees that vote together.|lesson-ml-trees-forests
+Service worker|Web|A script between a page and the network that can answer from a cache.|lesson-web-offline
+Session|Web|The server remembers who you are after the login.|lesson-web-sessions
+Smart pointer|Languages|A C++ helper that frees memory by itself.|lesson-cpp-modern-memory
+SSR|Web|Server-side rendering: the server makes the finished page for each request.|lesson-web-rendering
+Staged rollout|Mobile|A new version goes to a few users first, and then to all.|lesson-mobile-quality-release
+Write-ahead log|Databases|Write down a change before you make it, so that a crash loses nothing.|lesson-go-project-store
 ADC|Hardware|Turns a voltage into a number that a computer can use.|lesson-iot-sensors
 Collision detection|Games and 3D|Finding out whether two things in a game touch.|lesson-game-input-collision
 Consensus|Blockchain|How many computers agree on one version of the truth.|lesson-chain-consensus
@@ -88,7 +120,7 @@ Rollback|DevOps|Going back to the last version that worked.|lesson-devops-projec
 SBOM|Security|Software bill of materials: a list of everything inside a program.|lesson-devops-security
 SLO|DevOps|Service level objective: the goal for how reliable a service should be.|lesson-devops-monitoring
 Threat model|Security|Thinking through what could go wrong with a system before it happens.|lesson-sec-threat-modeling
-.NET|Web|Microsoft's free platform for building web, desktop, mobile and cloud apps, mostly with C#.
+.NET|Web|Microsoft's free platform for building web, desktop, mobile and cloud apps, mostly with C#.|lesson-csharp-basics
 2FA|Security|Two-factor authentication: a password plus a second proof, such as a code on your phone. It stops most stolen-password attacks.|lesson-sec-passwords-mfa
 3D printing|Hardware|Building solid objects layer by layer from a digital model. Used for prototypes, spare parts and medical models.
 5G|Networking|The fifth generation of mobile networks, with higher speed and shorter delays than 4G.
@@ -97,7 +129,7 @@ Access control|Security|Rules that decide who may see or change something.|lesso
 ACID|Databases|Four promises of a reliable database: changes are complete, valid, separate from each other and permanent.|lesson-db-transactions
 Active Directory|Systems|Microsoft's system for managing users, computers and permissions in a company.
 Agile|Ways of working|Building software in small steps, showing it often and adjusting to feedback.
-AI agent|AI and data|An AI model that can use tools and take several steps to finish a task, instead of only answering.
+AI agent|AI and data|An AI model that can use tools and take several steps to finish a task, instead of only answering.|lesson-ai-rag-agents
 Ajax|Web|Loading new data into a web page without reloading the whole page.
 Algorithm|Computer science|An exact list of steps that solves a problem.|lesson-cs-big-o
 Android|Mobile|Google's mobile operating system, built on Linux and used on most of the world's phones.|lesson-mobile-kotlin-swift
@@ -141,7 +173,7 @@ Browser|Web|The program that fetches and shows web pages, such as Chrome, Firefo
 Bug|Testing|A mistake in a program that makes it behave wrongly.|lesson-test-bug-reports
 Business intelligence|AI and data|Turning company data into charts and reports that help people decide.|lesson-data-charts
 C|Languages|A small, fast language close to the machine. Operating systems are written in it.|lang-c
-C#|Languages|Microsoft's modern language for business apps, web backends and Unity games.
+C#|Languages|Microsoft's modern language for business apps, web backends and Unity games.|lang-csharp
 C++|Languages|C with classes and a large toolbox. Used for games, browsers and fast systems.|lang-cpp
 Cache|Computer science|A small, fast store for things you will probably need again soon.|lesson-db-nosql
 CAPTCHA|Security|A small test that tries to tell people from automated programs.
@@ -162,7 +194,7 @@ Compiler|Computer science|Translates a whole program into machine code before it
 Computer vision|AI and data|Teaching computers to understand photos and video.
 Concurrency|Computer science|Dealing with many tasks during the same period of time.|lesson-go-concurrency
 Container|DevOps|An app packed with everything it needs, so it runs the same everywhere.|lesson-devops-containers
-Cookie|Web|A small piece of text a website keeps in your browser, for example to remember your login.
+Cookie|Web|A small piece of text a website keeps in your browser, for example to remember your login.|lesson-web-sessions
 CPU|Hardware|The main processor: it carries out the instructions of programs.|lesson-start-computer
 CRM|Business systems|Customer relationship management: software that keeps track of customers and sales.
 Cron|Systems|Runs commands on a schedule on Linux.|lesson-linux-project-monitor
@@ -295,7 +327,7 @@ Kernel|Systems|The core of an operating system, which controls the hardware.|les
 Kotlin|Languages|The recommended language for Android apps.|lang-kotlin
 Kubernetes|DevOps|Runs containers on many machines, restarts them if they fail and adds more when needed.|lesson-devops-kubernetes
 LAN|Networking|A local network, such as the one in your home or office.|lesson-net-basics
-Laravel|Web|A popular PHP framework for building web apps.
+Laravel|Web|A popular PHP framework for building web apps.|lesson-php-web-apps
 Large language model|AI and data|An AI model trained on huge amounts of text to predict the next word.|lesson-ai-language-models
 Latency|Networking|The delay before data arrives.|lesson-net-basics
 Library|Computer science|Ready-made code that you call from your own program.
@@ -319,7 +351,7 @@ Metaverse|Games and 3D|The idea of shared 3D online worlds.
 Microcontroller|Hardware|A tiny computer on one chip that controls a device.|lesson-iot-first-circuit
 Microservices|Web|An app split into small services that work and update separately.
 Middleware|Web|Code that sits between a request and the answer, for example to check a login.
-MLOps|AI and data|Running machine learning models reliably in real products.
+MLOps|AI and data|Running machine learning models reliably in real products.|lesson-ai-mlops
 MongoDB|Databases|A database that stores flexible documents instead of tables.|lesson-db-nosql
 Monitoring|DevOps|Watching systems and warning people when something is wrong.|lesson-devops-monitoring
 Monolith|Web|An app built and published as one piece. Often the best way to start.
@@ -361,7 +393,7 @@ Penetration testing|Security|An authorised, planned attack to find weaknesses.|l
 Perl|Languages|An older language known for text processing.
 Phishing|Security|Fake messages that try to trick you into giving away passwords or money.|lesson-sec-phishing-malware
 Photoshop|Design|Adobe's well-known program for editing images.
-PHP|Languages|A web server language that runs WordPress and a large part of the web.
+PHP|Languages|A web server language that runs WordPress and a large part of the web.|lang-php
 Ping|Networking|A quick test of whether another device answers, and how fast.|lesson-net-troubleshooting
 Pixel|Design|One tiny dot of colour on a screen.
 Playwright|Testing|Microsoft's free tool for testing websites in several browsers.|lesson-test-ui
@@ -387,9 +419,9 @@ QR code|Hardware|A square barcode that a phone camera can read.
 Quantum computing|Hardware|Computers that use quantum physics. Promising for a few special problems, and still early.
 Query|Databases|A question you ask a database.|lesson-sql-select
 Queue|Computer science|First in, first out, like a line at a counter.|lesson-cs-stacks-queues
-R|Languages|A language made for statistics and charts.
+R|Languages|A language made for statistics and charts.|lang-r
 RabbitMQ|Systems|A popular message queue.
-RAG|AI and data|Retrieval-augmented generation: the AI looks up your documents first, then answers using them.
+RAG|AI and data|Retrieval-augmented generation: the AI looks up your documents first, then answers using them.|lesson-ai-rag-agents
 RAID|Hardware|Several disks working together, for speed or to survive a broken disk. It is not a backup.
 RAM|Hardware|Fast working memory, which is emptied when the power goes off.|lesson-start-computer
 Ransomware|Security|Malware that locks your files and demands money. Tested backups are the best defence.|lesson-sec-phishing-malware
@@ -409,9 +441,9 @@ Reverse engineering|Security|Taking something apart to understand how it works.
 Robotics|Hardware|Building and programming machines that sense and move.|lesson-iot-control
 Router|Networking|Joins networks and sends packets the right way.|lesson-net-routing-nat
 RPA|Business systems|Robotic process automation: software that does repetitive clicking and typing for you.
-Ruby|Languages|A friendly language, best known for the Rails web framework.
-Ruby on Rails|Web|A framework for building web apps quickly with Ruby.
-Rust|Languages|A fast language that prevents many memory mistakes.
+Ruby|Languages|A friendly language, best known for the Rails web framework.|lang-ruby
+Ruby on Rails|Web|A framework for building web apps quickly with Ruby.|lesson-ruby-oop-web
+Rust|Languages|A fast language that prevents many memory mistakes.|lang-rust
 SaaS|Cloud|Software as a service: programs you use over the internet, such as Gmail.|lesson-cloud-basics
 Salesforce|Business systems|The best-known CRM platform, with many specialised jobs around it.
 SAP|Business systems|The ERP software behind many of the world's largest companies.
@@ -463,7 +495,7 @@ Test-driven development|Testing|Writing the test first and the code second.|less
 Thread|Computer science|A line of work inside a process. Several threads share the same memory.|lesson-linux-os-inside
 Three.js|Games and 3D|A JavaScript library for 3D graphics in the browser.
 Token|AI and data|A small piece of text, often part of a word, that a language model reads and writes.|lesson-ai-language-models
-Transformer|AI and data|The neural network design behind modern language models.|lesson-ai-language-models
+Transformer|AI and data|The neural network design behind modern language models.|lesson-ai-transformers
 Tree|Computer science|Data that branches from one root, like folders.|lesson-cs-trees
 TypeScript|Languages|JavaScript with types that catch mistakes early.|lang-typescript
 Ubuntu|Systems|A popular, beginner-friendly Linux distribution.|lesson-linux-basics
@@ -496,7 +528,7 @@ Web scraping|AI and data|Collecting data from web pages with a program. Check th
 Web server|Web|Software that sends web pages to browsers.|lesson-linux-packages-services
 Web3|Blockchain|The idea of web services built on blockchains.|lesson-chain-basics
 WebAssembly|Web|Runs code from languages such as C++ and Rust in the browser at high speed. Python runs on this site with it.
-WebSocket|Web|A connection that stays open, so the server can send data at any moment. Used for chat.
+WebSocket|Web|A connection that stays open, so the server can send data at any moment. Used for chat.|lesson-web-offline
 Wi-Fi|Networking|Wireless connection to a local network.|lesson-net-basics
 Windows|Systems|Microsoft's operating system, the most used on office computers.
 Windows Server|Systems|The Windows version for running company servers.

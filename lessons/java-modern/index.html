@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modern Java: records, streams and sealed types · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Today&#39;s Java is much shorter than its reputation. Describe what you want, not every single step.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/java-modern/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Modern Java: records, streams and sealed types · TechPath">
+<meta property="og:description" content="Today&#39;s Java is much shorter than its reputation. Describe what you want, not every single step.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/java-modern/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=13">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--sys)"><div class="wrap"><p class="crumb"><a href="/paths/systems/">Systems and speed</a> / Step 7: Modern C++ and Java</p><h1>Modern Java: records, streams and sealed types</h1><p class="lede">Today&#39;s Java is much shorter than its reputation. Describe what you want, not every single step.</p><p class="meta">16 min · Lesson 14 of 18 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--sys)"><section><h2>The idea</h2><p>Many people know Java only from old examples with a lot of typing. Since then, a lot has been added:</p>
+<ul><li><b>Record</b>: a data class in one line, with constructor, comparison and text output.</li>
+<li><b>Stream</b>: a pipeline for collections: filter → transform → collect.</li>
+<li><b>Lambda</b>: a small function without a name, <code>o -&gt; o.price()</code>.</li>
+<li><b>Sealed interface</b>: "there are exactly these kinds". Then <code>switch</code> can check that you forgot none.</li>
+<li><b>Optional</b>: says openly that a value may be missing, instead of an unexpected <code>null</code>.</li></ul>
+<p><b>Generics</b>, the angle brackets, say what is inside a collection. <code>List&lt;Order&gt;</code> can never hold a banana by mistake.</p></section><section class="analogy"><h2>Real-life example: A sorting line for apples</h2><p>Apples roll on a belt. Station 1 removes the rotten ones (filter). Station 2 weighs them (map). Station 3 puts them into boxes by size (group). You describe the stations, and not every movement of the hands.</p></section><section><h2>Remember</h2><ul class="keys"><li>A stream does not change the original list.</li><li>A stream works only when the end is asked for: collect, sum or toList.</li><li>Use a stream if it reads more easily. A simple loop is no shame.</li><li>Records are immutable. That makes them safe for many threads.</li><li>Learn more at <a href="https://dev.java/learn/api/streams/" target="_blank" rel="noopener">dev.java</a>.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>An evaluation of orders</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> java.util.*;
+<i class="k">import</i> java.util.stream.*;
+
+<i class="k">class</i> Main {
+    sealed interface Payment permits Card, Cash, Voucher {}
+    record Card(<i class="k">String</i> lastDigits) implements Payment {}
+    record Cash() implements Payment {}
+    record Voucher(<i class="k">int</i> percent) implements Payment {}
+
+    record Order(<i class="k">String</i> customer, <i class="k">String</i> city, <i class="k">int</i> cents, Payment payment) {
+        Order {                                                     <i class="c">// checks for every new order</i>
+            <i class="k">if</i> (cents &lt;= <i class="n">0</i>) throw <i class="k">new</i> IllegalArgumentException(<i class="s">&quot;price must be positive&quot;</i>);
+        }
+        <i class="k">int</i> toPay() {
+            <i class="k">return</i> switch (payment) {                               <i class="c">// the compiler knows: these are all kinds</i>
+                case Voucher v -&gt; cents * (<i class="n">100</i> - v.percent()) / <i class="n">100</i>;
+                case Card c -&gt; cents;
+                case Cash c -&gt; cents - cents % <i class="n">5</i>;                   <i class="c">// rounded down to 5 cents</i>
+            };
+        }
+    }
+
+    <i class="k">static</i> &lt;T&gt; Optional&lt;T&gt; last(List&lt;T&gt; list) {                     <i class="c">// works for every type T</i>
+        <i class="k">return</i> list.isEmpty() ? Optional.empty() : Optional.of(list.get(list.size() - <i class="n">1</i>));
+    }
+
+    <i class="k">public</i> <i class="k">static</i> <i class="k">void</i> main(<i class="k">String</i>[] args) {
+        var orders = List.of(
+            <i class="k">new</i> Order(<i class="s">&quot;Anu&quot;</i>, <i class="s">&quot;Kochi&quot;</i>, <i class="n">1299</i>, <i class="k">new</i> Card(<i class="s">&quot;4242&quot;</i>)),
+            <i class="k">new</i> Order(<i class="s">&quot;Ben&quot;</i>, <i class="s">&quot;Pune&quot;</i>, <i class="n">803</i>, <i class="k">new</i> Cash()),
+            <i class="k">new</i> Order(<i class="s">&quot;Anu&quot;</i>, <i class="s">&quot;Kochi&quot;</i>, <i class="n">5000</i>, <i class="k">new</i> Voucher(<i class="n">20</i>)),
+            <i class="k">new</i> Order(<i class="s">&quot;Dev&quot;</i>, <i class="s">&quot;Pune&quot;</i>, <i class="n">450</i>, <i class="k">new</i> Card(<i class="s">&quot;1111&quot;</i>)));
+
+        System.out.println(orders.get(<i class="n">0</i>));
+        System.out.println(<i class="s">&quot;Sum: &quot;</i> + orders.stream().mapToInt(Order::toPay).sum());
+
+        Map&lt;<i class="k">String</i>, Integer&gt; perCity = orders.stream()
+            .collect(Collectors.groupingBy(Order::city, TreeMap::<i class="k">new</i>, Collectors.summingInt(Order::toPay)));
+        System.out.println(<i class="s">&quot;Per city: &quot;</i> + perCity);
+
+        var top = orders.stream()
+            .sorted(Comparator.comparingInt(Order::toPay).reversed())
+            .limit(<i class="n">2</i>)
+            .map(o -&gt; o.customer() + <i class="s">&quot; &quot;</i> + o.toPay())
+            .toList();
+        System.out.println(<i class="s">&quot;Largest: &quot;</i> + top);
+
+        System.out.println(<i class="s">&quot;Last customer: &quot;</i> + last(orders).map(Order::customer).orElse(<i class="s">&quot;nobody&quot;</i>));
+        System.out.println(<i class="s">&quot;Empty list: &quot;</i> + last(List.&lt;Order&gt;of()).map(Order::customer).orElse(<i class="s">&quot;nobody&quot;</i>));
+        try {
+            <i class="k">new</i> Order(<i class="s">&quot;Eve&quot;</i>, <i class="s">&quot;Goa&quot;</i>, -<i class="n">5</i>, <i class="k">new</i> Cash());
+        } catch (IllegalArgumentException e) {
+            System.out.println(<i class="s">&quot;Refused: &quot;</i> + e.getMessage());
+        }
+    }
+}</code></pre></div><div class="out"><span>Output</span><pre><code>Order[customer=Anu, city=Kochi, cents=1299, payment=Card[lastDigits=4242]]
+Sum: 6549
+Per city: {Kochi=5299, Pune=1250}
+Largest: [Anu 4000, Anu 1299]
+Last customer: Dev
+Empty list: nobody
+Refused: price must be positive</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Add a new kind of payment, Transfer. What does the compiler say about the switch? Then list all customers without repeats, in alphabetical order.</p><p>Java needs its own tools, so it cannot run on this page. The button opens the free Compiler Explorer with this lesson's code already loaded: the code is on the left and what it prints appears on the right. Change the code and the result updates.</p><div class="ext"><a class="btn" href="https://godbolt.org/clientstate/eyJzZXNzaW9ucyI6W3siaWQiOjEsImxhbmd1YWdlIjoiamF2YSIsInNvdXJjZSI6ImltcG9ydCBqYXZhLnV0aWwuKjtcbmltcG9ydCBqYXZhLnV0aWwuc3RyZWFtLio7XG5cbmNsYXNzIE1haW4ge1xuICAgIHNlYWxlZCBpbnRlcmZhY2UgUGF5bWVudCBwZXJtaXRzIENhcmQsIENhc2gsIFZvdWNoZXIge31cbiAgICByZWNvcmQgQ2FyZChTdHJpbmcgbGFzdERpZ2l0cykgaW1wbGVtZW50cyBQYXltZW50IHt9XG4gICAgcmVjb3JkIENhc2goKSBpbXBsZW1lbnRzIFBheW1lbnQge31cbiAgICByZWNvcmQgVm91Y2hlcihpbnQgcGVyY2VudCkgaW1wbGVtZW50cyBQYXltZW50IHt9XG5cbiAgICByZWNvcmQgT3JkZXIoU3RyaW5nIGN1c3RvbWVyLCBTdHJpbmcgY2l0eSwgaW50IGNlbnRzLCBQYXltZW50IHBheW1lbnQpIHtcbiAgICAgICAgT3JkZXIgeyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgLy8gY2hlY2tzIGZvciBldmVyeSBuZXcgb3JkZXJcbiAgICAgICAgICAgIGlmIChjZW50cyA8PSAwKSB0aHJvdyBuZXcgSWxsZWdhbEFyZ3VtZW50RXhjZXB0aW9uKFwicHJpY2UgbXVzdCBiZSBwb3NpdGl2ZVwiKTtcbiAgICAgICAgfVxuICAgICAgICBpbnQgdG9QYXkoKSB7XG4gICAgICAgICAgICByZXR1cm4gc3dpdGNoIChwYXltZW50KSB7ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIC8vIHRoZSBjb21waWxlciBrbm93czogdGhlc2UgYXJlIGFsbCBraW5kc1xuICAgICAgICAgICAgICAgIGNhc2UgVm91Y2hlciB2IC0-IGNlbnRzICogKDEwMCAtIHYucGVyY2VudCgpKSAvIDEwMDtcbiAgICAgICAgICAgICAgICBjYXNlIENhcmQgYyAtPiBjZW50cztcbiAgICAgICAgICAgICAgICBjYXNlIENhc2ggYyAtPiBjZW50cyAtIGNlbnRzICUgNTsgICAgICAgICAgICAgICAgICAgLy8gcm91bmRlZCBkb3duIHRvIDUgY2VudHNcbiAgICAgICAgICAgIH07XG4gICAgICAgIH1cbiAgICB9XG5cbiAgICBzdGF0aWMgPFQ-IE9wdGlvbmFsPFQ-IGxhc3QoTGlzdDxUPiBsaXN0KSB7ICAgICAgICAgICAgICAgICAgICAgLy8gd29ya3MgZm9yIGV2ZXJ5IHR5cGUgVFxuICAgICAgICByZXR1cm4gbGlzdC5pc0VtcHR5KCkgPyBPcHRpb25hbC5lbXB0eSgpIDogT3B0aW9uYWwub2YobGlzdC5nZXQobGlzdC5zaXplKCkgLSAxKSk7XG4gICAgfVxuXG4gICAgcHVibGljIHN0YXRpYyB2b2lkIG1haW4oU3RyaW5nW10gYXJncykge1xuICAgICAgICB2YXIgb3JkZXJzID0gTGlzdC5vZihcbiAgICAgICAgICAgIG5ldyBPcmRlcihcIkFudVwiLCBcIktvY2hpXCIsIDEyOTksIG5ldyBDYXJkKFwiNDI0MlwiKSksXG4gICAgICAgICAgICBuZXcgT3JkZXIoXCJCZW5cIiwgXCJQdW5lXCIsIDgwMywgbmV3IENhc2goKSksXG4gICAgICAgICAgICBuZXcgT3JkZXIoXCJBbnVcIiwgXCJLb2NoaVwiLCA1MDAwLCBuZXcgVm91Y2hlcigyMCkpLFxuICAgICAgICAgICAgbmV3IE9yZGVyKFwiRGV2XCIsIFwiUHVuZVwiLCA0NTAsIG5ldyBDYXJkKFwiMTExMVwiKSkpO1xuXG4gICAgICAgIFN5c3RlbS5vdXQucHJpbnRsbihvcmRlcnMuZ2V0KDApKTtcbiAgICAgICAgU3lzdGVtLm91dC5wcmludGxuKFwiU3VtOiBcIiArIG9yZGVycy5zdHJlYW0oKS5tYXBUb0ludChPcmRlcjo6dG9QYXkpLnN1bSgpKTtcblxuICAgICAgICBNYXA8U3RyaW5nLCBJbnRlZ2VyPiBwZXJDaXR5ID0gb3JkZXJzLnN0cmVhbSgpXG4gICAgICAgICAgICAuY29sbGVjdChDb2xsZWN0b3JzLmdyb3VwaW5nQnkoT3JkZXI6OmNpdHksIFRyZWVNYXA6Om5ldywgQ29sbGVjdG9ycy5zdW1taW5nSW50KE9yZGVyOjp0b1BheSkpKTtcbiAgICAgICAgU3lzdGVtLm91dC5wcmludGxuKFwiUGVyIGNpdHk6IFwiICsgcGVyQ2l0eSk7XG5cbiAgICAgICAgdmFyIHRvcCA9IG9yZGVycy5zdHJlYW0oKVxuICAgICAgICAgICAgLnNvcnRlZChDb21wYXJhdG9yLmNvbXBhcmluZ0ludChPcmRlcjo6dG9QYXkpLnJldmVyc2VkKCkpXG4gICAgICAgICAgICAubGltaXQoMilcbiAgICAgICAgICAgIC5tYXAobyAtPiBvLmN1c3RvbWVyKCkgKyBcIiBcIiArIG8udG9QYXkoKSlcbiAgICAgICAgICAgIC50b0xpc3QoKTtcbiAgICAgICAgU3lzdGVtLm91dC5wcmludGxuKFwiTGFyZ2VzdDogXCIgKyB0b3ApO1xuXG4gICAgICAgIFN5c3RlbS5vdXQucHJpbnRsbihcIkxhc3QgY3VzdG9tZXI6IFwiICsgbGFzdChvcmRlcnMpLm1hcChPcmRlcjo6Y3VzdG9tZXIpLm9yRWxzZShcIm5vYm9keVwiKSk7XG4gICAgICAgIFN5c3RlbS5vdXQucHJpbnRsbihcIkVtcHR5IGxpc3Q6IFwiICsgbGFzdChMaXN0LjxPcmRlcj5vZigpKS5tYXAoT3JkZXI6OmN1c3RvbWVyKS5vckVsc2UoXCJub2JvZHlcIikpO1xuICAgICAgICB0cnkge1xuICAgICAgICAgICAgbmV3IE9yZGVyKFwiRXZlXCIsIFwiR29hXCIsIC01LCBuZXcgQ2FzaCgpKTtcbiAgICAgICAgfSBjYXRjaCAoSWxsZWdhbEFyZ3VtZW50RXhjZXB0aW9uIGUpIHtcbiAgICAgICAgICAgIFN5c3RlbS5vdXQucHJpbnRsbihcIlJlZnVzZWQ6IFwiICsgZS5nZXRNZXNzYWdlKCkpO1xuICAgICAgICB9XG4gICAgfVxufVxuIiwiY29tcGlsZXJzIjpbXSwiZXhlY3V0b3JzIjpbeyJhcmd1bWVudHMiOiIiLCJhcmd1bWVudHNWaXNpYmxlIjpmYWxzZSwic3RkaW4iOiIiLCJzdGRpblZpc2libGUiOmZhbHNlLCJjb21waWxlciI6eyJpZCI6ImphdmEyNTAyIiwibGlicyI6W10sIm9wdGlvbnMiOiIifSwiY29tcGlsZXJPdXRwdXRWaXNpYmxlIjp0cnVlLCJ3cmFwIjp0cnVlfV19XX0" target="_blank" rel="noopener">Open the code in Compiler Explorer</a><button class="btn line copyall" type="button">Copy the code</button></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What does a record give you for free?</legend><div class="opts"><button type="button" data-j="0">Constructor, comparison and text output</button><button type="button" data-j="1">A database</button><button type="button" data-j="2">A picture</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What does filter do?</legend><div class="opts"><button type="button" data-j="0">It lets through only the matching elements</button><button type="button" data-j="1">It deletes from the original list</button><button type="button" data-j="2">It sorts</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Why is a sealed interface useful?</legend><div class="opts"><button type="button" data-j="0">It is encrypted</button><button type="button" data-j="1">The compiler notices if a case is missing</button><button type="button" data-j="2">It is faster to type</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Threads and locks: when two write at once</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/cpp-modern-memory/"><small>Previous</small>Modern C++: memory without tears</a><a class="nx" href="/lessons/cpp-threads/"><small>Next</small>Threads and locks: when two write at once</a></nav></article><aside style="--c:var(--sys)"><div class="box"><h3>Systems and speed</h3><ol class="toc"><li class=""><a href="/lessons/c-basics/">C basics: close to the machine</a></li><li class=""><a href="/lessons/c-pointers/">Memory and pointers in C</a></li><li class=""><a href="/lessons/cpp-basics/">C++ basics: C with superpowers</a></li><li class=""><a href="/lessons/cpp-classes-stl/">Classes and the C++ toolbox</a></li><li class=""><a href="/lessons/java-basics/">Java basics: write once, run anywhere</a></li><li class=""><a href="/lessons/java-oop/">Classes and objects in Java</a></li><li class=""><a href="/lessons/go-basics/">Go basics: simple and fast</a></li><li class=""><a href="/lessons/go-concurrency/">Go: doing many things at once</a></li><li class=""><a href="/lessons/csharp-basics/">C# basics: friendly and powerful</a></li><li class=""><a href="/lessons/csharp-oop-linq/">C# in practice: classes, LINQ and async</a></li><li class=""><a href="/lessons/rust-basics/">Rust basics: fast, and strict in a good way</a></li><li class=""><a href="/lessons/rust-ownership/">Rust&#39;s big idea: ownership and borrowing</a></li><li class=""><a href="/lessons/cpp-modern-memory/">Modern C++: memory without tears</a></li><li class="cur"><a href="/lessons/java-modern/" aria-current="page">Modern Java: records, streams and sealed types</a></li><li class=""><a href="/lessons/cpp-threads/">Threads and locks: when two write at once</a></li><li class=""><a href="/lessons/go-services/">Go in production: errors, context and workers</a></li><li class=""><a href="/lessons/c-performance/">Why is it slow? Caches, layout and measuring</a></li><li class=""><a href="/lessons/go-project-store/">Master project: a small database that survives a crash</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=13"></script>
+<script src="/js/content/languages.js?v=13"></script>
+<script src="/js/content/lessons-start.js?v=13"></script>
+<script src="/js/content/lessons-html.js?v=13"></script>
+<script src="/js/content/lessons-css.js?v=13"></script>
+<script src="/js/content/lessons-js.js?v=13"></script>
+<script src="/js/content/lessons-python.js?v=13"></script>
+<script src="/js/content/lessons-sql.js?v=13"></script>
+<script src="/js/content/lessons-mobile.js?v=13"></script>
+<script src="/js/content/lessons-ai.js?v=13"></script>
+<script src="/js/content/lessons-web-tools.js?v=13"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
+<script src="/js/content/lessons-ai-tools.js?v=13"></script>
+<script src="/js/content/lessons-systems.js?v=13"></script>
+<script src="/js/content/lessons-cs.js?v=13"></script>
+<script src="/js/content/lessons-net.js?v=13"></script>
+<script src="/js/content/lessons-linux.js?v=13"></script>
+<script src="/js/content/lessons-sec.js?v=13"></script>
+<script src="/js/content/lessons-cloud.js?v=13"></script>
+<script src="/js/content/lessons-devops.js?v=13"></script>
+<script src="/js/content/lessons-db.js?v=13"></script>
+<script src="/js/content/lessons-data.js?v=13"></script>
+<script src="/js/content/lessons-test.js?v=13"></script>
+<script src="/js/content/lessons-ux.js?v=13"></script>
+<script src="/js/content/lessons-game.js?v=13"></script>
+<script src="/js/content/lessons-iot.js?v=13"></script>
+<script src="/js/content/lessons-chain.js?v=13"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
+<script src="/js/content/lessons-pro-ai.js?v=13"></script>
+<script src="/js/content/lessons-pro-systems.js?v=13"></script>
+<script src="/js/content/az.js?v=13"></script>
+<script src="/js/core.js?v=13"></script>
+<script src="/js/runner.js?v=13"></script>
+<script src="/js/app.js?v=13"></script>
+</body>
+</html>

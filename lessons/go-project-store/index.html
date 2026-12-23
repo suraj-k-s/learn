@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master project: a small database that survives a crash (Go) · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Build a key-value store with a log, checksums, recovery and clean-up, the core of real databases.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/go-project-store/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Master project: a small database that survives a crash (Go) · TechPath">
+<meta property="og:description" content="Build a key-value store with a log, checksums, recovery and clean-up, the core of real databases.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/go-project-store/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=13">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--sys)"><div class="wrap"><p class="crumb"><a href="/paths/systems/">Systems and speed</a> / Step 10: A small database</p><h1>Master project: a small database that survives a crash</h1><p class="lede">Build a key-value store with a log, checksums, recovery and clean-up, the core of real databases.</p><p class="meta">35 min · Lesson 18 of 18 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--sys)"><section><h2>The idea</h2><p>How does a database survive if someone pulls the plug? With an idea that is astonishingly simple: <b>write down what you are going to do before you do it</b>. This is the <b>write-ahead log</b>. PostgreSQL, SQLite, Redis and Kafka all use this idea in some form.</p>
+<ol><li><b>Write</b>: add a line to the end of the log, then change the memory. Adding at the end is fast.</li>
+<li><b>Start</b>: read the log from the beginning and repeat everything. Then the memory is as it was before.</li>
+<li><b>Checksum</b>: the last line may be only half written. The checksum shows it, and you drop it.</li>
+<li><b>Compaction</b>: after a thousand changes to one key, only the last one counts. Write a new, short log.</li></ol>
+<p>Our log is a piece of memory instead of a file, so that it also runs in the online compiler. The logic is the same.</p></section><section class="analogy"><h2>Real-life example: A ship&#39;s log</h2><p>The captain writes down every change of course before the wheel is turned. If the wheel breaks or the memory fails, you read the book from the beginning and know exactly where the ship is. If the last line is smudged, you rely on the one before.</p></section><section><h2>Remember</h2><ul class="keys"><li>With a real file, call Sync(). Otherwise the data may still be in the memory of the operating system.</li><li>Test the crash systematically: cut the log at every single position, and see if it still starts.</li><li>Write a compacted log to a new file, and only then rename it. Never overwrite the good one.</li><li>Several goroutines need a lock.</li><li>For a portfolio: add a network interface and measurements, and describe your decisions.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>A store with a log, recovery and compaction</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">package</i> main
+
+<i class="k">import</i> (
+	<i class="s">&quot;bytes&quot;</i>
+	<i class="s">&quot;encoding/binary&quot;</i>
+	<i class="s">&quot;fmt&quot;</i>
+	<i class="s">&quot;hash/crc32&quot;</i>
+	<i class="s">&quot;sort&quot;</i>
+	<i class="s">&quot;sync&quot;</i>
+)
+
+<i class="c">// One record: checksum (4 bytes) | key length (4) | value length (4) | key | value</i>
+<i class="c">// A value length of 0xFFFFFFFF means: deleted</i>
+<i class="k">const</i> gone = 0xFFFFFFFF
+
+<i class="k">func</i> encode(key, value string, deleted bool) []byte {
+	body := make([]byte, <i class="n">8</i>, <i class="n">8</i>+len(key)+len(value))
+	binary.LittleEndian.PutUint32(body[<i class="n">0</i>:], uint32(len(key)))
+	binary.LittleEndian.PutUint32(body[<i class="n">4</i>:], uint32(len(value)))
+	<i class="k">if</i> deleted {
+		binary.LittleEndian.PutUint32(body[<i class="n">4</i>:], gone)
+	}
+	body = append(append(body, key...), value...)
+	head := binary.LittleEndian.AppendUint32(<i class="k">nil</i>, crc32.ChecksumIEEE(body))
+	<i class="k">return</i> append(head, body...)
+}
+
+type Store struct {
+	mu   sync.Mutex
+	data map[string]string
+	log  *bytes.Buffer <i class="c">// a real one: *os.File, with Sync() after writing</i>
+}
+
+<i class="c">// Open repeats the log and stops at the first damaged record</i>
+<i class="k">func</i> Open(log []byte) (*Store, int) {
+	s := &amp;Store{data: map[string]string{}}
+	pos, count := <i class="n">0</i>, <i class="n">0</i>
+	<i class="k">for</i> pos+<i class="n">12</i> &lt;= len(log) {
+		sum := binary.LittleEndian.Uint32(log[pos:])
+		k := int(binary.LittleEndian.Uint32(log[pos+<i class="n">4</i>:]))
+		raw := binary.LittleEndian.Uint32(log[pos+<i class="n">8</i>:])
+		v := int(raw)
+		<i class="k">if</i> raw == gone {
+			v = <i class="n">0</i>
+		}
+		end := pos + <i class="n">12</i> + k + v
+		<i class="k">if</i> end &gt; len(log) || end &lt; pos || crc32.ChecksumIEEE(log[pos+<i class="n">4</i>:end]) != sum {
+			break
+		}
+		key := string(log[pos+<i class="n">12</i> : pos+<i class="n">12</i>+k])
+		<i class="k">if</i> raw == gone {
+			delete(s.data, key)
+		} <i class="k">else</i> {
+			s.data[key] = string(log[pos+<i class="n">12</i>+k : end])
+		}
+		pos, count = end, count+<i class="n">1</i>
+	}
+	s.log = bytes.NewBuffer(append([]byte{}, log[:pos]...)) <i class="c">// cut off the damaged rest</i>
+	<i class="k">return</i> s, count
+}
+
+<i class="k">func</i> (s *Store) Set(key, value string) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.log.Write(encode(key, value, <i class="k">false</i>)) <i class="c">// first the log ...</i>
+	s.data[key] = value                    <i class="c">// ... then the memory</i>
+}
+
+<i class="k">func</i> (s *Store) Delete(key string) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.log.Write(encode(key, <i class="s">&quot;&quot;</i>, <i class="k">true</i>))
+	delete(s.data, key)
+}
+
+<i class="k">func</i> (s *Store) Compact() {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	keys := make([]string, <i class="n">0</i>, len(s.data))
+	<i class="k">for</i> k := <i class="k">range</i> s.data {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	fresh := &amp;bytes.Buffer{}
+	<i class="k">for</i> _, k := <i class="k">range</i> keys {
+		fresh.Write(encode(k, s.data[k], <i class="k">false</i>))
+	}
+	s.log = fresh <i class="c">// a real one: write a new file, then rename it</i>
+}
+
+<i class="k">func</i> main() {
+	s, _ := Open(<i class="k">nil</i>)
+	s.Set(<i class="s">&quot;name&quot;</i>, <i class="s">&quot;Anu&quot;</i>)
+	s.Set(<i class="s">&quot;city&quot;</i>, <i class="s">&quot;Kochi&quot;</i>)
+	s.Set(<i class="s">&quot;city&quot;</i>, <i class="s">&quot;Pune&quot;</i>)
+	s.Delete(<i class="s">&quot;name&quot;</i>)
+	s.Set(<i class="s">&quot;job&quot;</i>, <i class="s">&quot;engineer&quot;</i>)
+	disk := append([]byte{}, s.log.Bytes()...)
+	fmt.Println(<i class="s">&quot;Before the crash:&quot;</i>, s.data)
+
+	again, n := Open(disk)
+	fmt.Println(<i class="s">&quot;After a restart: &quot;</i>, again.data, <i class="s">&quot;from&quot;</i>, n, <i class="s">&quot;records&quot;</i>)
+
+	again, n = Open(disk[:len(disk)-<i class="n">3</i>])
+	fmt.Println(<i class="s">&quot;Last one torn:   &quot;</i>, again.data, <i class="s">&quot;from&quot;</i>, n, <i class="s">&quot;records&quot;</i>)
+
+	<i class="c">// The crash test: cut the log at every position. It must always start with a correct older state</i>
+	states := map[string]bool{<i class="s">&quot;map[]&quot;</i>: <i class="k">true</i>, <i class="s">&quot;map[name:Anu]&quot;</i>: <i class="k">true</i>, <i class="s">&quot;map[city:Kochi name:Anu]&quot;</i>: <i class="k">true</i>,
+		<i class="s">&quot;map[city:Pune name:Anu]&quot;</i>: <i class="k">true</i>, <i class="s">&quot;map[city:Pune]&quot;</i>: <i class="k">true</i>, <i class="s">&quot;map[city:Pune job:engineer]&quot;</i>: <i class="k">true</i>}
+	good := <i class="n">0</i>
+	<i class="k">for</i> cut := <i class="n">0</i>; cut &lt;= len(disk); cut++ {
+		x, _ := Open(disk[:cut])
+		<i class="k">if</i> states[fmt.Sprint(x.data)] {
+			good++
+		}
+	}
+	fmt.Println(<i class="s">&quot;Crash test:      &quot;</i>, good, <i class="s">&quot;of&quot;</i>, len(disk)+<i class="n">1</i>, <i class="s">&quot;positions fine&quot;</i>)
+
+	<i class="c">// Many writers at once, then compaction</i>
+	<i class="k">var</i> wg sync.WaitGroup
+	<i class="k">for</i> w := <i class="n">0</i>; w &lt; <i class="n">8</i>; w++ {
+		wg.Add(<i class="n">1</i>)
+		go <i class="k">func</i>() {
+			defer wg.Done()
+			<i class="k">for</i> i := <i class="n">0</i>; i &lt; <i class="n">1000</i>; i++ {
+				s.Set(fmt.Sprintf(<i class="s">&quot;counter-%d&quot;</i>, w), fmt.Sprint(i))
+			}
+		}()
+	}
+	wg.Wait()
+	before := s.log.Len()
+	s.Compact()
+	copyOf, n := Open(s.log.Bytes())
+	fmt.Println(<i class="s">&quot;Compaction:      &quot;</i>, before, <i class="s">&quot;-&gt;&quot;</i>, s.log.Len(), <i class="s">&quot;bytes,&quot;</i>, n, <i class="s">&quot;records, still equal:&quot;</i>, fmt.Sprint(copyOf.data) == fmt.Sprint(s.data))
+}</code></pre></div><div class="out"><span>Output</span><pre><code>Before the crash: map[city:Pune job:engineer]
+After a restart:  map[city:Pune job:engineer] from 5 records
+Last one torn:    map[city:Pune] from 4 records
+Crash test:       100 of 100 positions fine
+Compaction:       191219 -&gt; 235 bytes, 10 records, still equal: true</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Challenge 1: use a real file with Sync(), and end the program hard in the middle. Challenge 2: change one byte in the middle of the log. What happens to everything after it, and what would be better? Challenge 3: a small HTTP interface. Master check: measure how many writes per second you reach with and without Sync(), and explain the difference.</p><p>Go needs its own tools, so it cannot run on this page. This playground is free and runs in your browser.</p><div class="ext"><button class="btn line copyall" type="button">Copy the code</button><a class="btn" href="https://go.dev/play/" target="_blank" rel="noopener">Open Go Playground</a></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What is written first?</legend><div class="opts"><button type="button" data-j="0">The memory</button><button type="button" data-j="1">The log</button><button type="button" data-j="2">The screen</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. How do you recognise a half-written record?</legend><div class="opts"><button type="button" data-j="0">By the checksum</button><button type="button" data-j="1">By the colour</button><button type="button" data-j="2">Not at all</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Why is compaction needed?</legend><div class="opts"><button type="button" data-j="0">The log would grow for ever and starting would take longer and longer</button><button type="button" data-j="1">To encrypt the data</button><button type="button" data-j="2">It is more beautiful</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">This is the last lesson on this path for now.</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/c-performance/"><small>Previous</small>Why is it slow? Caches, layout and measuring</a><a class="nx" href="/paths/systems/"><small>Finished</small>Back to the roadmap</a></nav></article><aside style="--c:var(--sys)"><div class="box"><h3>Systems and speed</h3><ol class="toc"><li class=""><a href="/lessons/c-basics/">C basics: close to the machine</a></li><li class=""><a href="/lessons/c-pointers/">Memory and pointers in C</a></li><li class=""><a href="/lessons/cpp-basics/">C++ basics: C with superpowers</a></li><li class=""><a href="/lessons/cpp-classes-stl/">Classes and the C++ toolbox</a></li><li class=""><a href="/lessons/java-basics/">Java basics: write once, run anywhere</a></li><li class=""><a href="/lessons/java-oop/">Classes and objects in Java</a></li><li class=""><a href="/lessons/go-basics/">Go basics: simple and fast</a></li><li class=""><a href="/lessons/go-concurrency/">Go: doing many things at once</a></li><li class=""><a href="/lessons/csharp-basics/">C# basics: friendly and powerful</a></li><li class=""><a href="/lessons/csharp-oop-linq/">C# in practice: classes, LINQ and async</a></li><li class=""><a href="/lessons/rust-basics/">Rust basics: fast, and strict in a good way</a></li><li class=""><a href="/lessons/rust-ownership/">Rust&#39;s big idea: ownership and borrowing</a></li><li class=""><a href="/lessons/cpp-modern-memory/">Modern C++: memory without tears</a></li><li class=""><a href="/lessons/java-modern/">Modern Java: records, streams and sealed types</a></li><li class=""><a href="/lessons/cpp-threads/">Threads and locks: when two write at once</a></li><li class=""><a href="/lessons/go-services/">Go in production: errors, context and workers</a></li><li class=""><a href="/lessons/c-performance/">Why is it slow? Caches, layout and measuring</a></li><li class="cur"><a href="/lessons/go-project-store/" aria-current="page">Master project: a small database that survives a crash</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=13"></script>
+<script src="/js/content/languages.js?v=13"></script>
+<script src="/js/content/lessons-start.js?v=13"></script>
+<script src="/js/content/lessons-html.js?v=13"></script>
+<script src="/js/content/lessons-css.js?v=13"></script>
+<script src="/js/content/lessons-js.js?v=13"></script>
+<script src="/js/content/lessons-python.js?v=13"></script>
+<script src="/js/content/lessons-sql.js?v=13"></script>
+<script src="/js/content/lessons-mobile.js?v=13"></script>
+<script src="/js/content/lessons-ai.js?v=13"></script>
+<script src="/js/content/lessons-web-tools.js?v=13"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
+<script src="/js/content/lessons-ai-tools.js?v=13"></script>
+<script src="/js/content/lessons-systems.js?v=13"></script>
+<script src="/js/content/lessons-cs.js?v=13"></script>
+<script src="/js/content/lessons-net.js?v=13"></script>
+<script src="/js/content/lessons-linux.js?v=13"></script>
+<script src="/js/content/lessons-sec.js?v=13"></script>
+<script src="/js/content/lessons-cloud.js?v=13"></script>
+<script src="/js/content/lessons-devops.js?v=13"></script>
+<script src="/js/content/lessons-db.js?v=13"></script>
+<script src="/js/content/lessons-data.js?v=13"></script>
+<script src="/js/content/lessons-test.js?v=13"></script>
+<script src="/js/content/lessons-ux.js?v=13"></script>
+<script src="/js/content/lessons-game.js?v=13"></script>
+<script src="/js/content/lessons-iot.js?v=13"></script>
+<script src="/js/content/lessons-chain.js?v=13"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
+<script src="/js/content/lessons-pro-ai.js?v=13"></script>
+<script src="/js/content/lessons-pro-systems.js?v=13"></script>
+<script src="/js/content/az.js?v=13"></script>
+<script src="/js/core.js?v=13"></script>
+<script src="/js/runner.js?v=13"></script>
+<script src="/js/app.js?v=13"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where is the page made? SSR, static and hydration · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="On the server, in the browser, or in advance? Choose per page, and use caches without showing old data.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/web-rendering/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Where is the page made? SSR, static and hydration · TechPath">
+<meta property="og:description" content="On the server, in the browser, or in advance? Choose per page, and use caches without showing old data.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/web-rendering/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=13">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--web)"><div class="wrap"><p class="crumb"><a href="/paths/web/">Web development</a> / Step 13: Where pages are made</p><h1>Where is the page made? SSR, static and hydration</h1><p class="lede">On the server, in the browser, or in advance? Choose per page, and use caches without showing old data.</p><p class="meta">16 min · Lesson 25 of 31 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--web)"><section><h2>The idea</h2><p>The HTML of a page can be made in three places:</p>
+<ul><li><b>In advance (static, SSG)</b>: once, when you publish. Extremely fast and cheap. For blogs, help pages, and this website.</li>
+<li><b>On the server for each request (SSR)</b>: always fresh and personal. For shops and news.</li>
+<li><b>In the browser (CSR)</b>: the server sends an almost empty page and JavaScript. For tools behind a login.</li></ul>
+<p>Frameworks such as Next.js, Nuxt, SvelteKit and Astro mix them. With SSR the page is visible early, but buttons work only after the JavaScript has been loaded and connected. This is called <b>hydration</b>.</p>
+<p>A <b>cache</b> keeps finished pages. The clever compromise is <b>stale-while-revalidate</b>: show the old copy at once, and fetch a new one in the background.</p></section><section class="analogy"><h2>Real-life example: Three kinds of lunch</h2><p>A sandwich from the fridge is ready at once, but the same for everyone (static). The cook makes a dish just for you, and you wait a bit (server). A box with ingredients comes home quickly, but you must cook it yourself (browser).</p></section><section><h2>Remember</h2><ul class="keys"><li>Begin with static. Use more only where a page needs it.</li><li>Search engines and link previews like finished HTML.</li><li>Never put personal pages into a shared cache. Otherwise strangers see each other's data.</li><li>Server and browser must produce the same HTML at first. A clock or a random number breaks hydration.</li><li>Two hard things in computing, says an old joke: names, and knowing when a cache is outdated.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Compare the three ways, and build a cache</span><button class="copy" type="button">Copy</button></div><pre><code><i class="c">// Milliseconds. A simple model, not a measurement</i>
+<i class="k">const</i> NET = { trip: <i class="n">80</i>, perKB: <i class="n">0.8</i> }, JS_WORK = <i class="n">1.5</i>;           <i class="c">// JS_WORK: ms per KB to run it on the phone</i>
+<i class="k">function</i> timeline(kind) {
+  <i class="k">const</i> html = { static: <i class="n">20</i>, server: <i class="n">20</i>, browser: <i class="n">2</i> }[kind];   <i class="c">// KB of HTML</i>
+  <i class="k">const</i> js = { static: <i class="n">15</i>, server: <i class="n">150</i>, browser: <i class="n">220</i> }[kind];  <i class="c">// KB of JavaScript</i>
+  <i class="k">const</i> making = { static: <i class="n">0</i>, server: <i class="n">120</i>, browser: <i class="n">0</i> }[kind]; <i class="c">// the server makes the page</i>
+  <i class="k">const</i> htmlHere = NET.trip + making + html * NET.perKB;
+  <i class="k">const</i> jsReady = htmlHere + NET.trip + js * NET.perKB + js * JS_WORK;
+  <i class="k">const</i> visible = kind === <i class="s">&#39;browser&#39;</i> ? jsReady + NET.trip + <i class="n">60</i> : htmlHere;   <i class="c">// it still has to ask for the data</i>
+  <i class="k">return</i> { visible: Math.round(visible), usable: Math.round(Math.max(jsReady, visible)) };
+}
+<i class="k">for</i> (<i class="k">const</i> kind <i class="k">of</i> [<i class="s">&#39;static&#39;</i>, <i class="s">&#39;server&#39;</i>, <i class="s">&#39;browser&#39;</i>]) {
+  <i class="k">const</i> t = timeline(kind);
+  console.log(kind.padEnd(<i class="n">8</i>), <i class="s">&#39;visible&#39;</i>, String(t.visible).padStart(<i class="n">4</i>), <i class="s">&#39;ms   buttons work&#39;</i>, String(t.usable).padStart(<i class="n">4</i>), <i class="s">&#39;ms&#39;</i>);
+}
+
+<i class="c">// One function makes the HTML, on the server and in the browser</i>
+<i class="k">const</i> escape = (s) =&gt; String(s).replace(/&amp;/g, <i class="s">&#39;&amp;amp;&#39;</i>).replace(/&lt;/g, <i class="s">&#39;&amp;lt;&#39;</i>).replace(/&quot;/g, <i class="s">&#39;&amp;quot;&#39;</i>);
+<i class="k">const</i> page = (data) =&gt; <i class="s">&#39;&lt;h1&gt;&#39;</i> + escape(data.name) + <i class="s">&#39;&lt;/h1&gt;&lt;button&gt;Likes: &#39;</i> + data.likes + <i class="s">&#39;&lt;/button&gt;&#39;</i>;
+<i class="k">const</i> fromServer = page({ name: <i class="s">&#39;Tea &lt;3&#39;</i>, likes: <i class="n">4</i> });
+console.log(<i class="s">&#39;\nHTML:&#39;</i>, fromServer);
+console.log(<i class="s">&#39;Hydration fits:&#39;</i>, page({ name: <i class="s">&#39;Tea &lt;3&#39;</i>, likes: <i class="n">4</i> }) === fromServer);
+
+<i class="c">// Cache with stale-while-revalidate: fresh for 60 s, and usable for 600 s more</i>
+<i class="k">function</i> makeCache(load, fresh, stale) {
+  <i class="k">const</i> box = {};
+  <i class="k">return</i> <i class="k">function</i> (key, now) {
+    <i class="k">const</i> c = box[key], age = c ? now - c.time : Infinity;
+    <i class="k">if</i> (age &lt;= fresh) <i class="k">return</i> <i class="s">&#39;HIT     &#39;</i> + c.value;
+    <i class="k">if</i> (age &lt;= fresh + stale) {
+      <i class="k">const</i> old = c.value;
+      box[key] = { value: load(key, now), time: now };       <i class="c">// really: in the background</i>
+      <i class="k">return</i> <i class="s">&#39;STALE   &#39;</i> + old + <i class="s">&#39; (new copy is being fetched)&#39;</i>;
+    }
+    box[key] = { value: load(key, now), time: now };
+    <i class="k">return</i> <i class="s">&#39;MISS    &#39;</i> + box[key].value;
+  };
+}
+<i class="k">let</i> work = <i class="n">0</i>;
+<i class="k">const</i> get = makeCache((key, now) =&gt; { work++; <i class="k">return</i> key + <i class="s">&#39; made at &#39;</i> + now + <i class="s">&#39; s&#39;</i>; }, <i class="n">60</i>, <i class="n">600</i>);
+console.log(<i class="s">&#39;&#39;</i>);
+<i class="k">for</i> (<i class="k">const</i> t <i class="k">of</i> [<i class="n">0</i>, <i class="n">30</i>, <i class="n">100</i>, <i class="n">110</i>, <i class="n">2000</i>]) console.log(<i class="s">&#39;at&#39;</i>, String(t).padStart(<i class="n">4</i>), <i class="s">&#39;s:&#39;</i>, get(<i class="s">&#39;/news&#39;</i>, t));
+console.log(<i class="s">&#39;5 visits, the server worked&#39;</i>, work, <i class="s">&#39;times&#39;</i>);</code></pre></div><div class="out"><span>Output</span><pre><code>static   visible   96 ms   buttons work  211 ms
+server   visible  216 ms   buttons work  641 ms
+browser  visible  808 ms   buttons work  808 ms
+
+HTML: &lt;h1&gt;Tea &amp;lt;3&lt;/h1&gt;&lt;button&gt;Likes: 4&lt;/button&gt;
+Hydration fits: true
+
+at    0 s: MISS    /news made at 0 s
+at   30 s: HIT     /news made at 0 s
+at  100 s: STALE   /news made at 0 s (new copy is being fetched)
+at  110 s: HIT     /news made at 100 s
+at 2000 s: MISS    /news made at 2000 s
+5 visits, the server worked 3 times</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Decide for five pages of a shop (home, product, search, cart, imprint): which way fits, and how long may the cache keep it? Then change NET to a slow connection (trip 300) and compare again.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (JavaScript)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Your result appears below. Ctrl + Enter also runs the code.</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. A help page is the same for all and changes once a month. What fits?</legend><div class="opts"><button type="button" data-j="0">Static</button><button type="button" data-j="1">Made in the browser</button><button type="button" data-j="2">Made for each request</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What is hydration?</legend><div class="opts"><button type="button" data-j="0">A cooling system</button><button type="button" data-j="1">JavaScript connects itself to HTML that is already visible</button><button type="button" data-j="2">Deleting the cache</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What must never be in a shared cache?</legend><div class="opts"><button type="button" data-j="0">The logo</button><button type="button" data-j="1">A page with personal data</button><button type="button" data-j="2">The style sheet</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Offline and live: service workers and WebSockets</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/web-sessions/"><small>Previous</small>Login done right: sessions, cookies and rights</a><a class="nx" href="/lessons/web-offline/"><small>Next</small>Offline and live: service workers and WebSockets</a></nav></article><aside style="--c:var(--web)"><div class="box"><h3>Web development</h3><ol class="toc"><li class=""><a href="/lessons/html-first-page/">Your first web page</a></li><li class=""><a href="/lessons/html-text-links/">Text, links and images</a></li><li class=""><a href="/lessons/html-lists-tables/">Lists and tables</a></li><li class=""><a href="/lessons/html-forms/">Forms and inputs</a></li><li class=""><a href="/lessons/css-basics/">CSS: making it look good</a></li><li class=""><a href="/lessons/css-box-model/">The box model: spacing</a></li><li class=""><a href="/lessons/css-flexbox/">Flexbox: things side by side</a></li><li class=""><a href="/lessons/css-responsive/">Responsive design: phones and laptops</a></li><li class=""><a href="/lessons/js-basics/">JavaScript basics: values and variables</a></li><li class=""><a href="/lessons/js-decisions-loops/">Decisions and loops</a></li><li class=""><a href="/lessons/js-functions/">Functions: reusable code</a></li><li class=""><a href="/lessons/js-arrays-objects/">Arrays and objects</a></li><li class=""><a href="/lessons/js-dom/">Changing the page with JavaScript</a></li><li class=""><a href="/lessons/git-basics/">Git: saving versions of your code</a></li><li class=""><a href="/lessons/ts-basics/">TypeScript: catching mistakes early</a></li><li class=""><a href="/lessons/react-components/">React: building with components</a></li><li class=""><a href="/lessons/sql-select/">Databases and SQL: asking questions</a></li><li class=""><a href="/lessons/sql-filter-group/">Sorting, counting and grouping</a></li><li class=""><a href="/lessons/backend-apis/">Backend: servers and APIs</a></li><li class=""><a href="/lessons/deploy-site/">Put your website online for free</a></li><li class=""><a href="/lessons/web-async/">Waiting without freezing: promises and fetch</a></li><li class=""><a href="/lessons/web-state/">State: the single source of truth</a></li><li class=""><a href="/lessons/web-performance/">Fast pages: what users feel</a></li><li class=""><a href="/lessons/web-sessions/">Login done right: sessions, cookies and rights</a></li><li class="cur"><a href="/lessons/web-rendering/" aria-current="page">Where is the page made? SSR, static and hydration</a></li><li class=""><a href="/lessons/web-offline/">Offline and live: service workers and WebSockets</a></li><li class=""><a href="/lessons/php-basics/">PHP basics: the language behind many websites</a></li><li class=""><a href="/lessons/php-web-apps/">PHP in practice: classes, database and forms</a></li><li class=""><a href="/lessons/ruby-basics/">Ruby basics: code that reads like a sentence</a></li><li class=""><a href="/lessons/ruby-oop-web/">Ruby in practice: classes, modules and Rails ideas</a></li><li class=""><a href="/lessons/web-project-board/">Master project: a task board like the professionals build</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=13"></script>
+<script src="/js/content/languages.js?v=13"></script>
+<script src="/js/content/lessons-start.js?v=13"></script>
+<script src="/js/content/lessons-html.js?v=13"></script>
+<script src="/js/content/lessons-css.js?v=13"></script>
+<script src="/js/content/lessons-js.js?v=13"></script>
+<script src="/js/content/lessons-python.js?v=13"></script>
+<script src="/js/content/lessons-sql.js?v=13"></script>
+<script src="/js/content/lessons-mobile.js?v=13"></script>
+<script src="/js/content/lessons-ai.js?v=13"></script>
+<script src="/js/content/lessons-web-tools.js?v=13"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
+<script src="/js/content/lessons-ai-tools.js?v=13"></script>
+<script src="/js/content/lessons-systems.js?v=13"></script>
+<script src="/js/content/lessons-cs.js?v=13"></script>
+<script src="/js/content/lessons-net.js?v=13"></script>
+<script src="/js/content/lessons-linux.js?v=13"></script>
+<script src="/js/content/lessons-sec.js?v=13"></script>
+<script src="/js/content/lessons-cloud.js?v=13"></script>
+<script src="/js/content/lessons-devops.js?v=13"></script>
+<script src="/js/content/lessons-db.js?v=13"></script>
+<script src="/js/content/lessons-data.js?v=13"></script>
+<script src="/js/content/lessons-test.js?v=13"></script>
+<script src="/js/content/lessons-ux.js?v=13"></script>
+<script src="/js/content/lessons-game.js?v=13"></script>
+<script src="/js/content/lessons-iot.js?v=13"></script>
+<script src="/js/content/lessons-chain.js?v=13"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
+<script src="/js/content/lessons-pro-ai.js?v=13"></script>
+<script src="/js/content/lessons-pro-systems.js?v=13"></script>
+<script src="/js/content/az.js?v=13"></script>
+<script src="/js/core.js?v=13"></script>
+<script src="/js/runner.js?v=13"></script>
+<script src="/js/app.js?v=13"></script>
+</body>
+</html>

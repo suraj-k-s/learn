@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rust basics: fast, and strict in a good way · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="As fast as C++, but the compiler finds whole classes of mistakes before the program ever starts.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/rust-basics/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Rust basics: fast, and strict in a good way · TechPath">
+<meta property="og:description" content="As fast as C++, but the compiler finds whole classes of mistakes before the program ever starts.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/rust-basics/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=13">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--sys)"><div class="wrap"><p class="crumb"><a href="/paths/systems/">Systems and speed</a> / Step 6: Rust: fast and safe</p><h1>Rust basics: fast, and strict in a good way</h1><p class="lede">As fast as C++, but the compiler finds whole classes of mistakes before the program ever starts.</p><p class="meta">15 min · Lesson 11 of 18 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--sys)"><section><h2>The idea</h2><p><b>Rust</b> is a language for programs that must be fast <b>and</b> reliable: browsers, operating systems, servers, tools. Parts of Windows, Android and the Linux kernel are written in it.</p>
+<p>What is special:</p>
+<ul><li>Variables <b>cannot be changed</b>, unless you write <code>mut</code>.</li>
+<li>There is <b>no null</b>. A value that may be missing is an <code>Option</code>: <code>Some(value)</code> or <code>None</code>.</li>
+<li>Mistakes are values, too: <code>Result</code> is <code>Ok(value)</code> or <code>Err(reason)</code>. The <code>?</code> passes a mistake on.</li>
+<li><code>match</code> must cover <b>all</b> cases. Otherwise it does not compile.</li></ul>
+<p>The compiler is strict, but it is also a good teacher. Read its messages. Often they contain the solution.</p></section><section class="analogy"><h2>Real-life example: A climbing partner who checks</h2><p>Before every climb, your partner checks the knot, harness and carabiner. In the beginning, that is annoying. But you find the mistake on the ground, and not at a height of 20 metres. That is how the Rust compiler works.</p></section><section><h2>Remember</h2><ul class="keys"><li>Install it with rustup. The tool cargo builds, tests, and fetches packages.</li><li>Avoid unwrap() in real programs. It ends the program if something is missing.</li><li>println! has an exclamation mark because it is a macro.</li><li>Run cargo clippy. It gives tips for better code.</li><li>"The Book" is free and very good: <a href="https://doc.rust-lang.org/book/" target="_blank" rel="noopener">The Rust Programming Language</a>.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Shapes, missing values and errors</span><button class="copy" type="button">Copy</button></div><pre><code>#[derive(Debug)]
+<i class="k">enum</i> Shape {
+    Circle { radius: f64 },
+    Rectangle { width: f64, height: f64 },
+}
+
+<i class="k">fn</i> area(shape: &amp;Shape) -&gt; f64 {
+    <i class="k">match</i> shape {                                   <i class="c">// every case must be there</i>
+        Shape::Circle { radius } =&gt; std::f64::consts::PI * radius * radius,
+        Shape::Rectangle { width, height } =&gt; width * height,
+    }
+}
+
+<i class="c">// The answer may be missing, and everybody can see that in the type</i>
+<i class="k">fn</i> find(marks: &amp;[(&amp;str, u32)], name: &amp;str) -&gt; Option&lt;u32&gt; {
+    marks.iter().find(|(n, _)| *n == name).map(|(_, m)| *m)
+}
+
+<i class="c">// It may fail. The ? passes the mistake on</i>
+<i class="k">fn</i> add_texts(a: &amp;str, b: &amp;str) -&gt; Result&lt;i32, std::num::ParseIntError&gt; {
+    <i class="k">let</i> x: i32 = a.trim().parse()?;
+    <i class="k">let</i> y: i32 = b.trim().parse()?;
+    <i class="k">Ok</i>(x + y)
+}
+
+<i class="k">fn</i> main() {
+    <i class="k">let</i> name = <i class="s">&quot;Riya&quot;</i>;
+    <i class="k">let</i> <i class="k">mut</i> score = <i class="n">10</i>;                             <i class="c">// mut: may be changed</i>
+    score += <i class="n">5</i>;
+    println!(<i class="s">&quot;{name} has {score} points&quot;</i>);
+
+    <i class="k">let</i> shapes = vec![Shape::Circle { radius: <i class="n">1.0</i> }, Shape::Rectangle { width: <i class="n">3.0</i>, height: <i class="n">2.5</i> }];
+    <i class="k">for</i> s <i class="k">in</i> &amp;shapes {
+        println!(<i class="s">&quot;{:?} has the area {:.2}&quot;</i>, s, area(s));
+    }
+    <i class="k">let</i> total: f64 = shapes.iter().map(area).sum();
+    println!(<i class="s">&quot;Together {total:.2}&quot;</i>);
+
+    <i class="k">let</i> marks = [(<i class="s">&quot;Anu&quot;</i>, <i class="n">88</i>), (<i class="s">&quot;Ben&quot;</i>, <i class="n">64</i>)];
+    <i class="k">for</i> who <i class="k">in</i> [<i class="s">&quot;Anu&quot;</i>, <i class="s">&quot;Zed&quot;</i>] {
+        <i class="k">match</i> find(&amp;marks, who) {
+            <i class="k">Some</i>(m) <i class="k">if</i> m &gt;= <i class="n">75</i> =&gt; println!(<i class="s">&quot;{who}: {m}, very good&quot;</i>),
+            <i class="k">Some</i>(m) =&gt; println!(<i class="s">&quot;{who}: {m}&quot;</i>),
+            <i class="k">None</i> =&gt; println!(<i class="s">&quot;{who}: not on the list&quot;</i>),
+        }
+    }
+
+    <i class="k">for</i> (a, b) <i class="k">in</i> [(<i class="s">&quot;40&quot;</i>, <i class="s">&quot; 2 &quot;</i>), (<i class="s">&quot;40&quot;</i>, <i class="s">&quot;two&quot;</i>)] {
+        <i class="k">match</i> add_texts(a, b) {
+            <i class="k">Ok</i>(sum) =&gt; println!(<i class="s">&quot;{a} + {b} = {sum}&quot;</i>),
+            <i class="k">Err</i>(why) =&gt; println!(<i class="s">&quot;{a} + {b}: {why}&quot;</i>),
+        }
+    }
+}</code></pre></div><div class="out"><span>Output</span><pre><code>Riya has 15 points
+Circle { radius: 1.0 } has the area 3.14
+Rectangle { width: 3.0, height: 2.5 } has the area 7.50
+Together 10.64
+Anu: 88, very good
+Zed: not on the list
+40 +  2  = 42
+40 + two: invalid digit found in string</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Add a Triangle to the enum. Compile it before you change area(), and read the message. Then remove the mut from score. What does the compiler suggest?</p><p>Rust needs its own tools, so it cannot run on this page. The button opens the free Compiler Explorer with this lesson's code already loaded: the code is on the left and what it prints appears on the right. Change the code and the result updates.</p><div class="ext"><a class="btn" href="https://godbolt.org/clientstate/eyJzZXNzaW9ucyI6W3siaWQiOjEsImxhbmd1YWdlIjoicnVzdCIsInNvdXJjZSI6IiNbZGVyaXZlKERlYnVnKV1cbmVudW0gU2hhcGUge1xuICAgIENpcmNsZSB7IHJhZGl1czogZjY0IH0sXG4gICAgUmVjdGFuZ2xlIHsgd2lkdGg6IGY2NCwgaGVpZ2h0OiBmNjQgfSxcbn1cblxuZm4gYXJlYShzaGFwZTogJlNoYXBlKSAtPiBmNjQge1xuICAgIG1hdGNoIHNoYXBlIHsgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIC8vIGV2ZXJ5IGNhc2UgbXVzdCBiZSB0aGVyZVxuICAgICAgICBTaGFwZTo6Q2lyY2xlIHsgcmFkaXVzIH0gPT4gc3RkOjpmNjQ6OmNvbnN0czo6UEkgKiByYWRpdXMgKiByYWRpdXMsXG4gICAgICAgIFNoYXBlOjpSZWN0YW5nbGUgeyB3aWR0aCwgaGVpZ2h0IH0gPT4gd2lkdGggKiBoZWlnaHQsXG4gICAgfVxufVxuXG4vLyBUaGUgYW5zd2VyIG1heSBiZSBtaXNzaW5nLCBhbmQgZXZlcnlib2R5IGNhbiBzZWUgdGhhdCBpbiB0aGUgdHlwZVxuZm4gZmluZChtYXJrczogJlsoJnN0ciwgdTMyKV0sIG5hbWU6ICZzdHIpIC0-IE9wdGlvbjx1MzI-IHtcbiAgICBtYXJrcy5pdGVyKCkuZmluZCh8KG4sIF8pfCAqbiA9PSBuYW1lKS5tYXAofChfLCBtKXwgKm0pXG59XG5cbi8vIEl0IG1heSBmYWlsLiBUaGUgPyBwYXNzZXMgdGhlIG1pc3Rha2Ugb25cbmZuIGFkZF90ZXh0cyhhOiAmc3RyLCBiOiAmc3RyKSAtPiBSZXN1bHQ8aTMyLCBzdGQ6Om51bTo6UGFyc2VJbnRFcnJvcj4ge1xuICAgIGxldCB4OiBpMzIgPSBhLnRyaW0oKS5wYXJzZSgpPztcbiAgICBsZXQgeTogaTMyID0gYi50cmltKCkucGFyc2UoKT87XG4gICAgT2soeCArIHkpXG59XG5cbmZuIG1haW4oKSB7XG4gICAgbGV0IG5hbWUgPSBcIlJpeWFcIjtcbiAgICBsZXQgbXV0IHNjb3JlID0gMTA7ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAvLyBtdXQ6IG1heSBiZSBjaGFuZ2VkXG4gICAgc2NvcmUgKz0gNTtcbiAgICBwcmludGxuIShcIntuYW1lfSBoYXMge3Njb3JlfSBwb2ludHNcIik7XG5cbiAgICBsZXQgc2hhcGVzID0gdmVjIVtTaGFwZTo6Q2lyY2xlIHsgcmFkaXVzOiAxLjAgfSwgU2hhcGU6OlJlY3RhbmdsZSB7IHdpZHRoOiAzLjAsIGhlaWdodDogMi41IH1dO1xuICAgIGZvciBzIGluICZzaGFwZXMge1xuICAgICAgICBwcmludGxuIShcIns6P30gaGFzIHRoZSBhcmVhIHs6LjJ9XCIsIHMsIGFyZWEocykpO1xuICAgIH1cbiAgICBsZXQgdG90YWw6IGY2NCA9IHNoYXBlcy5pdGVyKCkubWFwKGFyZWEpLnN1bSgpO1xuICAgIHByaW50bG4hKFwiVG9nZXRoZXIge3RvdGFsOi4yfVwiKTtcblxuICAgIGxldCBtYXJrcyA9IFsoXCJBbnVcIiwgODgpLCAoXCJCZW5cIiwgNjQpXTtcbiAgICBmb3Igd2hvIGluIFtcIkFudVwiLCBcIlplZFwiXSB7XG4gICAgICAgIG1hdGNoIGZpbmQoJm1hcmtzLCB3aG8pIHtcbiAgICAgICAgICAgIFNvbWUobSkgaWYgbSA-PSA3NSA9PiBwcmludGxuIShcInt3aG99OiB7bX0sIHZlcnkgZ29vZFwiKSxcbiAgICAgICAgICAgIFNvbWUobSkgPT4gcHJpbnRsbiEoXCJ7d2hvfToge219XCIpLFxuICAgICAgICAgICAgTm9uZSA9PiBwcmludGxuIShcInt3aG99OiBub3Qgb24gdGhlIGxpc3RcIiksXG4gICAgICAgIH1cbiAgICB9XG5cbiAgICBmb3IgKGEsIGIpIGluIFsoXCI0MFwiLCBcIiAyIFwiKSwgKFwiNDBcIiwgXCJ0d29cIildIHtcbiAgICAgICAgbWF0Y2ggYWRkX3RleHRzKGEsIGIpIHtcbiAgICAgICAgICAgIE9rKHN1bSkgPT4gcHJpbnRsbiEoXCJ7YX0gKyB7Yn0gPSB7c3VtfVwiKSxcbiAgICAgICAgICAgIEVycih3aHkpID0-IHByaW50bG4hKFwie2F9ICsge2J9OiB7d2h5fVwiKSxcbiAgICAgICAgfVxuICAgIH1cbn1cbiIsImNvbXBpbGVycyI6W10sImV4ZWN1dG9ycyI6W3siYXJndW1lbnRzIjoiIiwiYXJndW1lbnRzVmlzaWJsZSI6ZmFsc2UsInN0ZGluIjoiIiwic3RkaW5WaXNpYmxlIjpmYWxzZSwiY29tcGlsZXIiOnsiaWQiOiJyMTk2MCIsImxpYnMiOltdLCJvcHRpb25zIjoiLS1lZGl0aW9uPTIwMjEifSwiY29tcGlsZXJPdXRwdXRWaXNpYmxlIjp0cnVlLCJ3cmFwIjp0cnVlfV19XX0" target="_blank" rel="noopener">Open the code in Compiler Explorer</a><button class="btn line copyall" type="button">Copy the code</button></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What does Rust have instead of null?</legend><div class="opts"><button type="button" data-j="0">Option, with Some or None</button><button type="button" data-j="1">The number 0</button><button type="button" data-j="2">An empty text</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. Why does a variable need mut?</legend><div class="opts"><button type="button" data-j="0">To print it</button><button type="button" data-j="1">So that it may be changed</button><button type="button" data-j="2">To delete it</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. What does the ? do after a call?</legend><div class="opts"><button type="button" data-j="0">It asks the user</button><button type="button" data-j="1">It passes an error on to the caller</button><button type="button" data-j="2">It ignores errors</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Rust&#39;s big idea: ownership and borrowing</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/csharp-oop-linq/"><small>Previous</small>C# in practice: classes, LINQ and async</a><a class="nx" href="/lessons/rust-ownership/"><small>Next</small>Rust&#39;s big idea: ownership and borrowing</a></nav></article><aside style="--c:var(--sys)"><div class="box"><h3>Systems and speed</h3><ol class="toc"><li class=""><a href="/lessons/c-basics/">C basics: close to the machine</a></li><li class=""><a href="/lessons/c-pointers/">Memory and pointers in C</a></li><li class=""><a href="/lessons/cpp-basics/">C++ basics: C with superpowers</a></li><li class=""><a href="/lessons/cpp-classes-stl/">Classes and the C++ toolbox</a></li><li class=""><a href="/lessons/java-basics/">Java basics: write once, run anywhere</a></li><li class=""><a href="/lessons/java-oop/">Classes and objects in Java</a></li><li class=""><a href="/lessons/go-basics/">Go basics: simple and fast</a></li><li class=""><a href="/lessons/go-concurrency/">Go: doing many things at once</a></li><li class=""><a href="/lessons/csharp-basics/">C# basics: friendly and powerful</a></li><li class=""><a href="/lessons/csharp-oop-linq/">C# in practice: classes, LINQ and async</a></li><li class="cur"><a href="/lessons/rust-basics/" aria-current="page">Rust basics: fast, and strict in a good way</a></li><li class=""><a href="/lessons/rust-ownership/">Rust&#39;s big idea: ownership and borrowing</a></li><li class=""><a href="/lessons/cpp-modern-memory/">Modern C++: memory without tears</a></li><li class=""><a href="/lessons/java-modern/">Modern Java: records, streams and sealed types</a></li><li class=""><a href="/lessons/cpp-threads/">Threads and locks: when two write at once</a></li><li class=""><a href="/lessons/go-services/">Go in production: errors, context and workers</a></li><li class=""><a href="/lessons/c-performance/">Why is it slow? Caches, layout and measuring</a></li><li class=""><a href="/lessons/go-project-store/">Master project: a small database that survives a crash</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=13"></script>
+<script src="/js/content/languages.js?v=13"></script>
+<script src="/js/content/lessons-start.js?v=13"></script>
+<script src="/js/content/lessons-html.js?v=13"></script>
+<script src="/js/content/lessons-css.js?v=13"></script>
+<script src="/js/content/lessons-js.js?v=13"></script>
+<script src="/js/content/lessons-python.js?v=13"></script>
+<script src="/js/content/lessons-sql.js?v=13"></script>
+<script src="/js/content/lessons-mobile.js?v=13"></script>
+<script src="/js/content/lessons-ai.js?v=13"></script>
+<script src="/js/content/lessons-web-tools.js?v=13"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
+<script src="/js/content/lessons-ai-tools.js?v=13"></script>
+<script src="/js/content/lessons-systems.js?v=13"></script>
+<script src="/js/content/lessons-cs.js?v=13"></script>
+<script src="/js/content/lessons-net.js?v=13"></script>
+<script src="/js/content/lessons-linux.js?v=13"></script>
+<script src="/js/content/lessons-sec.js?v=13"></script>
+<script src="/js/content/lessons-cloud.js?v=13"></script>
+<script src="/js/content/lessons-devops.js?v=13"></script>
+<script src="/js/content/lessons-db.js?v=13"></script>
+<script src="/js/content/lessons-data.js?v=13"></script>
+<script src="/js/content/lessons-test.js?v=13"></script>
+<script src="/js/content/lessons-ux.js?v=13"></script>
+<script src="/js/content/lessons-game.js?v=13"></script>
+<script src="/js/content/lessons-iot.js?v=13"></script>
+<script src="/js/content/lessons-chain.js?v=13"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
+<script src="/js/content/lessons-pro-ai.js?v=13"></script>
+<script src="/js/content/lessons-pro-systems.js?v=13"></script>
+<script src="/js/content/az.js?v=13"></script>
+<script src="/js/core.js?v=13"></script>
+<script src="/js/runner.js?v=13"></script>
+<script src="/js/app.js?v=13"></script>
+</body>
+</html>

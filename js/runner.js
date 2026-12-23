@@ -17,6 +17,8 @@ var TP = window.TP = window.TP || { tracks: [], langs: [], lessons: [] };
     return el;
   }
   function line(con, text, kind) {
+    var hint = con.querySelector('.hint'); // output that comes later replaces the hint
+    if (hint) hint.remove();
     var s = document.createElement('span');
     if (kind) s.className = kind;
     s.textContent = text + '\n';

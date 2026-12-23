@@ -36,7 +36,7 @@ export function pages() {
     return set(h, /(<main id="main" tabindex="-1">)[\s\S]*?(<\/main>\n<footer)/, C.linkify(v.html));
   }
 
-  const list = [['#home', homeDesc], ['#languages', 'Which programming language should you learn first? Compare 13 languages by what you want to build, in plain words.'],
+  const list = [['#home', homeDesc], ['#languages', 'Which programming language should you learn first? Compare 18 languages by what you want to build, in plain words.'],
     ['#paths', `All ${TP.tracks.length} free learning paths, from your first lesson to building real projects: web, mobile, AI, networking, Linux, cybersecurity, cloud, DevOps, databases, data, testing, design, games, IoT and blockchain.`],
     ['#az', `${TP.az.length} IT words from A to Z, each explained in simple English, with links to free lessons.`],
     ...TP.tracks.map((t) => ['#track-' + t.id, C.esc(t.goal)]),

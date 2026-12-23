@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep learning: how a network corrects itself · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Build a network with a hidden layer, and see how the mistake travels backwards through it.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/ai-deep-learning/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Deep learning: how a network corrects itself · TechPath">
+<meta property="og:description" content="Build a network with a hidden layer, and see how the mistake travels backwards through it.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/ai-deep-learning/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=13">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--ai)"><div class="wrap"><p class="crumb"><a href="/paths/ai/">AI and machine learning</a> / Step 11: Deep learning and transformers</p><h1>Deep learning: how a network corrects itself</h1><p class="lede">Build a network with a hidden layer, and see how the mistake travels backwards through it.</p><p class="meta">18 min · Lesson 17 of 22 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--ai)"><section><h2>The idea</h2><p>One neuron can only draw a <b>straight line</b> (see <a href="/lessons/ml-neural-network/">A neuron that learns</a>). It fails even at "one or the other, but not both" (XOR). With a <b>hidden layer</b> between input and output, it works.</p>
+<p>How does the network learn? In a circle:</p>
+<ol><li><b>Forward</b>: calculate the answer.</li><li><b>Loss</b>: how wrong is it?</li><li><b>Backward</b> (<b>backpropagation</b>): what share does each weight have in the mistake? This share is the <b>gradient</b>.</li><li><b>Step</b>: change each weight a little against its gradient.</li></ol>
+<p>That is all. Large models do the same with billions of weights. Libraries such as <b>PyTorch</b> calculate the gradients for you.</p>
+<p>Between the layers stands a bend, the <b>activation</b> (such as ReLU or tanh). Without it, many layers would be only a single straight line.</p></section><section class="analogy"><h2>Real-life example: A relay team that lost</h2><p>The team was 4 seconds too slow. The coach goes back from the finish: the last runner lost 1 second, the third one 2, the first one 1. Each gets exactly the hint that fits their share. In the next race, everyone changes a little.</p></section><section><h2>Remember</h2><ul class="keys"><li>The learning rate is the most important setting. Too small: it takes for ever. Too large: it jumps over the goal.</li><li>Start with random weights. If all are equal, all neurons learn the same.</li><li>Check your gradients with a tiny change, as in the example. That finds nearly every mistake.</li><li>More layers need more data. For small tables, a forest is often enough.</li><li>Free courses: <a href="https://huggingface.co/learn" target="_blank" rel="noopener">Hugging Face Learn</a>.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>A network with one hidden layer, by hand</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> random
+<i class="k">from</i> math <i class="k">import</i> tanh
+
+DATA = [((<i class="n">0</i>, <i class="n">0</i>), <i class="n">0</i>), ((<i class="n">0</i>, <i class="n">1</i>), <i class="n">1</i>), ((<i class="n">1</i>, <i class="n">0</i>), <i class="n">1</i>), ((<i class="n">1</i>, <i class="n">1</i>), <i class="n">0</i>)]      <i class="c"># XOR: one or the other, not both</i>
+
+<i class="k">class</i> Network:
+    <i class="k">def</i> __init__(self, hidden, seed=<i class="n">2</i>):
+        rng = random.Random(seed)
+        self.a = [[rng.uniform(-<i class="n">1</i>, <i class="n">1</i>) <i class="k">for</i> _ <i class="k">in</i> <i class="k">range</i>(<i class="n">3</i>)] <i class="k">for</i> _ <i class="k">in</i> <i class="k">range</i>(hidden)]     <i class="c"># 2 inputs + 1 fixed 1</i>
+        self.b = [rng.uniform(-<i class="n">1</i>, <i class="n">1</i>) <i class="k">for</i> _ <i class="k">in</i> <i class="k">range</i>(hidden + <i class="n">1</i>)]
+    <i class="k">def</i> forward(self, x):
+        self.x = [*x, <i class="n">1</i>]
+        self.h = [tanh(sum(w * v <i class="k">for</i> w, v <i class="k">in</i> zip(row, self.x))) <i class="k">for</i> row <i class="k">in</i> self.a] + [<i class="n">1</i>]
+        <i class="k">return</i> sum(w * v <i class="k">for</i> w, v <i class="k">in</i> zip(self.b, self.h))
+    <i class="k">def</i> gradients(self, x, target):
+        error = self.forward(x) - target                            <i class="c"># loss = error squared / 2</i>
+        gb = [error * h <i class="k">for</i> h <i class="k">in</i> self.h]
+        ga = [[error * self.b[i] * (<i class="n">1</i> - self.h[i] ** <i class="n">2</i>) * v <i class="k">for</i> v <i class="k">in</i> self.x] <i class="k">for</i> i <i class="k">in</i> <i class="k">range</i>(<i class="k">len</i>(self.a))]
+        <i class="k">return</i> ga, gb                                               <i class="c"># the mistake travelled backwards</i>
+    <i class="k">def</i> loss(self):
+        <i class="k">return</i> sum((self.forward(x) - y) ** <i class="n">2</i> <i class="k">for</i> x, y <i class="k">in</i> DATA) / <i class="k">len</i>(DATA)
+    <i class="k">def</i> train(self, rounds, rate):
+        <i class="k">for</i> _ <i class="k">in</i> <i class="k">range</i>(rounds):
+            <i class="k">for</i> x, y <i class="k">in</i> DATA:
+                ga, gb = self.gradients(x, y)
+                self.b = [w - rate * g <i class="k">for</i> w, g <i class="k">in</i> zip(self.b, gb)]
+                self.a = [[w - rate * g <i class="k">for</i> w, g <i class="k">in</i> zip(row, gr)] <i class="k">for</i> row, gr <i class="k">in</i> zip(self.a, ga)]
+
+<i class="c"># 1. Is the gradient right? Compare with a tiny change</i>
+net = Network(<i class="n">3</i>)
+ga, _ = net.gradients((<i class="n">1</i>, <i class="n">0</i>), <i class="n">1</i>)
+<i class="k">def</i> loss_with(change):
+    net.a[<i class="n">0</i>][<i class="n">0</i>] += change
+    value = (net.forward((<i class="n">1</i>, <i class="n">0</i>)) - <i class="n">1</i>) ** <i class="n">2</i> / <i class="n">2</i>
+    net.a[<i class="n">0</i>][<i class="n">0</i>] -= change
+    <i class="k">return</i> value
+<i class="k">print</i>(f<i class="s">&quot;Gradient by formula {ga[0][0]:.5f}, by a tiny change {(loss_with(1e-5) - loss_with(-1e-5)) / 2e-5:.5f}\n&quot;</i>)
+
+<i class="c"># 2. Learn</i>
+<i class="k">print</i>(<i class="s">&quot;rounds    loss&quot;</i>)
+<i class="k">for</i> rounds <i class="k">in</i> (<i class="n">0</i>, <i class="n">50</i>, <i class="n">200</i>, <i class="n">1000</i>):
+    net.train(rounds, <i class="n">0.1</i>)
+    <i class="k">print</i>(f<i class="s">&quot;{rounds:&gt;+6}  {net.loss():.4f}&quot;</i>)
+<i class="k">for</i> x, y <i class="k">in</i> DATA:
+    <i class="k">print</i>(x, <i class="s">&quot;-&gt;&quot;</i>, f<i class="s">&quot;{abs(net.forward(x)):.2f}&quot;</i>, <i class="s">&quot;should be&quot;</i>, y)
+
+<i class="c"># 3. The learning rate decides</i>
+<i class="k">print</i>(<i class="s">&quot;\nAfter 300 rounds&quot;</i>)
+<i class="k">for</i> rate <i class="k">in</i> (<i class="n">0.001</i>, <i class="n">0.1</i>, <i class="n">1.5</i>):
+    n = Network(<i class="n">3</i>)
+    <i class="k">try</i>:
+        n.train(<i class="n">300</i>, rate)
+        value = n.loss()
+        <i class="k">print</i>(f<i class="s">&quot;  rate {rate:&lt;5} loss&quot;</i>, f<i class="s">&quot;{value:.4f}&quot;</i> <i class="k">if</i> value &lt; <i class="n">100</i> <i class="k">else</i> <i class="s">&quot;exploded&quot;</i>)
+    <i class="k">except</i> OverflowError:
+        <i class="k">print</i>(f<i class="s">&quot;  rate {rate:&lt;5} exploded&quot;</i>)</code></pre></div><div class="out"><span>Output</span><pre><code>Gradient by formula -0.32698, by a tiny change -0.32698
+
+rounds    loss
+    +0  0.8170
+   +50  0.2137
+  +200  0.0000
+ +1000  0.0000
+(0, 0) -&gt; 0.00 should be 0
+(0, 1) -&gt; 1.00 should be 1
+(1, 0) -&gt; 1.00 should be 1
+(1, 1) -&gt; 0.00 should be 0
+
+After 300 rounds
+  rate 0.001 loss 0.3217
+  rate 0.1   loss 0.0000
+  rate 1.5   loss exploded</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Try 1, 2 and 8 hidden neurons. How many are at least needed? Then replace tanh with a straight line (just return the sum). Can the network still learn XOR?</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What does backpropagation calculate?</legend><div class="opts"><button type="button" data-j="0">The share of each weight in the mistake</button><button type="button" data-j="1">The size of the picture</button><button type="button" data-j="2">The price of the computer</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. The loss gets larger and larger. What do you try first?</legend><div class="opts"><button type="button" data-j="0">A smaller learning rate</button><button type="button" data-j="1">A larger learning rate</button><button type="button" data-j="2">More layers</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Why is there an activation between the layers?</legend><div class="opts"><button type="button" data-j="0">For the colour</button><button type="button" data-j="1">Without a bend, all layers together would be only one straight line</button><button type="button" data-j="2">To save memory</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Inside a transformer: attention</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/ml-trees-forests/"><small>Previous</small>Decision trees and forests</a><a class="nx" href="/lessons/ai-transformers/"><small>Next</small>Inside a transformer: attention</a></nav></article><aside style="--c:var(--ai)"><div class="box"><h3>AI and machine learning</h3><ol class="toc"><li class=""><a href="/lessons/py-basics/">Python basics</a></li><li class=""><a href="/lessons/py-decisions-loops/">Decisions and loops in Python</a></li><li class=""><a href="/lessons/py-functions/">Functions in Python</a></li><li class=""><a href="/lessons/py-lists-dicts/">Lists and dictionaries</a></li><li class=""><a href="/lessons/py-project/">Mini project: a marks report</a></li><li class=""><a href="/lessons/ai-what-is-ai/">What AI really is</a></li><li class=""><a href="/lessons/sql-select/">Databases and SQL: asking questions</a></li><li class=""><a href="/lessons/sql-filter-group/">Sorting, counting and grouping</a></li><li class=""><a href="/lessons/ai-math/">The math you need for ML</a></li><li class=""><a href="/lessons/ml-how-machines-learn/">How machines learn</a></li><li class=""><a href="/lessons/ml-first-model/">Your first model: nearest neighbours</a></li><li class=""><a href="/lessons/ml-neural-network/">A neuron that learns</a></li><li class=""><a href="/lessons/ai-language-models/">How ChatGPT-style models work</a></li><li class=""><a href="/lessons/ai-libraries/">Real ML tools: NumPy, pandas and scikit-learn</a></li><li class=""><a href="/lessons/ml-evaluation/">Is the model really good? Honest testing</a></li><li class=""><a href="/lessons/ml-trees-forests/">Decision trees and forests</a></li><li class="cur"><a href="/lessons/ai-deep-learning/" aria-current="page">Deep learning: how a network corrects itself</a></li><li class=""><a href="/lessons/ai-transformers/">Inside a transformer: attention</a></li><li class=""><a href="/lessons/ai-rag-agents/">AI with your documents and tools: RAG and agents</a></li><li class=""><a href="/lessons/ai-responsible/">Responsible AI: bias, privacy and safety</a></li><li class=""><a href="/lessons/ai-mlops/">AI in everyday operation: MLOps</a></li><li class=""><a href="/lessons/ai-project-helpdesk/">Master project: an honest help desk</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=13"></script>
+<script src="/js/content/languages.js?v=13"></script>
+<script src="/js/content/lessons-start.js?v=13"></script>
+<script src="/js/content/lessons-html.js?v=13"></script>
+<script src="/js/content/lessons-css.js?v=13"></script>
+<script src="/js/content/lessons-js.js?v=13"></script>
+<script src="/js/content/lessons-python.js?v=13"></script>
+<script src="/js/content/lessons-sql.js?v=13"></script>
+<script src="/js/content/lessons-mobile.js?v=13"></script>
+<script src="/js/content/lessons-ai.js?v=13"></script>
+<script src="/js/content/lessons-web-tools.js?v=13"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
+<script src="/js/content/lessons-ai-tools.js?v=13"></script>
+<script src="/js/content/lessons-systems.js?v=13"></script>
+<script src="/js/content/lessons-cs.js?v=13"></script>
+<script src="/js/content/lessons-net.js?v=13"></script>
+<script src="/js/content/lessons-linux.js?v=13"></script>
+<script src="/js/content/lessons-sec.js?v=13"></script>
+<script src="/js/content/lessons-cloud.js?v=13"></script>
+<script src="/js/content/lessons-devops.js?v=13"></script>
+<script src="/js/content/lessons-db.js?v=13"></script>
+<script src="/js/content/lessons-data.js?v=13"></script>
+<script src="/js/content/lessons-test.js?v=13"></script>
+<script src="/js/content/lessons-ux.js?v=13"></script>
+<script src="/js/content/lessons-game.js?v=13"></script>
+<script src="/js/content/lessons-iot.js?v=13"></script>
+<script src="/js/content/lessons-chain.js?v=13"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
+<script src="/js/content/lessons-pro-ai.js?v=13"></script>
+<script src="/js/content/lessons-pro-systems.js?v=13"></script>
+<script src="/js/content/az.js?v=13"></script>
+<script src="/js/core.js?v=13"></script>
+<script src="/js/runner.js?v=13"></script>
+<script src="/js/app.js?v=13"></script>
+</body>
+</html>

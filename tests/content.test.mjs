@@ -86,8 +86,8 @@ test('tracks only point at real lessons, and every lesson is on a track', () => 
   for (const l of TP.lessons) assert.ok(onTrack.has(l.id), `lesson ${l.id} is on no track`);
 });
 
-test('the 13 languages are all there and complete', () => {
-  const want = ['html', 'css', 'javascript', 'typescript', 'python', 'sql', 'java', 'kotlin', 'swift', 'dart', 'c', 'cpp', 'go'];
+test('the 18 languages are all there and complete', () => {
+  const want = ['html', 'css', 'javascript', 'typescript', 'python', 'sql', 'java', 'kotlin', 'swift', 'dart', 'c', 'cpp', 'go', 'csharp', 'php', 'rust', 'ruby', 'r'];
   assert.deepEqual(plain(TP.langs.map((l) => l.id).sort()), [...want].sort());
   for (const l of TP.langs) {
     for (const k of ['name', 'what', 'why', 'usedFor', 'runs', 'group']) assert.ok(l[k], `lang ${l.id}: ${k}`);
@@ -120,7 +120,7 @@ test('every step of every path has a ready lesson', () => {
 
 test('neighbours follow the primary track order', () => {
   const start = C.trackLessons('start');
-  assert.equal(start.length, 5);
+  assert.equal(start.length, 9);
   assert.deepEqual(plain(C.neighbours(start[0])), { prev: null, next: start[1], track: 'start' });
   const web = C.trackLessons('web');
   assert.equal(C.neighbours(web[web.length - 1]).next, null);
@@ -180,8 +180,8 @@ test('generated pages are up to date, unique, and link only to pages that exist'
   assert.equal((files.get('sitemap.xml').match(/<loc>/g) || []).length, n);
 });
 
-test('newer paths go from beginner to master in order', () => {
-  for (const t of TP.tracks.filter((x) => x.group)) {
+test('all paths go from beginner to master in order', () => {
+  for (const t of TP.tracks) {
     const levels = plain(t.steps.map((s) => s.level));
     assert.deepEqual([...levels].sort(), levels, t.id);
     assert.deepEqual([...new Set(levels)], [1, 2, 3, 4], t.id);

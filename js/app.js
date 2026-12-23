@@ -21,7 +21,7 @@
   function setDone(id, v) { if (v) state.done[id] = Date.now(); else delete state.done[id]; save(); }
 
   var COLORS = { start: 'var(--start)', web: 'var(--web)', mob: 'var(--mob)', ai: 'var(--ai)', sys: 'var(--sys)', cs: 'var(--cs)', net: 'var(--net)', lin: 'var(--lin)', sec: 'var(--sec)', cloud: 'var(--cloud)', ops: 'var(--ops)', db: 'var(--db)', data: 'var(--data)', test: 'var(--test)', ux: 'var(--ux)', game: 'var(--game)', iot: 'var(--iot)', chain: 'var(--chain)' };
-  var NAMES = { bash: 'Terminal', yaml: 'YAML', dockerfile: 'Dockerfile', hcl: 'Terraform', jsx: 'React (JSX)', node: 'Node.js', html: 'HTML', css: 'CSS', js: 'JavaScript', ts: 'TypeScript', typescript: 'TypeScript', python: 'Python', sql: 'SQL', dart: 'Dart', kotlin: 'Kotlin', swift: 'Swift', java: 'Java', c: 'C', cpp: 'C++', go: 'Go' };
+  var NAMES = { bash: 'Terminal', yaml: 'YAML', dockerfile: 'Dockerfile', hcl: 'Terraform', jsx: 'React (JSX)', node: 'Node.js', html: 'HTML', css: 'CSS', js: 'JavaScript', ts: 'TypeScript', typescript: 'TypeScript', python: 'Python', sql: 'SQL', dart: 'Dart', kotlin: 'Kotlin', swift: 'Swift', java: 'Java', c: 'C', cpp: 'C++', go: 'Go', csharp: 'C#', rust: 'Rust', php: 'PHP', ruby: 'Ruby', r: 'R' };
   var CHECK = '<svg class="tick" width="18" height="18" viewBox="0 0 24 24" aria-label="done"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var CHECK_PLAIN = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function col(t) { return COLORS[t.color]; }
@@ -78,7 +78,7 @@
   }
   function pathsView() {
     return { title: 'All learning paths', nav: 'paths', html: '<section class="band hero"><div class="wrap"><p class="crumb"><a href="#home">Home</a> / Paths</p><h1>All learning paths</h1><p class="lede">Each path is a line with stations in the right order. Pick one and follow it from the first stop.</p></div></section>' +
-      '<section class="band"><div class="wrap"><div class="sec-title"><h2>Build something</h2><p class="muted" style="margin:0">New to tech? Do Start here first: five short lessons.</p></div>' + pathGroups() + '</div></section>' };
+      '<section class="band"><div class="wrap"><div class="sec-title"><h2>Build something</h2><p class="muted" style="margin:0">New to tech? Begin with the first five short lessons of Start here.</p></div>' + pathGroups() + '</div></section>' };
   }
 
   // ---- A-Z of technologies ----
@@ -141,11 +141,11 @@
       '<div class="mapbox" id="map"><svg role="img" aria-label="Map of the learning paths. Start here leads to four lines: Web development, Mobile apps, AI and machine learning, and Systems and speed."></svg></div>' +
       '<div class="legend"><span><i></i>Ready</span><span><i class="f"></i>Done</span>' + (anySoon() ? '<span><i class="s"></i>Coming soon</span>' : '') + '<span>Tap a line to open its roadmap.</span></div>' +
       '</div></section>';
-    html += '<section class="band"><div class="wrap"><div class="sec-title"><h2>Choose a path</h2><p class="muted" style="margin:0">New to tech? Do Start here first: five short lessons.</p></div>' + pathGroups() + '</div></section>';
+    html += '<section class="band"><div class="wrap"><div class="sec-title"><h2>Choose a path</h2><p class="muted" style="margin:0">New to tech? Begin with the first five short lessons of Start here.</p></div>' + pathGroups() + '</div></section>';
     html += '<section class="band azhome"><div class="wrap"><div><h2>What does that word mean?</h2><p class="muted" style="margin:0">From Agile to Zero trust: ' + TP.az.length + ' IT words, explained simply.</p></div><a class="btn" href="#az">Open the A–Z</a></div></section>';
     html += '<section class="band" style="background:var(--panel)"><div class="wrap"><h2>Every lesson works the same way</h2><p class="muted">So you always know what comes next.</p><ol class="how">' +
       HOW.map(function (h) { return '<li><b>' + h[0] + '</b><span>' + h[1] + '</span></li>'; }).join('') + '</ol></div></section>';
-    html += '<section class="band"><div class="wrap"><div class="sec-title"><h2>13 programming languages</h2><a href="#languages">Which one should I learn first?</a></div>' + groupsHtml() + '</div></section>';
+    html += '<section class="band"><div class="wrap"><div class="sec-title"><h2>' + TP.langs.length + ' programming languages</h2><a href="#languages">Which one should I learn first?</a></div>' + groupsHtml() + '</div></section>';
     return { title: '', html: html, after: mountMap };
   }
 
@@ -244,7 +244,7 @@
     var side = '<aside class="side" style="--c:' + c + '">' +
       '<div class="box"><h3>Your progress</h3><p style="margin:0">' + s.done + ' of ' + s.total + ' lessons done</p><div class="bar"><i style="width:' + pct + '%"></i></div></div>' +
       '<div class="box"><h3>By the end you can build</h3><ul>' + t.build.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul></div>' +
-      (t.group ? '<div class="box"><h3>How to reach master level</h3><p style="margin:0">Lessons teach the ideas. Mastery comes from doing: finish each "Try it" task, build the last project, then build your own version without looking.</p></div>' : '') +
+      (t.steps[0].level ? '<div class="box"><h3>How to reach master level</h3><p style="margin:0">Lessons teach the ideas. Mastery comes from doing: finish each "Try it" task, build the last project, then build your own version without looking.</p></div>' : '') +
       (!t.langs.length ? '' : '<div class="box"><h3>Languages on this path</h3><div class="chips">' + t.langs.map(function (l) { return '<a class="chip" href="#lang-' + l + '">' + esc(C.lang(l).name) + '</a>'; }).join('') + '</div></div>') +
       (id === 'start'
         ? '<div class="box"><h3>After this</h3><p style="margin:0">Pick a path: <a href="#track-web">Web</a>, <a href="#track-mobile">Mobile</a>, <a href="#track-ai">AI &amp; ML</a> or <a href="#track-systems">Systems</a>.</p></div>'
@@ -287,17 +287,17 @@
     var head = '<section class="band hero"><div class="wrap"><p class="crumb"><a href="#home">Home</a> / Languages</p><h1>Which language should I learn first?</h1>' +
       '<p class="lede">Pick by what you want to build. Every language uses the same four building blocks, so your second language is always easier than your first.</p>' +
       '<div class="choose">' + CHOOSE.map(function (x) { return '<a href="' + x[2] + '"><b>' + x[0] + '</b><span>' + x[1] + ' →</span></a>'; }).join('') + '</div></div></section>';
-    return { title: 'Programming languages', nav: 'languages', html: head + '<section class="band"><div class="wrap"><h2>All 13 languages</h2>' + groupsHtml() + '</div></section>' };
+    return { title: 'Programming languages', nav: 'languages', html: head + '<section class="band"><div class="wrap"><h2>All ' + TP.langs.length + ' languages</h2>' + groupsHtml() + '</div></section>' };
   }
 
   // ---- Lesson page ----
-  // Compiler Explorer (godbolt.org) opens with the lesson's code loaded and runs it. Same compilers as tests/check-compiled.mjs.
-  var GODBOLT = { c: ['c', 'cg162'], cpp: ['c++', 'g162'], java: ['java', 'java2502'] };
+  // Compiler Explorer (godbolt.org) opens with the lesson's code loaded and runs it. Same compilers as tests/run-code.mjs.
+  var GODBOLT = { c: ['c', 'cg162'], cpp: ['c++', 'g162', '-std=c++20'], java: ['java', 'java2502'], csharp: ['csharp', 'dotnet90csharpcoreclr'], rust: ['rust', 'r1960', '--edition=2021'], ruby: ['ruby', 'ruby347'] };
   function godboltUrl(lang, src) {
     var g = GODBOLT[lang];
     var state = { sessions: [{ id: 1, language: g[0], source: src + '\n', compilers: [], executors: [{
       arguments: '', argumentsVisible: false, stdin: '', stdinVisible: false,
-      compiler: { id: g[1], libs: [], options: '' }, compilerOutputVisible: true, wrap: true }] }] };
+      compiler: { id: g[1], libs: [], options: g[2] || '' }, compilerOutputVisible: true, wrap: true }] }] };
     var bytes = new TextEncoder().encode(JSON.stringify(state)), bin = '';
     for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
     return 'https://godbolt.org/clientstate/' + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -308,7 +308,7 @@
     var t = L.tryit;
     if (t.external && GODBOLT[t.external]) {
       return '<section class="try"><h2>Try it yourself</h2><p class="task">' + esc(t.task) + '</p><p>' + esc(C.lang(t.external).name) +
-        ' needs a compiler, so it cannot run on this page. The button opens the free Compiler Explorer with this lesson\'s code already loaded: the code is on the left and what it prints appears on the right. Change the code and the result updates.</p>' +
+        ' needs its own tools, so it cannot run on this page. The button opens the free Compiler Explorer with this lesson\'s code already loaded: the code is on the left and what it prints appears on the right. Change the code and the result updates.</p>' +
         '<div class="ext"><a class="btn" href="' + esc(godboltUrl(t.external, trySnippet(L).src)) + '" target="_blank" rel="noopener">Open the code in Compiler Explorer</a><button class="btn line copyall" type="button">Copy the code</button></div></section>';
     }
     if (t.link) {
@@ -318,7 +318,7 @@
     }
     if (t.external) {
       var lg = C.lang(t.external);
-      return '<section class="try"><h2>Try it yourself</h2><p class="task">' + esc(t.task) + '</p><p>' + esc(lg.name) + ' needs its own tools, so it cannot run on this page. The official playground is free and runs in your browser.</p>' +
+      return '<section class="try"><h2>Try it yourself</h2><p class="task">' + esc(t.task) + '</p><p>' + esc(lg.name) + ' needs its own tools, so it cannot run on this page. This playground is free and runs in your browser.</p>' +
         '<div class="ext"><button class="btn line copyall" type="button">Copy the code</button><a class="btn" href="' + esc(lg.play.url) + '" target="_blank" rel="noopener">Open ' + esc(lg.play.label) + '</a></div></section>';
     }
     var libs = t.lang === 'python' && /^\s*(?:import|from)\s+(?:numpy|pandas|sklearn)\b/m.test(t.starter);

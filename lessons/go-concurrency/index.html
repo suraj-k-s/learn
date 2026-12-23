@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/style.css?v=12">
+<link rel="stylesheet" href="/css/style.css?v=13">
 </head>
 <body>
 <header class="top">
@@ -38,7 +38,7 @@
     <div id="results" class="results" hidden></div>
   </div>
 </header>
-<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--sys)"><div class="wrap"><p class="crumb"><a href="/paths/systems/">Systems and speed</a> / Step 4: Go: simple cloud code</p><h1>Go: doing many things at once</h1><p class="lede">Servers handle thousands of users at the same time. Go makes this easy with goroutines (light, cheap tasks) and channels (pipes that carry results between them).</p><p class="meta">15 min · Lesson 8 of 8 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--sys)"><section><h2>The idea</h2><p><b>Concurrency</b> means several jobs are in progress at the same time. A server talks to many users at once; an app downloads three files at once instead of one after another.</p>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--sys)"><div class="wrap"><p class="crumb"><a href="/paths/systems/">Systems and speed</a> / Step 4: Go: simple cloud code</p><h1>Go: doing many things at once</h1><p class="lede">Servers handle thousands of users at the same time. Go makes this easy with goroutines (light, cheap tasks) and channels (pipes that carry results between them).</p><p class="meta">15 min · Lesson 8 of 18 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--sys)"><section><h2>The idea</h2><p><b>Concurrency</b> means several jobs are in progress at the same time. A server talks to many users at once; an app downloads three files at once instead of one after another.</p>
 <ul><li>A <b>goroutine</b> is a function running alongside the rest of the program. Just write <code>go</code> before the call. They are so cheap that a program can run thousands of them.</li>
 <li>A <b>channel</b> is a pipe between goroutines: <code>done := make(chan string)</code>. Send with <code>done &lt;- "finished"</code>, receive with <code>msg := &lt;-done</code>.</li>
 <li>Receiving waits until a message arrives, which keeps goroutines in step without extra code.</li></ul>
@@ -88,42 +88,46 @@ All done in about 500ms</code></pre></div><div class="code"><div class="codebar"
     })
     fmt.Println(<i class="s">&quot;Listening on http://localhost:8080&quot;</i>)
     http.ListenAndServe(<i class="s">&quot;:8080&quot;</i>, <i class="k">nil</i>) <i class="c">// every visitor gets its own goroutine</i>
-}</code></pre></div><div class="out"><span>What a browser gets from localhost:8080/hello?name=Riya</span><pre><code>Hello, Riya!</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Run the downloads example in the Go Playground. Add a fourth download, &quot;notes.pdf&quot; with size 2, and wait for 4 messages. Guess the order before you press Run.</p><p>Go needs its own tools, so it cannot run on this page. The official playground is free and runs in your browser.</p><div class="ext"><button class="btn line copyall" type="button">Copy the code</button><a class="btn" href="https://go.dev/play/" target="_blank" rel="noopener">Open Go Playground</a></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What does writing go before a function call do?</legend><div class="opts"><button type="button" data-j="0">Runs it as a goroutine, alongside the rest of the program</button><button type="button" data-j="1">Deletes it</button><button type="button" data-j="2">Runs it twice</button><button type="button" data-j="3">Makes it a server</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What is a channel for?</legend><div class="opts"><button type="button" data-j="0">Watching videos</button><button type="button" data-j="1">Passing values safely between goroutines</button><button type="button" data-j="2">Storing files</button><button type="button" data-j="3">Naming variables</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Downloads of 0.3, 0.1 and 0.5 seconds run at the same time. About how long does it take altogether?</legend><div class="opts"><button type="button" data-j="0">0.9 seconds</button><button type="button" data-j="1">0.5 seconds</button><button type="button" data-j="2">0.1 seconds</button><button type="button" data-j="3">1.5 seconds</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">This is the last lesson on this path for now.</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/go-basics/"><small>Previous</small>Go basics: simple and fast</a><a class="nx" href="/paths/systems/"><small>Finished</small>Back to the roadmap</a></nav></article><aside style="--c:var(--sys)"><div class="box"><h3>Systems and speed</h3><ol class="toc"><li class=""><a href="/lessons/c-basics/">C basics: close to the machine</a></li><li class=""><a href="/lessons/c-pointers/">Memory and pointers in C</a></li><li class=""><a href="/lessons/cpp-basics/">C++ basics: C with superpowers</a></li><li class=""><a href="/lessons/cpp-classes-stl/">Classes and the C++ toolbox</a></li><li class=""><a href="/lessons/java-basics/">Java basics: write once, run anywhere</a></li><li class=""><a href="/lessons/java-oop/">Classes and objects in Java</a></li><li class=""><a href="/lessons/go-basics/">Go basics: simple and fast</a></li><li class="cur"><a href="/lessons/go-concurrency/" aria-current="page">Go: doing many things at once</a></li></ol></div></aside></div></div></main>
+}</code></pre></div><div class="out"><span>What a browser gets from localhost:8080/hello?name=Riya</span><pre><code>Hello, Riya!</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Run the downloads example in the Go Playground. Add a fourth download, &quot;notes.pdf&quot; with size 2, and wait for 4 messages. Guess the order before you press Run.</p><p>Go needs its own tools, so it cannot run on this page. This playground is free and runs in your browser.</p><div class="ext"><button class="btn line copyall" type="button">Copy the code</button><a class="btn" href="https://go.dev/play/" target="_blank" rel="noopener">Open Go Playground</a></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What does writing go before a function call do?</legend><div class="opts"><button type="button" data-j="0">Runs it as a goroutine, alongside the rest of the program</button><button type="button" data-j="1">Deletes it</button><button type="button" data-j="2">Runs it twice</button><button type="button" data-j="3">Makes it a server</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. What is a channel for?</legend><div class="opts"><button type="button" data-j="0">Watching videos</button><button type="button" data-j="1">Passing values safely between goroutines</button><button type="button" data-j="2">Storing files</button><button type="button" data-j="3">Naming variables</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Downloads of 0.3, 0.1 and 0.5 seconds run at the same time. About how long does it take altogether?</legend><div class="opts"><button type="button" data-j="0">0.9 seconds</button><button type="button" data-j="1">0.5 seconds</button><button type="button" data-j="2">0.1 seconds</button><button type="button" data-j="3">1.5 seconds</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: C# basics: friendly and powerful</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/go-basics/"><small>Previous</small>Go basics: simple and fast</a><a class="nx" href="/lessons/csharp-basics/"><small>Next</small>C# basics: friendly and powerful</a></nav></article><aside style="--c:var(--sys)"><div class="box"><h3>Systems and speed</h3><ol class="toc"><li class=""><a href="/lessons/c-basics/">C basics: close to the machine</a></li><li class=""><a href="/lessons/c-pointers/">Memory and pointers in C</a></li><li class=""><a href="/lessons/cpp-basics/">C++ basics: C with superpowers</a></li><li class=""><a href="/lessons/cpp-classes-stl/">Classes and the C++ toolbox</a></li><li class=""><a href="/lessons/java-basics/">Java basics: write once, run anywhere</a></li><li class=""><a href="/lessons/java-oop/">Classes and objects in Java</a></li><li class=""><a href="/lessons/go-basics/">Go basics: simple and fast</a></li><li class="cur"><a href="/lessons/go-concurrency/" aria-current="page">Go: doing many things at once</a></li><li class=""><a href="/lessons/csharp-basics/">C# basics: friendly and powerful</a></li><li class=""><a href="/lessons/csharp-oop-linq/">C# in practice: classes, LINQ and async</a></li><li class=""><a href="/lessons/rust-basics/">Rust basics: fast, and strict in a good way</a></li><li class=""><a href="/lessons/rust-ownership/">Rust&#39;s big idea: ownership and borrowing</a></li><li class=""><a href="/lessons/cpp-modern-memory/">Modern C++: memory without tears</a></li><li class=""><a href="/lessons/java-modern/">Modern Java: records, streams and sealed types</a></li><li class=""><a href="/lessons/cpp-threads/">Threads and locks: when two write at once</a></li><li class=""><a href="/lessons/go-services/">Go in production: errors, context and workers</a></li><li class=""><a href="/lessons/c-performance/">Why is it slow? Caches, layout and measuring</a></li><li class=""><a href="/lessons/go-project-store/">Master project: a small database that survives a crash</a></li></ol></div></aside></div></div></main>
 <footer class="foot band"><div class="wrap fgrid">
   <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
   <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
-  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 13 languages</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
 </div></footer>
-<script src="/js/content/tracks.js?v=12"></script>
-<script src="/js/content/languages.js?v=12"></script>
-<script src="/js/content/lessons-start.js?v=12"></script>
-<script src="/js/content/lessons-html.js?v=12"></script>
-<script src="/js/content/lessons-css.js?v=12"></script>
-<script src="/js/content/lessons-js.js?v=12"></script>
-<script src="/js/content/lessons-python.js?v=12"></script>
-<script src="/js/content/lessons-sql.js?v=12"></script>
-<script src="/js/content/lessons-mobile.js?v=12"></script>
-<script src="/js/content/lessons-ai.js?v=12"></script>
-<script src="/js/content/lessons-web-tools.js?v=12"></script>
-<script src="/js/content/lessons-mobile-ship.js?v=12"></script>
-<script src="/js/content/lessons-ai-tools.js?v=12"></script>
-<script src="/js/content/lessons-systems.js?v=12"></script>
-<script src="/js/content/lessons-cs.js?v=12"></script>
-<script src="/js/content/lessons-net.js?v=12"></script>
-<script src="/js/content/lessons-linux.js?v=12"></script>
-<script src="/js/content/lessons-sec.js?v=12"></script>
-<script src="/js/content/lessons-cloud.js?v=12"></script>
-<script src="/js/content/lessons-devops.js?v=12"></script>
-<script src="/js/content/lessons-db.js?v=12"></script>
-<script src="/js/content/lessons-data.js?v=12"></script>
-<script src="/js/content/lessons-test.js?v=12"></script>
-<script src="/js/content/lessons-ux.js?v=12"></script>
-<script src="/js/content/lessons-game.js?v=12"></script>
-<script src="/js/content/lessons-iot.js?v=12"></script>
-<script src="/js/content/lessons-chain.js?v=12"></script>
-<script src="/js/content/az.js?v=12"></script>
-<script src="/js/core.js?v=12"></script>
-<script src="/js/runner.js?v=12"></script>
-<script src="/js/app.js?v=12"></script>
+<script src="/js/content/tracks.js?v=13"></script>
+<script src="/js/content/languages.js?v=13"></script>
+<script src="/js/content/lessons-start.js?v=13"></script>
+<script src="/js/content/lessons-html.js?v=13"></script>
+<script src="/js/content/lessons-css.js?v=13"></script>
+<script src="/js/content/lessons-js.js?v=13"></script>
+<script src="/js/content/lessons-python.js?v=13"></script>
+<script src="/js/content/lessons-sql.js?v=13"></script>
+<script src="/js/content/lessons-mobile.js?v=13"></script>
+<script src="/js/content/lessons-ai.js?v=13"></script>
+<script src="/js/content/lessons-web-tools.js?v=13"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
+<script src="/js/content/lessons-ai-tools.js?v=13"></script>
+<script src="/js/content/lessons-systems.js?v=13"></script>
+<script src="/js/content/lessons-cs.js?v=13"></script>
+<script src="/js/content/lessons-net.js?v=13"></script>
+<script src="/js/content/lessons-linux.js?v=13"></script>
+<script src="/js/content/lessons-sec.js?v=13"></script>
+<script src="/js/content/lessons-cloud.js?v=13"></script>
+<script src="/js/content/lessons-devops.js?v=13"></script>
+<script src="/js/content/lessons-db.js?v=13"></script>
+<script src="/js/content/lessons-data.js?v=13"></script>
+<script src="/js/content/lessons-test.js?v=13"></script>
+<script src="/js/content/lessons-ux.js?v=13"></script>
+<script src="/js/content/lessons-game.js?v=13"></script>
+<script src="/js/content/lessons-iot.js?v=13"></script>
+<script src="/js/content/lessons-chain.js?v=13"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
+<script src="/js/content/lessons-pro-ai.js?v=13"></script>
+<script src="/js/content/lessons-pro-systems.js?v=13"></script>
+<script src="/js/content/az.js?v=13"></script>
+<script src="/js/core.js?v=13"></script>
+<script src="/js/runner.js?v=13"></script>
+<script src="/js/app.js?v=13"></script>
 </body>
 </html>

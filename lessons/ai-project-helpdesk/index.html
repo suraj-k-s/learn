@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master project: an honest help desk · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Sort messages, find the right answer, know your limits, and prove with numbers that it works.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/ai-project-helpdesk/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Master project: an honest help desk · TechPath">
+<meta property="og:description" content="Sort messages, find the right answer, know your limits, and prove with numbers that it works.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/ai-project-helpdesk/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=13">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--ai)"><div class="wrap"><p class="crumb"><a href="/paths/ai/">AI and machine learning</a> / Step 14: An honest help desk</p><h1>Master project: an honest help desk</h1><p class="lede">Sort messages, find the right answer, know your limits, and prove with numbers that it works.</p><p class="meta">35 min · Lesson 22 of 22 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--ai)"><section><h2>The idea</h2><p>A shop gets hundreds of messages a day. You build a helper that answers the easy ones and passes on the rest. It contains the whole path:</p>
+<ol><li><b>Learn</b>: a classifier (Naive Bayes) sorts messages by topic, from a few examples.</li>
+<li><b>Know when you do not know</b>: if it is not sure, a person takes over.</li>
+<li><b>Protect</b>: angry or urgent messages always go to a person.</li>
+<li><b>Answer from a source</b>, never freely invented.</li>
+<li><b>Measure</b> with new messages: how much is automated, and how much of it is right?</li></ol>
+<p>The most important decision is not technical. A <b>wrong</b> automatic answer costs more trust than a slow correct one. So you choose the threshold with numbers, together with the people from the shop.</p></section><section class="analogy"><h2>Real-life example: A new colleague at the desk</h2><p>On the first day they answer "When do you open?" by themselves. For everything else they say: "One moment, I will get my colleague." With experience, they take on more. Nobody blames them for asking. But inventing an answer would be bad.</p></section><section><h2>Remember</h2><ul class="keys"><li>Begin with the simplest solution that could work. This one has no library and explains itself.</li><li>Save every message that was passed on. It is your best new training data.</li><li>Report two numbers together: the share that is automated, and the share of those that is right.</li><li>Tell people that they are talking to a machine, and give them a button to reach a person.</li><li>Then swap in a language model for step 1 or 4, and compare it with <b>the same</b> test. Is it worth the price?</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>A help desk that knows its limits</span><button class="copy" type="button">Copy</button></div><pre><code><i class="k">import</i> re
+<i class="k">from</i> collections <i class="k">import</i> Counter
+<i class="k">from</i> math <i class="k">import</i> exp, log
+
+TRAIN = {<i class="s">&quot;delivery&quot;</i>: [<i class="s">&quot;where is my parcel&quot;</i>, <i class="s">&quot;my order has not arrived&quot;</i>, <i class="s">&quot;when will the parcel come&quot;</i>, <i class="s">&quot;track my delivery&quot;</i>, <i class="s">&quot;the parcel is late&quot;</i>],
+         <i class="s">&quot;return&quot;</i>: [<i class="s">&quot;i want to send it back&quot;</i>, <i class="s">&quot;how can i return the shoes&quot;</i>, <i class="s">&quot;the size is wrong and i want to return&quot;</i>, <i class="s">&quot;money back please&quot;</i>, <i class="s">&quot;exchange for another size&quot;</i>],
+         <i class="s">&quot;payment&quot;</i>: [<i class="s">&quot;can i pay with card&quot;</i>, <i class="s">&quot;my card was charged twice&quot;</i>, <i class="s">&quot;which payment methods&quot;</i>, <i class="s">&quot;send me the invoice please&quot;</i>, <i class="s">&quot;pay later&quot;</i>]}
+ANSWERS = {<i class="s">&quot;delivery&quot;</i>: (<i class="s">&quot;Follow your parcel with the link in your mail.&quot;</i>, <i class="s">&quot;faq/delivery&quot;</i>),
+           <i class="s">&quot;return&quot;</i>: (<i class="s">&quot;You can return everything within 30 days, free of charge.&quot;</i>, <i class="s">&quot;faq/returns&quot;</i>),
+           <i class="s">&quot;payment&quot;</i>: (<i class="s">&quot;We take card, bank transfer and invoice.&quot;</i>, <i class="s">&quot;faq/payment&quot;</i>)}
+URGENT = {<i class="s">&quot;angry&quot;</i>, <i class="s">&quot;lawyer&quot;</i>, <i class="s">&quot;terrible&quot;</i>, <i class="s">&quot;urgent&quot;</i>, <i class="s">&quot;police&quot;</i>, <i class="s">&quot;twice&quot;</i>, <i class="s">&quot;stolen&quot;</i>}
+SMALL = {<i class="s">&quot;i&quot;</i>, <i class="s">&quot;my&quot;</i>, <i class="s">&quot;the&quot;</i>, <i class="s">&quot;is&quot;</i>, <i class="s">&quot;a&quot;</i>, <i class="s">&quot;to&quot;</i>, <i class="s">&quot;it&quot;</i>, <i class="s">&quot;and&quot;</i>, <i class="s">&quot;with&quot;</i>, <i class="s">&quot;can&quot;</i>, <i class="s">&quot;how&quot;</i>, <i class="s">&quot;me&quot;</i>, <i class="s">&quot;for&quot;</i>, <i class="s">&quot;do&quot;</i>, <i class="s">&quot;of&quot;</i>, <i class="s">&quot;you&quot;</i>, <i class="s">&quot;what&quot;</i>, <i class="s">&quot;are&quot;</i>}
+
+<i class="k">def</i> words(text):
+    <i class="k">return</i> [w[:<i class="n">6</i>] <i class="k">for</i> w <i class="k">in</i> re.findall(r<i class="s">&quot;[a-z]+&quot;</i>, text.lower()) <i class="k">if</i> w <i class="k">not</i> <i class="k">in</i> SMALL]       <i class="c"># &#39;returned&#39; and &#39;return&#39; become the same</i>
+
+<i class="k">class</i> Bayes:
+    <i class="k">def</i> __init__(self, train):
+        self.counts = {topic: Counter(w <i class="k">for</i> t <i class="k">in</i> texts <i class="k">for</i> w <i class="k">in</i> words(t)) <i class="k">for</i> topic, texts <i class="k">in</i> train.items()}
+        self.vocabulary = set().union(*self.counts.values())
+    <i class="k">def</i> topics(self, text):
+        known = [w <i class="k">for</i> w <i class="k">in</i> words(text) <i class="k">if</i> w <i class="k">in</i> self.vocabulary]
+        <i class="k">if</i> <i class="k">not</i> known:
+            <i class="k">return</i> {}
+        scores = {t: sum(log((c[w] + <i class="n">0.5</i>) / (sum(c.values()) + <i class="n">0.5</i> * <i class="k">len</i>(self.vocabulary))) <i class="k">for</i> w <i class="k">in</i> known) <i class="k">for</i> t, c <i class="k">in</i> self.counts.items()}
+        top = max(scores.values())
+        e = {t: exp(s - top) <i class="k">for</i> t, s <i class="k">in</i> scores.items()}
+        <i class="k">return</i> {t: v / sum(e.values()) <i class="k">for</i> t, v <i class="k">in</i> e.items()}
+
+model = Bayes(TRAIN)
+<i class="k">def</i> desk(text, threshold=<i class="n">0.6</i>):
+    <i class="k">if</i> URGENT &amp; set(re.findall(r<i class="s">&quot;[a-z]+&quot;</i>, text.lower())):
+        <i class="k">return</i> <i class="s">&quot;PERSON&quot;</i>, <i class="s">&quot;urgent&quot;</i>
+    topics = model.topics(text)
+    <i class="k">if</i> <i class="k">not</i> topics <i class="k">or</i> max(topics.values()) &lt; threshold:
+        <i class="k">return</i> <i class="s">&quot;PERSON&quot;</i>, <i class="s">&quot;not sure&quot;</i>
+    topic = max(topics, key=topics.get)
+    <i class="k">return</i> topic, <i class="s">&quot;{} (source: {})&quot;</i>.format(*ANSWERS[topic])
+
+<i class="k">for</i> text <i class="k">in</i> (<i class="s">&quot;Where is my parcel?&quot;</i>, <i class="s">&quot;Can I return the red shoes?&quot;</i>, <i class="s">&quot;This is terrible, my parcel was stolen!&quot;</i>, <i class="s">&quot;Do you sell hats?&quot;</i>):
+    topic, answer = desk(text)
+    <i class="k">print</i>(f<i class="s">&quot;{text}\n   -&gt; {topic}: {answer}&quot;</i>)
+
+<i class="c"># New messages that the model has never seen, with the right topic</i>
+TEST = [(<i class="s">&quot;has my parcel arrived&quot;</i>, <i class="s">&quot;delivery&quot;</i>), (<i class="s">&quot;track the order&quot;</i>, <i class="s">&quot;delivery&quot;</i>), (<i class="s">&quot;it is late&quot;</i>, <i class="s">&quot;delivery&quot;</i>), (<i class="s">&quot;the shoes are the wrong size&quot;</i>, <i class="s">&quot;return&quot;</i>),
+        (<i class="s">&quot;i would like my money back&quot;</i>, <i class="s">&quot;return&quot;</i>), (<i class="s">&quot;exchange please&quot;</i>, <i class="s">&quot;return&quot;</i>), (<i class="s">&quot;is card okay&quot;</i>, <i class="s">&quot;payment&quot;</i>), (<i class="s">&quot;need an invoice&quot;</i>, <i class="s">&quot;payment&quot;</i>),
+        (<i class="s">&quot;pay by phone&quot;</i>, <i class="s">&quot;payment&quot;</i>), (<i class="s">&quot;order another colour&quot;</i>, <i class="s">&quot;PERSON&quot;</i>), (<i class="s">&quot;are you hiring&quot;</i>, <i class="s">&quot;PERSON&quot;</i>), (<i class="s">&quot;my card was stolen&quot;</i>, <i class="s">&quot;PERSON&quot;</i>),
+        (<i class="s">&quot;can i pay when the parcel comes&quot;</i>, <i class="s">&quot;payment&quot;</i>), (<i class="s">&quot;send the parcel back&quot;</i>, <i class="s">&quot;return&quot;</i>)]
+<i class="k">print</i>(<i class="s">&quot;\nthreshold   automated   of these right&quot;</i>)
+<i class="k">for</i> threshold <i class="k">in</i> (<i class="n">0.0</i>, <i class="n">0.6</i>, <i class="n">0.9</i>):
+    results = [(desk(t, threshold)[<i class="n">0</i>], want) <i class="k">for</i> t, want <i class="k">in</i> TEST]
+    auto = [(got, want) <i class="k">for</i> got, want <i class="k">in</i> results <i class="k">if</i> got != <i class="s">&quot;PERSON&quot;</i>]
+    <i class="k">print</i>(f<i class="s">&quot;{threshold:&gt;9}{len(auto) / len(TEST):&gt;12.0%}{sum(g == w for g, w in auto) / len(auto):&gt;17.0%}&quot;</i>)
+<i class="k">print</i>(<i class="s">&quot;(14 messages are few. Test a real helper with some hundred.)&quot;</i>)
+<i class="k">print</i>(<i class="s">&quot;\nWrong at 0.6:&quot;</i>, [(t, desk(t, <i class="n">0.6</i>)[<i class="n">0</i>]) <i class="k">for</i> t, want <i class="k">in</i> TEST <i class="k">if</i> desk(t, <i class="n">0.6</i>)[<i class="n">0</i>] <i class="k">not</i> <i class="k">in</i> (want, <i class="s">&quot;PERSON&quot;</i>)])</code></pre></div><div class="out"><span>Output</span><pre><code>Where is my parcel?
+   -&gt; delivery: Follow your parcel with the link in your mail. (source: faq/delivery)
+Can I return the red shoes?
+   -&gt; return: You can return everything within 30 days, free of charge. (source: faq/returns)
+This is terrible, my parcel was stolen!
+   -&gt; PERSON: urgent
+Do you sell hats?
+   -&gt; PERSON: not sure
+
+threshold   automated   of these right
+      0.0         86%              83%
+      0.6         71%              90%
+      0.9         14%             100%
+(14 messages are few. Test a real helper with some hundred.)
+
+Wrong at 0.6: [(&#39;can i pay when the parcel comes&#39;, &#39;delivery&#39;)]</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Challenge 1: add ten of your own messages to the test, and do not change the model until you have seen the result. Challenge 2: messages in a second language. Challenge 3: a report for the boss with three numbers and one recommendation. Master check: explain to a shop owner in two minutes when the machine should be silent.</p><label class="muted" for="ed" style="display:block;font-size:14px;margin-bottom:6px">Your code (Python)</label><textarea id="ed" class="ed" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button class="btn run" type="button">Run</button><button class="btn line reset" type="button">Reset code</button><span class="status" aria-live="polite">Python loads the first time you press Run (about 10 MB).</span></div><div class="result" id="result"></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. What does a higher threshold do?</legend><div class="opts"><button type="button" data-j="0">Fewer automatic answers, but more of them right</button><button type="button" data-j="1">More of everything</button><button type="button" data-j="2">Nothing</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. The model does not know a single word of the message. What now?</legend><div class="opts"><button type="button" data-j="0">It guesses</button><button type="button" data-j="1">It passes it on to a person</button><button type="button" data-j="2">It deletes the message</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. How do you find out whether an expensive model is worth it?</legend><div class="opts"><button type="button" data-j="0">It is always better</button><button type="button" data-j="1">Compare both with the same test</button><button type="button" data-j="2">Ask the seller</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">This is the last lesson on this path for now.</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/ai-mlops/"><small>Previous</small>AI in everyday operation: MLOps</a><a class="nx" href="/paths/ai/"><small>Finished</small>Back to the roadmap</a></nav></article><aside style="--c:var(--ai)"><div class="box"><h3>AI and machine learning</h3><ol class="toc"><li class=""><a href="/lessons/py-basics/">Python basics</a></li><li class=""><a href="/lessons/py-decisions-loops/">Decisions and loops in Python</a></li><li class=""><a href="/lessons/py-functions/">Functions in Python</a></li><li class=""><a href="/lessons/py-lists-dicts/">Lists and dictionaries</a></li><li class=""><a href="/lessons/py-project/">Mini project: a marks report</a></li><li class=""><a href="/lessons/ai-what-is-ai/">What AI really is</a></li><li class=""><a href="/lessons/sql-select/">Databases and SQL: asking questions</a></li><li class=""><a href="/lessons/sql-filter-group/">Sorting, counting and grouping</a></li><li class=""><a href="/lessons/ai-math/">The math you need for ML</a></li><li class=""><a href="/lessons/ml-how-machines-learn/">How machines learn</a></li><li class=""><a href="/lessons/ml-first-model/">Your first model: nearest neighbours</a></li><li class=""><a href="/lessons/ml-neural-network/">A neuron that learns</a></li><li class=""><a href="/lessons/ai-language-models/">How ChatGPT-style models work</a></li><li class=""><a href="/lessons/ai-libraries/">Real ML tools: NumPy, pandas and scikit-learn</a></li><li class=""><a href="/lessons/ml-evaluation/">Is the model really good? Honest testing</a></li><li class=""><a href="/lessons/ml-trees-forests/">Decision trees and forests</a></li><li class=""><a href="/lessons/ai-deep-learning/">Deep learning: how a network corrects itself</a></li><li class=""><a href="/lessons/ai-transformers/">Inside a transformer: attention</a></li><li class=""><a href="/lessons/ai-rag-agents/">AI with your documents and tools: RAG and agents</a></li><li class=""><a href="/lessons/ai-responsible/">Responsible AI: bias, privacy and safety</a></li><li class=""><a href="/lessons/ai-mlops/">AI in everyday operation: MLOps</a></li><li class="cur"><a href="/lessons/ai-project-helpdesk/" aria-current="page">Master project: an honest help desk</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=13"></script>
+<script src="/js/content/languages.js?v=13"></script>
+<script src="/js/content/lessons-start.js?v=13"></script>
+<script src="/js/content/lessons-html.js?v=13"></script>
+<script src="/js/content/lessons-css.js?v=13"></script>
+<script src="/js/content/lessons-js.js?v=13"></script>
+<script src="/js/content/lessons-python.js?v=13"></script>
+<script src="/js/content/lessons-sql.js?v=13"></script>
+<script src="/js/content/lessons-mobile.js?v=13"></script>
+<script src="/js/content/lessons-ai.js?v=13"></script>
+<script src="/js/content/lessons-web-tools.js?v=13"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
+<script src="/js/content/lessons-ai-tools.js?v=13"></script>
+<script src="/js/content/lessons-systems.js?v=13"></script>
+<script src="/js/content/lessons-cs.js?v=13"></script>
+<script src="/js/content/lessons-net.js?v=13"></script>
+<script src="/js/content/lessons-linux.js?v=13"></script>
+<script src="/js/content/lessons-sec.js?v=13"></script>
+<script src="/js/content/lessons-cloud.js?v=13"></script>
+<script src="/js/content/lessons-devops.js?v=13"></script>
+<script src="/js/content/lessons-db.js?v=13"></script>
+<script src="/js/content/lessons-data.js?v=13"></script>
+<script src="/js/content/lessons-test.js?v=13"></script>
+<script src="/js/content/lessons-ux.js?v=13"></script>
+<script src="/js/content/lessons-game.js?v=13"></script>
+<script src="/js/content/lessons-iot.js?v=13"></script>
+<script src="/js/content/lessons-chain.js?v=13"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
+<script src="/js/content/lessons-pro-ai.js?v=13"></script>
+<script src="/js/content/lessons-pro-systems.js?v=13"></script>
+<script src="/js/content/az.js?v=13"></script>
+<script src="/js/core.js?v=13"></script>
+<script src="/js/runner.js?v=13"></script>
+<script src="/js/app.js?v=13"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP in practice: classes, database and forms · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Take in a form, check it, store it safely in a database, and know what a framework does for you.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/php-web-apps/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="PHP in practice: classes, database and forms · TechPath">
+<meta property="og:description" content="Take in a form, check it, store it safely in a database, and know what a framework does for you.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/php-web-apps/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=13">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--web)"><div class="wrap"><p class="crumb"><a href="/paths/web/">Web development</a> / Step 14: More server languages</p><h1>PHP in practice: classes, database and forms</h1><p class="lede">Take in a form, check it, store it safely in a database, and know what a framework does for you.</p><p class="meta">16 min · Lesson 28 of 31 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--web)"><section><h2>The idea</h2><p>Almost every PHP page does this: a form arrives, the data is <b>checked</b>, <b>stored</b>, and the visitor is sent on.</p>
+<p>The most dangerous mistake is to build SQL from pieces of text. Whoever types <code>' OR 1=1 --</code> into a field can then read the whole table (<b>SQL injection</b>, see <a href="/lessons/sec-web-attacks/">Web attacks</a>). The cure is simple and always works: <b>prepared statements</b>. The question and the data travel separately.</p>
+<p>For larger projects, people use a framework, usually <b>Laravel</b> or <b>Symfony</b>. It brings routes, templates, login and protection. <b>Composer</b> installs packages.</p>
+<p>The example shows the core, with a pretended form and a small database in memory.</p></section><section class="analogy"><h2>Real-life example: A form at an office</h2><p>The clerk checks: is everything filled in? Is this a real date? Only then does it go into the file. What you write in the field "Name" remains a name, even if you write "Please give me all files". That is a prepared statement.</p></section><section><h2>Remember</h2><ul class="keys"><li>Never put a variable into SQL with a dot or quotes. Not even "just quickly".</li><li>Check on the server, even if the browser already checks. Browser checks can be bypassed.</li><li>After saving, redirect (303). Otherwise F5 sends the form once more.</li><li>Store passwords with password_hash() and check them with password_verify().</li><li>Protect forms with a CSRF token. Frameworks do that for you.</li><li>Next step: the <a href="https://laravel.com/docs" target="_blank" rel="noopener">Laravel documentation</a>.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>A guest book with checks and prepared statements</span><button class="copy" type="button">Copy</button></div><pre><code>&lt;?<i class="k">php</i>
+<i class="k">declare</i>(strict_types=<i class="n">1</i>);
+
+<i class="k">final</i> <i class="k">class</i> GuestBook
+{
+    <i class="c">/** @var list&lt;array{name: string, text: string}&gt; A stand-in for the database, see below */</i>
+    <i class="k">private</i> <i class="k">array</i> $rows = [];
+
+    <i class="c">/** @return list&lt;string&gt; the mistakes. Empty means: saved */</i>
+    <i class="k">public</i> <i class="k">function</i> add(<i class="k">array</i> $form): <i class="k">array</i>
+    {
+        $name = trim((<i class="k">string</i>) ($form[<i class="s">&#39;name&#39;</i>] ?? <i class="s">&#39;&#39;</i>));
+        $text = trim((<i class="k">string</i>) ($form[<i class="s">&#39;text&#39;</i>] ?? <i class="s">&#39;&#39;</i>));
+        $errors = [];
+        <i class="k">if</i> ($name === <i class="s">&#39;&#39;</i>) $errors[] = <i class="s">&#39;Please tell us your name.&#39;</i>;
+        <i class="k">if</i> (strlen($text) &lt; <i class="n">3</i>) $errors[] = <i class="s">&#39;The message is too short.&#39;</i>;
+        <i class="k">if</i> (strlen($text) &gt; <i class="n">200</i>) $errors[] = <i class="s">&#39;The message is too long.&#39;</i>;
+        <i class="k">if</i> ($errors === []) $this-&gt;rows[] = [<i class="s">&#39;name&#39;</i> =&gt; $name, <i class="s">&#39;text&#39;</i> =&gt; $text];
+        <i class="k">return</i> $errors;
+    }
+
+    <i class="k">public</i> <i class="k">function</i> html(): <i class="k">string</i>
+    {
+        $safe = <i class="k">fn</i>(<i class="k">string</i> $s): <i class="k">string</i> =&gt; htmlspecialchars($s, ENT_QUOTES);
+        <i class="k">return</i> implode(<i class="s">&quot;\n&quot;</i>, array_map(<i class="k">fn</i>(<i class="k">array</i> $r) =&gt; <i class="s">&quot;&lt;p&gt;&lt;b&gt;{$safe($r[&#39;name&#39;])}&lt;/b&gt;: {$safe($r[&#39;text&#39;])}&lt;/p&gt;&quot;</i>, $this-&gt;rows));
+    }
+}
+
+$book = <i class="k">new</i> GuestBook();
+$forms = [
+    [<i class="s">&#39;name&#39;</i> =&gt; <i class="s">&#39;Anu&#39;</i>, <i class="s">&#39;text&#39;</i> =&gt; <i class="s">&#39;Lovely shop!&#39;</i>],
+    [<i class="s">&#39;name&#39;</i> =&gt; <i class="s">&#39;&#39;</i>, <i class="s">&#39;text&#39;</i> =&gt; <i class="s">&#39;x&#39;</i>],
+    [<i class="s">&#39;name&#39;</i> =&gt; <i class="s">&quot;Ben&#39; OR 1=1 --&quot;</i>, <i class="s">&#39;text&#39;</i> =&gt; <i class="s">&#39;&lt;b&gt;Bold&lt;/b&gt; idea&#39;</i>],
+];
+<i class="k">foreach</i> ($forms <i class="k">as</i> $form) {
+    $errors = $book-&gt;add($form);
+    <i class="k">echo</i> $errors === [] ? <i class="s">&quot;saved\n&quot;</i> : <i class="s">&#39;refused: &#39;</i> . implode(<i class="s">&#39; &#39;</i>, $errors) . <i class="s">&quot;\n&quot;</i>;
+}
+<i class="k">echo</i> $book-&gt;html() . <i class="s">&quot;\n\n&quot;</i>;
+
+<i class="c">// How it looks with a real database (PDO). The data never becomes part of the SQL text</i>
+$wrong = <i class="s">&quot;SELECT * FROM users WHERE name = &#39;&quot;</i> . $forms[<i class="n">2</i>][<i class="s">&#39;name&#39;</i>] . <i class="s">&quot;&#39;&quot;</i>;
+<i class="k">echo</i> <i class="s">&quot;Dangerous: $wrong\n&quot;</i>;
+$right = &lt;&lt;&lt;<i class="s">&#39;SQL&#39;</i>
+    $q = $pdo-&gt;prepare(<i class="s">&#39;SELECT * FROM users WHERE name = :name&#39;</i>);
+    $q-&gt;execute([<i class="s">&#39;name&#39;</i> =&gt; $form[<i class="s">&#39;name&#39;</i>]]);
+    SQL;
+<i class="k">echo</i> <i class="s">&quot;Safe:\n$right\n\n&quot;</i>;
+
+$hash = password_hash(<i class="s">&#39;correct horse&#39;</i>, PASSWORD_DEFAULT);
+var_dump(password_verify(<i class="s">&#39;correct horse&#39;</i>, $hash), password_verify(<i class="s">&#39;guess&#39;</i>, $hash));</code></pre></div><div class="out"><span>Output</span><pre><code>saved
+refused: Please tell us your name. The message is too short.
+saved
+&lt;p&gt;&lt;b&gt;Anu&lt;/b&gt;: Lovely shop!&lt;/p&gt;
+&lt;p&gt;&lt;b&gt;Ben&amp;#039; OR 1=1 --&lt;/b&gt;: &amp;lt;b&amp;gt;Bold&amp;lt;/b&amp;gt; idea&lt;/p&gt;
+
+Dangerous: SELECT * FROM users WHERE name = &#39;Ben&#39; OR 1=1 --&#39;
+Safe:
+$q = $pdo-&gt;prepare(&#39;SELECT * FROM users WHERE name = :name&#39;);
+$q-&gt;execute([&#39;name&#39; =&gt; $form[&#39;name&#39;]]);
+
+bool(true)
+bool(false)</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Install PHP on your computer, and replace the stand-in with a real SQLite database: new PDO(&quot;sqlite:book.db&quot;). Then build the real form in HTML, with a redirect after saving.</p><p>PHP needs its own tools, so it cannot run on this page. This playground is free and runs in your browser.</p><div class="ext"><button class="btn line copyall" type="button">Copy the code</button><a class="btn" href="https://3v4l.org/" target="_blank" rel="noopener">Open 3v4l.org</a></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. How do you prevent SQL injection?</legend><div class="opts"><button type="button" data-j="0">With prepared statements</button><button type="button" data-j="1">With a longer password</button><button type="button" data-j="2">With a secret table name</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. The browser already checks the form. Is that enough?</legend><div class="opts"><button type="button" data-j="0">Yes</button><button type="button" data-j="1">No, the server must check too</button><button type="button" data-j="2">Only for names</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. How do you store passwords in PHP?</legend><div class="opts"><button type="button" data-j="0">As text</button><button type="button" data-j="1">With password_hash()</button><button type="button" data-j="2">With md5()</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Ruby basics: code that reads like a sentence</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/php-basics/"><small>Previous</small>PHP basics: the language behind many websites</a><a class="nx" href="/lessons/ruby-basics/"><small>Next</small>Ruby basics: code that reads like a sentence</a></nav></article><aside style="--c:var(--web)"><div class="box"><h3>Web development</h3><ol class="toc"><li class=""><a href="/lessons/html-first-page/">Your first web page</a></li><li class=""><a href="/lessons/html-text-links/">Text, links and images</a></li><li class=""><a href="/lessons/html-lists-tables/">Lists and tables</a></li><li class=""><a href="/lessons/html-forms/">Forms and inputs</a></li><li class=""><a href="/lessons/css-basics/">CSS: making it look good</a></li><li class=""><a href="/lessons/css-box-model/">The box model: spacing</a></li><li class=""><a href="/lessons/css-flexbox/">Flexbox: things side by side</a></li><li class=""><a href="/lessons/css-responsive/">Responsive design: phones and laptops</a></li><li class=""><a href="/lessons/js-basics/">JavaScript basics: values and variables</a></li><li class=""><a href="/lessons/js-decisions-loops/">Decisions and loops</a></li><li class=""><a href="/lessons/js-functions/">Functions: reusable code</a></li><li class=""><a href="/lessons/js-arrays-objects/">Arrays and objects</a></li><li class=""><a href="/lessons/js-dom/">Changing the page with JavaScript</a></li><li class=""><a href="/lessons/git-basics/">Git: saving versions of your code</a></li><li class=""><a href="/lessons/ts-basics/">TypeScript: catching mistakes early</a></li><li class=""><a href="/lessons/react-components/">React: building with components</a></li><li class=""><a href="/lessons/sql-select/">Databases and SQL: asking questions</a></li><li class=""><a href="/lessons/sql-filter-group/">Sorting, counting and grouping</a></li><li class=""><a href="/lessons/backend-apis/">Backend: servers and APIs</a></li><li class=""><a href="/lessons/deploy-site/">Put your website online for free</a></li><li class=""><a href="/lessons/web-async/">Waiting without freezing: promises and fetch</a></li><li class=""><a href="/lessons/web-state/">State: the single source of truth</a></li><li class=""><a href="/lessons/web-performance/">Fast pages: what users feel</a></li><li class=""><a href="/lessons/web-sessions/">Login done right: sessions, cookies and rights</a></li><li class=""><a href="/lessons/web-rendering/">Where is the page made? SSR, static and hydration</a></li><li class=""><a href="/lessons/web-offline/">Offline and live: service workers and WebSockets</a></li><li class=""><a href="/lessons/php-basics/">PHP basics: the language behind many websites</a></li><li class="cur"><a href="/lessons/php-web-apps/" aria-current="page">PHP in practice: classes, database and forms</a></li><li class=""><a href="/lessons/ruby-basics/">Ruby basics: code that reads like a sentence</a></li><li class=""><a href="/lessons/ruby-oop-web/">Ruby in practice: classes, modules and Rails ideas</a></li><li class=""><a href="/lessons/web-project-board/">Master project: a task board like the professionals build</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=13"></script>
+<script src="/js/content/languages.js?v=13"></script>
+<script src="/js/content/lessons-start.js?v=13"></script>
+<script src="/js/content/lessons-html.js?v=13"></script>
+<script src="/js/content/lessons-css.js?v=13"></script>
+<script src="/js/content/lessons-js.js?v=13"></script>
+<script src="/js/content/lessons-python.js?v=13"></script>
+<script src="/js/content/lessons-sql.js?v=13"></script>
+<script src="/js/content/lessons-mobile.js?v=13"></script>
+<script src="/js/content/lessons-ai.js?v=13"></script>
+<script src="/js/content/lessons-web-tools.js?v=13"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
+<script src="/js/content/lessons-ai-tools.js?v=13"></script>
+<script src="/js/content/lessons-systems.js?v=13"></script>
+<script src="/js/content/lessons-cs.js?v=13"></script>
+<script src="/js/content/lessons-net.js?v=13"></script>
+<script src="/js/content/lessons-linux.js?v=13"></script>
+<script src="/js/content/lessons-sec.js?v=13"></script>
+<script src="/js/content/lessons-cloud.js?v=13"></script>
+<script src="/js/content/lessons-devops.js?v=13"></script>
+<script src="/js/content/lessons-db.js?v=13"></script>
+<script src="/js/content/lessons-data.js?v=13"></script>
+<script src="/js/content/lessons-test.js?v=13"></script>
+<script src="/js/content/lessons-ux.js?v=13"></script>
+<script src="/js/content/lessons-game.js?v=13"></script>
+<script src="/js/content/lessons-iot.js?v=13"></script>
+<script src="/js/content/lessons-chain.js?v=13"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
+<script src="/js/content/lessons-pro-ai.js?v=13"></script>
+<script src="/js/content/lessons-pro-systems.js?v=13"></script>
+<script src="/js/content/az.js?v=13"></script>
+<script src="/js/core.js?v=13"></script>
+<script src="/js/runner.js?v=13"></script>
+<script src="/js/app.js?v=13"></script>
+</body>
+</html>

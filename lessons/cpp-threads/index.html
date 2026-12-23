@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threads and locks: when two write at once (C++) · TechPath</title>
+<meta name="claude:search" content="A free learning website for web development, mobile apps, AI and machine learning, and systems programming in C, C++, Java and Go. Learners follow metro-map style roadmaps, read short lessons with real-life examples, run code in the browser and take quick quizzes. Also called a coding course, programming tutorial or tech learning path.">
+<meta name="description" content="Several threads add to the same number, and some of it disappears. See why, and learn three cures.">
+<link rel="canonical" href="https://learn.surajks.com/lessons/cpp-threads/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechPath">
+<meta property="og:title" content="Threads and locks: when two write at once (C++) · TechPath">
+<meta property="og:description" content="Several threads add to the same number, and some of it disappears. See why, and learn three cures.">
+<meta property="og:url" content="https://learn.surajks.com/lessons/cpp-threads/">
+<meta property="og:image" content="https://learn.surajks.com/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TechPath: a map with lines for web, mobile, AI and systems">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css?v=13">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/" aria-label="TechPath home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a>
+  <nav class="nav scroll" aria-label="Main">
+    <a href="/paths/start/">Start here</a>
+    <a href="/paths/">Paths</a>
+    <a href="/languages/">Languages</a>
+    <a href="/a-z/">A–Z</a>
+  </nav>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search lessons and languages" aria-label="Search" autocomplete="off">
+    <div id="results" class="results" hidden></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><section class="band lessonhead" style="--c:var(--sys)"><div class="wrap"><p class="crumb"><a href="/paths/systems/">Systems and speed</a> / Step 8: Many things at once</p><h1>Threads and locks: when two write at once</h1><p class="lede">Several threads add to the same number, and some of it disappears. See why, and learn three cures.</p><p class="meta">17 min · Lesson 15 of 18 on this path</p></div></section><div class="band"><div class="wrap lessongrid"><article class="lbody" style="--c:var(--sys)"><section><h2>The idea</h2><p>A <b>thread</b> is a line of work. Several threads in one program share the same memory. That is fast and dangerous.</p>
+<p><code>count++</code> looks like one step, but it is three: <b>read, add, write</b>. If two threads read 5 at the same time, both write 6. One addition is lost. This is a <b>race condition</b>. The nasty part is that it happens only sometimes.</p>
+<p>The cures are the same in every language:</p>
+<ul><li><b>Lock</b> (<code>std::mutex</code>, in Java <code>synchronized</code>): only one at a time.</li><li><b>Atomic</b> values: read-add-write as one step that cannot be divided.</li><li><b>Do not share</b>: each thread counts for itself, and at the end you add up. This is often the best way.</li></ul>
+<p>With two locks, a <b>deadlock</b> can happen: A waits for B, and B waits for A. The cure: everybody takes the locks in the <b>same order</b>. In C++, <code>std::scoped_lock</code> takes several at once, safely.</p></section><section class="analogy"><h2>Real-life example: One bank account, two cards</h2><p>There are 100 in the account. Two people look at the same moment, both see 100, and both withdraw 80. With a lock on the machine, the second one can look only when the first is finished. They see 20, and the machine says no.</p></section><section><h2>Remember</h2><ul class="keys"><li>Share as little as possible. What never changes can be read by everyone without danger.</li><li>Hold a lock only briefly, and never during a network request.</li><li>In C++, a data race on an ordinary variable is undefined behaviour: anything may happen.</li><li>In Java, use an ExecutorService. For tasks that mostly wait, use virtual threads (since Java 21).</li><li>Look for races with -fsanitize=thread. Tests alone find them only by luck.</li></ul></section><section><h2>The code</h2><div class="code"><div class="codebar"><span>Lost numbers, three cures, and a safe transfer</span><button class="copy" type="button">Copy</button></div><pre><code>#<i class="k">include</i> &lt;atomic&gt;
+#<i class="k">include</i> &lt;iostream&gt;
+#<i class="k">include</i> &lt;mutex&gt;
+#<i class="k">include</i> &lt;thread&gt;
+#<i class="k">include</i> &lt;vector&gt;
+
+<i class="k">struct</i> Account {
+    <i class="k">std</i>::mutex lock;
+    <i class="k">int</i> money;
+    explicit Account(<i class="k">int</i> m) : money(m) {}
+};
+bool transfer(Account&amp; from, Account&amp; to, <i class="k">int</i> amount) {
+    <i class="k">std</i>::scoped_lock both(from.lock, to.lock);       <i class="c">// takes both without a deadlock</i>
+    <i class="k">if</i> (from.money &lt; amount) <i class="k">return</i> false;
+    from.money -= amount;
+    to.money += amount;
+    <i class="k">return</i> true;
+}
+
+<i class="k">int</i> main() {
+    constexpr <i class="k">int</i> THREADS = <i class="n">4</i>, TIMES = <i class="n">100</i>&#39;<i class="n">000</i>;
+    <i class="k">std</i>::atomic&lt;<i class="k">int</i>&gt; careless{<i class="n">0</i>}, atomic{<i class="n">0</i>};
+    <i class="k">int</i> locked = <i class="n">0</i>;
+    long own[THREADS] = {};
+    <i class="k">std</i>::mutex key;
+    {
+        <i class="k">std</i>::vector&lt;<i class="k">std</i>::jthread&gt; workers;
+        <i class="k">for</i> (<i class="k">int</i> t = <i class="n">0</i>; t &lt; THREADS; t++) workers.emplace_back([&amp;, t] {
+            long mine = <i class="n">0</i>;                               <i class="c">// cure 3: not shared</i>
+            <i class="k">for</i> (<i class="k">int</i> i = <i class="n">0</i>; i &lt; TIMES; i++) {
+                <i class="k">int</i> old = careless.load();               <i class="c">// read ... another thread may come now ...</i>
+                careless.store(old + <i class="n">1</i>);                 <i class="c">// ... and write: its work is overwritten</i>
+                atomic++;                                <i class="c">// cure 2: one step that cannot be divided</i>
+                <i class="k">std</i>::lock_guard hold(key);               <i class="c">// cure 1: only one at a time</i>
+                locked++;
+                mine++;
+            }
+            own[t] = mine;
+        });
+    }                                                    <i class="c">// jthread waits here until all are finished</i>
+    <i class="k">std</i>::<i class="k">cout</i> &lt;&lt; <i class="s">&quot;Expected:  &quot;</i> &lt;&lt; THREADS * TIMES &lt;&lt; <i class="s">&#39;\n&#39;</i>;
+    <i class="k">std</i>::<i class="k">cout</i> &lt;&lt; <i class="s">&quot;Careless:  &quot;</i> &lt;&lt; (careless &lt; THREADS * TIMES ? <i class="s">&quot;too few, and different on each run&quot;</i> : <i class="s">&quot;right this time, by luck&quot;</i>) &lt;&lt; <i class="s">&#39;\n&#39;</i>;
+    <i class="k">std</i>::<i class="k">cout</i> &lt;&lt; <i class="s">&quot;With lock: &quot;</i> &lt;&lt; locked &lt;&lt; <i class="s">&#39;\n&#39;</i>;
+    <i class="k">std</i>::<i class="k">cout</i> &lt;&lt; <i class="s">&quot;Atomic:    &quot;</i> &lt;&lt; atomic &lt;&lt; <i class="s">&#39;\n&#39;</i>;
+    long sum = <i class="n">0</i>;
+    <i class="k">for</i> (long part : own) sum += part;
+    <i class="k">std</i>::<i class="k">cout</i> &lt;&lt; <i class="s">&quot;Own parts: &quot;</i> &lt;&lt; sum &lt;&lt; <i class="s">&#39;\n&#39;</i>;
+
+    Account a(<i class="n">1000</i>), b(<i class="n">1000</i>);
+    {
+        <i class="k">std</i>::jthread there([&amp;] { <i class="k">for</i> (<i class="k">int</i> i = <i class="n">0</i>; i &lt; <i class="n">1000</i>; i++) transfer(a, b, <i class="n">3</i>); });
+        <i class="k">std</i>::jthread back([&amp;] { <i class="k">for</i> (<i class="k">int</i> i = <i class="n">0</i>; i &lt; <i class="n">1000</i>; i++) transfer(b, a, <i class="n">3</i>); });
+    }
+    <i class="k">std</i>::<i class="k">cout</i> &lt;&lt; <i class="s">&quot;Money after 2,000 transfers: &quot;</i> &lt;&lt; a.money + b.money &lt;&lt; <i class="s">&#39;\n&#39;</i>;
+}</code></pre></div><div class="out"><span>Output</span><pre><code>Expected:  400000
+Careless:  too few, and different on each run
+With lock: 400000
+Atomic:    400000
+Own parts: 400000
+Money after 2,000 transfers: 2000</code></pre></div></section><section><section class="try"><h2>Try it yourself</h2><p class="task">Print the real value of careless, and run the program five times. Then replace the scoped_lock with two separate lock_guard lines (from first, then to). With bad luck, the program hangs. Explain why.</p><p>C++ needs its own tools, so it cannot run on this page. The button opens the free Compiler Explorer with this lesson's code already loaded: the code is on the left and what it prints appears on the right. Change the code and the result updates.</p><div class="ext"><a class="btn" href="https://godbolt.org/clientstate/eyJzZXNzaW9ucyI6W3siaWQiOjEsImxhbmd1YWdlIjoiYysrIiwic291cmNlIjoiI2luY2x1ZGUgPGF0b21pYz5cbiNpbmNsdWRlIDxpb3N0cmVhbT5cbiNpbmNsdWRlIDxtdXRleD5cbiNpbmNsdWRlIDx0aHJlYWQ-XG4jaW5jbHVkZSA8dmVjdG9yPlxuXG5zdHJ1Y3QgQWNjb3VudCB7XG4gICAgc3RkOjptdXRleCBsb2NrO1xuICAgIGludCBtb25leTtcbiAgICBleHBsaWNpdCBBY2NvdW50KGludCBtKSA6IG1vbmV5KG0pIHt9XG59O1xuYm9vbCB0cmFuc2ZlcihBY2NvdW50JiBmcm9tLCBBY2NvdW50JiB0bywgaW50IGFtb3VudCkge1xuICAgIHN0ZDo6c2NvcGVkX2xvY2sgYm90aChmcm9tLmxvY2ssIHRvLmxvY2spOyAgICAgICAvLyB0YWtlcyBib3RoIHdpdGhvdXQgYSBkZWFkbG9ja1xuICAgIGlmIChmcm9tLm1vbmV5IDwgYW1vdW50KSByZXR1cm4gZmFsc2U7XG4gICAgZnJvbS5tb25leSAtPSBhbW91bnQ7XG4gICAgdG8ubW9uZXkgKz0gYW1vdW50O1xuICAgIHJldHVybiB0cnVlO1xufVxuXG5pbnQgbWFpbigpIHtcbiAgICBjb25zdGV4cHIgaW50IFRIUkVBRFMgPSA0LCBUSU1FUyA9IDEwMCcwMDA7XG4gICAgc3RkOjphdG9taWM8aW50PiBjYXJlbGVzc3swfSwgYXRvbWljezB9O1xuICAgIGludCBsb2NrZWQgPSAwO1xuICAgIGxvbmcgb3duW1RIUkVBRFNdID0ge307XG4gICAgc3RkOjptdXRleCBrZXk7XG4gICAge1xuICAgICAgICBzdGQ6OnZlY3RvcjxzdGQ6Omp0aHJlYWQ-IHdvcmtlcnM7XG4gICAgICAgIGZvciAoaW50IHQgPSAwOyB0IDwgVEhSRUFEUzsgdCsrKSB3b3JrZXJzLmVtcGxhY2VfYmFjayhbJiwgdF0ge1xuICAgICAgICAgICAgbG9uZyBtaW5lID0gMDsgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgLy8gY3VyZSAzOiBub3Qgc2hhcmVkXG4gICAgICAgICAgICBmb3IgKGludCBpID0gMDsgaSA8IFRJTUVTOyBpKyspIHtcbiAgICAgICAgICAgICAgICBpbnQgb2xkID0gY2FyZWxlc3MubG9hZCgpOyAgICAgICAgICAgICAgIC8vIHJlYWQgLi4uIGFub3RoZXIgdGhyZWFkIG1heSBjb21lIG5vdyAuLi5cbiAgICAgICAgICAgICAgICBjYXJlbGVzcy5zdG9yZShvbGQgKyAxKTsgICAgICAgICAgICAgICAgIC8vIC4uLiBhbmQgd3JpdGU6IGl0cyB3b3JrIGlzIG92ZXJ3cml0dGVuXG4gICAgICAgICAgICAgICAgYXRvbWljKys7ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAvLyBjdXJlIDI6IG9uZSBzdGVwIHRoYXQgY2Fubm90IGJlIGRpdmlkZWRcbiAgICAgICAgICAgICAgICBzdGQ6OmxvY2tfZ3VhcmQgaG9sZChrZXkpOyAgICAgICAgICAgICAgIC8vIGN1cmUgMTogb25seSBvbmUgYXQgYSB0aW1lXG4gICAgICAgICAgICAgICAgbG9ja2VkKys7XG4gICAgICAgICAgICAgICAgbWluZSsrO1xuICAgICAgICAgICAgfVxuICAgICAgICAgICAgb3duW3RdID0gbWluZTtcbiAgICAgICAgfSk7XG4gICAgfSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAvLyBqdGhyZWFkIHdhaXRzIGhlcmUgdW50aWwgYWxsIGFyZSBmaW5pc2hlZFxuICAgIHN0ZDo6Y291dCA8PCBcIkV4cGVjdGVkOiAgXCIgPDwgVEhSRUFEUyAqIFRJTUVTIDw8ICdcXG4nO1xuICAgIHN0ZDo6Y291dCA8PCBcIkNhcmVsZXNzOiAgXCIgPDwgKGNhcmVsZXNzIDwgVEhSRUFEUyAqIFRJTUVTID8gXCJ0b28gZmV3LCBhbmQgZGlmZmVyZW50IG9uIGVhY2ggcnVuXCIgOiBcInJpZ2h0IHRoaXMgdGltZSwgYnkgbHVja1wiKSA8PCAnXFxuJztcbiAgICBzdGQ6OmNvdXQgPDwgXCJXaXRoIGxvY2s6IFwiIDw8IGxvY2tlZCA8PCAnXFxuJztcbiAgICBzdGQ6OmNvdXQgPDwgXCJBdG9taWM6ICAgIFwiIDw8IGF0b21pYyA8PCAnXFxuJztcbiAgICBsb25nIHN1bSA9IDA7XG4gICAgZm9yIChsb25nIHBhcnQgOiBvd24pIHN1bSArPSBwYXJ0O1xuICAgIHN0ZDo6Y291dCA8PCBcIk93biBwYXJ0czogXCIgPDwgc3VtIDw8ICdcXG4nO1xuXG4gICAgQWNjb3VudCBhKDEwMDApLCBiKDEwMDApO1xuICAgIHtcbiAgICAgICAgc3RkOjpqdGhyZWFkIHRoZXJlKFsmXSB7IGZvciAoaW50IGkgPSAwOyBpIDwgMTAwMDsgaSsrKSB0cmFuc2ZlcihhLCBiLCAzKTsgfSk7XG4gICAgICAgIHN0ZDo6anRocmVhZCBiYWNrKFsmXSB7IGZvciAoaW50IGkgPSAwOyBpIDwgMTAwMDsgaSsrKSB0cmFuc2ZlcihiLCBhLCAzKTsgfSk7XG4gICAgfVxuICAgIHN0ZDo6Y291dCA8PCBcIk1vbmV5IGFmdGVyIDIsMDAwIHRyYW5zZmVyczogXCIgPDwgYS5tb25leSArIGIubW9uZXkgPDwgJ1xcbic7XG59XG4iLCJjb21waWxlcnMiOltdLCJleGVjdXRvcnMiOlt7ImFyZ3VtZW50cyI6IiIsImFyZ3VtZW50c1Zpc2libGUiOmZhbHNlLCJzdGRpbiI6IiIsInN0ZGluVmlzaWJsZSI6ZmFsc2UsImNvbXBpbGVyIjp7ImlkIjoiZzE2MiIsImxpYnMiOltdLCJvcHRpb25zIjoiLXN0ZD1jKysyMCJ9LCJjb21waWxlck91dHB1dFZpc2libGUiOnRydWUsIndyYXAiOnRydWV9XX1dfQ" target="_blank" rel="noopener">Open the code in Compiler Explorer</a><button class="btn line copyall" type="button">Copy the code</button></div></section></section><section id="quiz"><h2>Quick check</h2><fieldset class="q" data-i="0"><legend>1. Why does count++ lose numbers?</legend><div class="opts"><button type="button" data-j="0">It is three steps, and another thread can come between them</button><button type="button" data-j="1">The computer cannot count</button><button type="button" data-j="2">The memory is full</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="1"><legend>2. How do you prevent a deadlock with two locks?</legend><div class="opts"><button type="button" data-j="0">Take more locks</button><button type="button" data-j="1">Always take them in the same order</button><button type="button" data-j="2">Never use locks</button></div><p class="qwhy" hidden></p></fieldset><fieldset class="q" data-i="2"><legend>3. Which solution is often the best?</legend><div class="opts"><button type="button" data-j="0">Not to share the data at all</button><button type="button" data-j="1">One lock around the whole program</button><button type="button" data-j="2">To hope</button></div><p class="qwhy" hidden></p></fieldset><div class="row"><p class="score" aria-live="polite" style="margin:0"></p><button class="btn line small retry" type="button" hidden>Try the questions again</button></div></section><div class="finish"><button class="btn done" type="button" aria-pressed="false">Mark lesson as done</button><span class="muted">Next up: Go in production: errors, context and workers</span></div><nav class="pn" aria-label="Lesson navigation"><a href="/lessons/java-modern/"><small>Previous</small>Modern Java: records, streams and sealed types</a><a class="nx" href="/lessons/go-services/"><small>Next</small>Go in production: errors, context and workers</a></nav></article><aside style="--c:var(--sys)"><div class="box"><h3>Systems and speed</h3><ol class="toc"><li class=""><a href="/lessons/c-basics/">C basics: close to the machine</a></li><li class=""><a href="/lessons/c-pointers/">Memory and pointers in C</a></li><li class=""><a href="/lessons/cpp-basics/">C++ basics: C with superpowers</a></li><li class=""><a href="/lessons/cpp-classes-stl/">Classes and the C++ toolbox</a></li><li class=""><a href="/lessons/java-basics/">Java basics: write once, run anywhere</a></li><li class=""><a href="/lessons/java-oop/">Classes and objects in Java</a></li><li class=""><a href="/lessons/go-basics/">Go basics: simple and fast</a></li><li class=""><a href="/lessons/go-concurrency/">Go: doing many things at once</a></li><li class=""><a href="/lessons/csharp-basics/">C# basics: friendly and powerful</a></li><li class=""><a href="/lessons/csharp-oop-linq/">C# in practice: classes, LINQ and async</a></li><li class=""><a href="/lessons/rust-basics/">Rust basics: fast, and strict in a good way</a></li><li class=""><a href="/lessons/rust-ownership/">Rust&#39;s big idea: ownership and borrowing</a></li><li class=""><a href="/lessons/cpp-modern-memory/">Modern C++: memory without tears</a></li><li class=""><a href="/lessons/java-modern/">Modern Java: records, streams and sealed types</a></li><li class="cur"><a href="/lessons/cpp-threads/" aria-current="page">Threads and locks: when two write at once</a></li><li class=""><a href="/lessons/go-services/">Go in production: errors, context and workers</a></li><li class=""><a href="/lessons/c-performance/">Why is it slow? Caches, layout and measuring</a></li><li class=""><a href="/lessons/go-project-store/">Master project: a small database that survives a crash</a></li></ol></div></aside></div></div></main>
+<footer class="foot band"><div class="wrap fgrid">
+  <div><a class="logo" href="/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h12" stroke="var(--start)" stroke-width="4" stroke-linecap="round"/><path d="M15 16L28 5" stroke="var(--web)" stroke-width="4" stroke-linecap="round"/><path d="M15 16h14" stroke="var(--mob)" stroke-width="4" stroke-linecap="round"/><path d="M15 16l13 11" stroke="var(--ai)" stroke-width="4" stroke-linecap="round"/><circle cx="15" cy="16" r="5" fill="var(--bg)" stroke="var(--start)" stroke-width="3"/></svg><span>TechPath</span></a><p class="muted" style="margin-top:10px;max-width:46ch">Free lessons in web development, mobile apps, AI, cybersecurity, cloud, databases, design, games and IoT. No sign-up and no fees. Your progress is saved only in this browser.</p></div>
+  <div><h3>Paths</h3><ul><li><a href="/paths/start/">Start here</a></li><li><a href="/paths/web/">Web development</a></li><li><a href="/paths/mobile/">Mobile apps</a></li><li><a href="/paths/ai/">AI and machine learning</a></li><li><a href="/paths/systems/">Systems and speed</a></li><li><a href="/paths/cs/">Computer science</a></li><li><a href="/paths/net/">Networking</a></li><li><a href="/paths/linux/">Linux</a></li><li><a href="/paths/security/">Cybersecurity</a></li><li><a href="/paths/cloud/">Cloud</a></li><li><a href="/paths/devops/">DevOps</a></li><li><a href="/paths/databases/">Databases</a></li><li><a href="/paths/data/">Data engineering</a></li><li><a href="/paths/testing/">Software testing</a></li><li><a href="/paths/design/">UI and UX design</a></li><li><a href="/paths/games/">Game development</a></li><li><a href="/paths/iot/">IoT and electronics</a></li><li><a href="/paths/blockchain/">Blockchain</a></li><li><a href="/a-z/">A–Z of IT words</a></li></ul></div>
+  <div><h3>Languages</h3><ul><li><a href="/languages/python/">Python</a></li><li><a href="/languages/javascript/">JavaScript</a></li><li><a href="/languages/html/">HTML</a></li><li><a href="/languages/sql/">SQL</a></li><li><a href="/languages/">All 18 languages</a></li></ul></div>
+</div></footer>
+<script src="/js/content/tracks.js?v=13"></script>
+<script src="/js/content/languages.js?v=13"></script>
+<script src="/js/content/lessons-start.js?v=13"></script>
+<script src="/js/content/lessons-html.js?v=13"></script>
+<script src="/js/content/lessons-css.js?v=13"></script>
+<script src="/js/content/lessons-js.js?v=13"></script>
+<script src="/js/content/lessons-python.js?v=13"></script>
+<script src="/js/content/lessons-sql.js?v=13"></script>
+<script src="/js/content/lessons-mobile.js?v=13"></script>
+<script src="/js/content/lessons-ai.js?v=13"></script>
+<script src="/js/content/lessons-web-tools.js?v=13"></script>
+<script src="/js/content/lessons-mobile-ship.js?v=13"></script>
+<script src="/js/content/lessons-ai-tools.js?v=13"></script>
+<script src="/js/content/lessons-systems.js?v=13"></script>
+<script src="/js/content/lessons-cs.js?v=13"></script>
+<script src="/js/content/lessons-net.js?v=13"></script>
+<script src="/js/content/lessons-linux.js?v=13"></script>
+<script src="/js/content/lessons-sec.js?v=13"></script>
+<script src="/js/content/lessons-cloud.js?v=13"></script>
+<script src="/js/content/lessons-devops.js?v=13"></script>
+<script src="/js/content/lessons-db.js?v=13"></script>
+<script src="/js/content/lessons-data.js?v=13"></script>
+<script src="/js/content/lessons-test.js?v=13"></script>
+<script src="/js/content/lessons-ux.js?v=13"></script>
+<script src="/js/content/lessons-game.js?v=13"></script>
+<script src="/js/content/lessons-iot.js?v=13"></script>
+<script src="/js/content/lessons-chain.js?v=13"></script>
+<script src="/js/content/lessons-pro-start-web.js?v=13"></script>
+<script src="/js/content/lessons-pro-mobile.js?v=13"></script>
+<script src="/js/content/lessons-pro-ai.js?v=13"></script>
+<script src="/js/content/lessons-pro-systems.js?v=13"></script>
+<script src="/js/content/az.js?v=13"></script>
+<script src="/js/core.js?v=13"></script>
+<script src="/js/runner.js?v=13"></script>
+<script src="/js/app.js?v=13"></script>
+</body>
+</html>
